@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A potentially dangerous Request.Form value was detected... | Mike Schinkel</title>
+<meta name="description" content="In response to my post Why runat=“server” for ASP.NET?, Talbott Crowell of Microsoft National Services tried to post the following comment:
+I understand your point, but the …">
+<link rel="canonical" href="https://mikeschinkel.com/2004/a-potentially-dangerous-requestform-value-was-detected/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="A potentially dangerous Request.Form value was detected...">
+<meta property="og:description" content="In response to my post Why runat=“server” for ASP.NET?, Talbott Crowell of Microsoft National Services tried to post the following comment:
+I understand your point, but the …">
+<meta property="og:url" content="https://mikeschinkel.com/2004/a-potentially-dangerous-requestform-value-was-detected/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2004-04-25T20:59:56-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2004</span>
+    <h1>A potentially dangerous Request.Form value was detected...</h1>
+    <div class="meta">
+      <time datetime="2004-04-25">April 25, 2004</time>
+      <span>3 min read</span>
+      
+      <span><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/web/">Web</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2004 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>In response to my post <a href="/2004/why-runatserver-for-aspnet/">Why runat=&ldquo;server&rdquo; for ASP.NET?</a>, Talbott Crowell of Microsoft National Services tried to post the following comment:</p>
+<blockquote>
+<p><em>I understand your point, but the importance of [runat=&ldquo;server&rdquo;] is more for consistancy and extensibility. If the developer has to mark some tags some ways (ie an [&lt;asp:] prefix) and in other cases using runat, then it creates more confusion. Also, this simplifies what is sent directly to the user agent as a Response.Write and what needs to be parsed by the ASP.NET engine. What if some user agent of the future has a name collision with one of the ASP.NET tags, it would be difficult otherwise to tell ASP.NET to ignore a tag.</em></p>
+</blockquote>
+<p>However he got an error. After I set &lt;customErrors mode=&ldquo;Off&rdquo;/&gt; he was able to provide me with the following error information:</p>
+<blockquote>
+<p><code>Server Error in '/Mikes' Application. -------------------------------------------------------------------------------- A potentially dangerous Request.Form value was detected from the client (_ctl2:comment=&quot;...s (ie an [&lt;asp:] prefix) and i...&quot;). Description: Request Validation has detected a potentially dangerous client input value, and processing of the request has been aborted. This value may indicate an attempt to compromise the security of your application, such as a cross-site scripting attack. You can disable request validation by setting validateRequest=false in the Page directive or in the configuration section. However, it is strongly recommended that your application explicitly check all inputs in this case. Exception Details: System.Web.HttpRequestValidationException: A potentially dangerous Request.Form value was detected from the client (_ctl2:comment=&quot;...s (ie an [&lt;asp:] prefix) and i...&quot;). Source Error: An unhandled exception was generated during the execution of the current web request. Information regarding the origin and location of the exception can be identified using the exception stack trace below. Stack Trace: [HttpRequestValidationException (0x80004005): A potentially dangerous Request.Form value was detected from the client (_ctl2:comment=&quot;...s (ie an [&lt;asp:] prefix) and i...&quot;).] System.Web.HttpRequest.ValidateString(String s, String valueName, String collectionName) +230 System.Web.HttpRequest.ValidateNameValueCollection(NameValueCollection nvc, String collectionName) +99 System.Web.HttpRequest.get_Form() +113 System.Web.UI.Page.GetCollectionBasedOnMethod() +69 System.Web.UI.Page.DeterminePostBackMode() +47 System.Web.UI.Page.ProcessRequestMain() +2106 System.Web.UI.Page.ProcessRequest() +216 System.Web.UI.Page.ProcessRequest(HttpContext context) +18 System.Web.CallHandlerExecutionStep.System.Web.HttpApplication+IExecutionStep.Execute() +179 System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean&amp; completedSynchronously) +87 -------------------------------------------------------------------------------- Version Information: Microsoft .NET Framework Version:1.1.4322.573; ASP.NET Version:1.1.4322.573</code></p>
+</blockquote>
+<p>Talbot thinks it was the &ldquo;&lt;asp:&rdquo; that caused the error. I don&rsquo;t have the skills yet to debug this reasonably quickly in the dasBlog code; does anyone know?</p>
+<p>Also, I don&rsquo;t mean to look a gift horse in the mouth, but isn&rsquo;t this something dasBlog should handle more gracefully? (i.e. I&rsquo;m not faulting a program that is free, but instead discussing what would be the ideal design.) Or not because of it being a potential security hole?</p>
+<p>As for Talbot&rsquo;s response to my original question, I&rsquo;ll post a clarification next to my question next.</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/asp-dotnet/">Asp-Dotnet</a><a href="/archive/tags/custom-errors/">Custom-Errors</a><a href="/archive/tags/free-tools/">Free-Tools</a><a href="/archive/tags/how-to/">How To</a><a href="/archive/tags/runat-server/">Runat-Server</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(6)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-62">
+  <div class="who">Nebojsa Gojnic<time datetime="2007-06-23T01:34:20Z">Jun 23, 2007</time></div>
+  <p>This hapend when input or select element has value<br>
+starting with &quot;&lt;&quot;, so it can be interpreted as hacking ...<br>
+Solution:<br>
+if not removing values staring with &quot;&lt;&quot; (I like something like &quot;&lt;select value&gt;&quot; then try this<br>
+Disable request validation by the adding the attribute ValidateRequest=&quot;false&quot; to the @ Page directive. <br>
+It is on beging of aspx page, staring with <br>
+&lt;%@ Page Language ...<br>
+Example:<br>
+&lt;%@ Page Language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; ValidateRequest=&quot;false&quot; CodeFile=&quot;Pandora.aspx.cs&quot; Inherits=&quot;PandoraPage&quot; %&gt;</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-26941">
+  <div class="who">Driessesodomi<time datetime="2009-06-11T14:56:58Z">Jun 11, 2009</time></div>
+  <p>Greetings,</p>
+
+<p>What is the most reliable web hosting company?</p>
+
+<p>I'm need to build a web site for my supervisor.</p>
+
+<p>thank you in advance,</p>
+
+<p>-Michelle</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-30973">
+  <div class="who"><a href="http://www.muruganad.com" rel="nofollow ugc">Murugan Andezuthu Dharmaratnam</a><time datetime="2009-08-30T13:39:02Z">Aug 30, 2009</time></div>
+  <p>Description: Request Validation has detected a potentially dangerous client input value, and processing of the request <br>
+has been aborted. This value may indicate an attempt to compromise the security of your application, such as a cross-site <br>
+scripting attack. You can disable request validation by setting validateRequest=false in the Page directive or in the  <br>
+configuration section. However, it is strongly recommended that your application explicitly check all inputs in this case.</p>
+
+<p>Exception Details: System.Web.HttpRequestValidationException: A potentially dangerous Request.Form value was <br>
+detected from the client <br>
+hello ...").</p>
+
+<p>This could easily be fixed</p>
+
+<p>just add validateRequest=false in the top most line @ Page</p>
+
+<p>http://muruganad.com/ASP.NET/_System.Web.HttpRequestValidationException_A_potentially_dangerous_Request.Form_value_was_detected_from_the_client_.html</p>
+
+<p>Thanks!<br>
+  Murugan Andezuthu Dharmaratnam</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-51698">
+  <div class="who"><a href="http://www.iloveuzak.com" rel="nofollow ugc">Zahed</a><time datetime="2010-05-19T10:35:45Z">May 19, 2010</time></div>
+  <p>When I first moved from VS.NET 2002 to VS.NET 2003, I got bit by this.  I need to get input with some html tags.   The error was:</p>
+
+<p>System.Web.HttpRequestValidationException: A potentially dangerous Request.Form value was detected from the client</p>
+
+<p>This is simply the ASP.NET built in validator that checks to make sure people do not enter html format tags that could be used in scriptting attacks.  That is great and will keep millions of forms safe automatically.  But you need to get around it at times.</p>
+
+<p>You can use shut it of for a single page by including:</p>
+
+<p>validateRequest="false"</p>
+
+<p>in your page header or you can change it for the entire site by adding an option in your web.config:</p>
+
+<p>REMEMBER, when you shut this off, every input has the potential to allow scripting attacks, so be careful!</p>
+
+<p>For more information:</p>
+
+<p>http://www.asp.net/faq/RequestValidation.aspx</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-63613">
+  <div class="who">Experts Comment<time datetime="2010-11-27T21:25:36Z">Nov 27, 2010</time></div>
+  <p>You need to do couple of modification to you application to get this fixed.Have a look.</p>
+
+<p>http://www.a2zmenu.com/AspNet/A-potentially-dangerous-Request-Form-value-was-detected.aspx</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-217549">
+  <div class="who"><a href="http://txdesigner" rel="nofollow ugc">lalit</a><time datetime="2013-10-04T05:42:40Z">Oct 4, 2013</time></div>
+  <p>thanks bro</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2004/a-potentially-dangerous-requestform-value-was-detected/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

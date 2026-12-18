@@ -1,0 +1,51 @@
+[
+ {
+  "id": 217067,
+  "author": "Frank",
+  "url": "http://bueltge.de/",
+  "date": "2013-10-02T10:23:33Z",
+  "html": "<p>Currently was it not possible to switch to PHPStorm, I use always Aptana - pure practice.<br>\nIn Aptana it is possible to write MD, see http://www.winterwell.com/software/markdown-editor.php</p>\n\n<p>Maybe this is a solution, there is a example for PHPStorm, a enhancement for your ticket.</p>\n\n"
+ },
+ {
+  "id": 217109,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-10-02T14:42:55Z",
+  "html": "<p>Hey Frank,</p>\n\n<p>Thanks for the comment.  Yeah, I tried Aptana when I first started but quickly switched to PhpStorm when it was release. Maybe they've improved Aptana a lot since then; they've sure improved PhpStorm in the same time period.</p>\n\n<p>PhpStorm <a href=\"http://plugins.jetbrains.com/plugin?id=5970\" rel=\"nofollow ugc\">has a plugin for Markdown too</a>, unfortunately its formatting is ugly -- not like it would appear in HTML -- and not very usable.</p>\n\n<p>But what I really see a need for is a full IDE for developing documentation in Markdown; one that allows me to work on documentation projects with first class tools like PhpStorm and Aptana allow for working with PHP.</p>\n\n"
+ },
+ {
+  "id": 239636,
+  "author": "Andrew Eddie",
+  "url": "http://learn.theartofjoomla.com",
+  "date": "2013-11-18T11:30:09Z",
+  "html": "<p>Let us know if you find a solution. I'm grappling with a similar problem. I did find this interesting little nugget: http://dillinger.io</p>\n\n<p>It's the first thing I've seen to recognise ```php. It doesn't seem quite there yet but it would be great to just be able to link that up to a Github repo and create a documentation site.</p>\n\n"
+ },
+ {
+  "id": 239683,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-11-18T12:23:10Z",
+  "html": "<p>Hi @Andrew,</p>\n\n<p>Thanks for the comment, and sure thing. I do hope some IDE vendor will eventually address this.</p>\n\n<p>And if you have not already, please vote up this request to show them there is interest <em>(especially the first one):</em></p>\n\n<ul>\n\n<li><a href=\"http://youtrack.jetbrains.com/issue/WEB-9706\" rel=\"nofollow ugc\">http://youtrack.jetbrains.com/issue/WEB-9706</a></li>\n\n<li><a href=\"http://youtrack.jetbrains.com/issue/IDEA-107084\" rel=\"nofollow ugc\">http://youtrack.jetbrains.com/issue/IDEA-107084</a></li>\n\n</ul>\n\n<p><br></p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 573836,
+  "author": "Jurgen",
+  "url": "http://about.pubblz.com",
+  "date": "2015-09-07T17:05:30Z",
+  "html": "<p>Over time you should see more and more sophisticated markdown plugins for extensible editors like Atom.</p>\n\n<p>In the meantime, a site generator like pub-server (sorry, shameless plug) can produce a complete doc website with navigation and with custom design if you need it, from a directory of markdown files.</p>\n\n<p>pub-server will also watch the directory and auto-update a browser preview every time you save a file using your favorite markdown editor.</p>\n\n<p>j.</p>\n\n"
+ },
+ {
+  "id": 573885,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2015-09-07T22:39:30Z",
+  "html": "<p>Hi @Jürgen,</p>\n\n<p>Thanks for the comment, and great catching up last night.</p>\n\n<p>Here, I'll include a link to your Github for you: <a href=\"https://github.com/jldec/pub-server\" rel=\"nofollow ugc\">pub-server</a>.</p>\n\n<p>Best of luck with it!</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 660875,
+  "author": "Martin Dvorak",
+  "url": "http://www.mindforger.com",
+  "date": "2018-06-01T04:04:42Z",
+  "html": "<p>Hi Mike,</p>\n\n<p>in recent months, I worked on a standalone application aiming to be more than just Markdown notepad. Although it doesn't have all the features you are looking for (I just did the first release), it enables IDE-style work e.g.:</p>\n\n<p>- it is able to open any number of Markdown documents to search, browse, read and edit - it scans path/directory you provide and finds all the Markdowns in (sub)directories</p>\n\n<p>- it previews Markdown document as outline - you can easily refactor sections (move/up/down/promote/demote/...)</p>\n\n<p>- it provides refactoring, cloning and extraction - you can refactor Markdown document and/or section to other Markdown document and/or section</p>\n\n<p>- it brings OOTB set of Markdown document/section stencils/templates that can be easily extended with your own</p>\n\n<p>... and more. Check</p>\n\n<p>http://www.mindforger.com and/or https://github.com/dvorka/mindforger</p>\n\n<p>Please let me know what you think.</p>\n\n<p>-- martin</p>\n\n"
+ }
+]

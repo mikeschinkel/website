@@ -1,0 +1,16 @@
+[
+ {
+  "id": 112,
+  "author": "Kathleen Dollard",
+  "url": "http://www.gendotnet.com",
+  "date": "2004-05-14T12:57:56Z",
+  "html": "<p>Mike,</p>\n\n<p>While the My classes do wrap and expose things in the .NET framework, they are wrapping things in the 2005 framework. Naturally .NET 2.0 has a slew of new features, some of which were inspired by, or are important to, the My features. Thus, they really couldn't build My into 2003. They could expose some of the features that way, but it would be a scattered approach based on the technicalaties, rather than on what was useful.</p>\n\n<p>You or I could rewrite parts of My. For example, the strongly typed resources is a discovery and code gen exercise. If you get to it before I do, be sure to write an article on it.</p>\n\n<p>I agree. Waiting sucks, but on this, I think anything that's interim will be an add-on that's not quite right.</p>\n\n<p>Kathleen</p>\n\n"
+ },
+ {
+  "id": 115,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-14T17:35:36Z",
+  "html": "<p>1.) Some of the &quot;My&quot; classes wrap functionality in &quot;My&quot;, but not *all*.  So wouldn't it be good to have access to My.Computer.FileIO today instead of waiting.  Just because I can't do some of the things in My.Computer.Network doesn't mean we should wait for everything in My.Computer.Network.</p>\n\n<p>Also, there are other posts I want to make about &quot;My&quot;, such as &quot;How can, and should, Microsoft make &quot;My&quot; extensible?&quot; and this post logically needed to come first.</p>\n\n"
+ }
+]

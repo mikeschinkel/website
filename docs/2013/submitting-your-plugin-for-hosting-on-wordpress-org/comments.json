@@ -1,0 +1,87 @@
+[
+ {
+  "id": 7245,
+  "author": "ByREV",
+  "url": "http://publicphoto.org/",
+  "date": "2013-03-29T01:17:50Z",
+  "html": "<p>Hi,</p>\n\n<p>72+ hours to review submision ;) ... waiting day after day for response tends to be frustrating ...</p>\n\n<p>Exactly the problem with including jQuery lib accidentally became for me a waiting almost a week ...</p>\n\n<p>Last Updated: 2013-3-26<br>\nRequested: 2013-3-23</p>\n\n<p>You said \"15-20 new plugins a day\", but waiting so long time can not be explained, only if the number of registered plugins for review/publishing is with one magnitude over, that is 150-200 !!!</p>\n\n<p>Best,<br>\nRobert</p>\n\n"
+ },
+ {
+  "id": 7248,
+  "parent": 7245,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-03-29T01:25:37Z",
+  "html": "<p>Hi @ByRev,</p>\n\n<p>Thanks for commenting. Well, all I can say is <em>\"...it is an all volunteer group.\"</em> :)</p>\n\n"
+ },
+ {
+  "id": 7260,
+  "parent": 7248,
+  "author": "ByREV",
+  "url": "http://publicphoto.org/",
+  "date": "2013-03-29T01:58:23Z",
+  "html": "<p>Hi @Mike,<br>\nI understand, I thought it was a bigger team, but it seems that it is not so big ...</p>\n\n"
+ },
+ {
+  "id": 7281,
+  "parent": 7260,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-03-29T03:06:51Z",
+  "html": "<p>Hi @ByRev,</p>\n\n<p>Yeah. Since it's free hosting and no direct revenue stream for them, we have to put up with slow response time; nature of the beast. We always have to prepare our clients for this too.</p>\n\n"
+ },
+ {
+  "id": 8124,
+  "parent": 7248,
+  "author": "ByREV",
+  "url": "http://publicphoto.org/",
+  "date": "2013-04-02T01:09:35Z",
+  "html": "<p>Hi again ... one week and counting from the last update !!!</p>\n\n<p>I sent updates archives for review, but it seems that my plugin go in the trash, because nobody's interested in it, no reply, not update, nothing.</p>\n\n<p>This is a plugin for PIXABAY, one of the largest public domain photo sites ... and it seems that wordpress is not interested in promoting \"free of charge\" photography.<br>\n... otherwise I can not explain this lack of interest, no feedback, no update, nothing :(</p>\n\n<p>Cheers,</p>\n\n<p>Robert Emilian Vicol.</p>\n\n"
+ },
+ {
+  "id": 8203,
+  "parent": 8124,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-04-02T04:09:34Z",
+  "html": "<p>Hi @ByREV - Bummer. Have you tried emailed plugins@wordpress.org to ask if there is some reason for the delay?  If not, try that, and let me know what happens. I don't know that I can help but it would be nice to be able to report on it either way.</p>\n\n<p>Also, make sure you've not inadvertently violated any of <a href=\"http://wordpress.org/extend/plugins/about/guidelines/\" rel=\"nofollow ugc\">these guidelines</a> although I understand they will tell you if you have.</p>\n\n"
+ },
+ {
+  "id": 9271,
+  "author": "Liton Arefin",
+  "url": "http://h2cweb.net/",
+  "date": "2013-04-06T21:50:51Z",
+  "html": "<p>Really a great plugin. I have also found a great article to submit a wordpress plugin into wordpress.org directory.<br>\nhttp://h2cweb.net/how-to-submit-your-wordpress-plugin-into-wordpress-org-directory-using-subversion/</p>\n\n"
+ },
+ {
+  "id": 9274,
+  "parent": 9271,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-04-06T21:56:09Z",
+  "html": "<p>Hi @Liton,</p>\n\n<p>Thanks for the comment.</p>\n\n"
+ },
+ {
+  "id": 9276,
+  "parent": 9274,
+  "author": "Liton Arefin",
+  "url": "http://h2cweb.net/",
+  "date": "2013-04-06T21:58:25Z",
+  "html": "<p>You are welcome.</p>\n\n"
+ },
+ {
+  "id": 26786,
+  "author": "Sau Hi",
+  "url": "http://sauhi.com",
+  "date": "2013-10-14T23:40:51Z",
+  "html": "<p>Hello, I try to add my plugin, but the plugin URL must be zip link, where can I upload my plugin first?</p>\n\n"
+ },
+ {
+  "id": 29564,
+  "parent": 26786,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-10-16T01:30:09Z",
+  "html": "<p>Hi @Sau,</p>\n\n<p>Thanks for commenting.  You can upload your plugin .ZIP file to anywhere you can put files available for public download on the web, such as to your own website. For example you could add it as a Media attachment to your WordPress site, and you can delete it once your plugin has been approved.  Or you could upload via DropBox, Evernote or again, any place that allows you to upload a file and get a public URL to download the plugin.</p>\n\n<p>Hope this helps?</p>\n\n<p>-Mike</p>\n\n"
+ }
+]

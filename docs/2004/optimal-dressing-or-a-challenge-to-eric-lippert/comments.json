@@ -1,0 +1,30 @@
+[
+ {
+  "id": 24,
+  "author": "Eric Lippert",
+  "url": "http://blogs.msdn.com/EricLippert",
+  "date": "2004-03-19T08:35:11Z",
+  "html": "<p>That's a straightforward modification of the existing toposort algorithm.</p>\n\n<p>Call the &quot;height&quot; of a given dependency the length of the LONGEST path from that dependency to a dependency with no children.</p>\n\n<p>Notice in your example that in the first group, it is all nodes with height zero, then the next group is height one, then the next group is height two, and so on.</p>\n\n<p>THerefore the problem reduces to computing the height of every node.  We modify the algorithm so that Visit returns the height of the visited node, where a node with no children has height zero, and the height of a node with dependents is equal to one plus the maximum height returned by the recursive step.</p>\n\n<p>That's a sketch, anyway.  It would be fairly easy to come up with an implementation with an asymptotic run time of O(V + E), where V is the number of nodes and E is the total number of children in all nodes.</p>\n\n"
+ },
+ {
+  "id": 25,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-03-20T03:03:36Z",
+  "html": "<p>Wow!  That was a fast reply.  It felt like no sooner had I posted than you answered the challenge.  And sir, I believe you are correct.</p>\n\n<p>When I saw your response, I had two emotions: 1.) Cool, he got it, and 2.) Darn, I hope he's wrong.  Why the latter?  Because I worked really hard on optimizing it 10+ years ago, and it couldn't have been *that* easy.  Certainly you misunderstood?  Or maybe I didn't phrase the question correctly?  Or maybe that's what a high IQ and a CS degree from Waterloo will get you? :-)</p>\n\n<p>So I have a follow up question: is this a pattern you recognized, or was it something you solved?</p>\n\n<p>Still, I think the original problem I solved was more difficult than the problem I posed you (my mistake.)  I think maybe I was trying to minimize the time required to traverse the tree to count the height.  Remember, this was pre-Pentium and 640k limit days; nothing like the computer power we have today.</p>\n\n<p>In trying to recreate how I (would have) solved it, I think I traversed the tree I built in memory (Clipper had ragged arrays) and any nodes that did not have a parent node got collected, deleted from the tree, and then output as a batch by my compiler. I must have continued this until all nodes were deleted.  But that seems too easy.  There must have been something more to it.</p>\n\n<p>I only wish I could remember how I solved it (if it were important enough I'm sure I could find the code *somewhere*.)  <br>\nAh, the mists of time.</p>\n\n"
+ },
+ {
+  "id": 26,
+  "author": "Eric Lippet",
+  "url": "http://blogs.msdn.com/ericlippert",
+  "date": "2004-03-22T17:34:00Z",
+  "html": "<p>&gt; is this a pattern you recognized, or was it something you solved?</p>\n\n<p>Both -- though I'm sure that I've never seen an optimized-for-parallelism topological sort before, it was fairly easy to figure out the algorithm by recognizing the pattern.  I wasn't quite sure what you were asking, so I drew out the dependency tree and marked on it the &quot;set order&quot; that you describe.  Once I did that, it was obvious that the &quot;set order&quot; was in fact the greatest path length to a leaf, and that's a well-known algorithm.</p>\n\n<p>&gt; maybe I was trying to minimize the time required to traverse the tree to count the height.</p>\n\n<p>The algorithm I came up with is I believe O(V + E), which is the best you can do asymptotically.</p>\n\n<p>&gt; think I traversed the tree I built in memory (Clipper had ragged arrays) and any<br>\n&gt; nodes that did not have a parent node got collected, deleted from the tree, and then<br>\n&gt; output as a batch by my compiler.</p>\n\n<p>What you're describing is an alternate algorithm for topological sort.  We could implement your variation on toposort like this:</p>\n\n<p>1) find all the &quot;bottoms&quot; -- the nodes with no children  (if you can't find any and there are still nodes under consideration, you have a cycle!)<br>\n2) output them as the latest cohort<br>\n3) remove them all from the child lists of all of their parents<br>\n4) repeat until there are no more nodes.</p>\n\n<p>The hard part of that algorithm is implementing it efficiently.  This turns into an O(V^3) algorithm if you implement it naively, and if there are cycles then you have to implement a cycle detector that doesn't go into an infinite loop.  The other irritating part of this algorithm is that it is &quot;destructive&quot; -- you destroy the input structure as you process it.</p>\n\n"
+ },
+ {
+  "id": 27,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-03-28T06:02:47Z",
+  "html": "<p>&gt;&gt; The other irritating part of this algorithm is that it is &quot;destructive&quot; -- you destroy the input structure as you process it.</p>\n\n<p>Yeah.  But that was actually a good thing in Clipper with a 640k DOS limit...  :-)</p>\n\n"
+ }
+]

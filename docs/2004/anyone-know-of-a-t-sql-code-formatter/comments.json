@@ -1,0 +1,143 @@
+[
+ {
+  "id": 201,
+  "author": "Sanjay Sheth",
+  "url": "http://sastools.com/b2/",
+  "date": "2004-07-21T02:18:09Z",
+  "html": "<p>There's a number of tools out there that can handle reformatting SQL but many require purchase.</p>\n\n<p>One handy free online Java-based tool that I have come across is at http://www.sqlformatter.de/</p>\n\n<p>You can use it to do what you want with little trouble.</p>\n\n"
+ },
+ {
+  "id": 202,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-07-21T08:10:47Z",
+  "html": "<p>Thanks. I don't mind purchase at all, but don't want to but a full toolset when one screwdriver will do!  I'm actually most interested in something that I could point at my SQL Server database and have it run the formatting on it.  Of course it would need to be flawless in execution. :)</p>\n\n"
+ },
+ {
+  "id": 203,
+  "author": "Paul Bartlett",
+  "url": "http://blogs.geekdojo.net/pdbartlett",
+  "date": "2004-07-21T11:47:46Z",
+  "html": "<p>Not sure about the formatting one, but for &quot;standards management&quot; there is of course the SQL Server Best Practice Analyser as a free download from MS...</p>\n\n"
+ },
+ {
+  "id": 204,
+  "author": "Eric G. Harrison",
+  "url": "http://www.ericgharrison.com/blog",
+  "date": "2004-07-21T13:57:59Z",
+  "html": "<p>Without trying to sound like a jerk, I'd have to say, he works for you (he does, right?) and it is part of his job to format the T-SQL code in the way that you and your company have adopted.  It's not up to him to decide how he is going to work and tell you to adjust...  Of course, this doesn't help with the existing code so the need for a tool is still there, but it would stop the insanity!</p>\n\n"
+ },
+ {
+  "id": 205,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-07-21T20:54:51Z",
+  "html": "<p>&gt;&gt; Without trying to sound like a jerk, I'd have to say, he works for you (he does, right?) and it is part of his job to format the T-SQL code in the way that you and your company have adopted. It's not up to him to decide how he is going to work and tell you to adjust... Of course, this doesn't help with the existing code so the need for a tool is still there, but it would stop the insanity!</p>\n\n<p>I agree completely.  But after working with him for 5+ years, I can't get him to change. I can either fire him or put up with it.  But I don't want to fire him because otherwise he's a great employee.</p>\n\n<p>Actually, it does make me feel totally inadequate as a manager... There, I just bared one of my failings to the world! :-(</p>\n\n"
+ },
+ {
+  "id": 206,
+  "author": "Eric Koske",
+  "date": "2004-07-28T15:23:51Z",
+  "html": "<p>The response to his statement &quot;I'm in development on it which is why I don't format or comment; I'll clean it up later when its finished&quot; should probably be &quot;If you don't have time to do it right, when will you have time to do it over?&quot;</p>\n\n<p>And when it comes to formatting and comments, which are intended to assist others in working with your code, skipping those steps is doing it wrong.  Comment the code as you write it (and remember to explain what the code is *supposed to do* so even if we know what it's doing, we can understand if what it's actually doing is *correct*).</p>\n\n<p>Always write your code so that it's easily understandable and maintainable by others.  Obscure code might buy you some small measure of job security, but it'll hold you back as well.  You can't be promoted if you're the only person who can understand a mission-critical application.  And why would they promote you when the code you write is so hard to maintain anyway?</p>\n\n<p>His quote &quot;Then adopt my style, I like it better, I can't read your code when you format it.&quot; confuses me to the point where I can't think of a direct response to it.  How can someone actually *like* unformatted code?  How can they read it when they refer back to it?  How can they seriously expect others to prefer it?  And what could possibly make unformatted code easier for him to understand than formatted code?</p>\n\n<p>Of course, I'm likely biased, as I was converted over to zealotry during my time working for Mike at Xtras :)</p>\n\n"
+ },
+ {
+  "id": 207,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-07-30T06:54:30Z",
+  "html": "<p>Hi Eric!  You of course are preaching back to the choir that indoctrinated you way back when!  Hope you are doing well!</p>\n\n<p>BTW, you know who I'm talking about, though I won't name him.  Of course, you couldn't get him to provide you the data in the format you needed it from his object on that one project, could you? So I'm sure you know how I feel. :(</p>\n\n"
+ },
+ {
+  "id": 208,
+  "author": "Sanjay Sheth",
+  "url": "http://sastools.com/b2/",
+  "date": "2004-08-02T04:16:55Z",
+  "html": "<p>Here's another SQL formatter I just ran across: http://software.topcoder.com/catalog/c_component.jsp?comp=10029208&amp;ver=1</p>\n\n<p>It's a Java component that could be easily embedded in a little custom app for your purposes.</p>\n\n"
+ },
+ {
+  "id": 209,
+  "author": "Luciano Evaristo Guerche",
+  "url": "http://weblogs.asp.net/guercheLE",
+  "date": "2004-08-09T20:48:54Z",
+  "html": "<p>Hey,</p>\n\n<p>Can you gess how do I figure out whether my boss has messed my stored procedures or not? Maybe, she is your employee's sister.</p>\n\n"
+ },
+ {
+  "id": 210,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-11-22T19:21:19Z",
+  "html": "<p>Good one Luciano! :-)</p>\n\n"
+ },
+ {
+  "id": 211,
+  "author": "rafeeq",
+  "url": "http://www.xdx.com",
+  "date": "2007-04-27T18:27:45Z",
+  "html": "<p>This is the best formatter</p>\n\n<p>http://orafaq.com/utilities/sqlformatter.htm</p>\n\n"
+ },
+ {
+  "id": 212,
+  "author": "Majid Shams",
+  "date": "2007-05-07T15:04:39Z",
+  "html": "<p>Have you checked red-gate's SQL Refactor:<br>\nhttp://redgate.com/products/SQL_Refactor/index.htm</p>\n\n"
+ },
+ {
+  "id": 213,
+  "author": "Ilian",
+  "date": "2007-08-27T08:11:50Z",
+  "html": "<p>You can check: http://www.ubitsoft.com/products/sqlenlight/</p>\n\n"
+ },
+ {
+  "id": 23960,
+  "author": "Mark Maher",
+  "url": "http://markpm.blogspot.com",
+  "date": "2009-05-08T12:59:23Z",
+  "html": "<p>Try out http://www.tsqltidy.com (It uses standard Microsoft objects for most of the formatting)</p>\n\n"
+ },
+ {
+  "id": 57910,
+  "author": "Marton",
+  "url": "http://www.equinoxbase.com",
+  "date": "2010-09-02T09:40:39Z",
+  "html": "<p>Here is my command line T-Sql Formatter (not free): http://www.equinoxbase.com/ttsf. Unlike many others, actually it formats T-Sql , not just Sql.</p>\n\n"
+ },
+ {
+  "id": 57918,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-09-02T15:37:43Z",
+  "html": "<p>Hi @Marton,</p>\n\n<p>Thanks for the comment. Unfortunately (for me) you are about 5 years too late. I haven't used TSQL since 2005; MySQL all the way for me now...</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 57923,
+  "author": "Marton",
+  "url": "http://www.equinoxbase.com",
+  "date": "2010-09-02T17:11:39Z",
+  "html": "<p>Right...</p>\n\n"
+ },
+ {
+  "id": 100213,
+  "author": "kranthi",
+  "date": "2012-01-10T10:22:23Z",
+  "html": "<p>this is the good one <br>\nhttp://sqlserverlearner.com/online-tools/tsql-code-formatter</p>\n\n<p>does good sql formatting</p>\n\n"
+ },
+ {
+  "id": 172059,
+  "author": "Arvind",
+  "url": "http://blogs.msdn.com/b/arvindsh",
+  "date": "2013-02-28T17:03:06Z",
+  "html": "<p>You could also try my PowerShell script based formatter http://blogs.msdn.com/b/arvindsh/archive/2013/02/28/t-sql-formatter-a-powershell-script.aspx</p>\n\n"
+ },
+ {
+  "id": 176381,
+  "author": "Diane Bruster",
+  "date": "2013-05-15T14:29:00Z",
+  "html": "<p>Free online SQL formatter http://www.sql-format.com/ powered by Devart's SQL Complete , my favorite thing about it is that it allows loading code directly from your computer, and that means no more boring copy-paste.</p>\n\n"
+ },
+ {
+  "id": 224344,
+  "author": "kishan kishore",
+  "date": "2013-10-20T02:44:12Z",
+  "html": "<p>Another good online tsql code formatter and beautifier:</p>\n\n<p>http://sqlserverlearner.com/online-tools/tsql-code-formatter</p>\n\n"
+ }
+]

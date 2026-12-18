@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal: Contracts in Go (Not Generics) | Mike Schinkel</title>
+<meta name="description" content="Photo by Cytonn Photography on Unsplash
+#Update When I wrote this I did not remember that the draft design for Go2 generics chose to use the name “Contracts” for a new language …">
+<link rel="canonical" href="https://mikeschinkel.com/2018/proposal-contracts-in-go/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Proposal: Contracts in Go (Not Generics)">
+<meta property="og:description" content="Photo by Cytonn Photography on Unsplash
+#Update When I wrote this I did not remember that the draft design for Go2 generics chose to use the name “Contracts” for a new language …">
+<meta property="og:url" content="https://mikeschinkel.com/2018/proposal-contracts-in-go/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/wp-content/uploads/2018/12/cytonn-photography-604680-unsplash-e1549113697599.jpg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2018-12-30T10:45:18Z"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2018</span>
+    <h1>Proposal: Contracts in Go (Not Generics)</h1>
+    <div class="meta">
+      <time datetime="2018-12-30">December 30, 2018</time>
+      <span>6 min read</span>
+      <span>Originally on mikeschinkel.org</span>
+      <span><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  <img class="feat" src="/wp-content/uploads/2018/12/cytonn-photography-604680-unsplash-e1549113697599.jpg" alt="" decoding="async">
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2018 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>Photo by <a href="https://unsplash.com/photos/GJao3ZTX9gU">Cytonn Photography</a> on <a href="https://unsplash.com/search/photos/contract">Unsplash</a></p>
+<h2 id="update">#Update</h2>
+<p>When I wrote this I did not remember that the <a href="https://go.googlesource.com/proposal/&#43;/master/design/go2draft-contracts.md">draft design for Go2 generics</a> chose to use the name <em>&ldquo;Contracts&rdquo;</em> for a new language feature to provide a Go-idiomatic response to <a href="https://en.wikipedia.org/wiki/Generics_in_Java">generics</a>.</p>
+<p>Still, I stand by my use of the name contracts for this proposal as I think it is more in line with the use than the programming industry and used for decades, and that would the Go team named contracts would be better if they renamed it <em><strong>&ldquo;Constraints&rdquo;</strong></em>.</p>
+<h2 id="discussion">#Discussion</h2>
+<p>Discussion for this proposal is <em>(mostly?)</em> <a href="https://github.com/golang/go/issues/29467">on Github</a>.</p>
+<h2 id="preface">Preface</h2>
+<p>I wanted to write this as a <a href="https://github.com/golang/go/wiki/ExperienceReports">Go Experience Report</a> <em>(</em><a href="/type-compatibility-with-interface-slices/"><em>like this one</em></a><em>)</em>, but my I felt that it would have simply taken simply too much time to explain my specific used case, and by then I would have lost the reader. So I decided instead to simple create a proposal instead.</p>
+<p>Suffice it to say that it was my experiencing difficulties during development that caused me to write this, not a pie-in-the-sky desire for some shiny new feature. So I hope those in the Go community who prefer experience reports can forgive me for this transgression.</p>
+<h2 id="problem-statement">Problem Statement</h2>
+<p>In my experience, there are generally two broad use-cases for <a href="https://en.wikipedia.org/wiki/Interface_%28computing%29">interfaces</a>. The second is what Go is exceptional for; the one-method, implicitly-implemented <a href="https://golang.org/doc/effective_go.html#interface-names"><em>&quot;-er&quot;</em></a> <a href="https://golang.org/doc/effective_go.html#interface-names">type</a> interface. I cannot gush enough how brilliant these are and how wonderfully they encourage serendipitous reusability.</p>
+<p>That said, there is another type of broad use-case for interfaces, and it is the one commonly recognized by most other programming languages; <strong>the idea of a contract between caller and callee.</strong> In my experience I have generally seen the need for these when creating an extension API.</p>
+<p>Basically this concept would be useful in Go when you want to explicitly indicate that a package is to be used as an extension for application code and this concept is usually described as a <em>&quot;<a href="https://cseducators.stackexchange.com/questions/544/explaining-how-an-interface-is-a-contract">contract</a>.&quot;</em></p>
+<p>An example of the type of extension might be a database driver — what they call a &ldquo;dialect&rdquo; — for <a href="http://gorm.io/">GORM</a>.</p>
+<h2 id="proposed-addition">Proposed Addition</h2>
+<p><em>&ldquo;Contracts&rdquo;</em> would be a new type in Go and would allow a developer to define a set of interfaces to comprise a contract plus then be able to reference the contract in a struct to enforce its usage</p>
+<p>If contracts of this nature existed, maybe GORM would have used a <code>contract</code> and instead and created a collection of small interfaces rather than <a href="https://godoc.org/github.com/jinzhu/gorm#Dialect">one large <code>interface</code></a>?</p>
+<h3 id="example-declaration"><a id="example"></a>Example Declaration</h3>
+<p>Using the <a href="https://godoc.org/github.com/jinzhu/gorm#Dialect">GORM</a> <code>Dialect</code> <a href="https://godoc.org/github.com/jinzhu/gorm#Dialect">type</a> for our example, with a <code>contract</code> it they could make it look like this:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">type Dialect contract {
+</span></span><span class="line"><span class="cl">	NameGetter
+</span></span><span class="line"><span class="cl">	DBSetter
+</span></span><span class="line"><span class="cl">	VarBinder
+</span></span><span class="line"><span class="cl">	Quoter
+</span></span><span class="line"><span class="cl">	DataTyper
+</span></span><span class="line"><span class="cl">	IndexVerifier
+</span></span><span class="line"><span class="cl">	ForeignKeyVerifier
+</span></span><span class="line"><span class="cl">	IndexRemover
+</span></span><span class="line"><span class="cl">	TableVerifier
+</span></span><span class="line"><span class="cl">	ColumnVerifier
+</span></span><span class="line"><span class="cl">	ColumnModifier
+</span></span><span class="line"><span class="cl">	LimitAndOffsetConstrainer
+</span></span><span class="line"><span class="cl">	DummyTableSelecter
+</span></span><span class="line"><span class="cl">	LastInsertIDReturningSuffixer
+</span></span><span class="line"><span class="cl">	DefaultValueStringer
+</span></span><span class="line"><span class="cl">	KeyNameBuilder
+</span></span><span class="line"><span class="cl">	CurrentDatabaseGetter
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+</figure><p>And here is what each of those <code>interface</code>s could look like:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">type NameGetter interface {
+</span></span><span class="line"><span class="cl">	GetName() string
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type DBSetter interface {
+</span></span><span class="line"><span class="cl">	SetDB(db SQLCommon)
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type VarBinder interface {
+</span></span><span class="line"><span class="cl">	BindVar(i int) string
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type Quoter interface {
+</span></span><span class="line"><span class="cl">	Quote(key string) string
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type DataTyper interface {
+</span></span><span class="line"><span class="cl">	DataTypeOf(field *StructField) string
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type IndexVerifier interface {
+</span></span><span class="line"><span class="cl">	HasIndex(tableName string, indexName string) bool
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type ForeignKeyVerifier interface {
+</span></span><span class="line"><span class="cl">	HasForeignKey(tableName string, foreignKeyName string) bool
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type IndexRemover interface {
+</span></span><span class="line"><span class="cl">	RemoveIndex(tableName string, indexName string) error
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type TableVerifier interface {
+</span></span><span class="line"><span class="cl">	HasTable(tableName string) bool
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type ColumnVerifier interface {
+</span></span><span class="line"><span class="cl">	HasColumn(tableName string, columnName string) bool
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type ColumnModifier interface {
+</span></span><span class="line"><span class="cl">	ModifyColumn(tableName string, columnName string, typ string) error
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type LimitAndOffsetConstrainer interface {
+</span></span><span class="line"><span class="cl">	LimitAndOffsetSQL(limit, offset interface{}) string
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type DummyTableSelecter() interface {
+</span></span><span class="line"><span class="cl">	SelectFromDummyTable() string
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type LastInsertIDReturningSuffixer() interface {
+</span></span><span class="line"><span class="cl">	LastInsertIDReturningSuffix(tableName, columnName string) string
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type DefaultValueStringer() interface {
+</span></span><span class="line"><span class="cl">	DefaultValueStr() string
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type KeyNameBuilder() interface {
+</span></span><span class="line"><span class="cl">	BuildKeyName(kind, tableName string, fields ...string) string
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">type CurrentDatabaseGetter() interface {
+</span></span><span class="line"><span class="cl">	CurrentDatabase() string
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+</figure><p>Isn&rsquo;t this more like idiomatic Go?</p>
+<h3 id="example-usage">Example Usage</h3>
+<p>Then to use a <code>contract</code> in a <code>struct</code>, just embed it as you would another <code>struct</code>. The following example embeds our hypothetical <code>contract</code> named <code>gorm.Dialect</code>. Very simple:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">type OracleDialect struct {
+</span></span><span class="line"><span class="cl">    gorm.Dialect
+</span></span><span class="line"><span class="cl">    // Properties go here
+</span></span><span class="line"><span class="cl">}
+</span></span><span class="line"><span class="cl">// Methods go here</span></span></code></pre></div>
+</figure><h2 id="additional-enhancements"><a id="mce_14"></a>Additional Enhancements</h2>
+<p>Beyond the simple addition of contracts there are a few other features I think would really be beneficials for these proposed <code>contract</code>s.</p>
+<h3 id="allow-interfaces-to-be-optional">Allow Interfaces to be Optional</h3>
+<p>One of my biggest complaints with interfaces in other languages is their fragility. They can never accept backward compatible changes once they have been <em>&ldquo;released into the wild.&rdquo;</em> The ability to define implementation of an interface as <code>optional</code> would go a long way to making contracts more resilient over time. It would also allow contract designers to specify which methods implementers can ignore if they do not need them.</p>
+<p>Revisiting our <code>Dialect</code> contract from above, here is what it might look like with an <code>optional</code> keyword:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">type Dialect contract {
+</span></span><span class="line"><span class="cl">	NameGetter
+</span></span><span class="line"><span class="cl">	DBSetter
+</span></span><span class="line"><span class="cl">	VarBinder
+</span></span><span class="line"><span class="cl">	Quoter
+</span></span><span class="line"><span class="cl">	DataTyper
+</span></span><span class="line"><span class="cl">	IndexVerifier
+</span></span><span class="line"><span class="cl">	ForeignKeyVerifier
+</span></span><span class="line"><span class="cl">	IndexRemover
+</span></span><span class="line"><span class="cl">	TableVerifier
+</span></span><span class="line"><span class="cl">	ColumnVerifier
+</span></span><span class="line"><span class="cl">	ColumnModifier
+</span></span><span class="line"><span class="cl">	LimitAndOffsetConstrainer
+</span></span><span class="line"><span class="cl">	DummyTableSelecter
+</span></span><span class="line"><span class="cl">	LastInsertIDReturningSuffixer optional
+</span></span><span class="line"><span class="cl">	DefaultValueStringer optional
+</span></span><span class="line"><span class="cl">	KeyNameBuilder
+</span></span><span class="line"><span class="cl">	CurrentDatabaseGetter
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+</figure><h3 id="allow-interfaces-to-be-added"><a id="mce_26"></a>Allow Interfaces to be Added</h3>
+<p>Now I realize that over time developers might add methods to contracts and mark them as <code>optional</code> to support backward compatibility even though they might not be optional for newer use-cases. If this is seen as a significant problem then maybe <code>added [`&lt;ver_tag&gt;`]</code> could be used to specify that a method is in fact optional but only for backward compatibility reasons and that newer implementers should use it.</p>
+<p>Contacts would also allow IDEs like <a href="https://www.jetbrains.com/go/">GoLand</a> to optionally enforce the need the interface to be implemented, if they chose to do so.</p>
+<h2 id="counter-argument"><a id="mce_15"></a>Counter Argument</h2>
+<p>So what do I anticipate the counter argument to be?</p>
+<h3 id="go-does-not-need-a-new-type">Go does not need a new type</h3>
+<p>I assume a seasoned Go developer might say:</p>
+<blockquote>
+<p><em>&ldquo;We can <strong>already</strong> do &ldquo;contracts&rdquo; just by embedding an interface into another interface. We don&rsquo;t need a new named — let&rsquo;s keep Go — and just allow interfaces to be explicitly implemented in a struct to address this use-case.&rdquo;</em></p>
+</blockquote>
+<p>And they would be right. Frankly, that was my first thought too.</p>
+<h2 id="rebuttal">Rebuttal</h2>
+<p>But then I remembered one of the best things about Go interfaces is they are implicit, and when small they can empower serendipitous reusability. But Go currently <strong>encourages large interfaces</strong> for these use-cases, and from an idiomatic perspective, I believe that is bad behavior.</p>
+<h3 id="contracts-would-discourage-large-interfaces">Contracts would discourage large interfaces</h3>
+<p>If Go adds a new <code>contract</code> type, and the contracts only supports aggregation of interfaces with not direct inclusion of method signatures then many small interfaces would actually be encouraged.</p>
+<p>There would also be be a clear and distinct difference in intended use-case for contracts vs. interfaces.</p>
+<h2 id="summary">Summary</h2>
+<p>So, since:</p>
+<ol>
+<li>Programming educators have been using <em>&ldquo;contract&rdquo;</em> to explain interfaces for decades,</li>
+<li>A <code>contract</code> type would obviously be <strong>easy to reason about</strong>,</li>
+<li>This is a use-case for interfaces that Go does not yet accommodate,</li>
+<li>I do not think this would make Go programs more fragile or complex, and</li>
+<li><em>(I think)</em> it would not have any backward compatibility issues.</li>
+</ol>
+<p>I contend this would be a great addition to Go.</p>
+<p>What do you think?</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/golang/">GoLang</a><a href="/archive/tags/experience-report/">Experience Report</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2018/proposal-contracts-in-go/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

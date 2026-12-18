@@ -1,0 +1,30 @@
+[
+ {
+  "id": 42,
+  "author": "Kirk",
+  "url": "http://pageofwords.com/mysocalled/posts/253.aspx",
+  "date": "2004-04-07T10:29:15Z",
+  "html": "<p>Hi Mike,</p>\n\n<p>I went to a talk by Neal Glew, who works in Intel's VM research division. They're building a virtual machine that runs Java and .NET bytecode/IL. From talking with Neal, it seems that the purpose of the research is not for virtual machine sales, but so that Intel can better understand the demands that a VM makes on their chips, and where to develop or modify their chips to make things work more efficiently.</p>\n\n<p>Anyway, that's nothing concrete, just that Intel are thinking about this sort of thing (which is no surprise).</p>\n\n<p>My homepage link points to my short summary of the talk.</p>\n\n<p>Kirk</p>\n\n"
+ },
+ {
+  "id": 43,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-04-07T17:30:09Z",
+  "html": "<p>Very cool!</p>\n\n"
+ },
+ {
+  "id": 44,
+  "author": "Steve Butler",
+  "url": "http://stephbu.homedns.org",
+  "date": "2004-04-13T15:37:29Z",
+  "html": "<p>I'm sure this is a business that Transmeta is pretty close to as well.</p>\n\n"
+ },
+ {
+  "id": 45,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-04-14T08:55:25Z",
+  "html": "<p>Double cool!</p>\n\n"
+ }
+]

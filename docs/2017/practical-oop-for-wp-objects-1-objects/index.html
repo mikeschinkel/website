@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical OOP for WordPress Installment 1: Objects | Mike Schinkel</title>
+<meta name="description" content="This is the first of an ongoing series whose goal is to teach Object Oriented Programming to WordPress developers. Check out the table of contents for the list of other …">
+<link rel="canonical" href="https://mikeschinkel.com/2017/practical-oop-for-wp-objects-1-objects/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Practical OOP for WordPress Installment 1: Objects">
+<meta property="og:description" content="This is the first of an ongoing series whose goal is to teach Object Oriented Programming to WordPress developers. Check out the table of contents for the list of other …">
+<meta property="og:url" content="https://mikeschinkel.com/2017/practical-oop-for-wp-objects-1-objects/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2017-12-25T09:40:51Z"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2017</span>
+    <h1>Practical OOP for WordPress Installment 1: Objects</h1>
+    <div class="meta">
+      <time datetime="2017-12-25">December 25, 2017</time>
+      <span>9 min read</span>
+      <span>Originally on mikeschinkel.org</span>
+      <span><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/wordpress/">WordPress</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2017 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>This is the <strong>first</strong> of an ongoing series whose goal is to teach <em>Object Oriented Programming</em> to WordPress developers.  Check out the <a href="/practical-object-oriented-programming-for-wordpress-developers-a-tutorial-series/#toc">table of contents</a> for the list of other installments.</p>
+<p>This first installment starts off slow and easy to ensure we don&rsquo;t loose anyone. But fear not, future installments will accelerate the pace and challenge all but the most advanced OOP gurus in the WordPress community.</p>
+<h2 id="youre-already-using-oop-withpost">You&rsquo;re already using OOP with <code>$post</code></h2>
+<p>You may not realize it, but if you are modifying PHP in themes and/or writing plugins you are already using OOP.  The global <code>$post</code> variable is itself an <em>Object.</em></p>
+<figure class="align-center"><a href="/2017/12/25/practical-object-oriented-programming-for-wordpress-developers/content-front-page/"><img src="/wp-content/uploads/2017/12/content-front-page.png" alt="content-front-page.php" width="800" height="281" loading="lazy"></a><figcaption>The theme template file content-front-page.php from WordPress' Twenty Seventeen theme.</figcaption></figure>
+<p>Maybe you have yet to <em>directly</em> use <code>$post</code> but you have almost certainly used it <em>indirectly</em>. The <a href="https://developer.wordpress.org/themes/references/list-of-template-tags/">template tags</a> <em>(a.k.a. PHP functions)</em> <code>have_posts()</code>, <code>the_post()</code>, <code>get_post_format()</code>, <code>comments_open()</code>, <code>get_comments_number()</code>, <code>comments_template()</code> and <code>the_post_navigation()</code> found in the template below all create, update and/or access the global <code>$post</code> variable:</p>
+<figure class="align-center"><a href="/2017/practical-oop-for-wp-objects-1-objects/single_php/"><img src="/wp-content/uploads/2017/12/single_php.png" alt="single.php" width="800" height="655" loading="lazy"></a><figcaption>The theme template file single.php from WordPress' Twenty Seventeen theme. Reformatted for presentation purposes.</figcaption></figure>
+<h2 id="understanding-post-as-object">Understanding <code>$post</code> as <em>object</em></h2>
+<p>WordPress functions frequently assume that there is a <a href="https://www.tutorialspoint.com/php/php_global_variables.htm">global variable</a> named <code>$post</code> because WordPress&rsquo; bootstrapping code ensures the variable exists with a valid value inside every <a href="https://developer.wordpress.org/themes/basics/template-files/">theme template file</a> <em>(except for within the <a href="https://codex.wordpress.org/Creating_an_Error_404_Page">404 template</a>, for hopefully obvious reasons.)</em> And that is why functions like <code>get_post_format()</code> and <code>the_post_navigation()</code> are able to assume a global <code>$post</code> variable exists.</p>
+<p>In addition, <code>the_post()</code> function of <a href="https://www.elegantthemes.com/blog/tips-tricks/the-wordpress-loop-explained-for-beginners">The Loop</a> ensures that <code>$post</code> is continually updated for an <a href="https://www.smashingmagazine.com/2015/04/building-custom-wordpress-archive-page/">archive page</a>.</p>
+<p>The global <code>$post</code> <a href="https://www.tutorialrepublic.com/php-tutorial/php-variables.php"><em>variable</em></a> typically contains a value of <a href="https://www.tutorialrepublic.com/php-tutorial/php-data-types.php"><em>type</em></a> <code>'object'</code> although at times<code>$post</code> may contain a value of <code>null</code> if a plugin or theme tries to load a post that does not exist <em>(which often indicates a bug, but not always.)</em> </p>
+<p>Assuming you create a Page in WordPress (<code>$post_type==='page'</code>) that uses the following <a href="https://developer.wordpress.org/themes/template-files-section/page-template-files/">page template</a> you will see that this page outputs the word <code>object</code>:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="c1">// Template Name: Output &#39;type&#39; of $post
+</span></span></span><span class="line"><span class="cl"><span class="k">global</span> <span class="nv">$post</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">echo</span> <span class="nx">gettype</span><span class="p">(</span> <span class="nv">$post</span> <span class="p">);</span>  <span class="c1">// Outputs: object
+</span></span></span></code></pre></div>
+</figure><p><em>Code Snippet #1: Using <code>gettype()</code> to inspect the data type of an object variable.</em></p>
+<h2 id="objects-vs-other-variable-types">Objects vs. other variable types</h2>
+<p>Variables that contain <em>Object</em> values differ from variables that contain other values, such as values of type <em>String</em>, <em>Integer</em>, <em>Float</em> or <em>Boolean</em>. Objects instead contain <em>a collection of contained values,</em> each of which themselves have their own type.</p>
+<p>Actually objects are very similar to <em>Arrays</em> in the respect that both arrays and objects contain multiple values.  To illustrate lets compare to the use of an array, using a code pattern with which you might already be familiar:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="nv">$post_id</span> <span class="o">=</span> <span class="nx">wp_insert_post</span><span class="p">(</span> <span class="k">array</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">   <span class="s1">&#39;post_type&#39;</span>   <span class="o">=&gt;</span> <span class="s1">&#39;post&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="s1">&#39;post_status&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;publish&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="s1">&#39;post_title&#39;</span>  <span class="o">=&gt;</span> <span class="s1">&#39;Practical Object-Oriented Programming...&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl"><span class="p">));</span></span></span></code></pre></div>
+</figure><p><em>Code Snippet #2: Using an <code>array()</code> to pass arguments to <code>wp_insert_post()</code>.</em></p>
+<p>We can of course represent that same information as an object instead. Interestingly <code>wp_insert_post()</code> will accept <em>either</em> an array or an object. For example the following is functionally identical to the previous code:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="nv">$post_obj</span> <span class="o">=</span> <span class="p">(</span><span class="nx">object</span><span class="p">)</span> <span class="k">array</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">   <span class="s1">&#39;post_type&#39;</span>   <span class="o">=&gt;</span> <span class="s1">&#39;post&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="s1">&#39;post_status&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;publish&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="s1">&#39;post_title&#39;</span>  <span class="o">=&gt;</span> <span class="s1">&#39;Practical Object-Oriented Programming...&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl"><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$post_id</span> <span class="o">=</span> <span class="nx">wp_insert_post</span><span class="p">(</span> <span class="nv">$post_obj</span> <span class="p">);</span></span></span></code></pre></div>
+</figure><p><em>Code Snippet #3: Using an <code>(object)array()</code> cast to pass arguments to <code>wp_insert_post()</code>.</em></p>
+<p>Here we used a PHP language feature known as <a href="https://www.kathirvel.com/php-convert-or-cast-array-to-object-object-to-array/"><em>casting</em></a> which converts  <em>(a.k.a &ldquo;casts&rdquo;)</em> a value of type array to type object instead. And this is a very convenient way to create object <em>some of the time</em>.</p>
+<p>But there is a more explicit way to create an object in PHP and that is with the <code>new</code> statement.</p>
+<h2 id="creating-new-objects">Creating <em>new</em> objects</h2>
+<p>The more flexible way to create an object is to use the <code>new</code> statement.  The <code>new</code> statement allows you to specify the name of a <em>Class</em> for the object you want, but let us not worry about the specifics of classes just yet; we&rsquo;ll cover them in our next installment of this <em>Practical OOP for WordPress</em> series.</p>
+<p>To create a value of type <code>'object'</code> you can reference <code>stdClass</code> which has been included in PHP since the earliest days and simply prefix it with <code>new</code> to create an object:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="nv">$post_obj</span> <span class="o">=</span> <span class="k">new</span> <span class="k">stdClass</span><span class="p">();</span></span></span></code></pre></div>
+</figure><p><em>Code Snippet #4: Creating a <code>new</code> object of class <code>stdClass</code></em></p>
+<p>The object created with <code>new stdClass</code> is an empty object, one without any contained values.  It is equivalent to calling <code>(object) array()</code>.</p>
+<h2 id="object-literals">Object literals?</h2>
+<p>Note that unlike arrays, there is no <a href="https://en.wikipedia.org/wiki/Literal_%28computer_programming%29">literal syntax</a> for creating an object besides, of course, specifying a literal <code>array()</code> and then casting it to <code>object</code>. Which is what we did in code snippet #3.</p>
+<h2 id="accessing-an-objects-contained-values">Accessing an object&rsquo;s contained values</h2>
+<p>Once you have a <code>new</code> object you can add contained values to it using the <em>&ldquo;pointer&rdquo;</em> syntax <em>(at least that is what I call it as there does not seem to be an official name.)</em> </p>
+<p>The pointer syntax is a <em>dash</em> followed by a <em>greater-than</em> (<code>-&gt;</code>), and in practice is written like this:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">$object-&gt;value_name</span></span></code></pre></div>
+</figure><p><em>Code Snippet #5: Syntax for access an object&rsquo;s contained values.</em></p>
+<h2 id="updating-the-objects-contained-values">Updating the object&rsquo;s contained values</h2>
+<p>Using the pointer simple <a href="https://www.tutorialrepublic.com/php-tutorial/php-variables.php">variable assignment</a> syntaxes let&rsquo;s assign values to our <code>$post_obj</code>:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="nv">$post_obj</span> <span class="o">=</span> <span class="k">new</span> <span class="k">stdClass</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$post_obj</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="o">=</span> <span class="s1">&#39;post&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$post_obj</span><span class="o">-&gt;</span><span class="na">post_status</span> <span class="o">=</span> <span class="s1">&#39;publish&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$post_obj</span><span class="o">-&gt;</span><span class="na">post_title</span> <span class="o">=</span> <span class="s1">&#39;Practical Object-Oriented Programming...&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$post_id</span> <span class="o">=</span> <span class="nx">wp_insert_post</span><span class="p">(</span> <span class="nv">$post_obj</span> <span class="p">);</span></span></span></code></pre></div>
+</figure><p><em>Code Snippet #6: Assigning values to a <code>stdClass</code> object before passing to <code>wp_insert_post()</code>.</em></p>
+<p><em>Note</em> that the above code is functionality identical to code snippets #2 and #3.</p>
+<h2 id="the-properties-of-an-object">The properties of an object</h2>
+<p>I have shown you the contained values of an object — which are more correctly referred to as <em>&ldquo;properties&rdquo;</em> of a object — include a classification not so ironically called a <em>&ldquo;Class.&quot;</em>  And the one example seen this far has been named <code>stdClass</code>.</p>
+<p>In addition an object also has zero or more contained values, and these contained values has a special name in OOP; they are called <strong><em>Properties</em> (see what I did there?)</strong></p>
+<p>Looking back at the properties we&rsquo;ve added to our <code>$post_obj</code> variable thus far include <code>post_type</code>, <code>post_status</code> and <code>post_content</code>.  And we can both assign/set and access/get those properties, i.e.:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Assignment: Sets `post_type` to the literal value &#39;post&#39;.
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$post_obj</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="o">=</span> <span class="s1">&#39;post&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Accessing: Gets `post_type` property and assigns to $post_type.
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$post_type</span> <span class="o">=</span> <span class="nv">$post_obj</span><span class="o">-&gt;</span><span class="na">post_type</span></span></span></code></pre></div>
+</figure><p><em>Code Snippet #7: Assigning and accessing values of an object.</em></p>
+<h2 id="revisiting-thepost-object">Revisiting the <code>$post</code> object</h2>
+<p>Back to the <code>$post</code> object.</p>
+<p>Earlier we saw that <code>$post</code> is updated by <em>The Loop</em> in a theme template, and that many template tags in WordPress*(a.k.a. PHP functions)* recognize and interact with this <code>$post</code> object.</p>
+<p>We also saw a very similar object <code>$post_obj</code> which is much like <code>$post</code> as both have the properties  <code>post_type</code>, <code>post_status</code> and <code>post_content</code>.  Let&rsquo;s go ahead and look at the properties of a <code>$post</code> object.</p>
+<p>Drop the following into new theme template, assign it to a page, and then <em>&ldquo;view&rdquo;</em> that page:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="c1">// Template Name: Display properties of $post
+</span></span></span><span class="line"><span class="cl"><span class="k">echo</span> <span class="s1">&#39;&lt;ul&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">foreach</span><span class="p">(</span> <span class="nv">$post</span> <span class="k">as</span> <span class="nv">$property_name</span> <span class="o">=&gt;</span> <span class="nv">$value</span> <span class="p">)</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">echo</span> <span class="s2">&#34;&lt;li&gt;</span><span class="si">{</span><span class="nv">$property_name</span><span class="si">}</span><span class="s2">&lt;/li&gt;&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">endforeach</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">echo</span> <span class="s1">&#39;&lt;/ul&gt;&#39;</span><span class="p">;</span></span></span></code></pre></div>
+</figure><p><em>Code Snippet #7: Code to output the properties of the</em> <code>$post</code> <em>object.</em></p>
+<p>Your page output should contain the list of property names available in the <code>$post</code> object, i.e. <code>$post-&gt;ID</code> and <code>$post-&gt;guid</code> are both valid property name references:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">- ID
+</span></span><span class="line"><span class="cl">- post_author
+</span></span><span class="line"><span class="cl">- post_date
+</span></span><span class="line"><span class="cl">- post_date_gmt
+</span></span><span class="line"><span class="cl">- post_content
+</span></span><span class="line"><span class="cl">- post_title
+</span></span><span class="line"><span class="cl">- post_excerpt
+</span></span><span class="line"><span class="cl">- post_status
+</span></span><span class="line"><span class="cl">- comment_status
+</span></span><span class="line"><span class="cl">- ping_status
+</span></span><span class="line"><span class="cl">- post_password
+</span></span><span class="line"><span class="cl">- post_name
+</span></span><span class="line"><span class="cl">- to_ping
+</span></span><span class="line"><span class="cl">- pinged
+</span></span><span class="line"><span class="cl">- post_modified
+</span></span><span class="line"><span class="cl">- post_modified_gmt
+</span></span><span class="line"><span class="cl">- post_content_filtered
+</span></span><span class="line"><span class="cl">- post_parent
+</span></span><span class="line"><span class="cl">- guid
+</span></span><span class="line"><span class="cl">- menu_order
+</span></span><span class="line"><span class="cl">- post_type
+</span></span><span class="line"><span class="cl">- post_mime_type
+</span></span><span class="line"><span class="cl">- comment_count
+</span></span><span class="line"><span class="cl">- filter</span></span></code></pre></div>
+</figure><h2 id="thepost-objects-class">The <code>$post</code> object&rsquo;s class</h2>
+<p>One additional things you&rsquo;ll learn about our <code>$post_obj</code> object from code snippets #2, #3, #4 and #6 is that they are each fundamentally different from the<code>$post</code> object in code snippets #1 and #7.  In the former the object&rsquo;s class is <code>stdClass</code> and for the latter it is <code>WP_Post</code>.</p>
+<p>Unlike the generically-named <code>stdClass</code> — which is built into PHP — there is actually a PHP source code file in <a href="https://wpsupergeek.com/what-are-the-wordpress-core-files/">WordPress core</a> that defines the <em><strong>properties</strong></em> of a <code>WP_Post</code> class*.* What classes are for and how to define them is a topic for the next installment of this series.</p>
+<p>Not that the WordPress core files that define the WP_Post class also define that classes <em><strong>methods</strong></em>, but what methods are and how we&rsquo;ll use them will need to wait for a future post.</p>
+<p>On the other hand, if you are anxious to peek inside you can find the code that defines <code>WP_Post</code> <a href="https://github.com/WordPress/WordPress/blob/master/wp-includes/class-wp-post.php">in the following file</a> within your WordPress installation:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">/wp-includes/class-wp-post.php</span></span></code></pre></div>
+</figure><h2 id="lesson-review">Lesson review</h2>
+<p>So what did we learn in this first installment?</p>
+<ol>
+<li>You are <em>already</em> using OOP <em>(to an extent)</em> with the <code>$post</code> object.</li>
+<li>WordPress core automatically makes the <code>$post</code> object available inside <em>theme template files</em>.</li>
+<li>The <code>$post</code> object is also updated by <code>the_post()</code> function of <em>The Loop</em> when in multi-post pages such as <code>index.php</code> and any archive templates.</li>
+<li>Many <em>template tags</em> aka PHP functions such as <code>the_title()</code>, <code>the_content()</code> and <code>next_post_link()</code> assume a <code>$post</code> variable exists and that it contains a valid value.</li>
+<li>Calling <code>gettype( $post )</code> normally will return a string value of <code>'object'</code> but at times may return <code>'NULL'</code>.</li>
+<li>Both arrays and objects can be <em>empty,</em> and they can also group a collection of one or more <em>contained values</em>.</li>
+<li>You can create an object by <em>casting</em> an array to an object using the casting syntax of <code>(object) array( ... )</code>.</li>
+<li>You can also create an object using the <code>new</code> statement.</li>
+<li>When using the <code>new</code> statement you must specify a <em>Class</em> name.</li>
+<li>The default class name in PHP is <code>stdClass</code> and has been part of PHP since the early days.</li>
+<li>When first created with <code>new</code> an object of class <code>stdClass</code> contains no values.</li>
+<li>You assign/set and access/get the contained values of an object using <em>(what I call)</em> the <em>&ldquo;pointer&rdquo;</em> syntax: <code>$object-&gt;value_name = $value;</code> and<code>$value = object-&gt;value_name;</code>, respectively.</li>
+<li>The contained values of an object are called <em>Properties</em> in OOP terminology.</li>
+<li>The properties  of WordPress&rsquo; ubiquitous <code>$post</code> object are <code>ID</code>, <code>post_author</code>, <code>post_date</code>, <code>post_date_gmt</code>, <code>post_content</code>, <code>post_title</code>, <code>post_excerpt</code>, <code>post_status</code>, <code>comment_status</code>, <code>ping_status</code>, <code>post_password</code>, <code>post_name</code>, <code>to_ping</code>, <code>pinged</code>, <code>post_modified</code>, <code>post_modified_gmt</code>, <code>post_content_filtered</code>, <code>post_parent</code>, <code>guid</code>, <code>menu_order</code>, <code>post_type</code>, <code>post_mime_type</code>, <code>comment_count</code> and <code>filter</code>.</li>
+<li>That same <code>$post</code> object is creating from a class named <code>WP_Post</code>.</li>
+<li>The <code>WP_Post</code> class used to creates the <code>$post</code> object also contains something called <em>Methods</em>.</li>
+<li>The code defining <code>WP_Post</code> can be found in <code>/wp-includes/class-wp-post.php</code>.</li>
+<li>And finally, we&rsquo;ll learn more about PHP <em>Classes</em> and <em>Class Methods</em> in the next and a future installment of this <em>Practical OOP for WordPress</em> series, respectively.</li>
+</ol>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/oop/">OOP</a><a href="/archive/tags/php/">PHP</a><a href="/archive/tags/wordpress/">WordPress</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(1)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-752">
+  <div class="who"><a href="https://wiki.buildeo.com/_ressources-3/" rel="nofollow ugc">_Ressources – Buildeo Wiki</a><span class="kind">pingback</span><time datetime="2020-01-05T18:00:51Z">Jan 5, 2020</time></div>
+  <p>[&#8230;] Practical OOP for WordPress Installment 1: Objects [&#8230;]</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2017/practical-oop-for-wp-objects-1-objects/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

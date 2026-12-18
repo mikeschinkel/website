@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Initializing Singleton Classes used in WordPress Plugins | Mike Schinkel</title>
+<meta name="description" content="After one of our earlier posts Eric Mann whose opinion we highly respect initiated a conversation with me over Twitter’s DM where he expressed a dislike for the HardcoreWP approach …">
+<link rel="canonical" href="https://mikeschinkel.com/2013/initializing-singleton-classes-used-in-wordpress-plugins/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Initializing Singleton Classes used in WordPress Plugins">
+<meta property="og:description" content="After one of our earlier posts Eric Mann whose opinion we highly respect initiated a conversation with me over Twitter’s DM where he expressed a dislike for the HardcoreWP approach …">
+<meta property="og:url" content="https://mikeschinkel.com/2013/initializing-singleton-classes-used-in-wordpress-plugins/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2013-01-12T20:34:24-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2013</span>
+    <h1>Initializing Singleton Classes used in WordPress Plugins</h1>
+    <div class="meta">
+      <time datetime="2013-01-12">January 12, 2013</time>
+      <span>4 min read</span>
+      <span>Originally on hardcorewp.com</span>
+      <span><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/wordpress/">WordPress</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2013 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>After one of our <a href="/2012/using-classes-as-code-wrappers-for-wordpress-plugins/">earlier</a> posts <a href="http://twitter.com/ericmann">Eric Mann</a> whose opinion we highly respect initiated a conversation with me over Twitter&rsquo;s DM where he expressed a dislike for the HardcoreWP approach and stated a preference for using <code>::get_instance()</code> instead:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">public</span> <span class="k">static</span> <span class="k">function</span> <span class="nf">get_instance</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">self</span><span class="o">::</span><span class="nv">$_instance</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">self</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_instance</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>While this approach is perfectly workable and truth be told it&rsquo;s mostly just personal preference we still like our approach better, read on.</p>
+<h2 id="lazy-initialization">Lazy Initialization</h2>
+<p>After much discussion we recognized that <code>::get_instance()</code> as implemented in a Singleton was using what Wikipedia refers to as <a href="http://en.wikipedia.org/wiki/Singleton_pattern#Example"><em>Lazy</em> initialization</a>. Here&rsquo;s what it would look like if we modified our ongoing <em>&quot;<a href="/2013/using-singleton-classes-for-wordpress-plugins/">Thanks for Reading plugin</a>&quot;</em> example to apply this approach:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: Thanks for Reading
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Thanks_For_Reading_Plugin</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">private</span> <span class="k">static</span> <span class="nv">$_instance</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">public</span> <span class="k">static</span> <span class="k">function</span> <span class="nf">get_instance</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_instance</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">self</span><span class="o">::</span><span class="nv">$_instance</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">self</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_instance</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">add_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span> <span class="nv">$this</span><span class="p">,</span> <span class="s1">&#39;the_content&#39;</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="nf">the_content</span><span class="p">(</span> <span class="nv">$content</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nv">$content</span> <span class="o">.</span> <span class="s1">&#39;&lt;p&gt;Thanks for Reading!&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$thanks_for_reading</span> <span class="o">=</span> <span class="nx">Thanks_For_Reading_Plugin</span><span class="o">::</span><span class="na">get_instance</span><span class="p">();</span></span></span></code></pre></div>
+</figure><p>Eric has even written <a href="https://web.archive.org/web/20130110074846/http://jumping-duck.com/tutorial/wordpress-plugin-structure/">three</a> (3) <a href="https://web.archive.org/web/20130116023104/http://eamann.com/tech/the-case-for-singletons/">recent</a> <a href="https://web.archive.org/web/20130116022903/http://eamann.com/tech/making-singletons-safe-in-php/">posts</a> advocating <em>(lazy-initialized)</em> Singletons for use in WordPress plugins.</p>
+<h2 id="eager-initialization">Eager Initialization</h2>
+<p>The alternate to Lazy initialization is referred to as <a href="http://en.wikipedia.org/wiki/Singleton_pattern#Example"><em>Eager</em> initialization</a> and that is what we recommend for the main class of a plugin here at HardcoreWP. This approach creates an instance early in page load which means we don&rsquo;t have to check for <code>isset( self::$_this )</code> on every instance access:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: Thanks for Reading
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Thanks_For_Reading_Plugin</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">private</span> <span class="k">static</span> <span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="p">)</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">wp_die</span><span class="p">(</span> <span class="nx">sprintf</span><span class="p">(</span> <span class="nx">__</span><span class="p">(</span> <span class="s1">&#39;%s is a singleton class and you cannot create a second instance.&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;thanks-for-reading&#39;</span> <span class="p">),</span> <span class="nx">get_class</span><span class="p">(</span> <span class="nv">$this</span> <span class="p">)</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="o">=</span> <span class="nv">$this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">add_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span> <span class="nv">$this</span><span class="p">,</span> <span class="s1">&#39;the_content&#39;</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">static</span> <span class="k">function</span> <span class="nf">this</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="nf">the_content</span><span class="p">(</span> <span class="nv">$content</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nv">$content</span> <span class="o">.</span> <span class="s1">&#39;&lt;p&gt;Thanks for Reading!&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">new</span> <span class="nx">Thanks_For_Reading_Plugin</span><span class="p">();</span></span></span></code></pre></div>
+</figure><p>An added benefit is we don&rsquo;t leave a variable lying around in the global namespace, although <em>the Lazy approach <strong>does not actually require</strong> the global</em> it just seems to be a common practice when using Lazy initialization.</p>
+<h2 id="comparing-the-pros-and-cons">Comparing the Pros and Cons</h2>
+<p>Let&rsquo;s compare the pros and cons:</p>
+<ul>
+<li>
+<p><strong>Lazy initialization</strong></p>
+<ul>
+<li><strong>PROs</strong>: Doesn&rsquo;t create an instance until it&rsquo;s needed potentially improving performance and saving memory.</li>
+<li><strong>CONs</strong>: Performs an <code>isset()</code> check on every instance access.</li>
+</ul>
+</li>
+<li>
+<p><strong>Eager initialization</strong></p>
+<ul>
+<li><strong>PROs</strong>: Doesn&rsquo;t Performs an <code>isset()</code> check on every instance access.</li>
+<li><strong>CONs</strong>: Always creates an instance even if it&rsquo;s not needed potentially degrading performance and wasting memory.</li>
+</ul>
+</li>
+</ul>
+<p>Effectively the PROs of each approach are the CONs of the other. So which matters more?</p>
+<h3 id="delayed-initialization-not-a-benefit-for-our-use-case">Delayed Initialization Not a Benefit for our Use-Case</h3>
+<p>The Lazy initialization approach waits to create an instance until it&rsquo;s needed but since we are using the singleton class to hook actions and filters for a WordPress plugin we will <em>always</em> need to instantiate it early during page load. This means the benefits of lazy initialization are moot for our use-case.</p>
+<h3 id="is-checking-on-every-instance-access-really-necessary">Is Checking on Every Instance Access Really Necessary?</h3>
+<p>On the con side the Lazy approach evaluates the <code>! isset( self::$_instance )</code> expression on every object access. And while the check is not very expensive it&rsquo;s potentially made many times. Why not do eliminate this check if everything else is equal?</p>
+<h2 id="which-to-use">Which to Use?</h2>
+<p>Clearly either approach is better than using globally scoped functions for plugin hooks. But since the benefits of Lazy initialization are moot for our use-case we choose <strong>Eager initialization</strong><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> approach for since it has a tiny extra benefit.</p>
+<h3 id="and-eric">And Eric?</h3>
+<p>As we said before, we have great respect for Eric Mann, this post is not meant to be a knock on him. Eric has made <a href="http://wordpress.stackexchange.com/users/46/eamann?tab=answers">a tremendous contribution</a> over at StackExchange&rsquo;s WordPress Answers and his answers are always top-notch. We just happen to prefer our approach to implementing a Singleton for the main class used for a WordPress plugin over his. And given we are both opinionated developers, would you expect any less? :)</p>
+<h3 id="whats-your-take">What&rsquo;s your Take?</h3>
+<p>That said, got a contrary opinion too? Let us know in the comments below.</p>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>But is Eager the best approach for all Singleton use-cases? Certainly not. If a Singleton is not always instantiated for every page load then the Lazy approach of using <code>::get_instance()</code> is probably the better of the two. But that would call the question <em>&ldquo;Is the Singleton pattern really appropriate for this other use-case?&rdquo;</em> And to answer that question is beyond the scope of this post. What&rsquo;s more, we&rsquo;re not even sure it&rsquo;s a <a href="http://news.ycombinator.com/item?id=49783650">question we want</a> <a href="http://stackoverflow.com/questions/1996230/how-bad-are-singletons">to get in</a> <a href="https://sites.google.com/site/steveyegge2/singleton-considered-stupid">the middle of</a>. At least not unless we discover that the question relates directly to WordPress plugin development which at this point we don&rsquo;t think it does. :)&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/singletons/">Singletons</a><a href="/archive/tags/coding-techniques/">Coding Techniques</a><a href="/archive/tags/opinion/">Opinion</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(9)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-363">
+  <div class="who"><a href="http://www.geertdedeckere.be/" rel="nofollow ugc">Geert De Deckere</a><time datetime="2013-01-13T08:12:02Z">Jan 13, 2013</time></div>
+  <p>One disadvantage of using singletons <a href="http://wordpress.stackexchange.com/questions/70055/best-way-to-initiate-a-class-in-a-wp-plugin" rel="nofollow ugc">I've read about</a> is that it prevents unit tests from creating new instances without activating any hooks automatically. Actually, I don't think it's a disadvantage of singletons really, but just of not having an empty constructor. Check out the <a href="https://gist.github.com/3804204" rel="nofollow ugc">empty constructor approach</a>. (I have to admit, though, that I'm not at the point yet where I write unit tests for my WP plugins.)</p>
+
+<p>Back to the difference between lazy and eager initialization, do you really see the extra <code>isset()</code> check as a disadvantage of lazy initialization? I’d think the impact on performance of such a check is <em>totally</em> neglectable. Sure the check is not needed for the main class of the plugin since it will always be instantiated, as you mentioned, but that may not be the case for other classes used in a plugin. I’d prefer some consistency then and use a static <code>get_instance()</code> method in every class then. Well, I guess you could simply rename the <code>this()</code> method also while still keeping the eager initialization for the main class of the plugin.</p>
+
+<p>Definitely an interesting read. Great blog! Thanks, Mike.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-376">
+  <div class="who">mikeschinkel<time datetime="2013-01-14T07:42:29Z">Jan 14, 2013</time></div>
+  <p>Hi @Geert,</p>
+
+<p>Thanks for the comments!  Yes, there are issues with Singletons and unit tests, but the use-case for which we are using Singletons make unit-testing concerns irrelevant. You can't do classical unit-testing of the series of WordPress hooks that a plugin needs to use, you have to do HTTP GET or POST request testing instead. Note my footnote where I explicitly say what use-case I'm addressing. So the unit-testing issue is moot here, and one I've actually got a half-written post planning to address in the near future.</p>
+
+<p>As for the empty constructor approach linked to <a href="https://gist.github.com/3804204" rel="nofollow ugc">@toschos Gist</a>, it just so happens my next post will be introducing that approach, but with a few important improvements.</p>
+
+<p>As for the <code>isset()</code> check, you are correct it's not <em>that</em> big of a benefit but I see absolutely no benefit to the Lazy initialization approach <em>for this use-case</em> so I prefer not to use the Lazy approach. Besides, the Lazy approach makes more difficult some things I plan to blog about later so I'm really just trying to steer things in the right direction for future posts.</p>
+
+<p>As for other classes in the plugin, to be clear I'm recommending Singletons <em>explicitly</em> for the plugin classes designed to encapsulate hook methods and I've tried to emphasize that in many peoples including in the footnote.  So yes I agree, for other use-cases Lazy initialization makes more sense, with a caveat.</p>
+
+<p>The caveat is I've yet to come across another valid use-case for a Singleton within a WordPress plugin, so I'm wondering is that isn't moot point too. Note I'm not saying there is not another good reason to use one, I've just thus far not discovered another good use-case <em>(well except for class to encapsulate hooks for a theme, but that's pretty much the same use-case as for plugins anyway.)</em></p>
+
+<p>As for <code>::get_instance()</code> vs. <code>::this()</code> my personal preference is <em>(obviously)</em> to use this latter and the reason is 1.) the former is really long which makes using it more cumbersome than it needs to be:</p>
+
+<pre><code>My_Plugin_Classname::get_instance()->my_long_method_name();</code></pre>
+
+<p>Compared to this which isn't quite as bad:</p>
+
+<pre><code>My_Plugin_Classname::this()->my_long_method_name();</code></pre>
+
+<p>Length matters if you are doing <code>if( expression1 and expression2 )</code> or if you are doing <code>for( expression as $variable )</code>, and so on.</p>
+
+<p>Also <code>::this()</code> is really a special case method so I'd prefer to use a special case method name. I prefer it over names I might use for property accessor methods like <code>::get_title()</code> or <code>::get_menu()</code> etc. In other words I'd rather not use the same function naming pattern I use to access properties of the object vs. the object itself.</p>
+
+<p>On a side note, I really wish PHP would allow us to declare a class with a <code>singleton</code> modifier and then let us access the instance like so:</p>
+
+<pre><code>// Accesses the my_long_method_name() of the Singleton instance for this class
+My_Plugin_Classname->my_long_method_name();
+
+<p>// Retrieves the Singleton instance for this class<br>
+$object = My_Plugin_Classname;</code></pre></p>
+
+<p>But alas, they don't!</p>
+
+<p>Anyway, thanks for the kind comments. I've got a lot more planned; I hope I can continue to keep it interesting. :) More importantly I hope I can make it useful!</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-416">
+  <div class="who"><a href="http://hakre.wordpress.com/" rel="nofollow ugc">hakre</a><time datetime="2013-01-16T16:53:11Z">Jan 16, 2013</time></div>
+  <p>Well you can do unit-testing for your plugins, but you need to shield a lot from the WP-side, that's true. Anyway, I'd say this is preference and it's common to not Unit-Test because the Unit-Tests in the Wordpress testsuite are very limited anyway and this is not much of an incentive to do that for your own code. So you should name the problem properly: Most plugin authors are not invited to Unit-Test, so it's no wonder many aren't doing any tests. Just to put it into the right light.</p>
+
+<p>In one of my previous posts I've highlighted something similar, not a singleton, but a factory, it's in form of an answer on Stackoverfow: WordPress Plugin: How do I avoid “tight coupling”? - http://stackoverflow.com/a/8688954/367456 - Actually apart from eager or lazy loading, you don't need to design your plugin as a singleton. The main plugin class can just be a standard class, what you actually have here is creating the plugin class instance.</p>
+
+<p>BTW the question about lazy or eager is not really one here. If you see both code examples, both are instantiated immediately when the plugin file is required.</p>
+
+<p>So practically neither of you is doing lazy initialization. Both are doing eager initialization, for the concrete request, it's not known if the plugins functionality will be used or not, however it's always instantiated.</p>
+
+<p>Some form of lazy initializatioin I know for Wordpress plugins works therefore a little different. For example many larger plugins have some administrative interface. But most request to WP are frontend, so loading the administration part is useless often. It will be "lazily loaded" (read: require(__DIR__ . '/admin.php'); or similar) only if the request is dedicated towards the admin interface (and the request is actually done by a verified user).</p>
+
+<p>Similar for AJAX handlers.</p>
+
+<p>So look carefully if there really is a benefit. I'd say, Singleton or not is useless here. You don't need to create singletons for your plugin classes. As it's superfluous, it can only stand in your own way after some time (as written, for testing, but also for easily extending and maintaining the code).</p>
+
+<p>The other problem - I highlighted that as well with my factory and I properly should change the code as it's also not really needed - is the static variable. It's more conform with Wordpress to refer the more common global variables here. This btw. will also ensure the "Singleton"-ness, because a global variable can only exist once with the same name.</p>
+
+<p>And for the plugin instance? Well, it has $this to refer to itself. Use it ;) Just removing the fuzz about singletons and static variables normally makes the code more fluent and will allow more easily a true lazy loading because classes work more independently.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-459">
+  <div class="who">mikeschinkel<time datetime="2013-01-20T07:06:57Z">Jan 20, 2013</time></div>
+  <p>Hi @hakre,</p>
+
+<p>Thanks for taking the time to stop by and make a great comment.</p>
+
+<blockquote>
+
+<p>In one of my previous posts I’ve highlighted something similar, not a singleton, but a factory, it’s in form of an answer on Stack Overflow: <a href="http://stackoverflow.com/a/8688954/367456" rel="nofollow ugc">WordPress Plugin: How do I avoid “tight coupling?”</a> Actually apart from eager or lazy loading, you don’t need to design your plugin as a singleton. The main plugin class can just be a standard class, what you actually have here is creating the plugin class instance.</p>
+
+</blockquote>
+
+<p>You are absolutely correct, there <em>are</em> several different ways to architect code for a WordPress plugin. The approach we&#039;ve advocated here is simply the one we&#039;ve found to work the best for our plugin development work over the past several years. The approach you&#039;ve posted similarly works well for you too, I&#039;m sure.</p>
+
+<blockquote>
+
+<p>BTW the question about lazy or eager is not really one here. …both are instantiated immediately when the plugin file is required. So practically neither of you is doing lazy initialization.</p>
+
+</blockquote>
+
+<p>Again you are completely correct; what I&#039;ve shown above is actually not Lazy initialization. What it is instead is using the class pattern required for Lazy initialization but then initializing it immediately. Hopefully my commenting here to that effect will be sufficient for readers who might be confused.</p>
+
+<blockquote>
+
+<p>Some form of lazy initialization I know for WordPress plugins works therefore a little different. For example many larger plugins have some administrative interface. But most request to WP are frontend, so loading the administration part is useless often. It will be <em>&quot;lazily loaded&quot;</em> <em>(read: <code>require(__DIR__.&#039;/admin.php&#039;);</code> or similar)</em> only if the request is dedicated towards the admin interface (and the request is actually done by a verified user). .. Similar for AJAX handlers.</p>
+
+</blockquote>
+
+<p>Yet again I agree.  </p>
+
+<blockquote>
+
+<p>So look carefully if there really is a benefit. I’d say, Singleton or not is useless here. You don’t need to create singletons for your plugin classes. As it’s superfluous, it can only stand in your own way after some time <em>(as written, for testing, but also for easily extending and maintaining the code).</em></p>
+
+</blockquote>
+
+<p>On this we disagree. Minimally the benefits include simplicity and clear code. And the use-cases for which I&#039;m using the Singleton doesn&#039;t have the downsides you imply.</p>
+
+<blockquote>
+
+<p>The other problem – I highlighted that as well with my factory and I properly should change the code as it’s also not really needed – is the static variable. It’s more conform with WordPress to refer the more common global variables here. This btw will also ensure the “Singleton”-ness, because a global variable can only exist once with the same name.</p>
+
+</blockquote>
+
+<p>For this I did not understand your point.</p>
+
+<blockquote>
+
+<p>And for the plugin instance? Well, it has $this to refer to itself. Use it  Just removing the fuzz about singletons and static variables normally makes the code more fluent and will allow more easily a true lazy loading because classes work more independently.</p>
+
+</blockquote>
+
+<p>I&#039;m not sure how someone would use <code>$this</code> outside of a class?</p>
+
+<p>Further, I held off replying to your comment for several days because I wanted to fully pondered your Factory example. I&#039;m a fan of the Factory pattern and I use it frequently but it adds significant complexity so I only use where the benefits outweigh the complexity. As of yet I&#039;ve seen no benefit to using a Factory for classes whose purpose is to encapsulate class methods used for hooks.</p>
+
+<p>Consider the majority use-case for plugins; you need one main class and the Singleton pattern is perfect for that class. If you add a Factory to it now you have two classes where the first instantiates the second and then the second hook the methods, but for what benefit? All I see is more complexity. Plugins being independent packages of code means you can&#039;t easily share the Factory across plugins; if you could &mdash; i.e. if the Factory were built into WordPress core &mdash; then it might be a different debate.</p>
+
+<p>Further we are talking about WordPress not Symphony or clean-room PHP. By it&#039;s very nature the <em>&quot;WordPress-ish&quot;</em> way is to favor simplicity rather than <a href="http://en.wikipedia.org/wiki/You_ain&#39;t_gonna_need_it" rel="nofollow ugc">YAGNI complexity</a> where most benefits are only found in edge-cases uncommon to WordPress.    </p>
+
+<p>You mention the admin-only use-case; in that situation you simply use <code>if ( ! is_admin() ) return;</code> at the top of the file before the class is instantiated. And if you have a really large plugin you break it up into two or three Singleton classes; one for the front end, one for the admin and the third for AJAX.</p>
+
+<p>However, if you are building a plugin and come across the need for actual object instances then by all means create non-Singleton classes for those objects. My projects have many more <em>non</em>-Singleton classes than they do Singleton classes. But keep the main plugin class a Singleton.</p>
+
+<p>Anyway, many aspects of code architecture are personal preference, some aspects are important in some use-cases but not relevant in others and then there are the third set of aspects that really are critical. I think what we&#039;ve discussed fits into the first category but if not at least the second but not the third. Whatever the case if you feel strongly about this particular topic I encourage you to blog about it yourself and if so I look forward to reading it as I think you know I&#039;m subscribed. Hopefully I&#039;ll learn something new I&#039;ve not previously discovered.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-449">
+  <div class="who">Janek<time datetime="2013-01-19T14:48:54Z">Jan 19, 2013</time></div>
+  <p>Just want you know there is a warning message on your homepage:</p>
+
+<blockquote><code>Warning: Invalid argument supplied for foreach() in</code><br><code>/home/hardcore/public_html/wp-content/themes/hardcorewp/functions.php on line 37</code></blockquote>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-455">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">Mike Schinkel</a><time datetime="2013-01-19T19:57:56Z">Jan 19, 2013</time></div>
+  <p>Hi @Janek,</p>
+
+<p>Wow, that's embarrassing and thanks for letting me know.</p>
+
+<p>I just added a new shortcode to the site and I evidently had a bug that I had not yet discovered. I think I've resolved it but will need more testing to be sure.</p>
+
+<p>Your comment makes me realize that rather than HardcoreWP being a rock solid site that never breaks we're instead running a cutting edge site that is likely to spit out errors and warnings frequently. We are pushing the envelope a bit as we build new features and we'll probably deploy them before they are rigorously tested in all knowable use-cases. We do a much better job of testing codes for our clients, but who has the same time to test code as rigorously for oneself? :)</p>
+
+<p>Ah well. I just hope we don't end up with too many of these error messages too often.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-2620">
+  <div class="who"><a href="http://www.tcbarrett.com/" rel="nofollow ugc">Tom Barrett (@TCBarrett)</a><time datetime="2013-02-25T09:02:16Z">Feb 25, 2013</time></div>
+  <p>How does this extend to larger plugins where you might have more complex, and lots more functionality?</p>
+
+<p>Say you were creating several post types, taxonomies and shortcodes. Usually these might be split into their own distinct class files, extending the base class.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-2621">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-02-25T09:16:16Z">Feb 25, 2013</time></div>
+  <p>Hi @Tom,</p>
+
+<p>Thanks for the question.</p>
+
+<p>Yes it does apply to larger plugins, however that does <em><strong>not</strong></em> mean I'm advocating Singletions them for uses where class instances make more sense which is what it seems your takeaway from reading the post was.  If so, my writing gave you the wrong impression.  The use-case for Singletons is very narrow, but in the case of a WordPress plugin you'd use them for the first class you create.</p>
+
+<p>Beyond the narrow use-case for a Singleton, I have a library for creating plugins where I have instance classes for admin pages, admin tabs, forms, fields, shortcodes and external APIs but only one class for a Singleton; the main class.  Does that answer?</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-9804">
+  <div class="who"><a href="https://annotary.com/collections/13839/wordpress-tutoria" rel="nofollow ugc">WordPress Tutoria | Annotary</a><span class="kind">pingback</span><time datetime="2013-04-09T05:45:08Z">Apr 9, 2013</time></div>
+  <p>[...]    Web Tool    Syntax Highlighter    JavaScript Framework    Web Controls         Sort Share   hardcorewp.com &nbsp; &nbsp; &nbsp; 0 minutes [...]</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2013/initializing-singleton-classes-used-in-wordpress-plugins/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

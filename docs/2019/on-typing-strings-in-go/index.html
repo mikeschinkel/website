@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Typing Strings in Go | Mike Schinkel</title>
+<meta name="description" content="UPDATE: Since writing these over 3 years ago I have since learned a lot more about GoLang and its type system. As such I now realize that GoLang has type aliases to address the …">
+<link rel="canonical" href="https://mikeschinkel.com/2019/on-typing-strings-in-go/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="On Typing Strings in Go">
+<meta property="og:description" content="UPDATE: Since writing these over 3 years ago I have since learned a lot more about GoLang and its type system. As such I now realize that GoLang has type aliases to address the …">
+<meta property="og:url" content="https://mikeschinkel.com/2019/on-typing-strings-in-go/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/wp-content/uploads/2019/04/john-hult-101425-unsplash-e1554080304516.jpg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2019-03-31T20:08:40Z"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2019</span>
+    <h1>On Typing Strings in Go</h1>
+    <div class="meta">
+      <time datetime="2019-03-31">March 31, 2019</time>
+      <span>5 min read</span>
+      <span>Originally on mikeschinkel.org</span>
+      <span><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  <img class="feat" src="/wp-content/uploads/2019/04/john-hult-101425-unsplash-e1554080304516.jpg" alt="" decoding="async">
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2019 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <h2 id="update">UPDATE:</h2>
+<p>Since writing these over 3 years ago I have since learned a lot more about GoLang and its type system. As such I now realize that GoLang has <a href="https://yourbasic.org/golang/type-alias/">type</a> <a href="https://medium.com/a-journey-with-go/go-aliases-simple-and-efficient-8506d93b079e">aliases</a> to address the need that I was writing an experience report about.</p>
+<h2 id="original-post">ORIGINAL POST:</h2>
+<p>One of the niftier aspects of programming in Go is you can create named types derived out of existing types.</p>
+<p>For example, let&rsquo;s consider storing and passing a URL. Depending on their needs programmers get to choose either a string or a class to represent URLs in many others languages. Often times programmers will choose a string to minimize the complexity of working with a URL as an object and for for the convenience of representing a URL as a literal, e.g. <code>&quot;https://google.com&quot;</code>. But choice of a string results in loss of type safety for type-checked languages.</p>
+<h2 id="types-are-types">Types are types</h2>
+<p>Things are different with Go. In Go you can define a type that derives from other types, including <a href="https://www.callicoder.com/golang-basic-types-operators-type-conversion/">basic types</a>. And then we can use that type when declaring structure properties, parameters and variables and get full type safety.</p>
+<p>For example, here we have a <code>struct</code> with a <code>Website</code> property declared as type <code>URL</code>. You can assign a string literal directly to a URL, but you cannot assign a variable of type <code>string</code> to a struct property declared as <code>URL</code> type. Further if you typecast the <code>string</code> to <code>URL</code> you of course can assign it to a <code>URL</code> type:</p>
+
+<figure class="code" data-lang="go">
+<div class="ch"><span class="fn"></span><span class="lang">go</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">type</span><span class="w"> </span><span class="nx">URL</span><span class="w"> </span><span class="kt">string</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">type</span><span class="w"> </span><span class="nx">Company</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">Name</span><span class="w"> </span><span class="kt">string</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">Website</span><span class="w"> </span><span class="nx">URL</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">NewCompany</span><span class="p">(</span><span class="nx">name</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="nx">Company</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">Company</span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nx">Name</span><span class="p">:</span><span class="w"> </span><span class="nx">name</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">me</span><span class="w"> </span><span class="o">*</span><span class="nx">Company</span><span class="p">)</span><span class="w"> </span><span class="nf">SetURL</span><span class="p">(</span><span class="nx">url</span><span class="w"> </span><span class="nx">URL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// Type URL can be assigned directly to type URL</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">me</span><span class="p">.</span><span class="nx">Website</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">url</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">c</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">NewCompany</span><span class="p">(</span><span class="s">&#34;Google&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// Use of a string literal okay</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">c</span><span class="p">.</span><span class="nx">Website</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;http://google.com&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="cp">//...</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">c</span><span class="p">.</span><span class="nx">Website</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;Facebook&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">url</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">&#34;http://facebook.com&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// Assign string to URL; this will NOT compile</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">c</span><span class="p">.</span><span class="nx">Website</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">url</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// Assign string typecast to URL; this WILL compile</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">c</span><span class="p">.</span><span class="nx">Website</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">URL</span><span class="p">(</span><span class="nx">url</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>Now you may feel this is nice but not compelling, and possibly not worth the effort of constant type-casting. And I would agree.</p>
+<h2 id="differentiating-similarrelated-types-of-values">Differentiating similar/related types of values</h2>
+<p>But what inspired me to write this was the issues I was having keeping properties and parameters straight on a project related to differentiating between relatives URL paths and absolute URLs.</p>
+<p>So consider this update. It adds a property that is designed to contain relative URL paths to products to our <code>Company</code> objects and a method named <code>GetProductURLs()</code> that returns an array of <code>AbsoluteURL</code>s. This does not really illustrate how having these types can help you keep the logic in your code straight in your head — that would require a much longer blog post — but it does illustrate the mechanics of typing strings and then casting them back and forth between <code>string</code> and declared types:</p>
+
+<figure class="code" data-lang="go">
+<div class="ch"><span class="fn"></span><span class="lang">go</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="kd">type</span><span class="w"> </span><span class="nx">AbsoluteURL</span><span class="w"> </span><span class="kt">string</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">type</span><span class="w"> </span><span class="nx">RelativeURLPath</span><span class="w"> </span><span class="kt">string</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">type</span><span class="w"> </span><span class="nx">Company</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">Name</span><span class="w"> </span><span class="kt">string</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">Website</span><span class="w"> </span><span class="nx">AbsoluteURL</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">ProductPaths</span><span class="w"> </span><span class="p">[]</span><span class="nx">RelativeURLPath</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">me</span><span class="w"> </span><span class="o">*</span><span class="nx">Company</span><span class="p">)</span><span class="w"> </span><span class="nf">GetProductURLs</span><span class="p">()</span><span class="w"> </span><span class="p">[]</span><span class="nx">AbsoluteURL</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">urls</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nb">make</span><span class="p">([]</span><span class="nx">AbsoluteURL</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="nx">me</span><span class="p">.</span><span class="nx">ProductPaths</span><span class="p">))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="nx">i</span><span class="p">,</span><span class="nx">pp</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">range</span><span class="w"> </span><span class="nx">me</span><span class="p">.</span><span class="nx">ProductPaths</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nx">urls</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">AbsoluteURL</span><span class="p">(</span><span class="nx">fmt</span><span class="p">.</span><span class="nf">Sprintf</span><span class="p">(</span><span class="s">&#34;%s/%s/&#34;</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nx">strings</span><span class="p">.</span><span class="nf">TrimRight</span><span class="p">(</span><span class="nb">string</span><span class="p">(</span><span class="nx">me</span><span class="p">.</span><span class="nx">Website</span><span class="p">),</span><span class="s">&#34;/&#34;</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nx">strings</span><span class="p">.</span><span class="nf">TrimLeft</span><span class="p">(</span><span class="nb">string</span><span class="p">(</span><span class="nx">pp</span><span class="p">),</span><span class="s">&#34;/&#34;</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">))</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">urls</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">c</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">Company</span><span class="p">{</span><span class="nx">Name</span><span class="p">:</span><span class="w"> </span><span class="s">&#34;Microsoft&#34;</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">c</span><span class="p">.</span><span class="nx">Website</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;https://www.microsoft.com&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">c</span><span class="p">.</span><span class="nx">ProductPaths</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[]</span><span class="nx">RelativeURLPath</span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="s">&#34;office&#34;</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="s">&#34;azure&#34;</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="s">&#34;windows&#34;</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="s">&#34;sharepoint&#34;</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="nx">u</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">range</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nf">GetProductURLs</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nx">fmt</span><span class="p">.</span><span class="nf">Println</span><span class="p">(</span><span class="nx">u</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><h2 id="this-is-also-an-experience-report">This is also an experience report.</h2>
+<p>All of the above is great. Really. <strong>But it also shows what a PITA Go can be regarding the need for casting when you start typing everything.</strong> Which makes me think, does it really need to be this difficult?</p>
+<p>One (obvious-to-me) potential solution</p>
+<p>And after contemplation I think it does not. Go already allows you to assign a string literal to any typed value receiver — such as a variable, parameter or structure property — so why not also allow assigning those same string-derived variables, parameters and properties anywhere a generic string value can be accepted?</p>
+<p>Given a string-derived type is <em>constraining</em> a string, I cannot see how assigning a <em>more</em> constrained string to a <em>less</em> constrained string could cause any type safety concerns? So, assuming the Go team were to relax this constraint on more constrained types we could drop the <code>string()</code> casting and rewrite the operative part of the method <code>GetProductURLs()</code> making it just a bit easier to read:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">urls[i] = AbsoluteURL(fmt.Sprintf(&#34;%s/%s/&#34;,
+</span></span><span class="line"><span class="cl">    strings.TrimRight(me.Website,&#34;/&#34;),
+</span></span><span class="line"><span class="cl">    strings.TrimLeft(pp,&#34;/&#34;),
+</span></span><span class="line"><span class="cl">))</span></span></code></pre></div>
+</figure><p>Not hugely different, but in a large codebase this type of simplification can really add up in a good way.</p>
+<p>And obviously this concept of more vs. less constrained does not apply only to <code>string</code>. It should apply to any types that are derived directly from other types in this form:</p>
+<h2 id="more-constrained-vs-less-constrained">More Constrained vs. Less Constrained</h2>
+<p>Here is a simply example illustrating how the amount of constraint should allow typing to be relaxed at times:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">type MoreConstrained LessContrained
+</span></span><span class="line"><span class="cl">type LessContrained string
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">var alpha MoreConstrained
+</span></span><span class="line"><span class="cl">alpha = &#34;abc&#34;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">var alphanum LessConstrained
+</span></span><span class="line"><span class="cl">alphanum = &#34;abc123&#34;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">alphanum = alpha // This should compile, rightly so
+</span></span><span class="line"><span class="cl">alpha = alphanum // This already fails to compile, rightly so</span></span></code></pre></div>
+</figure><h2 id="call-for-consideration">Call for consideration</h2>
+<p>Here is hoping that the architects of the Go language see this and agree enough with the concerns that they are willing to loosen the exact matching restrictions of types in Go.</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/golang/">GoLang</a><a href="/archive/tags/experience-report/">Experience Report</a><a href="/archive/tags/how-to/">How To</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2019/on-typing-strings-in-go/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

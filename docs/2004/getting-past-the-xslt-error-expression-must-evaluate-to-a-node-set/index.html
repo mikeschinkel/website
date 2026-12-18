@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Past the XSLT Error: &#34;Expression must evaluate to a node-set.&#34; | Mike Schinkel</title>
+<meta name="description" content="So I just blogged about how I find XSLT somewhat frustrating. Admittedly some of the frustration is based on my relative lack of experience with XSLT. One area ripe with potential …">
+<link rel="canonical" href="https://mikeschinkel.com/2004/getting-past-the-xslt-error-expression-must-evaluate-to-a-node-set/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Getting Past the XSLT Error: &#34;Expression must evaluate to a node-set.&#34;">
+<meta property="og:description" content="So I just blogged about how I find XSLT somewhat frustrating. Admittedly some of the frustration is based on my relative lack of experience with XSLT. One area ripe with potential …">
+<meta property="og:url" content="https://mikeschinkel.com/2004/getting-past-the-xslt-error-expression-must-evaluate-to-a-node-set/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2004-07-14T02:47:26-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2004</span>
+    <h1>Getting Past the XSLT Error: &#34;Expression must evaluate to a node-set.&#34;</h1>
+    <div class="meta">
+      <time datetime="2004-07-14">July 14, 2004</time>
+      <span>4 min read</span>
+      
+      <span><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2004 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>So <a href="/blog/rantingaboutxsltsverbosity/">I just blogged</a> about how I find XSLT somewhat frustrating. Admittedly some of the frustration is based on my relative lack of experience with XSLT. One area ripe with potential frustration is the concept of the node-set data type for which learning has caused me a bit of hair loss recently!</p>
+<p>A typical scenario using XSLT is to apply an XSL file as a transform to an XML file to produce output, often HTML. Of course never one to be satisfied with the typical scenario, I found myself compelled to use numerous data sources and even embed XML in my XSL file (For those not familiar with how to pull XML from another XML file, you use <a href="http://msdn.microsoft.com/library/default.asp?url=%2Flibrary%2Fen-us%2Fxmlsdk%2Fhtml%2Fxmrefdocumentfunction.asp">the document() function</a>.)</p>
+<p>Anywho, while embedding XML, and even when copying subsets of XML documents into variables in my XSL file, I kept running into the dreaded &ldquo;<em>Expression must evaluate to a node-set</em>&rdquo; error while trying to access subnodes. For a long time I could not figure out how to get past it.</p>
+<p>(BTW, the following assumes MSXML 4.0)</p>
+<p>I finally figured out the pattern (I think :). Basically if you &ldquo;select&rdquo; a subset from a node-set, you get a node-set, like this:</p>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">xsl:variable</span>
+</span></span><span class="line"><span class="cl">   <span class="na">name</span><span class="o">=</span><span class="s">&#34;month-as-node-set&#34;</span>
+</span></span><span class="line"><span class="cl">   <span class="na">select</span><span class="o">=</span><span class="s">&#34;$issue-date-as-node-set/IssueDate/Month&#34;</span><span class="p">/&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>However, if you select from a node-set but instead use &lt;/xsl:value-of&gt; as a subelement, you get a string, and you can&rsquo;t later select directly from a string.</p>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">xsl:variable</span> <span class="na">name</span><span class="o">=</span><span class="s">&#34;month-as-string&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="p">&lt;</span><span class="nt">xsl:value-of</span>
+</span></span><span class="line"><span class="cl">      <span class="na">select</span><span class="o">=</span><span class="s">&#34;$issue-date-as-node-set/IssueDate/Month&#34;</span><span class="p">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">xsl:variable</span><span class="p">&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>Of course you <em>can</em> use the MSXML-specific <em>node-set()</em> function to convert back to a node-set from a string (As a side note: Why didn&rsquo;t the XSLT standards committee include such a vital piece of functionality in the standard?!? And be sure to declare the namespace <em>msxsl</em>; for exactly how, see my last example at the bottom of this post):</p>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">xsl:variable</span>
+</span></span><span class="line"><span class="cl">   <span class="na">name</span><span class="o">=</span><span class="s">&#34;month-as-node-set&#34;</span>
+</span></span><span class="line"><span class="cl">   <span class="na">select</span><span class="o">=</span><span class="s">&#34;msxsl:node-set($month-as-string)&#34;</span><span class="p">/&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>Next, if you want to output the values contained in the XML elements but not any of the markup, any of these will do:</p>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">xsl:value-of</span> <span class="na">select</span><span class="o">=</span><span class="s">&#34;$month-as-node-set&#34;</span> <span class="p">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">xsl:value-of</span> <span class="na">select</span><span class="o">=</span><span class="s">&#34;$month-as-string&#34;</span> <span class="p">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">xsl:copy-of</span> <span class="na">select</span><span class="o">=</span><span class="s">&#34;$month-as-string&#34;</span> <span class="p">/&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>Of course it you actually <em>want</em> the markup output, you need to use &lt;xsl:copy-of&gt; like so (as example where you might want this is if you include HTML markup like &lt; UL&gt; and &lt; LI&gt; inside your XML elements and you want to copy it intact to your output):</p>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">xsl:copy-of</span> <span class="na">select</span><span class="o">=</span><span class="s">&#34;$month-as-node-set&#34;</span> <span class="p">/&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>Lastly, you can&rsquo;t select sub-nodes using a string (which is the reason I was inspired to write this post.) If you try, you get &ldquo;<em>Expression must evaluate to a node-set.</em>&rdquo;:</p>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="c">&lt;!--
+</span></span></span><span class="line"><span class="cl"><span class="c">   This CRASHES WITH:
+</span></span></span><span class="line"><span class="cl"><span class="c">      Expression must evaluate to a node-set.
+</span></span></span><span class="line"><span class="cl"><span class="c">--&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">xsl:value-of</span> <span class="na">select</span><span class="o">=</span><span class="s">&#34;$month-as-string/Name&#34;</span> <span class="p">/&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>Here&rsquo;s a complete example which will work with (and otherwise ignore) any XML input file. Note it crashes if the last &lt;xsl:value-of&gt; is not removed:</p>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">xsl:stylesheet</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="na">version</span><span class="o">=</span><span class="s">&#34;1.0&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="na">xmlns:xsl</span><span class="o">=</span><span class="s">&#34;http://www.w3.org/1999/XSL/Transform&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="na">xmlns:msxsl</span><span class="o">=</span><span class="s">&#34;urn:schemas-microsoft-com:xslt&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">xsl:variable</span> <span class="na">name</span><span class="o">=</span><span class="s">&#34;issue-date-as-string&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">IssueDate</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">DayOfWeek</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">Name</span><span class="p">&gt;</span>Wednesday<span class="p">&lt;/</span><span class="nt">Name</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">Number</span><span class="p">&gt;</span>4<span class="p">&lt;/</span><span class="nt">Number</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="p">&lt;/</span><span class="nt">DayOfWeek</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">Month</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">Name</span><span class="p">&gt;</span>July<span class="p">&lt;/</span><span class="nt">Name</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">Number</span><span class="p">&gt;</span>7<span class="p">&lt;/</span><span class="nt">Number</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="p">&lt;/</span><span class="nt">Month</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">Day</span><span class="p">&gt;</span>14<span class="p">&lt;/</span><span class="nt">Day</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">Year</span><span class="p">&gt;</span>2004<span class="p">&lt;/</span><span class="nt">Year</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;/</span><span class="nt">IssueDate</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;/</span><span class="nt">xsl:variable</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">xsl:variable</span> <span class="na">name</span><span class="o">=</span><span class="s">&#34;issue-date-as-node-set&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="na">select</span><span class="o">=</span><span class="s">&#34;msxsl:node-set($issue-date-as-string)&#34;</span><span class="p">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">xsl:variable</span> <span class="na">name</span><span class="o">=</span><span class="s">&#34;month-as-string&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">xsl:value-of</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="na">select</span><span class="o">=</span><span class="s">&#34;$issue-date-as-node-set/IssueDate/Month&#34;</span><span class="p">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;/</span><span class="nt">xsl:variable</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">xsl:variable</span> <span class="na">name</span><span class="o">=</span><span class="s">&#34;month-as-node-set&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="na">select</span><span class="o">=</span><span class="s">&#34;$issue-date-as-node-set/IssueDate/Month&#34;</span><span class="p">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">xsl:template</span> <span class="na">match</span><span class="o">=</span><span class="s">&#34;/&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">table</span> <span class="na">border</span><span class="o">=</span><span class="s">&#34;1&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">          <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">              <span class="c">&lt;!-- This outputs just &#34;July7&#34; --&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">              <span class="p">&lt;</span><span class="nt">xsl:value-of</span> <span class="na">select</span><span class="o">=</span><span class="s">&#34;$month-as-node-set&#34;</span>  <span class="p">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">          <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">              <span class="c">&lt;!-- This outputs just &#34;July7&#34; --&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">              <span class="p">&lt;</span><span class="nt">xsl:value-of</span> <span class="na">select</span><span class="o">=</span><span class="s">&#34;$month-as-string&#34;</span>  <span class="p">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">          <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">              <span class="c">&lt;!-- This outputs just
+</span></span></span><span class="line"><span class="cl"><span class="c">
+</span></span></span><span class="line"><span class="cl"><span class="c">                &#34;&lt;Month&gt;&lt;Name&gt;July&lt;/Name&gt;&lt;Number&gt;7&lt;/Number&gt;&lt;/Month&gt;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="c">
+</span></span></span><span class="line"><span class="cl"><span class="c">              --&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">              <span class="p">&lt;</span><span class="nt">xsl:copy-of</span> <span class="na">select</span><span class="o">=</span><span class="s">&#34;$month-as-node-set&#34;</span>  <span class="p">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">          <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">              <span class="c">&lt;!-- This outputs just &#34;July7&#34; --&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">              <span class="p">&lt;</span><span class="nt">xsl:copy-of</span> <span class="na">select</span><span class="o">=</span><span class="s">&#34;$month-as-string&#34;</span>  <span class="p">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">          <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">              <span class="c">&lt;!-- This outputs just &#34;July&#34; --&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">              <span class="p">&lt;</span><span class="nt">xsl:value-of</span> <span class="na">select</span><span class="o">=</span><span class="s">&#34;$month-as-node-set/Name&#34;</span>  <span class="p">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">          <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">              <span class="c">&lt;!--
+</span></span></span><span class="line"><span class="cl"><span class="c">
+</span></span></span><span class="line"><span class="cl"><span class="c">                This CRASHES WITH:
+</span></span></span><span class="line"><span class="cl"><span class="c">
+</span></span></span><span class="line"><span class="cl"><span class="c">                  Expression must evaluate to a node-set.
+</span></span></span><span class="line"><span class="cl"><span class="c">
+</span></span></span><span class="line"><span class="cl"><span class="c">              --&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">              <span class="p">&lt;</span><span class="nt">xsl:value-of</span> <span class="na">select</span><span class="o">=</span><span class="s">&#34;$month-as-string/Name&#34;</span> <span class="p">/&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">          <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;/</span><span class="nt">xsl:template</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">xsl:stylesheet</span><span class="p">&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>If you need more info than I&rsquo;ve provided here, you can check out <a href="http://msdn.microsoft.com/library/default.asp?url=%2Flibrary%2Fen-us%2Fxmlsdk%2Fhtml%2FxmconUsingmsxslnodesettoProcessResultTreeFragments.asp">Using msxsl:node-set() to Process Result-Tree Fragments</a> on Microsoft&rsquo;s MSDN website.</p>
+<p>I hope those who are stumped as was I by the &ldquo;<strong>Expression must evaluate to a node-set</strong>&rdquo; error are able to locate this post when googling and hence greatly reduce the amount of hair loss they experience while solving this problem!</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/dotnet/">Dotnet</a><a href="/archive/tags/xml/">Xml</a><a href="/archive/tags/xslt/">Xslt</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(15)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-557">
+  <div class="who">Steve<time datetime="2008-06-20T17:13:04Z">Jun 20, 2008</time></div>
+  <p>Thanks - I located this post when googling and hence greatly reduced the amount of hair loss I experienced :)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-558">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2008-06-20T17:58:23Z">Jun 20, 2008</time></div>
+  <p>Steve: And that's exactly why I posted, to help others get past this same stupid problem.  Glad it helped!</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-18372">
+  <div class="who"><a href="http://www.renerugerio.info" rel="nofollow ugc">rene.rugerio</a><time datetime="2009-03-11T22:03:52Z">Mar 11, 2009</time></div>
+  <p>Thanks for the post, much appreciated, helped me out a lot on figuring out the error and most important, leading to find the solution.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-25526">
+  <div class="who"><a href="http://www.photofolio.dk/" rel="nofollow ugc">Michael Nielsen</a><time datetime="2009-05-28T08:31:08Z">May 28, 2009</time></div>
+  <p>Thank you - You pointed me in the right direction...</p>
+
+<p>I added xmlns:msxml="urn:schemas-microsoft-com:xslt" to my stylesheet declaration, and wrapped my variable with  to convert my variable into a node-set.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-29479">
+  <div class="who">Jerod Venema<time datetime="2009-07-30T20:07:40Z">Jul 30, 2009</time></div>
+  <p>Thanks for the post Mike, this was the first site I hit from google when I ran across this error. Great description of the problem, for my scenario I was just missing a * in my xpath query to return the nodes rather than the attributes.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-33021">
+  <div class="who">Espy<time datetime="2009-10-01T11:05:25Z">Oct 1, 2009</time></div>
+  <p>Thanks Mike for compiling this. Very useful and informative.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-45263">
+  <div class="who">Nina<time datetime="2010-02-28T15:33:05Z">Feb 28, 2010</time></div>
+  <p>Thanks a lot. I have already spent hours figuring out why it didn't work. And now I must confess it isn't even complicated when you got the difference.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-47267">
+  <div class="who">Hage<time datetime="2010-03-11T13:56:01Z">Mar 11, 2010</time></div>
+  <p>Thanks a lot! This solved my problem as well :)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-61106">
+  <div class="who">Alan Thompson<time datetime="2010-10-26T22:54:43Z">Oct 26, 2010</time></div>
+  <p>Just wanted to say thanks! I'm new at XSL, but I learned more from reading this article than I have in weeks! You the man!</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-61120">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2010-10-27T00:46:50Z">Oct 27, 2010</time></div>
+  <p>@Alan Thompson - thanks for the comment.</p>
+
+<p>That is too funny!  I've not touched XSL and XSLT since 2006 when at the time I ran running and screaming from it, never to (hopefully) look back on it ever again!</p>
+
+<p>If you are learning it because it's a requirement of your job I lament on your behalf. If, however you are learning of you own volition I'd recommend you heed the sage advice of Monty Python on this video (specifically starting just after time 1:55):</p>
+
+
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-65923">
+  <div class="who">Serg Pogodin<time datetime="2010-12-28T15:01:30Z">Dec 28, 2010</time></div>
+  <p>...and another thanks from me! This trouble still very popular :)</p>
+
+<p>But about your side note:<br>
+&gt;Why didn’t the XSLT standards committee include such a vital piece of functionality in the standard?!?</p>
+
+<p>And why didn’t the MSXML treat such expressions as node-set by default without any piece of additional functionality? Isn't it obvious that in '$some-variable/some-name' first part is not a string?</p>
+
+<p>Thank you again for this post!</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-65924">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2010-12-28T15:08:30Z">Dec 28, 2010</time></div>
+  <p>@Serg Pogodin - Thanks for the comment. You are preaching to the choir! But then again I gave up on XSLT as pretty much a brain-dead technology about 5 years ago and haven't looked back since. If others will do the same it will finally die it's appropriate death and something that actually makes sense might take it's place.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-484235">
+  <div class="who">Prajeesh<time datetime="2014-12-21T16:21:52Z">Dec 21, 2014</time></div>
+  <p>Hi Mike, I am facing a similar issue but not able to come up with a solution. My domain is not XSLT :( . My code is as below, the problem is with . how can i reformat it. Please help me. Thanks</p>
+
+<p><!-- identity transform --></p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-484280">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2014-12-21T18:03:58Z">Dec 21, 2014</time></div>
+  <p>Hi @Prajeesh,</p>
+
+<p>Thanks for the comment, but your code did not make it through.</p>
+
+<p>That said, I haven't used XSLT since back in 2004, and even then I didn't understand it well. So the chances I could help is slim to none.</p>
+
+<p>Good luck finding your answer though.</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-484738">
+  <div class="who">Prajeesh<time datetime="2014-12-22T13:32:08Z">Dec 22, 2014</time></div>
+  <p><!-- identity transform --></p>
+
+<p>I am having an issue. Please help me</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2004/getting-past-the-xslt-error-expression-must-evaluate-to-a-node-set/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

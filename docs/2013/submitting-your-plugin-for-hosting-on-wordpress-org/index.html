@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submitting your Plugin for Hosting on WordPress.org | Mike Schinkel</title>
+<meta name="description" content="Our company builds custom WordPress plugins for clients to be published in the WordPress.org plugin repository. As we are about to publish another client plugin it’s a great time …">
+<link rel="canonical" href="https://mikeschinkel.com/2013/submitting-your-plugin-for-hosting-on-wordpress-org/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Submitting your Plugin for Hosting on WordPress.org">
+<meta property="og:description" content="Our company builds custom WordPress plugins for clients to be published in the WordPress.org plugin repository. As we are about to publish another client plugin it’s a great time …">
+<meta property="og:url" content="https://mikeschinkel.com/2013/submitting-your-plugin-for-hosting-on-wordpress-org/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2013-01-21T11:00:17-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2013</span>
+    <h1>Submitting your Plugin for Hosting on WordPress.org</h1>
+    <div class="meta">
+      <time datetime="2013-01-21">January 21, 2013</time>
+      <span>10 min read</span>
+      <span>Originally on hardcorewp.com</span>
+      <span><a href="/archive/topics/wordpress/">WordPress</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2013 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>Our company <a href="http://newclarity.net">builds custom WordPress plugins</a> for clients to be published in the <a href="http://wordpress.org/extend/plugins/">WordPress.org plugin repository</a>. As we are about to publish another client plugin it&rsquo;s a great time to write about the processes for submitting a plugin to the WordPress plugin repository. Note this post is only about submitting your plugin; we&rsquo;ll cover actually publishing your plugin in the future.</p>
+<h2 id="the-add-your-plugin-page">The &ldquo;Add Your Plugin&rdquo; Page</h2>
+<p>First you need to request plugin hosting at WordPress.org using the <em>&quot;<a href="http://wordpress.org/extend/plugins/add/">Add Your Plugin</a>&quot;</em> page on WordPress.org. This page request three (3) bits of information:</p>
+<ol>
+<li><strong>Name</strong> of the plugin</li>
+<li><strong>Description</strong> of plugin</li>
+<li><strong>URL</strong> from where your plugin can be downloaded.</li>
+</ol>
+<figure class="align-none"><a href="/?attachment_id=414"><img src="/wp-content/uploads/2013/01/add-your-plugin-wordpress.org.png" alt="The &#34;Add Your Plugin&#34; Page at WordPress.org" width="699" height="578" loading="lazy"></a><figcaption>The <em>&quot;<a href="http://wordpress.org/extend/plugins/add/"><em>Add Your Plugin</em></a>&quot;</em> Page at WordPress.org</figcaption></figure>
+<h2 id="select-a-good-name">Select a Good Name</h2>
+<p>:</p>
+<p>Naming your plugin may seem a trivial step but there are both technical and marketing issues to consider.</p>
+<h3 id="the-plugin-url">The Plugin URL</h3>
+<p>The name you provide drives the URL for your plugin&rsquo;s page on WordPress.org. Let&rsquo;s look at the related URLs of some popular plugins and some of our client&rsquo;s plugins, in no particular order:</p>
+<table><thead>
+<tr>
+<th>Plugin Name</th>
+<th>Plugin URL</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><strong>Jetpack by WordPress.com</strong></td>
+<td><a href="http://wordpress.org/extend/plugins/jetpack/">http://wordpress.org/extend/plugins/jetpack/</a></td>
+</tr>
+<tr>
+<td><strong>Content.ad</strong></td>
+<td><a href="http://wordpress.org/extend/plugins/contentad/">http://wordpress.org/extend/plugins/contentad/</a></td>
+</tr>
+<tr>
+<td><strong>WP Super Cache</strong></td>
+<td><a href="http://wordpress.org/extend/plugins/wp-super-cache/">http://wordpress.org/extend/plugins/wp-super-cache/</a></td>
+</tr>
+<tr>
+<td><strong>RevoStock Media Gallery</strong></td>
+<td><a href="http://wordpress.org/extend/plugins/revostock-gallery/">http://wordpress.org/extend/plugins/revostock-gallery/</a></td>
+</tr>
+<tr>
+<td><strong>Google Analytics for WordPress</strong></td>
+<td><a href="http://wordpress.org/extend/plugins/google-analytics-for-wordpress/">http://wordpress.org/extend/plugins/google-analytics-for-wordpress/</a></td>
+</tr>
+<tr>
+<td><strong>W3 Total Cache</strong></td>
+<td><a href="http://wordpress.org/extend/plugins/w3-total-cache/">http://wordpress.org/extend/plugins/w3-total-cache/</a></td>
+</tr>
+<tr>
+<td><strong>Pardot</strong></td>
+<td><a href="http://wordpress.org/extend/plugins/pardot/">http://wordpress.org/extend/plugins/pardot/</a></td>
+</tr>
+<tr>
+<td><strong>All in One SEO Pack</strong></td>
+<td><a href="http://wordpress.org/extend/plugins/all-in-one-seo-pack/">http://wordpress.org/extend/plugins/all-in-one-seo-pack/</a></td>
+</tr>
+<tr>
+<td><strong>Contact Form 7</strong></td>
+<td><a href="http://wordpress.org/extend/plugins/contact-form-7/">http://wordpress.org/extend/plugins/contact-form-7/</a></td>
+</tr>
+</tbody></table>
+<p>With one exception <em>(&ldquo;Jetpack by WordPress.com&rdquo;)</em> the name of the plugin matches the <em>&lsquo;URL Slug.&rsquo;</em> The URL Slug is equivalent to the URL slugs assigned to blog posts in WordPress; the last URL path segment with all alpha characters lowercased, spaces converted to dashes and any other characters besides numbers removed.</p>
+<p>With everything else equal we&rsquo;re fans of shorter URLs and we really like the URLs for JetPack, Content.ad and Pardot. We are less excited about the URL slug for one of our client&rsquo;s plugin; Content.ad with the missing dot (&rsquo;.&rsquo;), but such is life.</p>
+<h3 id="update-after-submission-maybe">Update after Submission (Maybe)</h3>
+<p>Consider the name vs. URL slug for Jetpack; obviously the name is longer than the URL slug meaning the name was changed after it was submitted, or maybe the WordPress.com team modified the URL which is something you can&rsquo;t do. But it really doesn&rsquo;t matter because you can get the URL you&rsquo;d prefer if you are proactive.</p>
+<h4 id="our-proposed-url-naming-strategy">Our Proposed URL Naming Strategy</h4>
+<p>Submit with a short plugin name to capture an appropriate short URL. Then <em>if you really need to</em> you can embellish your plugin&rsquo;s name when you publish your plugin as was done by the JetPack team when they added <em>&ldquo;by WordPress.com&rdquo;</em>.</p>
+<h3 id="use-your-one-most-important-keyword">Use your One Most Important Keyword</h3>
+<p>People are constantly on the hunt for plugins that better meet their needs than those they&rsquo;ve already tried. They often search the repository by keyword and having your plugin appear in the search results for your most important keyword is obviously a plus.</p>
+<p>Some of the plugins above include the words <em>&ldquo;cache&rdquo;</em>, <em>&ldquo;seo&rdquo;</em>, <em>&ldquo;media&rdquo;</em> and <em>&ldquo;form&rdquo;</em> in their names. If your plugin is targeting a selected group of users, for example online store owners you might include terms to peak their interest, such as <em>&quot;(shopping) cart&quot;</em>, <em>&ldquo;store&rdquo;</em>, or <em>&quot;(e-)commerce&quot;</em>.</p>
+<p>But don&rsquo;t overdo it either. WordPress users are saavy and if they see a plugin name stuffed with keywords they&rsquo;ll probably pass it by and look for a plugin developed by someone more interested in building a useful plugin than gaming the search engines.</p>
+<p>Of course this recommendation seems completely obvious but I&rsquo;ve been surprised at how many plugins either don&rsquo;t do this or go overboard.</p>
+<h3 id="just-say-no-to-for-wordpress-or-wordpress-plugin-in-the-name">Just Say <em>&ldquo;No&rdquo;</em> to <em>&ldquo;for WordPress&rdquo;</em> or <em>&ldquo;WordPress Plugin&rdquo;</em> in the Name</h3>
+<p>You shouldn&rsquo;t add <em>&ldquo;for WordPress&rdquo;</em> or <em>&ldquo;WordPress Plugin&rdquo;</em> or even <em>&ldquo;Plugin&rdquo;</em> to your plugin&rsquo;s name; it&rsquo;s all implied. <a href="https://twitter.com/pippinsplugins">Pippin Williamson</a> of <a href="http://pippinsplugins.com">Pippin&rsquo;s Plugins</a> pre-reviewed this post and said the WordPress plugin review team no longer allows the use of these terms in the plugin name.</p>
+<p>We do think it makes good sense to use these terms when describing your plugin on websites where it&rsquo;s not clear it&rsquo;s a plugin for WordPress, such as on your own website, but you don&rsquo;t need to for the name used in the repo and evidently you are no longer allowed to anyway.</p>
+<p><strong>UPDATE:</strong> <a href="http://ottopress.com">Otto</a> from the plugin review team <a href="https://twitter.com/Otto42/status/293556488608292865">confirmed</a> that not only does the plugin review team no longer allow this the plugin submission form won&rsquo;t even submit when you have <em>&ldquo;WordPress&rdquo;</em> in the plugin name. So plan accordingly.</p>
+<h3 id="and-dont-name-your-plugin-with-a-run-on-sentence">And Don&rsquo;t Name your Plugin with a Run-on Sentence</h3>
+<p>Here let&rsquo;s take a look at the banner image of <a href="http://wordpress.org/extend/plugins/facebook-twitter-google-plus-one-social-share-buttons-for-wordpress/">an existing plugin</a> we found in the repository that <strong>has a really long name</strong> <em>and</em> <em><strong>&ldquo;for WordPress&rdquo;</strong></em> in the name:</p>
+<figure class="align-none"><a href="/?attachment_id=420"><img src="/wp-content/uploads/2013/01/facebook-twitter-google-plus-one-social-share-buttons-for-wordpress-plugin-banner.png" alt="Banner for a WordPress plugin with &#34;for WordPress&#34; in a really long name." width="600" height="208" loading="lazy"></a><figcaption>WordPress Plugin with <em>"for WordPress"</em> in a Really Long Name<br /></figcaption></figure>
+<p>If we were publishing this plugin we might use the following name instead; hopefully you can appreciate the difference?</p>
+<figure class="align-none"><a href="/?attachment_id=419"><img src="/wp-content/uploads/2013/01/proposed-new-name-for-facebook-twitter-google-plus-one-social-share-buttons-for-wordpress-plugin.png" alt="The name we&#39;d suggest for the WordPress plugin with &#34;for WordPress&#34; in a really long name" width="600" height="208" loading="lazy"></a><figcaption>The Name We'd Suggest Instead</figcaption></figure>
+<h3 id="title-case">Title Case</h3>
+<p>Also note how we used <a href="http://www.grammar-monster.com/lessons/capital_letters_title_case.htm">Capital Case except Prepositions, Articles or Conjunctions</a> for our proposed plugin name. For the plugin name use-case, title case just reads easier.</p>
+<h2 id="write-a-clear-description-but-dont-stress-over-it">Write a Clear Description but Don&rsquo;t Stress Over It</h2>
+<p>Writing your plugin&rsquo;s description is much less stressful than selecting its name. The description is used for two (2) reasons:</p>
+<ol>
+<li><strong>To Inform the WordPress Plugin Team</strong> about your plugin. Write this with a mind to make it easier for them to evaluate your plugin.</li>
+<li><strong>As Placeholder Content on WordPress.org</strong> to be used immediately upon hosting approval. The good news is you can change any time you push your plugin to the repository so no need to stress over getting it perfect on submission, just make sure it is not embarrassing. :)</li>
+</ol>
+<p>This is what your plugin page will look like on WordPress.org immediately after the plugin is approved. Note that we used <a href="http://wordpress.org/extend/plugins/theme-check/">this plugin</a> and did surgery on the screenshot to get the effect since we didn&rsquo;t have a <em>&ldquo;just approved&rdquo;</em> plugin to screenshot:</p>
+<figure class="align-none"><a href="/?attachment_id=421"><img src="/wp-content/uploads/2013/01/initial-use-for-wordpress-plugin-description.png" alt="How a WordPress plugin page will look immediately after approval" width="698" height="354" loading="lazy"></a><figcaption>What a Plugin Page will look like Immediately after Plugin Approval</figcaption></figure>
+<h2 id="make-your-plugin-available-for-download-via-url">Make your Plugin Available for Download via URL</h2>
+<p>At the start of this post we wrote <em>&ldquo;The first step to publishing a plugin is to request plugin hosting at WordPress.org&rdquo;</em> but that&rsquo;s not technically correct. The very first step is to actually <strong>develop and test a working plugin!</strong></p>
+<h3 id="test-it-first">Test it First</h3>
+<p>Your plugin doesn&rsquo;t necessarily need to be feature complete nor be tested for every potential use-case but it does need to work and its working features should accurately represent its functionality. During the review process the team will try to install it and if it breaks or won&rsquo;t install they will reject it.</p>
+<h3 id="the-plugin-team-are-not-your-beta-testers">The Plugin Team are Not your Beta Testers</h3>
+<p>Remember the WordPress plugin review team are volunteers, and they are not your beta testers; send it in too many times broken and they may ban your plugin from the repo. But even if they won&rsquo;t ban you it&rsquo;s better to just make sure your plugin works the first time so as not to slow down your plugin&rsquo;s launch.</p>
+<h2 id="after-you-press-send-post">After you Press &ldquo;Send Post&rdquo;</h2>
+<p>After you submit your plugin your request for hosting will queue for one of the volunteers on the team to review.</p>
+<h3 id="provide-any-account-or-login-required-for-plugin-review">Provide any Account or Login Required for Plugin Review</h3>
+<p>If your plugin requires an account or a login you&rsquo;ll need to provide to the plugin team especially if they can&rsquo;t request for free online. You can either include your plugin&rsquo;s description or email to <a href="mailto:plugins@wordpress.org">plugins@wordpress.org</a> and include <em>&ldquo;Account for &lt;Your Plugin Name&gt; Plugin&rdquo;</em> in your email&rsquo;s subject line. We prefer to email so they don&rsquo;t accidentally approve the plugin without first removing the account/login.</p>
+<p>For your account/login&rsquo;s email address use <a href="mailto:plugins@wordpress.org">plugins@wordpress.org</a> so anyone on the plugin team can access it. We wish the plugin team would add a <em>&ldquo;Notes:&rdquo;</em> field on the submission form but unless and until they do this is our workaround.</p>
+<h3 id="follow-guidelinesbest-practices-and-dont-be-evil">Follow Guidelines/Best Practices and Don&rsquo;t be Evil™</h3>
+<p>They will install and inspect your plugin for errors and for reasonable quality code. They will review it against the <a href="http://wordpress.org/extend/plugins/about/guidelines/">list of guidelines</a> and internal list of best practices, and they will also give it <em>&quot;<a href="http://idioms.thefreedictionary.com/pass&#43;the&#43;smell&#43;test">the smell test</a>&quot;</em> to ensure your plugin is not evil <em>(i.e. that it has no spammy behavior and that it doesn&rsquo;t do anything else that would rightly annoy users.)</em> <em>&ldquo;Fail&rdquo;</em> any of these tests and your request will be put on hold until you resolve the issue.</p>
+<h3 id="then-you-get-to-wait">Then You Get to Wait…</h3>
+<p>Once you&rsquo;ve submitted it can take from a day to several weeks before you get a response. In our experience it&rsquo;s always been just a few days but this <em>is</em> a volunteer team and hosting is a privilege offered for free so <strong>don&rsquo;t look a gift horse in the mouth</strong>. Be ready to wait a few days, if that&rsquo;s what it takes.</p>
+<p>But if it really is taking a long time you can verify they received your request by emailing <a href="mailto:plugins@wordpress.org">plugins@wordpress.org</a>. But remember it&rsquo;s best not to become the plugin submitter who wins the award for the most annoying person of the day if you ever want to see your plugin published; why tempt fate?</p>
+<h3 id="and-finally-approval">And Finally, Approval!</h3>
+<p>And then finally if approved you will get an email with a subject line of:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">[WordPress.org Plugins] Request Approved: &lt;your-plugin-slug&gt;</span></span></code></pre></div>
+</figure><p>And the following will be in the body of your email:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&lt;Your WordPress.org Account Name&gt;,
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Your plugin hosting request has been approved.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Within one hour, you will have access to your SVN repository at
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">http://plugins.svn.wordpress.org/your-plugin-slug/
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">with your WordPress.org/bbPress.org username and password (the same one you use on the forums).
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Here&#39;s some handy links to help you get started.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Using Subversion with the WordPress Plugins Directory
+</span></span><span class="line"><span class="cl">http://wordpress.org/extend/plugins/about/svn/
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">FAQ about the WordPress Plugins Directory
+</span></span><span class="line"><span class="cl">http://wordpress.org/extend/plugins/about/faq/
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">WordPress Plugins Directory readme.txt standard
+</span></span><span class="line"><span class="cl">http://wordpress.org/extend/plugins/about/readme.txt
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">readme.txt validator:
+</span></span><span class="line"><span class="cl">http://wordpress.org/extend/plugins/about/validator/
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Enjoy!</span></span></code></pre></div>
+</figure><p>Now you are home free!</p>
+<p>The <strong>next step is to actually publish your plugin</strong> but that&rsquo;s the subject of a future post.</p>
+<h3 id="and-if-your-plugin-is-not-approved">And if your Plugin is Not Approved?</h3>
+<p>If your plugin fails their review they will email you and generally be quite cordial while explaining their concerns. Often it is as simple as ensuring you use the version of jQuery included with WordPress rather than bundling it. Just fix the problem, upload a new version and let them know via email.</p>
+<h4 id="again-dont-be-evil">Again, Don&rsquo;t be Evil™</h4>
+<p>Of course if your plugin is attempting to do something really nasty like downloading the users table then they won&rsquo;t be cordial at all. But we&rsquo;ve got absolutely no reason to expect you&rsquo;d do that, right? Right. :)</p>
+<h2 id="dont-expect-miracles-have-a-plan">Don&rsquo;t Expect Miracles, Have a Plan</h2>
+<p>When you&rsquo;ve finally gotten your plugin added to the WordPress.org plugin repository people will be able to find it by searching, by tags and several other ways. But realize there are over 23,000 plugins listed and we guesstimate about 15-20 <a href="http://wordpress.org/extend/plugins/browse/new/">new plugins</a> a day. With so many plugins to compete for attention just publishing your plugin isn&rsquo;t likely to drive a rush of downloads. So make sure you plan a marketing campaign or at least have a marketing strategy if you want your plugin to be successful.</p>
+<figure class="align-none"><a href="/?attachment_id=422"><img src="/wp-content/uploads/2013/01/plugin-count-on-wordpress.org.png" alt="The Plugin Count on WordPress.org on Friday January 19, 2013" width="605" height="265" loading="lazy"></a><figcaption>The Plugin Count during January 2013. Wow, that's a Lot of Plugins!</figcaption></figure>
+<h2 id="summary">Summary</h2>
+<p>And for you TL;DR people, here&rsquo;s a high level summary:</p>
+<ol>
+<li>
+<p>Visit the <em>&quot;<a href="http://wordpress.org/extend/plugins/add/">Add Your Plugin</a>&quot;</em> Page</p>
+</li>
+<li>
+<p>Select a Plugin Name</p>
+<ol>
+<li>Consider the URL</li>
+<li>Embellish after submission</li>
+<li>Use most favored keyword</li>
+<li>Don&rsquo;t add <em>&ldquo;for WordPress&rdquo;</em> or <em>&ldquo;WordPress Plugin&rdquo;</em></li>
+<li>No super extra very long plugin names</li>
+<li>Use <em>Title Case</em></li>
+</ol>
+</li>
+<li>
+<p>Write a Clear Description</p>
+</li>
+<li>
+<p>Post your Plugin for Download</p>
+<ol>
+<li>But test, test test!</li>
+<li>Be considerate of the plugin team</li>
+</ol>
+</li>
+<li>
+<p>Once you&rsquo;ve Submitted</p>
+<ol>
+<li><a href="plugins@wordpress.org">Send them</a> required account or login info</li>
+<li>They&rsquo;ll try to break it and they&rsquo;ll know <a href="http://wordpress.org/extend/plugins/about/guidelines/">if you&rsquo;ve been naughty</a></li>
+<li>Have patience, don&rsquo;t be annoying</li>
+<li>If approved, dance a happy dance!</li>
+<li>If sent back, suck it up and try again</li>
+<li>Remember, <a href="http://wordpress.org/extend/plugins/about/guidelines/">don&rsquo;t be naughty</a></li>
+</ol>
+</li>
+<li>
+<p>Be Realistic, Have a Marketing Plan</p>
+</li>
+</ol>
+<h2 id="related-links-and-posts">Related Links and Posts</h2>
+<p>We&rsquo;re not the first to write about submitting plugins so here are other links you might find helpful. Most of these cover the entire publishing process whereas we&rsquo;ve just covered submission. We&rsquo;ll cover the publishing process in a future post but these should <a href="https://web.archive.org/web/20130806011133/http://www.mtannoyances.com/?p=162">tide you over</a> until then:</p>
+<ol>
+<li><a href="http://codex.wordpress.org/Plugin_Submission_and_Promotion">Submitting to the WordPress Plugin Directory</a> - WordPress Codex/Plugin Submission and Promotion</li>
+<li><a href="http://halfelf.org/2012/submitting-wp-plugins/">How To Submit a WordPress Plugin</a> - By <a href="http://halfelf.org">Half-Elf</a> a.k.a. <a href="http://twitter.com/ipstenu">@ipstenu</a> a.k.a. <a href="http://profiles.wordpress.org/ipstenu/">Mika Epstein</a> a.k.a. volunteer on the WordPress plugin review team (2012)</li>
+<li><a href="http://wordpress.org/support/topic/how-to-submit-a-wordpress-plugin?replies=11">How to Submit a WordPress Plugin</a> - Support thread on WordPress.org (2012)</li>
+<li><a href="http://wp.tutsplus.com/tutorials/plugins/the-definitive-check-list-for-publishing-your-wordpress-plugin/">The Definitive Check List for Publishing Your WordPress Plugin</a> by <a href="https://web.archive.org/web/20130127013425/http://wp.tutsplus.com/author/jarkko/">Jarkko Laine</a> a.k.a. <a href="https://twitter.com/jalaine">@jalaine</a> (2011)</li>
+</ol>
+<h2 id="follow-up-posts">Follow up Posts</h2>
+<p>If you found this post helpful you&rsquo;ll probably also want to read the following post we&rsquo;ve since added too:</p>
+<ul>
+<li><a href="/2013/adding-a-banner-image-to-your-wordpress-plugin-page/" title="Adding a Banner Image to your WordPress Plugin Page">Adding a Banner Image to your WordPress Plugin Page</a></li>
+</ul>
+<h2 id="call-for-comments">Call for Comments?</h2>
+<p>Did we miss anything, or get anything wrong? Suggestions for update? Let us know below.</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/plugin-repository/">Plugin Repository</a><a href="/archive/tags/plugin-submission/">Plugin Submission</a><a href="/archive/tags/plugins/">Plugins</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(11)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-7245">
+  <div class="who"><a href="http://publicphoto.org/" rel="nofollow ugc">ByREV</a><time datetime="2013-03-29T01:17:50Z">Mar 29, 2013</time></div>
+  <p>Hi,</p>
+
+<p>72+ hours to review submision ;) ... waiting day after day for response tends to be frustrating ...</p>
+
+<p>Exactly the problem with including jQuery lib accidentally became for me a waiting almost a week ...</p>
+
+<p>Last Updated: 2013-3-26<br>
+Requested: 2013-3-23</p>
+
+<p>You said "15-20 new plugins a day", but waiting so long time can not be explained, only if the number of registered plugins for review/publishing is with one magnitude over, that is 150-200 !!!</p>
+
+<p>Best,<br>
+Robert</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-7248">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-03-29T01:25:37Z">Mar 29, 2013</time></div>
+  <p>Hi @ByRev,</p>
+
+<p>Thanks for commenting. Well, all I can say is <em>"...it is an all volunteer group."</em> :)</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-7260">
+  <div class="who"><a href="http://publicphoto.org/" rel="nofollow ugc">ByREV</a><time datetime="2013-03-29T01:58:23Z">Mar 29, 2013</time></div>
+  <p>Hi @Mike,<br>
+I understand, I thought it was a bigger team, but it seems that it is not so big ...</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-7281">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-03-29T03:06:51Z">Mar 29, 2013</time></div>
+  <p>Hi @ByRev,</p>
+
+<p>Yeah. Since it's free hosting and no direct revenue stream for them, we have to put up with slow response time; nature of the beast. We always have to prepare our clients for this too.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+<div class="cmt" id="comment-8124">
+  <div class="who"><a href="http://publicphoto.org/" rel="nofollow ugc">ByREV</a><time datetime="2013-04-02T01:09:35Z">Apr 2, 2013</time></div>
+  <p>Hi again ... one week and counting from the last update !!!</p>
+
+<p>I sent updates archives for review, but it seems that my plugin go in the trash, because nobody's interested in it, no reply, not update, nothing.</p>
+
+<p>This is a plugin for PIXABAY, one of the largest public domain photo sites ... and it seems that wordpress is not interested in promoting "free of charge" photography.<br>
+... otherwise I can not explain this lack of interest, no feedback, no update, nothing :(</p>
+
+<p>Cheers,</p>
+
+<p>Robert Emilian Vicol.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-8203">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-04-02T04:09:34Z">Apr 2, 2013</time></div>
+  <p>Hi @ByREV - Bummer. Have you tried emailed plugins@wordpress.org to ask if there is some reason for the delay?  If not, try that, and let me know what happens. I don't know that I can help but it would be nice to be able to report on it either way.</p>
+
+<p>Also, make sure you've not inadvertently violated any of <a href="http://wordpress.org/extend/plugins/about/guidelines/" rel="nofollow ugc">these guidelines</a> although I understand they will tell you if you have.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-9271">
+  <div class="who"><a href="http://h2cweb.net/" rel="nofollow ugc">Liton Arefin</a><time datetime="2013-04-06T21:50:51Z">Apr 6, 2013</time></div>
+  <p>Really a great plugin. I have also found a great article to submit a wordpress plugin into wordpress.org directory.<br>
+http://h2cweb.net/how-to-submit-your-wordpress-plugin-into-wordpress-org-directory-using-subversion/</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-9274">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-04-06T21:56:09Z">Apr 6, 2013</time></div>
+  <p>Hi @Liton,</p>
+
+<p>Thanks for the comment.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-9276">
+  <div class="who"><a href="http://h2cweb.net/" rel="nofollow ugc">Liton Arefin</a><time datetime="2013-04-06T21:58:25Z">Apr 6, 2013</time></div>
+  <p>You are welcome.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-26786">
+  <div class="who"><a href="http://sauhi.com" rel="nofollow ugc">Sau Hi</a><time datetime="2013-10-14T23:40:51Z">Oct 14, 2013</time></div>
+  <p>Hello, I try to add my plugin, but the plugin URL must be zip link, where can I upload my plugin first?</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-29564">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-10-16T01:30:09Z">Oct 16, 2013</time></div>
+  <p>Hi @Sau,</p>
+
+<p>Thanks for commenting.  You can upload your plugin .ZIP file to anywhere you can put files available for public download on the web, such as to your own website. For example you could add it as a Media attachment to your WordPress site, and you can delete it once your plugin has been approved.  Or you could upload via DropBox, Evernote or again, any place that allows you to upload a file and get a public URL to download the plugin.</p>
+
+<p>Hope this helps?</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+  </div>
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2013/submitting-your-plugin-for-hosting-on-wordpress-org/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

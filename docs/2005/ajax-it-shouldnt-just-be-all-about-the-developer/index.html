@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AJAX: It Shouldn&#39;t Just Be All About the Developer! | Mike Schinkel</title>
+<meta name="description" content="After seeing Eric Pascarello’s thread at ASP.NET forums entitled “AJAX - Is it Hype? Is it for you?” I decided to post a thread at ASP.NET forums with a reference to my post from …">
+<link rel="canonical" href="https://mikeschinkel.com/2005/ajax-it-shouldnt-just-be-all-about-the-developer/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="AJAX: It Shouldn&#39;t Just Be All About the Developer!">
+<meta property="og:description" content="After seeing Eric Pascarello’s thread at ASP.NET forums entitled “AJAX - Is it Hype? Is it for you?” I decided to post a thread at ASP.NET forums with a reference to my post from …">
+<meta property="og:url" content="https://mikeschinkel.com/2005/ajax-it-shouldnt-just-be-all-about-the-developer/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2005-10-10T12:02:16-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2005</span>
+    <h1>AJAX: It Shouldn&#39;t Just Be All About the Developer!</h1>
+    <div class="meta">
+      <time datetime="2005-10-10">October 10, 2005</time>
+      <span>7 min read</span>
+      
+      <span><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2005 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>After seeing <a href="http://forums.asp.net/966615/ShowPost.aspx">Eric Pascarello&rsquo;s thread at ASP.NET forums</a> entitled &ldquo;<a href="http://forums.asp.net/966615/ShowPost.aspx">AJAX - Is it Hype? Is it for you?</a>&rdquo; I decided to <a href="http://forums.asp.net/1077905/ShowPost.aspx">post a thread at ASP.NET forums</a> with a reference to my post from July entitled &ldquo;<a href="/blog/AJAXAPanaceaOrAPendingTrainWreck.aspx">AJAX: A Panacea, or a Pending Train Wreck?</a>&rdquo; UkBtlog responded so I&rsquo;m blogging my reply below:</p>
+<blockquote>
+<p><strong>UkBtlog states:</strong><br>
+I think there needs to be a big distinction between web applications (gmail, google maps, online banking) and web sites (msdn, wired, <a href="https://www.asp.net">www.asp.net</a>. AJAX is primarily useful for web applications. AJAX has limited use for web sites.</p>
+</blockquote>
+<p>I&rsquo;ll agree there is a big distinction in some ways, but that&rsquo;s part of the point. Most web developers will be drawn to AJAX because it&rsquo;s the &ldquo;<em>next cool thing</em>&rdquo; and you&rsquo;ll see AJAX on practically every site, and in most cases very badly done. This is no different from when people went crazy with desktop publishing software using tons of fonts and colors in a document! But bad AJAX on the web will have a much more profound negative impact than ugly flyers posted on a light pole.</p>
+<p>I&rsquo;m not arguing that web developers can&rsquo;t use AJAX well, I&rsquo;m arguing that AJAX opens a pandora&rsquo;s box where most web developers will use AJAX and few will do it well.</p>
+<blockquote>
+<p><strong>UkBtlog states:</strong><br>
+I don&rsquo;t believe that AJAX is actually useful for things that search engines are best at searching. To use the example of MapQuest and Google Maps, I have never searched for London Bridge and had MapQuest come up as a result in a search engine. This although it uses query string parameters to be deterministic it isn&rsquo;t something that is searchable. I can also use the robots.txt to stop search engines and google even tells me how.</p>
+</blockquote>
+<p>Again, we mostly agreed, but UkBtlog again missed my one of my points; web developers will use AJAX badly on web sites that should be searchable.</p>
+<blockquote>
+<p><strong>UkBtlog states:</strong><br>
+This is the same as restarting an application and isn&rsquo;t really a suprise to developers. Sure this may not be the expected user experience, but perhaps the dom standards should give web application developers a way to stop the use of refresh if web apps are to mature.</p>
+</blockquote>
+<p>It&rsquo;s not a surprise for web developers, but it&rsquo;s a huge surprise for web users! And a bad one at that!!! One of the reason for the success of usability on the web has been the consistent and constrained UI. Web usability guru Jakob Nielsen quotes in <a href="http://www.useit.com/alertbox/990530.html">The Top Ten New Mistakes of Web Design</a> (May 30, 1999):</p>
+<blockquote>
+<p><strong>Jakob Nielsen states:</strong></p>
+<h3 id="1-breaking-or-slowing-down-the-back-button">1. Breaking or Slowing Down the Back Button</h3>
+<p>The Back button is the lifeline of the Web user and the second-most used navigation feature (after following hypertext links). Users happily know that they can try anything on the Web and always be saved by a click or two on Back to return them to familiar territory. Except, of course, for those sites that break Back by committing one of these design sins:</p>
+<ul>
+<li>opening a new browser window (see mistake #2)</li>
+<li>using an immediate redirect: every time the user clicks Back, the browser returns to a page that</li>
+<li>bounces the user forward to the undesired location</li>
+<li>prevents caching such that the Back navigation requires a fresh trip to the server; all hypertext</li>
+<li>navigation should be sub-second and this goes double for backtracking</li>
+</ul>
+</blockquote>
+<p>Further, from <a href="http://www.useit.com/alertbox/9612.html">Why Frames Suck (Most of the Time)</a> (Dec 1996):</p>
+<blockquote>
+<p><strong>Jakob Nielsen states:</strong><br>
+13% of users are still using Netscape 2 which had one of the worst usability problems to be seen on the Web so far: the BACK button in the browser simply didn&rsquo;t work with framed sites. The BACK feature is an absolutely essential safety net that gives users the confidence to navigate freely in the knowledge that they can always get back to firm ground. We have known from some of the earliest studies of user navigation behavior that BACK is the second-most used navigation feature in Web browsers (after the simple &ldquo;click on a link to follow it&rdquo; action). Thus, breaking the BACK button is no less than a usability catastrophe.</p>
+</blockquote>
+<p>And I wouldn&rsquo;t attack the sources for being old; usability is based on the way humans process information and that doesn&rsquo;t change rapidly just because someone coined a new term and all the bleeding edge web developers have jumped on it!</p>
+<p>Also, Jakob hasn&rsquo;t written about AJAX, yet, probably because he writes about his usability research results, not just his opinions (like you and me :), but I&rsquo;m sure he will as soon as he has solid data to back him up.</p>
+<blockquote>
+<p><strong>UkBtlog states:</strong><br>
+Developers of web application spend a lot of effort and tears trying to remove the problems of back buttons and refresh behaviour. The web browser shouldn&rsquo;t be trying to hold state, although it happens to cache the previous page, as HTML is supposed to be stateless. So if I want to buy into implementing state into a website such as using cookies or hidden fields or fancy frameworks like ASP.NET I don&rsquo;t want the browser interferring with my application state. If I am writing a web site for a company that informs the world on what they do, then I am not keeping any state and the back, forward and refresh buttons hold no fear. Your view is a little simplistic for the variance in reasons for developing for the web.</p>
+</blockquote>
+<p>The criteria for expanding web functionality shouldn&rsquo;t be about how to make it easier for the developer!!! The web should be about making it easier for the user, and about empowering solutions that were previously unavailable. The stateless web addressable via URL with a well defined content set (HTML, GIF, JPG, and now PNG and PDF, DOC, XLS, etc.) is the technology that has empowered so much economic expansion and functionality on the web. Making it easier for the developer while ignoring other goals will just drag us down into the new dark ages; the dark ages of the web.</p>
+<blockquote>
+<p><strong>UkBtlog states:</strong><br>
+AJAX maybe abused as it is the new cool feature, but using framesets or domain rewriting can lead to similar problems. I can also use pointers without correctly releasing the memory, but I don&rsquo;t.</p>
+</blockquote>
+<p>And you&rsquo;ll note most web developers have finally stopped using framesets (thank god!) I had some of the same issues with them. (I don&rsquo;t know specifically what UkBtlog meant about domain rewriting.)</p>
+<blockquote>
+<p><strong>UkBtlog states:</strong><br>
+Any of the technologies developers are presented with can be used in a way that is not best practice. If you do this with an information website such as Wired.Com or MSDN the information will not be found and your business will suffer. I only see this &ldquo;misuse&rdquo; of AJAX existing in proof of concept and misinformed developers.</p>
+</blockquote>
+<p>This isn&rsquo;t about what one developer such as UkBtlog does. It is about the health of the web. Many cities have ordinances that say you can&rsquo;t have a grill on the balcony of an apartment or condo for the same reason. I can make sure I don&rsquo;t burn down the building with *my* grill, but what about my neighbor? If he doesn&rsquo;t use his grill safely, he&rsquo;ll affect *me*. Albeit an extreme analogy, the same is true for AJAX and web developers for the web.</p>
+<blockquote>
+<p><strong>UkBtlog states:</strong><br>
+Perhaps we should encourage article writers to discuss best practice use of AJAX to help remove your fears.</p>
+</blockquote>
+<p>Now with <strong>*that*</strong> I complete agree! So why do you think I am writing these blogs? :-)</p>
+<p>But not only writers. We should also encourage tool vendors like Microsoft with their Atlas, and anyone making AJAX toolkits to really think through the issues and make sure their tools encourage best practices.</p>
+<p>But what are those best practices? Thus far, I&rsquo;ve only complained about AJAX. When I have time, hopefully soon, I&rsquo;ll make some recommendations as I see it for minimizing the threat and maximizing the benefit of AJAX.</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/ajax/">Ajax</a><a href="/archive/tags/javascript/">Javascript</a><a href="/archive/tags/url-design/">URL Design</a><a href="/archive/tags/web-architecture/">Web-Architecture</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2005/ajax-it-shouldnt-just-be-all-about-the-developer/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

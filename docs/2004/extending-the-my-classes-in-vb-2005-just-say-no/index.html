@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extending the &#34;My&#34; Classes in VB 2005 ... Just Say NO! | Mike Schinkel</title>
+<meta name="description" content="Readers of my prior posts about the “My” Classes planned for VB 2005 know that I am pretty enamored with them: here, here, and here. I think the “My” classes have the potential to …">
+<link rel="canonical" href="https://mikeschinkel.com/2004/extending-the-my-classes-in-vb-2005-just-say-no/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Extending the &#34;My&#34; Classes in VB 2005 ... Just Say NO!">
+<meta property="og:description" content="Readers of my prior posts about the “My” Classes planned for VB 2005 know that I am pretty enamored with them: here, here, and here. I think the “My” classes have the potential to …">
+<meta property="og:url" content="https://mikeschinkel.com/2004/extending-the-my-classes-in-vb-2005-just-say-no/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2004-08-29T05:05:34-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2004</span>
+    <h1>Extending the &#34;My&#34; Classes in VB 2005 ... Just Say NO!</h1>
+    <div class="meta">
+      <time datetime="2004-08-29">August 29, 2004</time>
+      <span>15 min read</span>
+      
+      <span><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/criticism/">Criticism</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2004 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>Readers of my prior posts about the &ldquo;My&rdquo; Classes planned for VB 2005 know that I am pretty enamored with them: <a href="/2004/my-my-my/">here</a>, <a href="/2004/video-interview-about-the-my-classes/">here</a>, and <a href="/2004/i-want-my-classes-now/">here</a>. I think the &ldquo;My&rdquo; classes have the potential to become one of the most significant productivity features of VB 2005 and beyond, and could result in a huge reduction in development complexity.</p>
+<p>However I recently read several articles about extending the &ldquo;My&rdquo; namespace that have me extremely concerned. The first was by <a href="http://www.dotnetindia.com/">Anand</a> whose article was entitled &ldquo;<a href="https://web.archive.org/web/20040814115753/http://anandm.europe.webmatrixhosting.net/Articles/Extending%20the%20My%20Namespace.htm"><em>Extending the &ldquo;My&rdquo; Namespace</em></a>.&rdquo; Both <a href="https://web.archive.org/web/20040901051513/http://msdn.microsoft.com/vbasic/">The Microsoft VB Team</a>&rsquo;s <a href="http://www.panopticoncentral.net/">Paul Vick</a> and <a href="https://web.archive.org/web/20040901034108/http://www.theserverside.net/">TheServerSide.NET</a>&rsquo;s <a href="https://web.archive.org/web/20050112031518/http://www.neward.net/ted/weblog/">Ted Neward</a> picked up on Anand&rsquo;s article <a href="https://web.archive.org/web/20051016192956/http://www.panopticoncentral.net/archive/2004/08/09/1553.aspx">here</a> and <a href="https://web.archive.org/web/20040928191241/http://www.theserverside.net/common/printthread.tss?thread_id=26526">here</a>, respectively.</p>
+<p>The second article was by Keith Franklin entitled &ldquo;<a href="https://web.archive.org/web/20040825015514/http://www.code-magazine.com/Article.aspx?quickid=0409031"><em>Oh My!! - A Look at the My Namespace in Visual Basic 2005</em></a>&rdquo; in <a href="http://www.code-magazine.com/">Code-Magazine</a>&rsquo;s <a href="https://web.archive.org/web/20060210190658/http://www.code-magazine.com/DisplayIssue.aspx?id=f5fb5a19-2076-4c03-a41d-838a9a289106">Sept/Oct 2004</a> issue. Though don&rsquo;t quote me, I also seem to remember <a href="https://web.archive.org/web/20040905080312/http://www.sax.net/live/">Mike Sax</a> talking to me about how he would like to extend the &ldquo;My&rdquo; namespace with serial communication functionality.</p>
+<p>(<strong>Note:</strong> I deliberately use the terms &ldquo;classes&rdquo; and &ldquo;namespace&rdquo; interchangably because because &ldquo;My&rdquo; encompasses both classes and a namespace, and because collectively others have used both terms.)</p>
+<p>I definitely respect the writing and development skills of both the authors of the two articles I quoted, and I think they did an excellent job of explaining in technical terms how to extend the &ldquo;My&rdquo; namespace. I also respect Mike Sax&rsquo;s ideas and opinions very highly too. So please don&rsquo;t take this as a criticsm of them or their articles or ideas. Instead just take it for face value.</p>
+<p>So after reading those articles, you&rsquo;ll now know how to extend the &ldquo;My&rdquo; classes in VB 2005. <em>However, just <strong>because you can</strong> extend the &ldquo;My&rdquo; namespace <strong>doesn&rsquo;t mean you should!</strong></em></p>
+<p>I&rsquo;ll go ahead and give the benefit of the doubt to everyone else as it is possible the problems caused by extending the &ldquo;My&rdquo; classes are not be immediately obvious. Maybe the past 10 years running the leading reseller of components for Microsoft-centric developers (via VBxtras and Xtras.Net) has given me specific insight into this issue that others without similar experience would be hard pressed to have.</p>
+<p>As a way to explain why extending &ldquo;My&rdquo; would be a bad idea, let me anticipate for you both a positive and a negitive future, five years hence. In the positive future:</p>
+<blockquote>
+<p><em>It&rsquo;s 2010 and Microsoft has released two more versions of VB since VB 2005. Microsoft released &ldquo;VB Revolutions&rdquo; in late 2009 (&ldquo;VB, Reloaded&rdquo; was previously released in mid 2007.) VB now contains almost every bit of needed functionality used 80+ percent of the time wrapped up in an incredibly intuitive class/object hierarchy.</em></p>
+<p><em>Collectively VB developers are still not quite as skilled as their C# brethren. However, as a group they have increased their productivity compared to their C# brethren by literally an order of magnitude. VB developers now garner 50% higher wages than C# developers simply because of the incredible productivity difference (A small group of C# developers lobbied for adding &ldquo;My&rdquo; to C# however more than 75% of active C# developers successfully defeated this potential inclusion by convincing the Microsoft C# team they didn&rsquo;t need a &ldquo;dumbed-down&rdquo; programming language.)</em></p>
+<p><em>Further, the third party component market is booming. Unlike the early days of .NET, most VB developers now embrace the use of third party components, and most of those components are accessed via the &ldquo;My&rdquo; classes. The reason VB developers are so collectively positive about third party components now are 1.) the entry costs have been brought down and 2.) the risk of using third party components has been almost completely removed, unlike five or more years ago. Now every different type of component implements a defacto standard interface, and there are many components implementing each widely used interface.</em></p>
+<p><em>For example, one of the earliest interfaces was the IZip interface. Any component that implements the IZip interface can be specified in the app&rsquo;s app.config file as a &ldquo;provider,&rdquo; and any use of My.Files.Zip in code would use the specified provider:</em></p>
+<ul>
+<li></li>
+</ul>
+</blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl">   <span class="p">&lt;</span><span class="nt">add</span> <span class="na">interface</span><span class="o">=</span><span class="s">&#34;IZip&#34;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;MyTools.Zip, Tools&#34;</span> <span class="p">/&gt;</span></span></span></code></pre></div>
+</figure><ul>
+<li></li>
+</ul>
+<blockquote>
+<p><em>You see Microsoft decided before releasing VB 2005 way back when they had to lock down the ability to extend the &ldquo;My&rdquo; classes so it was only possible for Microsoft, or someone with Microsoft&rsquo;s blessing, to extend them. Had they not done so, they knew all hell would have broken loose(see my negative future below for this alternative.).</em></p>
+<p><em>Though Microsoft decided to lock down the &ldquo;My&rdquo; classes they did offer an alternative. Taking a page out of their own play book and empowering developers to use it, Microsoft made it possible for developers to &ldquo;embrace and extend&rdquo; the &ldquo;My&rdquo; classes by creating their own class that could psuedo-inherit a copy of the &ldquo;My&rdquo; classes, and then extend them:</em></p>
+<ul>
+<li></li>
+</ul>
+</blockquote>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">   Embrace &#34;My&#34; As Xtras.&#34;My&#34;
+</span></span><span class="line"><span class="cl">   Console.WriteLine( &#34;CurDir: &#34; &amp; Xtras.&#34;My.&#34;Application.CurrentDirectory )</span></span></code></pre></div>
+</figure><ul>
+<li></li>
+</ul>
+<blockquote>
+<p><em>Or just:</em></p>
+<ul>
+<li></li>
+</ul>
+</blockquote>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">   Embrace &#34;My&#34; As Xtras
+</span></span><span class="line"><span class="cl">   Console.WriteLine( &#34;CurDir: &#34; &amp; Xtras.Application.CurrentDirectory )</span></span></code></pre></div>
+</figure><ul>
+<li></li>
+</ul>
+<blockquote>
+<p><em>Once a developer &ldquo;Embraces&rdquo; the &ldquo;My&rdquo; namespace, they can &ldquo;Extend&rdquo; it in any manner they wanted.</em></p>
+<p><em>Of course Embracing and Extending wasn&rsquo;t Microsoft&rsquo;s only plan for the &ldquo;My&rdquo; class, but it silenced the would-be complainers who were chomping at the bit to extend &ldquo;My.&rdquo;</em></p>
+<p><em>Microsoft&rsquo;s next &ldquo;My&rdquo; step was to sponsor an open-source project. They engaged a third party component specialist from outside the company to manage the process, and they provided funding to ensure the project maintained its priority.</em></p>
+<p><em>They called this project &ldquo;My&rdquo;, Reloaded&quot; as a pun on the Martix movie trilogy, and that is of course how VB9 later got named &ldquo;VB, Reloaded.&rdquo; At first they hosted MyR on GotDotNet until GDN was finally taken down do to a massive crash which lost all source code (fortunately most GDN source was available from individual developers), and then Microsoft started hosting MyR on SourceForge as well as all sponsoring a GDN-replacement space on SourceForge (Interestingly, Microsoft invested $50 million in SourceForge only 6 months after the switchover. But then that&rsquo;s another story&hellip;)</em></p>
+<p><em>They started the MyR project by engaging the .NET developer community, especially third party components vendors to propose extensions to the &ldquo;My&rdquo; namespace. They used the .NET Wiki tool called <a href="https://web.archive.org/web/20041001032632/http://www.flexwiki.com/">FlexWiki</a> created as a side project by then Windows Program manager <a href="https://web.archive.org/web/20040803053933/http://weblogs.asp.net/dornstein/">David Ornstein</a> to ensure it was as open and friction free as possible. For any proposed extensions that had enough outside interest, the MyR project manager elevated the extension to &ldquo;Acknowledged.&rdquo;</em></p>
+<p><em>Once &ldquo;Acknowledged&rdquo;, the MyR project manager informed the appropriate members of Microsoft&rsquo;s internal VB team and engaged community members interested in the extension to collaborate until they all agreed upon the exact interface that would be used to extend the &ldquo;My&rdquo; classes. At that point, and only then, the extension became an &ldquo;Approved&rdquo; extension.</em></p>
+<p><em>Once approved, a member of the Microsoft VB team used private/public key encryption to &ldquo;sign&rdquo; the &ldquo;Approved&rdquo; extension interface so the .NET framework could recognize it, and they released a small patch for the .NET framework that anyone using the extension would need to apply. Microsoft also modified the .NET framework to apply that patch itself over the Internet, assuming the user agreed and had the appropriate code access security. (Actually I&rsquo;m not sure of the details on this one. It is possible they just including the patch in Windows Update, or maybe that was the early talk and they found a way to avoid patching the framework to recognize approved extensions. Whatever the case, it works and doesn&rsquo;t cause problems.)</em></p>
+<p><em>Interestingly, when the MyR concept was first announced, almost all of the larger third party vendors were tentative. Once the &ldquo;Approved&rdquo; extensions started to trickle out, open source developers started to create free versions of these components and then came the huge outcry from those same large third party component vendors. Most of those with lower-level easy-to-implement components went out of business, but they complained loudly about how Microsoft had screwed them as they were going down.</em></p>
+<p><em>Then an interesting thing happened. Saavy 3rd party vendors started innovating on top of the approved &ldquo;My&rdquo; extensions. Developers had to cast to use the innovations, but that was fine. Most of these vendors sales went through the roof! Developers started buying more components than before because the standarization gave them the confidence to incorporate more external components into their apps, and because they wanted the vendor support they didn&rsquo;t get from open source.</em></p>
+<p><em>Still other new vendors came along and started offering tech support for the open source components, ala RedHat. Their businesses thrived! All in all, by the release of VB Revolutions, 3rd party component usage grew among developers from around 20% in 2005 to over 80% of developers in 2010. And those developers purchased and actually used a lot more components. Because they could depend on them.</em></p>
+<p><em>Oh, a few more things.</em></p>
+<p><em>The next version of C# scheduled for 2011 plans to incorporate the &ldquo;My&rdquo; classes. Microsoft&rsquo;s C# team decided to heck with the zealots amongst C# developers; they&rsquo;d get &ldquo;My&rdquo; classes anyway, and they would be happy they did (or else C# might disappear.)</em></p>
+<p><em>Also, Java usage is way down now, to less than 5%. Even though five years ago everyone believed that .NET and Java would be a close #1 and #2 instead what happened was it .NET/Win and .NET/Else (i.e. Mono) became #1 and #2. Funny how things change. :)</em></p>
+</blockquote>
+<p>And now for the bleak version:</p>
+<blockquote>
+<p><em>It&rsquo;s 2010 and things have been very discouraging over the past five years.</em></p>
+<p><em>Microsoft has managed to release only one new version of VB since they released VB 2005 to much fanfare. This more recent version came out in 2008 and was called &ldquo;VB, Finally!&rdquo;</em></p>
+<p><em>Microsoft released two versions or C# in the same time, but VB was in such disarray they had to skip a VB release, and man did that add fuel to the C# developers fire! &ldquo;Real Programmers use a language with a future!&rdquo; was all VB loyalists heard from the C# contingent. The name of the last VB was particularly ironic because it just may be the final version Microsoft releases. There sure is a lot of buzz to that effect.</em></p>
+<p><em>Back just before VB 2005 was released, everyone thought things were going to be great for VB, what with the &ldquo;My&rdquo; classes they were promoting as an almost panacea for simplifing VB development and improving VB developer productivity. Boy was that not the case!</em></p>
+<p><em>I think the problems all started with the fact Microsoft allowed the &ldquo;My&rdquo; classes to be extended. Just like the DotCom euphoria (don&rsquo;t people ever learn?), VB developers of the day jumped on &ldquo;My&rdquo; classes and started putting ever utility function they could thing of into &ldquo;My.&rdquo; And it worked great. In the begining.</em></p>
+<p><em>By extending &ldquo;My&rdquo;, the &ldquo;tool&rdquo; builders on development teams were able to create their own extensions to &ldquo;My&rdquo; which brought them the same huge benefits for their own internal development framework that all VB 2005 developers were seeing with &ldquo;My.&rdquo; Productivity was increasing significantly.</em></p>
+<p><em>Then after about three months, a trickle of third party component vendors started releasing new components that adding to the &ldquo;My&rdquo; classes. This too made it easier for developers to learn and understand third party components. By six months after VB 2005&rsquo;s release, practically ever third party component had a &ldquo;My&rdquo; extension. All seemed wonderful. Kind of like the world felt on Sept 10th, 2001. (Well heck, maybe more like April 2nd, 2000, the day before <a href="https://web.archive.org/web/20040804121900/http://money.cnn.com/2000/04/03/technology/microsoft/">Judge Thomas Penfield Jackson ruled against Microsoft</a> which triggered the DotCom crash&hellip;)</em></p>
+<p><em>Then things started to unravel. At first it wasn&rsquo;t so bad. Developers would choose two component they needed, but those used different names for the same concept: Mike Sax&rsquo;s Sax.Net used &ldquo;My.Communications&rdquo; and another vendor used &ldquo;My.Comm.&rdquo; Not a biggie, but confusing.</em></p>
+<p><em>But as the months went by, the proverbial shit hit the fan. Vendors were using the same names in their extensions that other vendors were using, but they were not compatible. And it got worse, developers had so extended &ldquo;My&rdquo; that very few third party components could be used without conflicting with the developer&rsquo;s own pre-written frameworks.</em></p>
+<p><em>In short order, corporate developers started missing milestones left and right. They were finding it impossible to integrate the third party components on which their project timelines depended.</em></p>
+<p><em>Next came a backlash against third party components. A few blogging firebrands blamed third party vendors while conveniently ignoring the fact it was instead Microsoft who has inadvertently laid a huge trap for all VB developers.</em></p>
+<p><em>Of course this caused sales of third party components to literally grind to a halt. The lucky 35% were able to move to some other software or related business such as consulting. Unfortunately the remaining 65% of third party component vendors went bankrupt within a one year period.</em></p>
+<p><em>Whatever the case, the tech media smelled blood so started sniffing around, with <a href="http://www.cnet.com/">C|Net</a> in the lead. They interviewed VB developers and third party components vendors, and to a statement <a href="https://web.archive.org/web/20040831151253/http://www.sax.net/live/?date=8%2F28%2F2004#at2:25PM">printed everything negative and nothing positive</a>. This caused a tidal wave of fear among development managers and their bosses, and .NET projects all over were canceled.</em></p>
+<p><em>At first it was just VB projects, but then it also included C# and soon anything .NET because managers were either confused and didn&rsquo;t understand it was a VB.NET problem (except for the third party components that might be used in C# apps, or course), or they just became wary of any development tool from Microsoft.</em></p>
+<p><em>Soon VB developers started filling the jobless ranks quickly followed by C# developers. Not all lost their jobs, but not everyone could learn other technologies quickly enough to switch. But more importantly, with the civilized world having become so dependant on computers, this caused us to slide into a horrible worldwide recession, almost bordering on a depression.</em></p>
+<p><em>Then in 2006, sensing opportunity, Novell released Latte which was a new language with the flavor of VB but instead supporting the Java VM. Latte was based on the core code of Mono. Borland, not one to be loyal to any one platform, created Latte Builder by leveraging Eclipse, and it was universally agreed to be the best IDE around for Latte. RedHat then bought Borland and Borland became RedHat&rsquo;s developer division.</em></p>
+<p><em>Former VB developers started learning Latte en masse, or at least those who didn&rsquo;t have to take two menial jobs just to keep food on table. Some former C# developers even chose Latte because it didn&rsquo;t have any &ldquo;basic&rdquo; baggage, but most C# developers moved to Java.</em></p>
+<p><em>IBM, sensing opportunity, invested $10 billion. Some of that money went to prop up Novell whose Zimian Mono team had converted their code to support Latte and needed an infusion. Another recipient was RedHat because IBM wanted to see two strong Linux players and wanted to ensure Linux/Latte would never be challenged by Windows/VB again.</em></p>
+<p><em>IBM also used some of that $10 billion to purchase numerous application software companies. Those with .NET apps were given marching orders to rewrite in Java or Latte, move their clients over, and then drop their .NET versions. In what appeared to be an amazing blink of an eye but was really two years, IBM had a full suite of software on Linux to rival Microsoft&rsquo;s front and back office solutions including their own commercial version of OpenOffice.</em></p>
+<p><em>Back around 2006 Dell started pushing Linux really hard, and by the time IBM had completed its Linux suite of applications, Dell announce it would no longer ship Windows on any of its computers by default; you would have to special order it. Dell shipped all new PCs with either RedHat or Novell Linux.</em></p>
+<p><em>Clearly Microsoft&rsquo;s revenues went into a tailspin. By 2009 MS had become one tenth of its former size selling legacy systems to late majority customers and laggards with no R&amp;D budget, all in the period of just a few years.</em></p>
+<p><em>Although I&rsquo;m sure it was just urban legend, Bill Gates reportedly had to mortage his Lake Washington home to cover payroll one month. Pundits claim that is when Melinda filed for divorce followed by a bitter child custody battle which is still raging on today, and the news media is having a field day with it.</em></p>
+<p><em>Finally, in late 2009 something really tragic thing happened. Software written in .NET for the air traffic control system malfunctioned because of a &ldquo;My&rdquo; class conflict that occurred in a dynamically loaded module. That malfunction caused a huge fully loaded Etihad Airways Airbus A380 with 574 passengers and crew aboard to crash midair with an Air France Boeing 747 Advanced carrying 512 passengers and crew (Etihad is the national airline of the United Arab Emirates.)</em></p>
+<p><em>The crash occurred directly over UN Headquarter in New York, and the UN Headquarters was demolished when the two planes fell on it. The debris covered a radius of 1.37 miles and killed a total of 6247 people, 5291 of which were Americans&hellip;</em></p>
+<p><em>Funny. Just five years ago life didn&rsquo;t seem so grim. :(</em></p>
+</blockquote>
+<p>See what I mean? Extending the &ldquo;My&rdquo; classes is a <em><strong>real no-no</strong></em>!</p>
+<p>Okay, so both scenarios are <em>a bit</em> <strong>extreme</strong>. Please don&rsquo;t post comments about how items that were technical impossible or statistically unlikely. I know that. I wasn&rsquo;t trying to document perfection. I was trying to paint a picture, and I wanted one to be as rosy as possible and the other to be totally grim just as did George Orwell with his famous work &ldquo;<em>1984</em>.&rdquo; Actually, I hadn&rsquo;t expected to write such long scenarious but once I got started I just couldn&rsquo;t stop! :-) I actually had tons of fun writing them.</p>
+<p>I had planned to follow the scenarios with specific arguments and a summary, but after writing them I think the scenarious speak for themselves. I just hope Microsoft is listening. If Microsoft doesn&rsquo;t listen, its up to all VB developers and third party vendors to keep the second scenario from becoming reality. :-)</p>
+<p>P.S. For the record, I think the first scenario has a lot more potential to transpire as described <em>because</em> of actions related to the &ldquo;My&rdquo; classes than the latter. Especially the last paragraph of the latter!</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/code-magazine/">Code-Magazine</a><a href="/archive/tags/c-sharp/">C-Sharp</a><a href="/archive/tags/keith-franklin/">Keith-Franklin</a><a href="/archive/tags/microsoft/">Microsoft</a><a href="/archive/tags/mike-sax/">Mike-Sax</a><a href="/archive/tags/my-classes/">My-Classes</a><a href="/archive/tags/my-namespace/">My-Namespace</a><a href="/archive/tags/paul-vick/">Paul-Vick</a><a href="/archive/tags/ted-neward/">Ted-Neward</a><a href="/archive/tags/tools/">Tools</a><a href="/archive/tags/vb-dotnet/">Vb-Dotnet</a><a href="/archive/tags/opinion/">Opinion</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2004/extending-the-my-classes-in-vb-2005-just-say-no/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal - Securing the WordPress JSON API | Mike Schinkel</title>
+<meta name="description" content="I was recently added to the WordPress API team and this post contains my thoughts about the recent authentication discussion.
+WordPress have a reasonably robust authentication …">
+<link rel="canonical" href="https://mikeschinkel.com/2013/proposal-securing-the-wordpress-json-api/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Proposal - Securing the WordPress JSON API">
+<meta property="og:description" content="I was recently added to the WordPress API team and this post contains my thoughts about the recent authentication discussion.
+WordPress have a reasonably robust authentication …">
+<meta property="og:url" content="https://mikeschinkel.com/2013/proposal-securing-the-wordpress-json-api/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2013-10-02T21:39:27-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2013</span>
+    <h1>Proposal - Securing the WordPress JSON API</h1>
+    <div class="meta">
+      <time datetime="2013-10-02">October 2, 2013</time>
+      <span>10 min read</span>
+      
+      <span><a href="/archive/topics/web/">Web</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2013 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>I was recently added to the <a href="http://wpapiteam.wordpress.com">WordPress API team</a> and this post contains my thoughts about <a href="http://wpapiteam.wordpress.com/2013/09/23/at-the-meeting-this-morning/">the recent authentication discussion</a>.</p>
+<p>WordPress have a reasonably robust authentication system built in, the username and password system and it would be possible to use it along with Basic Auth to allow for API authentication. <strong>Please forgive any typos in advance</strong>; this was long and I didn&rsquo;t really have the time to fully proof it.</p>
+<h2 id="authentication-identity-and-authorization">Authentication, Identity and Authorization</h2>
+<p>While <strong>Authentication</strong> is very important there is also <strong>Authorization</strong> to consider. Here&rsquo;s a nice blog post from Apigee on the difference between three (3) terms: <a href="http://blog.apigee.com/detail/do_you_need_api_keys_api_identity_vs._authorization">Identity, Authentication and Authorization</a> <em>(IMO Apigee are the leading experts on web API design at the moment)</em>. In a nutshell here&rsquo;s what they terms mean:</p>
+<table>
+    <thead>
+        <tr>
+            <th>The Term</th>
+            <th>What it Means</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Identity</td>
+            <td>Who is making the request?</td>
+        </tr>
+        <tr>
+            <td>Authentication</td>
+            <td>Are they really who they say they are?</td>
+        </tr>
+        <tr>
+            <td>Authorization</td>
+            <td>Are they allowed to do what they are trying to do?</td>
+        </tr>
+    </tbody>
+</table>
+<p>And as they point out we may not need them all but what we need is the point of this post.</p>
+<p>As a side note they say <em>&ldquo;Take Twitter’s API; open for looking up public information about a user, but other operations require authentication.&rdquo;</em> What this says to me is <strong>an API key would be ideal for most read activities</strong> but <strong>most write activities should require Authentication</strong>.</p>
+<h3 id="authorization-without-authentication">Authorization without Authentication</h3>
+<p>As much as we need <em>Authentication</em> I think we need <em>Authorization</em> even more. There are some API actions we&rsquo;ll happily allow anyone to do such as download the list of our most popular posts and we don&rsquo;t need to <em>authenticate</em> for that, we only need to <em>authorize</em>.</p>
+<p>Why authorize? Why not just allow open access? So we can track who we authorized in case, for example we need to <a href="http://en.wikipedia.org/wiki/Rate_limiting">rate-limit</a> their usage or even revoke their access.</p>
+<h2 id="about-ssl">About SSL</h2>
+<p>Let me get this out of the way sooner than later. Anything that <em>requires</em> SSL is a non-starter just as requiring PHP 5.3 for WordPress 3.7 is a non-starter. Need I say more on this point?</p>
+<p>However we could <em>allow</em> support for SSL, assuming that for what we implement the SSL and non-SSL solutions are compatible.</p>
+<h2 id="mainstream-options-for-api-security">Mainstream Options for API Security</h2>
+<p>Let&rsquo;s discus the variety of methods for securing an API; some mainstream and some a bit esoteric. Bottom line is that most informed people seem to say <em>&ldquo;Don&rsquo;t role your own.&rdquo;</em> So with that in mind I believe we have these options:</p>
+<table>
+    <thead>
+        <tr>
+            <th>Option</th>
+            <th>Discussion</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><nobr><a href="http://oauth.net/2/">OAuth 2</a></nobr></td>
+            <td>Generally considered the best balanced security option for mainstream  web apps where security and ease of interaction for users is balanced. But can be complex to implement, especially on the client end, and requires SSL to be secure.</td>
+        </tr>
+        <tr>
+            <td><nobr><a href="http://en.wikipedia.org/wiki/Basic_access_authentication">Basic Auth</a></nobr></td>
+            <td>Not as good as OAuth 2 but super easy for the client to implement OTOH it is not secure unless SSL is used.</td>
+        </tr>
+        <tr>
+            <td><nobr><a href="http://en.wikipedia.org/wiki/Digest_access_authentication">Digest Auth</a></nobr></td>
+            <td>More secure than Basic Auth but still not fully secure. Quite a pain for the client to implement..</td>
+        </tr>
+        <tr>
+            <td><nobr><a href="http://s3.amazonaws.com/doc/s3-developer-guide/RESTAuthentication.html">Amazon Auth</a></nobr></td>
+            <td>Well-tested and doesn't require SSL but is non-standard <em>(ignoring &quot;defacto-&quot; standards)</em> and still requires an API key.</td>
+        </tr>
+        <tr>
+            <td><nobr><a href="http://en.wikipedia.org/wiki/Application_programming_interface_key">API Keys</a></nobr></td>
+            <td>Very simple for the client to implement and as secure the Capabilities tied to the API key, i.e. if it can only see public data and not update then it's <em>&quot;secure enough&quot;</em>. Fully secure <em>if</em> used with SSL. Assuming users can't change passwords with the API key then it's more secure than Basic Auth because user credential are never in a position to be compromised.</td>
+        </tr>
+    </tbody>
+</table>
+<p><em>(Did I miss anything?)</em></p>
+<p>Given the available options it would seem to me that OAuth 2, Digest Auth and even Amazon Auth are non-starters as a requirement for use of a JSON API in WordPress core because of the complexity each of them heave onto the API client developer, at least if one of these is the option for accessing the JSON API.</p>
+<h2 id="basic-auth-vs-api-keys">Basic Auth vs. API Keys</h2>
+<p>Which leaves the unsecure Basic Auth and mildly secure API Keys. So review the pros and cons of using Basic Auth – which is tied to the WordPress user&rsquo;s username and password in the current version of the JSON API – and API keys:</p>
+<table>
+    <thead>
+        <tr>
+            <th>&nbsp;</th>
+            <th>Pros</th>
+            <th>Cons</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><nobr>Basic Auth</nobr></td>
+            <td>
+            <ul>
+                <li>Easy to implement</li>
+            </ul>
+            </td>
+            <td>
+            <ul>
+                <li>Insecure</li>
+                <li>If API login is compromised then user may loose their account or be made to go through the hassle of regaining access.</li>
+                <li>Since APIs access can be automated it's much more likely that a hacker could capture a username/password on a non-SSL API call <em>(calls might be made continuously)</em> than for a user login <em>(which comparatively happen very infrequently.)</em></li>
+                <li>Can only support one Authorization profile per user account.</li>
+                <li>To support multiple authorization profiles a user would need create multiple user accounts,</li>
+                <li>To allow another person API access they either need to share their username/password or create another user account for them.</li>
+                <li>If API access requires a user account some sites could go from 5-10 users to having 50,000+ users <em>(think of smaller sites like Mashable.)</em></li>
+                <li>If multiple user accounts are required then we'll need a way to relate user accounts and allow one user account to manage other user accounts.</li>
+            </ul>
+            </td>
+        </tr>
+        <tr>
+            <td>API Keys</td>
+            <td>
+            <ul>
+                <li>API <em>authorization</em> is decoupled from user accounts.</li>
+                <li>One or many API keys can be tied to a single user account.</li>
+                <li>If API Key is compromised user can login and deactivate it.</li>
+                <li>Plugins could easily deactivate API keys if they follow an abuse pattern.</li>
+                <li>API keys could be added with expiration dates.</li>
+                <li>Sites with a large number of API users do not gain an explosion of regular users.</li>
+                <li>Each API Key can potentially support a different Authorization Profile <em>(example use-case: I provide on API key to a social network &ndash; the key has limited capability &ndash; and use another API key &ndash; one that can do anything my user account can do &ndash; for an official WordPress mobile app that I use to access my site.)</em></li>
+            </ul>
+            </td>
+            <td>
+            <ul>
+                <li>Requires what appears to be more architecture</li>
+            </ul>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<p>It seems to me from this comparison that <strong>API keys are the only reasonable option for allowing JSON API access</strong> to much of WordPress. However they are only appropriate for some use-cases and not even as-is they are not as a complete solution. Let&rsquo;s discuss the rest of the solution for the use-cases in which I think they apply.</p>
+<p>It also seems to me that tying API access to users accounts could easily create an explosion of complexity and significant user experience problems as users see their logins hacked by unsecure usage and then are locked out of or even loose their blogs.</p>
+<h2 id="api-roles-and-capabilities">API Roles and Capabilities</h2>
+<p>One of the ways in which API Keys might be acceptable without Authentication is that some things can be made freely available holders of API keys if we add in &ldquo;<em>API Roles and Capabilities.&rdquo;</em></p>
+<p>Just like User <em>Roles</em> that are assigned a collection of <em>Capabilities</em> we could add &ldquo;<em>API Roles&rdquo;</em> that also have <em>&ldquo;API Capabilities&rdquo;</em>. These Capabilities could be used to determine the <em>Authorization</em> status for each <em>(what I&rsquo;ll name) an &ldquo;API Service&rdquo;</em> when requested.</p>
+<blockquote>
+<p>Note: I&rsquo;m defining an <em>&ldquo;API Service&rdquo;</em> as a URL + an HTTP method <em>(GET, POST, etc.)</em> and I&rsquo;m calling the collection of Authorizations for all API Services as a <em>&ldquo;Authorization Profile.&rdquo;</em></p>
+</blockquote>
+<p>I&rsquo;ve reviewed <a href="http://core.svn.wordpress.org/branches/3.6/wp-includes/capabilities.php">the code</a> for the <code>WP_Role</code>, <code>WP_Roles</code> and <code>WP_User</code> classes and I think the first two could be used without modification. If so then we only introduce a <code>WP_API_Request</code> class. And depending on the opinion of others the <code>WP_API_Request</code> class could be standalone or the <code>WP_User</code> class could be refactored to extend from an abstract <code>WP_Auth</code> class thereby allowing the new <code>WP_API_Request</code> class to also extend from <code>WP_Auth</code>.</p>
+<p>We could then decide on a convention that any Capability name prefixed with <code>'api_'</code> is a capability for an API Service and we add a function <code>current_api_request_can()</code> or just <code>api_request_can()</code>. Armed with <code>api_request_can()</code> we could write code like the following <em>(note that <code>api_request_can()</code> assumes <code>'api_'</code> as a prefix and thus does not require it to be passed):</em></p>
+<p><img src="https://web.archive.org/web/20131227162128im_/http://screenshots.newclarity.net/skitched-20131002-233309.png" alt="Source code example" width="400" height="96" class="align-none" loading="lazy"></p>
+<h2 id="are-we-adding-too-much-code">Are We Adding Too Much Code?</h2>
+<p>Although a comment was made that <em>&ldquo;we don&rsquo;t want a huge chunk of code just for authentication&rdquo;</em> I would suggest that even if it were to be a large amount of code, which I doubt there would be, it shouldn&rsquo;t matter how much code we add as long as that code doesn&rsquo;t require significant maintenance and more importantly does not impose significant complexity onto the admin user in terms of <em>&quot;<a href="http://wordpress.org/about/philosophy/#decisions">more options</a>.&quot;</em></p>
+<ul>
+<li>Assume that in <em>Settings &gt; General</em> we add only one (1) single checkbox with the label <em>&ldquo;Enable JSON API&rdquo;</em> which by default we leave unchecked.</li>
+<li>Once the user has explicitly chosen to enable the API <em>(the equivalent of activating the plugin we have today)</em> a single <em>&ldquo;Tools &gt; JSON API&rdquo;</em> option is added.</li>
+<li>The Tools/JSON API admin page can use tabs to organize the information so it would not be overwhelming, if even needed.</li>
+<li>To offer the user the list of API keys we can reuse/modify the Taxonomy add/edit functionality assuming we add a <code>'user_api_key'</code> taxonomy to allow us to store, lookup and manage API keys related to Users who would <em>&ldquo;own&rdquo;</em> the API keys.</li>
+<li>Another tab for the Tools/JSON API admin page could potentially offer the ability to add and manage API Roles and another tab for API Capabilities. Or not, we could require these be managed programmatically just like User roles currently are.</li>
+<li>And finally a main tab that allows you to force SSL use, or not.</li>
+</ul>
+<p>What I&rsquo;ve describe above it really not that much code. Would it make sense to risk the potential downside of tying the API to username and password in order to simply avoid the code that the API keys management would require?</p>
+<h2 id="handling-escalating-security-requirements"><a id="security-escalation"></a>Handling Escalating Security Requirements</h2>
+<p>Consider the &ldquo;API Services&rdquo; discussed earlier; we could implement a mapping of authentication requirements to API services such that different services have different authentication/authorization requirements. Consider this table:</p>
+<table>
+    <thead>
+        <tr>
+            <th>Requirement</th>
+            <th>HTTP Methods</th>
+            <th>API Services That Allows</th>
+            <th>Example API Service</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>No API Key Required</td>
+            <td>GET</td>
+            <td>Access to public information with a low risk of needing a rate limiter.</td>
+            <td>An API service that returns site name and other metadata. The metadata could also including a links to an API service to request an API key via API.</td>
+        </tr>
+        <tr>
+            <td>API Key</td>
+            <td>GET</td>
+            <td>Access to public information that might need to be rate limited.</td>
+            <td>Return  the current list of blog posts.</td>
+        </tr>
+        <tr>
+            <td>API Key + Nonce</td>
+            <td>POST, PUT</td>
+            <td>Add Content or Update Revertible Content</td>
+            <td>Update of Posts, add Taxonomy Terms.</td>
+        </tr>
+        <tr>
+            <td>Nonce</td>
+            <td>GET</td>
+            <td>Add Content or Update Revertible Content</td>
+            <td>Update of Posts, add Taxonomy Terms.</td>
+        </tr>
+        <tr>
+            <td>SSL+Basic Auth</td>
+            <td>GET</td>
+            <td>Returns secure information for client w/o API Key</td>
+            <td>Retrieve an API key programatically.</td>
+        </tr>
+        <tr>
+            <td>SSL+API Key</td>
+            <td>POST, PUT</td>
+            <td>Updates secure information</td>
+            <td>Modify User Profile, Deletes Posts.</td>
+        </tr>
+        <tr>
+            <td>SSL+Basic Auth</td>
+            <td>POST, PUT</td>
+            <td>Update highly sensitive information</td>
+            <td>Change user password</td>
+        </tr>
+    </tbody>
+</table>
+<h3 id="api-keys--nonces">API Keys + Nonces</h3>
+<p>Note that we combine nonces with API keys. One of the ways WordPress handles security is with nonces, and the API need be no different. Note that the nonce would be generated by WordPress core or a plugin for the logged in user to allow their browser&rsquo;s to use the API via AJAX. These use-cases would authorize for the JSON API similar to how the current AJAX system in WordPress authorizes.</p>
+<p>For mobile apps nonces could also be offered to last for longer, requiring a mobile device to retrieve a new nonce once every 15 minutes or so but then allowing them to just use the nonce + API key within those windows. Of course you wouldn&rsquo;t want a 15 minute window for nonces used with AJAX apps</p>
+<h3 id="using-ssl">Using SSL</h3>
+<p>So if we follow the outlined approach we can provide a reasonably level of API access without requiring SSL but we can still enforce the benefit of SSL for those who are likely to have the where-with-all to upgrade to SSL.</p>
+<p>Consider this, if they need their sensitive parts of their site updated via API then they are likely special enough that they can make sure that SSL happens. But if unexpected consequences occur and someone builds a SaaS that people want to use but that requires SSL then frankly it creates an opportunity for hosting companies to see a high level of demand for turnkey SSL setup.</p>
+<p>And optionally we can add an <code>'WPAPI_ALLOW_NO_SSL'</code> constant for those site builders and site owners with a <em>&ldquo;Devil May Care&rdquo;</em> attitude.</p>
+<h2 id="summary">Summary</h2>
+<p>In summary I&rsquo;m proposing for the JSON API for WordPress to:</p>
+<ul>
+<li>
+<p>Use API Keys for <em>Authorization</em></p>
+<ul>
+<li><em>(And if you are still not convinced, read <a href="https://web.archive.org/web/20140331132353/https://www.stormpath.com/blog/top-six-reasons-use-api-keys-and-how">this</a>)</em>.</li>
+</ul>
+</li>
+<li>
+<p>Incorporate API Roles and Capabilities</p>
+</li>
+<li>
+<p>Support Escalating <em>Authentication</em> Requirements for API Services</p>
+</li>
+<li>
+<p>Build Single Menu Item Admin UI for the admin to Manage the API.</p>
+</li>
+</ul>
+<p>Let me know your reactions in the comments below.</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/api/">Api</a><a href="/archive/tags/api-keys/">API Keys</a><a href="/archive/tags/authentication/">Authentication</a><a href="/archive/tags/authorization/">Authorization</a><a href="/archive/tags/json/">Json</a><a href="/archive/tags/nonces/">Nonces</a><a href="/archive/tags/security/">Security</a><a href="/archive/tags/ssl/">Ssl</a><a href="/archive/tags/opinion/">Opinion</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(2)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-217221">
+  <div class="who"><a href="http://wpapiteam.wordpress.com/2013/10/03/hi-all-thanks-to-ryan/" rel="nofollow ugc">Hi all, Thanks to Ryan… | WordPress REST API Team</a><span class="kind">pingback</span><time datetime="2013-10-03T03:55:16Z">Oct 3, 2013</time></div>
+  <p>[...] Proposal &#8211; Securing the WordPress JSON API [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-217222">
+  <div class="who"><a href="http://wpapiteam.wordpress.com/2013/10/03/securing-the-wordpress-json-api/" rel="nofollow ugc">Securing the WordPress JSON API | WordPress REST API Team</a><span class="kind">pingback</span><time datetime="2013-10-03T03:59:10Z">Oct 3, 2013</time></div>
+  <p>[...] Proposal &#8211; Securing the WordPress JSON API  [{"type":"post","id":30,"postID":30,"cssClasses":"post-30 post type-post status-publish format-aside hentry category-uncategorized tag-api-keys tag-authentication tag-authorization","parentID":0,"author":{"source":1,"id":"492100","name":"mikeschinkel","url":"http://wpapiteam.wordpress.com/author/mikeschinkel/","urlTitle":"Posts by mikeschinkel (@mikeschinkel)","avatar":"http://0.gravatar.com/avatar/c988a2da603a19e827a39ab4d9186909?d=identicon&amp;r=G","canEditPosts":true,"canEditOthersPosts":false,"canPublishPosts":true,"emailHash":""},"title":"Securing the WordPress JSON&nbsp;API","titleGeneratedFromContent":false,"contentRaw":"Hi all,nnThanks to Ryan for adding me to the team. I'm excited to see WordPress finally embrace a RESTful API and look forward to help in ways that can make best use of my potential contributions.nnSpeaking of, I wanted to continue the discussion about authentication and make a high level proposal. I was going to post it here but it got so long that I decided posting here would be overwhelming so I decided to dust off my old blog that hasn't seen any new posts for years; ironically now there are two this week.nnAnyway, here it is and I'm going to redirect the comments back here:nntProposal - Securing the WordPress JSON APIn","contentFiltered":"Hi all,nThanks to Ryan for adding me to the team. I&#8217;m excited to see WordPress finally embrace a RESTful API and look forward to help in ways that can make best use of my potential contributions.nSpeaking of, I wanted to continue the discussion about authentication and make a high level proposal. I was going to post it here but it got so long that I decided posting here would be overwhelming so I decided to dust off my old blog that hasn&#8217;t seen any new posts for years; ironically now there are two this week.nAnyway, here it is and I&#8217;m going to redirect the comments back here:nnProposal &#8211; Securing the WordPress JSON APInnShare this:TwitterFacebookGoogleLike this:Like Loading...","permalink":"http://wpapiteam.wordpress.com/2013/10/03/securing-the-wordpress-json-api/","unixtime":1380772508,"entryHeaderMeta":"","linkPages":"","footerEntryMeta":"","tagsRaw":"api keys, authentication, authorization","tagsArray":[{"label":"api keys","count":"1","link":"http://wpapiteam.wordpress.com/tag/api-keys/"},{"label":"authentication","count":"2","link":"http://wpapiteam.wordpress.com/tag/authentication/"},{"label":"authorization","count":"1","link":"http://wpapiteam.wordpress.com/tag/authorization/"}],"loginRedirectURL":"http://wpapiteam.wordpress.com/wp-login.php?redirect_to=http%3A%2F%2Fwpapiteam.wordpress.com%2F2013%2F10%2F03%2Fsecuring-the-wordpress-json-api%2F","hasPrevPost":true,"prevPostTitle":"Heads up: no team&nbsp;meeting&hellip;","prevPostURL":"http://wpapiteam.wordpress.com/2013/09/30/heads-up-no-team-meeting/","hasNextPost":false,"nextPostTitle":"","nextPostURL":"","commentsOpen":true,"is_xpost":false,"editURL":null,"postActions":"Permalink Reply Shortlink ","comments":[],"postFormat":"aside","postMeta":{"isSticky":false},"postTerms":{"category":[{"label":"Uncategorized","count":"8","link":"http://wpapiteam.wordpress.com/category/uncategorized/"}],"post_tag":[{"label":"api keys","count":"1","link":"http://wpapiteam.wordpress.com/tag/api-keys/"},{"label":"authentication","count":"2","link":"http://wpapiteam.wordpress.com/tag/authentication/"},{"label":"authorization","count":"1","link":"http://wpapiteam.wordpress.com/tag/authorization/"}],"post_format":[{"label":"Aside","count":"8","link":"http://wpapiteam.wordpress.com/type/aside/"}]},"pluginData":[],"isPage":false}] [...]</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2013/proposal-securing-the-wordpress-json-api/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

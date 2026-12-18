@@ -1,0 +1,41 @@
+[
+ {
+  "id": 62,
+  "author": "Nebojsa Gojnic",
+  "date": "2007-06-23T01:34:20Z",
+  "html": "<p>This hapend when input or select element has value<br>\nstarting with &quot;&lt;&quot;, so it can be interpreted as hacking ...<br>\nSolution:<br>\nif not removing values staring with &quot;&lt;&quot; (I like something like &quot;&lt;select value&gt;&quot; then try this<br>\nDisable request validation by the adding the attribute ValidateRequest=&quot;false&quot; to the @ Page directive. <br>\nIt is on beging of aspx page, staring with <br>\n&lt;%@ Page Language ...<br>\nExample:<br>\n&lt;%@ Page Language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; ValidateRequest=&quot;false&quot; CodeFile=&quot;Pandora.aspx.cs&quot; Inherits=&quot;PandoraPage&quot; %&gt;</p>\n\n"
+ },
+ {
+  "id": 26941,
+  "author": "Driessesodomi",
+  "date": "2009-06-11T14:56:58Z",
+  "html": "<p>Greetings,</p>\n\n<p>What is the most reliable web hosting company?</p>\n\n<p>I'm need to build a web site for my supervisor.</p>\n\n<p>thank you in advance,</p>\n\n<p>-Michelle</p>\n\n"
+ },
+ {
+  "id": 30973,
+  "author": "Murugan Andezuthu Dharmaratnam",
+  "url": "http://www.muruganad.com",
+  "date": "2009-08-30T13:39:02Z",
+  "html": "<p>Description: Request Validation has detected a potentially dangerous client input value, and processing of the request <br>\nhas been aborted. This value may indicate an attempt to compromise the security of your application, such as a cross-site <br>\nscripting attack. You can disable request validation by setting validateRequest=false in the Page directive or in the  <br>\nconfiguration section. However, it is strongly recommended that your application explicitly check all inputs in this case.</p>\n\n<p>Exception Details: System.Web.HttpRequestValidationException: A potentially dangerous Request.Form value was <br>\ndetected from the client <br>\nhello ...\").</p>\n\n<p>This could easily be fixed</p>\n\n<p>just add validateRequest=false in the top most line @ Page</p>\n\n<p>http://muruganad.com/ASP.NET/_System.Web.HttpRequestValidationException_A_potentially_dangerous_Request.Form_value_was_detected_from_the_client_.html</p>\n\n<p>Thanks!<br>\n  Murugan Andezuthu Dharmaratnam</p>\n\n"
+ },
+ {
+  "id": 51698,
+  "author": "Zahed",
+  "url": "http://www.iloveuzak.com",
+  "date": "2010-05-19T10:35:45Z",
+  "html": "<p>When I first moved from VS.NET 2002 to VS.NET 2003, I got bit by this.  I need to get input with some html tags.   The error was:</p>\n\n<p>System.Web.HttpRequestValidationException: A potentially dangerous Request.Form value was detected from the client</p>\n\n<p>This is simply the ASP.NET built in validator that checks to make sure people do not enter html format tags that could be used in scriptting attacks.  That is great and will keep millions of forms safe automatically.  But you need to get around it at times.</p>\n\n<p>You can use shut it of for a single page by including:</p>\n\n<p>validateRequest=\"false\"</p>\n\n<p>in your page header or you can change it for the entire site by adding an option in your web.config:</p>\n\n<p>REMEMBER, when you shut this off, every input has the potential to allow scripting attacks, so be careful!</p>\n\n<p>For more information:</p>\n\n<p>http://www.asp.net/faq/RequestValidation.aspx</p>\n\n"
+ },
+ {
+  "id": 63613,
+  "author": "Experts Comment",
+  "date": "2010-11-27T21:25:36Z",
+  "html": "<p>You need to do couple of modification to you application to get this fixed.Have a look.</p>\n\n<p>http://www.a2zmenu.com/AspNet/A-potentially-dangerous-Request-Form-value-was-detected.aspx</p>\n\n"
+ },
+ {
+  "id": 217549,
+  "author": "lalit",
+  "url": "http://txdesigner",
+  "date": "2013-10-04T05:42:40Z",
+  "html": "<p>thanks bro</p>\n\n"
+ }
+]

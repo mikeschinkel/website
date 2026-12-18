@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESTful Web Services in a WordPress Plugin? | Mike Schinkel</title>
+<meta name="description" content="UPDATE (2011-04-15):
+Since I wrote this post I’ve learned a tremendous amount about WordPress plugin development; so much so that I can’t overstate how much more I know today than …">
+<link rel="canonical" href="https://mikeschinkel.com/2008/restful-web-services-in-wordpress-plugin/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="RESTful Web Services in a WordPress Plugin?">
+<meta property="og:description" content="UPDATE (2011-04-15):
+Since I wrote this post I’ve learned a tremendous amount about WordPress plugin development; so much so that I can’t overstate how much more I know today than …">
+<meta property="og:url" content="https://mikeschinkel.com/2008/restful-web-services-in-wordpress-plugin/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2008-08-02T00:00:39-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2008</span>
+    <h1>RESTful Web Services in a WordPress Plugin?</h1>
+    <div class="meta">
+      <time datetime="2008-08-02">August 2, 2008</time>
+      <span>10 min read</span>
+      
+      <span><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/software-tools/">Software &amp; Tools</a> · <a href="/archive/topics/web/">Web</a> · <a href="/archive/topics/wordpress/">WordPress</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2008 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p><strong>UPDATE (2011-04-15)</strong>:</p>
+<p>Since I wrote this post <a href="http://wordpress.stackexchange.com/users/89/mikeschinkel#answers">I&rsquo;ve learned a tremendous amount about WordPress plugin development</a>; so much so that I can&rsquo;t overstate how much more I know today than when I wrote this post years ago.  So, while the following post might be a novelty to read, <strong>I highly recommend that you don&rsquo;t use this approach</strong>.</p>
+<p>The only way that a RESTful approach to web services in WordPress would make sense to me is if <a href="http://wordpress.stackexchange.com/users/">a team of rockstar WordPress plugin developers</a> were to create a fully fleshed-out extension to WordPress that offered a complete RESTful web service implementation including one that addressed all edge cases and security concerns; only then I would consider not defaulting to <a href="http://codex.wordpress.org/AJAX_in_Plugins">the non-RESTful approach WordPress uses for AJAX</a>.  </p>
+<p>In summary I recommend not trying to swim upstream today and instead use the approach provided by WordPress. Who knows, maybe in the future there will be a viable method of doing RESTful web services in WordPress.</p>
+<hr>
+<p>So I&rsquo;ve got a project where I need to have a Flash component built in Flex to call to a WordPress blog and get information about it&rsquo;s latest post. Should be no problem right?  The easy way to do this would be to just write a &ldquo;rest.php&rdquo; file and brute-force all the setup that WordPress does but I thought it would be so much more valuable to implement this as a plug-in.</p>
+<p>I figured that I&rsquo;d just quickly learn how to build a WordPress plug-in and create one for exposing RESTful web services; after all with a year of programming Drupal modules WordPress&rsquo; plug-in API can&rsquo;t be that hard, right?  Well turns out it wasn&rsquo;t that easy and I think I have run into a design limitation with WordPress and I&rsquo;m beginning to wish I&rsquo;d just taken the brute-force approach and said to hell with writing a plug-in.</p>
+<p>Although I am not 100% certain, and I hope someone can point out that I&rsquo;m just doing something wrong, it seems sadly like I&rsquo;m pushing the edges of the WordPress API and exposing where it&rsquo;s design falls short. By the way, I&rsquo;m working with WordPress v2.5 because why upgrade mid-project when god knows if WordPress will release another in the remaining days before this project is done and I&rsquo;ll just have to do again before deployment?</p>
+<p>Here&rsquo;s the details.  I started writing a plug-in called &ldquo;<em>RESTful Services</em>&rdquo; with a goal of implementing URLs that behave in the following fashion; {format} could potentially be html, xhtml, json, xml, rss, atom, etc.:</p>
+<dl><dt><a href="http://example.com/services.{format">http://example.com/services.{format</a>} </dt><dd>Provide a list of RESTful services in specified {format}, defaults to html </dd><dt><a href="http://example.com/services/{service}.{format}/{data}?{params">http://example.com/services/{service}.{format}/{data}?{params</a>}&nbsp; </dt><dd>Provide a RESTful service in specified {format}, defaults to html, with optional provided data and parameters. </dd></dl>
+<p>But before I got all those options working I just wanted to service a page from my RESTful Services plugin where Content-Type: text/plain. I found <a href="http://codex.wordpress.org/Custom_Queries#Permalinks_for_Custom_Archives">this page</a> that professes to explain how to hook into the URL routing and after a few fits and starts I can came up with the following code for my plugin that would indeed response to my <a href="http://example.com/services">http://example.com/services</a> URL:</p>
+<h3 id="wp-contentpluginsrestful-servicesrestful-web-servicesphp">wp-content/plugins/restful-services/restful-web-services.php:</h3>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="nx">add_action</span><span class="p">(</span><span class="s1">&#39;init&#39;</span><span class="p">,</span> <span class="s1">&#39;restful_services_flush_rewrite_rules&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">restful_services_flush_rewrite_rules</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">global</span> <span class="nv">$wp_rewrite</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$wp_rewrite</span><span class="o">-&gt;</span><span class="na">flush_rules</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">add_filter</span><span class="p">(</span><span class="s1">&#39;generate_rewrite_rules&#39;</span><span class="p">,</span> <span class="s1">&#39;restful_services_add_rewrite_rules&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">restful_services_add_rewrite_rules</span><span class="p">(</span> <span class="nv">$wp_rewrite</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$new_rules</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;services&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;wp-content/plugins/restful-services/rest.php&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$wp_rewrite</span><span class="o">-&gt;</span><span class="na">rules</span> <span class="o">=</span> <span class="nv">$new_rules</span> <span class="o">+</span> <span class="nv">$wp_rewrite</span><span class="o">-&gt;</span><span class="na">rules</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>The problem with the above was that it wouldn&rsquo;t call &ldquo;<em>wp-content/plugins/restful-services/rest.php</em>&rdquo;; it would simply continued to call &ldquo;index.php&rdquo; and display the home page!  After literally hours and hours of debugging with my trusty <a href="http://www.nusphere.com/products/phped.htm">PhpEd IDE &amp; debugger</a> I was able to find that the code on lines 737 &amp; 738 of &ldquo;<em>wp-includes/query.php</em>&rdquo; told WordPress that my service was the home page! It is almost seems like the &ldquo;<em>generate_rewrite_rules&rdquo;</em> was implemented as &ldquo;<em>a good idea</em>&rdquo; yet no testing has ever been done on it because for the best I can tell it doesn&rsquo;t work. (Note I&rsquo;ve reformatted the code to multiple lines so that it is easier to read and does not extend past the right margin of my blog):</p>
+<h3 id="wp-includesqueryphp"><strong>wp-includes/query.php:</strong></h3>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span> <span class="o">!</span><span class="p">(</span>  <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">is_singular</span>
+</span></span><span class="line"><span class="cl">      <span class="o">||</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">is_archive</span>
+</span></span><span class="line"><span class="cl">      <span class="o">||</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">is_search</span>
+</span></span><span class="line"><span class="cl">      <span class="o">||</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">is_feed</span>
+</span></span><span class="line"><span class="cl">      <span class="o">||</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">is_trackback</span>
+</span></span><span class="line"><span class="cl">      <span class="o">||</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">is_404</span>
+</span></span><span class="line"><span class="cl">      <span class="o">||</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">is_admin</span>
+</span></span><span class="line"><span class="cl">      <span class="o">||</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">is_comments_popup</span> <span class="p">)</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">       <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">is_home</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span></span></span></code></pre></div>
+</figure><p>I could possibly hack it to get past this by setting one of those to &ldquo;true&rdquo;, but none of them are really appropriate; there is nothing there quite like an &ldquo;is_service&rdquo; instance variable. Setting something like &ldquo;this-&gt;is_singular&rdquo; or &ldquo;this-&gt;is_feed&rdquo; might work but it could manifest incompatibility problems with other plugins or future versions of WordPress. Frankly it was rather disappointing to discover this because it tells me that WordPress has hard-coded all the potential scenarios and doesn&rsquo;t really have a way around it. Seems to me there should really be a hook here and the type of pages should be allowed to be expanded by plugins rather than be hardcoded as <em>only</em> one of &lsquo;singular&rsquo;, &lsquo;archive&rsquo;, &lsquo;search&rsquo;, &lsquo;feed&rsquo;, &hellip; and &lsquo;home.&rsquo;</p>
+<p>Anyway, where this manifests itself is &ldquo;<em>wp-includes/template-loader.php</em>&rdquo; file which I have included in it&rsquo;s entirety below.  It is on lines 24 and 25 where the template loader loaded the home page because it&rsquo;s not possible to specify otherwise:</p>
+<h3 id="wp-includestemplate-loaderphp"><strong>wp-includes/template-loader.php:</strong></h3>
+
+<figure class="code" data-lang="php" style="--ln0:1">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="sd">/**
+</span></span></span><span class="line"><span class="cl"><span class="sd"> * Loads the correct template based on the visitor&#39;s url
+</span></span></span><span class="line"><span class="cl"><span class="sd"> * @package WordPress
+</span></span></span><span class="line"><span class="cl"><span class="sd"> */</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span> <span class="nx">defined</span><span class="p">(</span><span class="s1">&#39;WP_USE_THEMES&#39;</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="nx">constant</span><span class="p">(</span><span class="s1">&#39;WP_USE_THEMES&#39;</span><span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">do_action</span><span class="p">(</span><span class="s1">&#39;template_redirect&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$is_home</span> <span class="o">=</span> <span class="nx">is_home</span><span class="p">()</span> <span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="nx">is_robots</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">do_action</span><span class="p">(</span><span class="s1">&#39;do_robots&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_feed</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">do_feed</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_trackback</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nx">ABSPATH</span> <span class="o">.</span> <span class="s1">&#39;wp-trackback.php&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_404</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_404_template</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_search</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_search_template</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_home</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_home_template</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_attachment</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_attachment_template</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">remove_filter</span><span class="p">(</span><span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="s1">&#39;prepend_attachment&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_single</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_single_template</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_page</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_page_template</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_category</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_category_template</span><span class="p">())</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_tag</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_tag_template</span><span class="p">())</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_tax</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_taxonomy_template</span><span class="p">())</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_author</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_author_template</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_date</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_date_template</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_archive</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_archive_template</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_comments_popup</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_comments_popup_template</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_paged</span><span class="p">()</span> <span class="o">&amp;&amp;</span> <span class="nv">$template</span> <span class="o">=</span> <span class="nx">get_paged_template</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nv">$template</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">file_exists</span><span class="p">(</span><span class="nx">TEMPLATEPATH</span> <span class="o">.</span> <span class="s2">&#34;/index.php&#34;</span><span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nx">TEMPLATEPATH</span> <span class="o">.</span> <span class="s2">&#34;/index.php&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// Process feeds and trackbacks even if not using themes.
+</span></span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="nx">is_robots</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">do_action</span><span class="p">(</span><span class="s1">&#39;do_robots&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_feed</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">do_feed</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="nx">is_trackback</span><span class="p">()</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">include</span><span class="p">(</span><span class="nx">ABSPATH</span> <span class="o">.</span> <span class="s1">&#39;wp-trackback.php&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>Still another problem in this puzzle is the <em>$wp-&gt;send_headers()</em> method shown being called here on line 293 of &ldquo;<em>wp-includes/classes.php&rdquo;:</em></p>
+<h3 id="wp-includesclassesphp">wp-includes/classes.php:</h3>
+
+<figure class="code" data-lang="php" style="--ln0:289">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">main</span><span class="p">(</span><span class="nv">$query_args</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">init</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">parse_request</span><span class="p">(</span><span class="nv">$query_args</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">send_headers</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">query_posts</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">handle_404</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">register_globals</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">do_action_ref_array</span><span class="p">(</span><span class="s1">&#39;wp&#39;</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span><span class="o">&amp;</span><span class="nv">$this</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>The problem with the <em>$wp-&gt;send_headers()</em>, also from &ldquo;<em>wp-includes/classes.php&rdquo;</em>, is that it seems to have the option of either serving an HTML content type on line 183 and 185, or a content type based on a feed (the content types for the feeds are set in their respective &ldquo;<em>wp-includes/feed-*.php&rdquo;</em> files) but no custom content types as far as I can determine as there seems to be no way to override calling this function or the logic path contained within:</p>
+<h3 id="wp-includesclassesphp-1">wp-includes/classes.php:</h3>
+
+<figure class="code" data-lang="php" style="--ln0:174">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">send_headers</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="o">@</span><span class="nx">header</span><span class="p">(</span><span class="s1">&#39;X-Pingback: &#39;</span><span class="o">.</span> <span class="nx">get_bloginfo</span><span class="p">(</span><span class="s1">&#39;pingback_url&#39;</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="nx">is_user_logged_in</span><span class="p">()</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">nocache_headers</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">query_vars</span><span class="p">[</span><span class="s1">&#39;error&#39;</span><span class="p">])</span> <span class="o">&amp;&amp;</span> <span class="s1">&#39;404&#39;</span> <span class="o">==</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">query_vars</span><span class="p">[</span><span class="s1">&#39;error&#39;</span><span class="p">]</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">status_header</span><span class="p">(</span> <span class="mi">404</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="o">!</span><span class="nx">is_user_logged_in</span><span class="p">()</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">nocache_headers</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="o">@</span><span class="nx">header</span><span class="p">(</span><span class="s1">&#39;Content-Type: &#39;</span> <span class="o">.</span> <span class="nx">get_option</span><span class="p">(</span><span class="s1">&#39;html_type&#39;</span><span class="p">)</span> <span class="o">.</span> <span class="s1">&#39;; charset=&#39;</span> <span class="o">.</span> <span class="nx">get_option</span><span class="p">(</span><span class="s1">&#39;blog_charset&#39;</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span> <span class="k">empty</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">query_vars</span><span class="p">[</span><span class="s1">&#39;feed&#39;</span><span class="p">])</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="o">@</span><span class="nx">header</span><span class="p">(</span><span class="s1">&#39;Content-Type: &#39;</span> <span class="o">.</span> <span class="nx">get_option</span><span class="p">(</span><span class="s1">&#39;html_type&#39;</span><span class="p">)</span> <span class="o">.</span> <span class="s1">&#39;; charset=&#39;</span> <span class="o">.</span> <span class="nx">get_option</span><span class="p">(</span><span class="s1">&#39;blog_charset&#39;</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// We&#39;re showing a feed, so WP is indeed the only thing that last changed
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">query_vars</span><span class="p">[</span><span class="s1">&#39;withcomments&#39;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">      <span class="o">||</span> <span class="p">(</span> <span class="k">empty</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">query_vars</span><span class="p">[</span><span class="s1">&#39;withoutcomments&#39;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">        <span class="o">&amp;&amp;</span> <span class="p">(</span> <span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">query_vars</span><span class="p">[</span><span class="s1">&#39;p&#39;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">          <span class="o">||</span> <span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">query_vars</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">          <span class="o">||</span> <span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">query_vars</span><span class="p">[</span><span class="s1">&#39;page_id&#39;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">          <span class="o">||</span> <span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">query_vars</span><span class="p">[</span><span class="s1">&#39;pagename&#39;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">          <span class="o">||</span> <span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">query_vars</span><span class="p">[</span><span class="s1">&#39;attachment&#39;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">          <span class="o">||</span> <span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">query_vars</span><span class="p">[</span><span class="s1">&#39;attachment_id&#39;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">        <span class="p">)</span>
+</span></span><span class="line"><span class="cl">      <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$wp_last_modified</span> <span class="o">=</span> <span class="nx">mysql2date</span><span class="p">(</span><span class="s1">&#39;D, d M Y H:i:s&#39;</span><span class="p">,</span> <span class="nx">get_lastcommentmodified</span><span class="p">(</span><span class="s1">&#39;GMT&#39;</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="s1">&#39; GMT&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$wp_last_modified</span> <span class="o">=</span> <span class="nx">mysql2date</span><span class="p">(</span><span class="s1">&#39;D, d M Y H:i:s&#39;</span><span class="p">,</span> <span class="nx">get_lastpostmodified</span><span class="p">(</span><span class="s1">&#39;GMT&#39;</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="s1">&#39; GMT&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$wp_etag</span> <span class="o">=</span> <span class="s1">&#39;&#34;&#39;</span> <span class="o">.</span> <span class="nx">md5</span><span class="p">(</span><span class="nv">$wp_last_modified</span><span class="p">)</span> <span class="o">.</span> <span class="s1">&#39;&#34;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="o">@</span><span class="nx">header</span><span class="p">(</span><span class="s2">&#34;Last-Modified: </span><span class="si">$wp_last_modified</span><span class="s2">&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="o">@</span><span class="nx">header</span><span class="p">(</span><span class="s2">&#34;ETag: </span><span class="si">$wp_etag</span><span class="s2">&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// Support for Conditional GET
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nx">isset</span><span class="p">(</span><span class="nv">$_SERVER</span><span class="p">[</span><span class="s1">&#39;HTTP_IF_NONE_MATCH&#39;</span><span class="p">]))</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$client_etag</span> <span class="o">=</span> <span class="nx">stripslashes</span><span class="p">(</span><span class="nx">stripslashes</span><span class="p">(</span><span class="nv">$_SERVER</span><span class="p">[</span><span class="s1">&#39;HTTP_IF_NONE_MATCH&#39;</span><span class="p">]));</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span> <span class="nv">$client_etag</span> <span class="o">=</span> <span class="k">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nv">$client_last_modified</span> <span class="o">=</span> <span class="k">empty</span><span class="p">(</span><span class="nv">$_SERVER</span><span class="p">[</span><span class="s1">&#39;HTTP_IF_MODIFIED_SINCE&#39;</span><span class="p">])</span> <span class="o">?</span> <span class="s1">&#39;&#39;</span> <span class="o">:</span> <span class="nx">trim</span><span class="p">(</span><span class="nv">$_SERVER</span><span class="p">[</span><span class="s1">&#39;HTTP_IF_MODIFIED_SINCE&#39;</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// If string is empty, return 0. If not, attempt to parse into a timestamp
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$client_modified_timestamp</span> <span class="o">=</span> <span class="nv">$client_last_modified</span> <span class="o">?</span> <span class="nx">strtotime</span><span class="p">(</span><span class="nv">$client_last_modified</span><span class="p">)</span> <span class="o">:</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// Make a timestamp for our most recent modification...
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$wp_modified_timestamp</span> <span class="o">=</span> <span class="nx">strtotime</span><span class="p">(</span><span class="nv">$wp_last_modified</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="p">(</span><span class="nv">$client_last_modified</span> <span class="o">&amp;&amp;</span> <span class="nv">$client_etag</span><span class="p">)</span> <span class="o">?</span>
+</span></span><span class="line"><span class="cl">         <span class="p">((</span><span class="nv">$client_modified_timestamp</span> <span class="o">&gt;=</span> <span class="nv">$wp_modified_timestamp</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="p">(</span><span class="nv">$client_etag</span> <span class="o">==</span> <span class="nv">$wp_etag</span><span class="p">))</span> <span class="o">:</span>
+</span></span><span class="line"><span class="cl">         <span class="p">((</span><span class="nv">$client_modified_timestamp</span> <span class="o">&gt;=</span> <span class="nv">$wp_modified_timestamp</span><span class="p">)</span> <span class="o">||</span> <span class="p">(</span><span class="nv">$client_etag</span> <span class="o">==</span> <span class="nv">$wp_etag</span><span class="p">))</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">status_header</span><span class="p">(</span> <span class="mi">304</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="k">exit</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">do_action_ref_array</span><span class="p">(</span><span class="s1">&#39;send_headers&#39;</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span><span class="o">&amp;</span><span class="nv">$this</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>Still, I was able to come up with a solution although it is so very hackish.  My solution was to hook the &ldquo;<em>template_redirect</em>&rdquo; action on line 7 of &ldquo;<em>wp-includes/template-loader.php</em>&rdquo; (see code from that file above.) Though it seems to works thus far, my solution just feels wrong for the following reasons:</p>
+<ol>
+<li>It ignores the fact that WordPress continues to think that my web service URL is the home page,</li>
+<li>It first lets &ldquo;<em>$wp-&gt;send_headers()</em>&rdquo; set the content type before it overrides it,</li>
+<li>It uses an &ldquo;<em>exit&rdquo;</em> rather than a return to keep WordPress from serving up the home page template, and</li>
+<li>It doesn&rsquo;t use the routing mechanism apparent built into WordPress (see &ldquo;null&rdquo; on line 30 of &ldquo;<em>wp-content/plugins/restful-services/restful-web-services.php</em>&rdquo; below, I assume it should have been the URL of the .php file I plan to execute but WordPress doesn&rsquo;t see to use what I put there.)</li>
+</ol>
+<p>The function &ldquo;<em>restful_web_services_exec_service()</em>&rdquo; is what is called to execute the appropriate web service:</p>
+<h3 id="wp-contentpluginsrestful-servicesrestful-web-servicesphp-1">wp-content/plugins/restful-services/restful-web-services.php:</h3>
+
+<figure class="code" data-lang="php" style="--ln0:1">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">Plugin Name: RESTful Web Services
+</span></span></span><span class="line"><span class="cl"><span class="cm">Plugin URI: http://mikeschinkel.com/wordpress/restful-web-services/
+</span></span></span><span class="line"><span class="cl"><span class="cm">Description: This plugin enables REST-based API web services for WordPress.
+</span></span></span><span class="line"><span class="cl"><span class="cm">Author: Mike Schinkel
+</span></span></span><span class="line"><span class="cl"><span class="cm">Version: 0.1
+</span></span></span><span class="line"><span class="cl"><span class="cm">Author URI: http://mikeschinkel.com/
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">define</span><span class="p">(</span><span class="s1">&#39;RESTFUL_WEB_SERVICES_DIR&#39;</span><span class="p">,</span> <span class="nx">dirname</span><span class="p">(</span><span class="no">__FILE__</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="nx">define</span><span class="p">(</span><span class="s1">&#39;RESTFUL_WEB_SERVICES_URL_PATTERN&#39;</span><span class="p">,</span><span class="s1">&#39;services(/?.*)?&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$abspath</span> <span class="o">=</span> <span class="nx">trim</span><span class="p">(</span><span class="nx">str_replace</span><span class="p">(</span><span class="s1">&#39;\\&#39;</span><span class="p">,</span><span class="s1">&#39;/&#39;</span><span class="p">,</span><span class="nx">ABSPATH</span><span class="p">),</span><span class="s1">&#39;/&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$rest_services_dir</span> <span class="o">=</span> <span class="nx">str_replace</span><span class="p">(</span><span class="s1">&#39;\\&#39;</span><span class="p">,</span><span class="s1">&#39;/&#39;</span><span class="p">,</span><span class="nx">RESTFUL_WEB_SERVICES_DIR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$rest_services_path</span> <span class="o">=</span> <span class="nx">trim</span><span class="p">(</span><span class="nx">str_replace</span><span class="p">(</span><span class="nv">$abspath</span><span class="p">,</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="nv">$rest_services_dir</span><span class="p">),</span><span class="s1">&#39;/&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">define</span><span class="p">(</span><span class="s1">&#39;RESTFUL_WEB_SERVICES_PATH&#39;</span><span class="p">,</span> <span class="nv">$rest_services_path</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// NOTE, See: http://codex.wordpress.org/Custom_Queries#Permalinks_for_Custom_Archives
+</span></span></span><span class="line"><span class="cl"><span class="nx">add_action</span><span class="p">(</span><span class="s1">&#39;init&#39;</span><span class="p">,</span> <span class="s1">&#39;restful_web_services_flush_rewrite_rules&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">add_filter</span><span class="p">(</span><span class="s1">&#39;generate_rewrite_rules&#39;</span><span class="p">,</span> <span class="s1">&#39;restful_web_services_add_rewrite_rules&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">add_action</span><span class="p">(</span><span class="s1">&#39;template_redirect&#39;</span><span class="p">,</span> <span class="s1">&#39;restful_web_services_exec_service&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">add_action</span><span class="p">(</span><span class="s1">&#39;init&#39;</span><span class="p">,</span> <span class="s1">&#39;restful_web_services_flush_rewrite_rules&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">restful_web_services_flush_rewrite_rules</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl"> <span class="k">global</span> <span class="nv">$wp_rewrite</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"> <span class="nv">$wp_rewrite</span><span class="o">-&gt;</span><span class="na">flush_rules</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">add_filter</span><span class="p">(</span><span class="s1">&#39;generate_rewrite_rules&#39;</span><span class="p">,</span> <span class="s1">&#39;restful_web_services_add_rewrite_rules&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">restful_web_services_add_rewrite_rules</span><span class="p">(</span> <span class="nv">$wp_rewrite</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$new_rules</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">RESTFUL_WEB_SERVICES_URL_PATTERN</span> <span class="o">=&gt;</span> <span class="k">null</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$wp_rewrite</span><span class="o">-&gt;</span><span class="na">rules</span> <span class="o">=</span> <span class="nv">$new_rules</span> <span class="o">+</span> <span class="nv">$wp_rewrite</span><span class="o">-&gt;</span><span class="na">rules</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">restful_web_services_exec_service</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">global</span> <span class="nv">$wp</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span><span class="nv">$wp</span><span class="o">-&gt;</span><span class="na">matched_rule</span><span class="o">==</span><span class="nx">RESTFUL_WEB_SERVICES_URL_PATTERN</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nv">$wp</span><span class="o">-&gt;</span><span class="na">request</span> <span class="o">==</span> <span class="s1">&#39;services&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">header</span><span class="p">(</span><span class="s1">&#39;Content-Type: text/plain&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="k">print</span> <span class="s1">&#39;TODO: Generate a list of RESTful Web Services here for this WordPress Blog.&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="k">list</span><span class="p">(</span><span class="nv">$dummy</span><span class="p">,</span><span class="nv">$service_name</span><span class="p">)</span> <span class="o">=</span> <span class="nx">explode</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">,</span><span class="nv">$wp</span><span class="o">-&gt;</span><span class="na">request</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="k">if</span> <span class="p">(</span><span class="nx">file_exists</span><span class="p">(</span><span class="nv">$service_php</span> <span class="o">=</span> <span class="p">(</span><span class="nx">RESTFUL_WEB_SERVICES_DIR</span> <span class="o">.</span> <span class="s1">&#39;/services/&#39;</span> <span class="o">.</span> <span class="nv">$service_name</span> <span class="o">.</span> <span class="s1">&#39;.php&#39;</span><span class="p">)))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">include_once</span> <span class="nv">$service_php</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">header</span><span class="p">(</span><span class="s1">&#39;Content-Type: text/plain&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">status_header</span><span class="p">(</span><span class="mi">404</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">print</span> <span class="s1">&#39;404 - Service not found.&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">exit</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>You&rsquo;ll note that my function &ldquo;<em>restful_web_services_exec_service()</em>&rdquo; is very bare-bones at the moment serving only a plain text message &ldquo;<em>TODO:</em>&rdquo; for the path <a href="http://example.com/services">http://example.com/services</a>, and assuming that any path <a href="http://example.com/services/%7Bservice">http://example.com/services/{service</a>} will execute a same-named .php file in the services subdirectory, i.e. for <a href="http://example.com/services/latest-post">http://example.com/services/latest-post</a> it will look for &ldquo;<em>wp-content/plugins/restful-web-services/services/lastest-post.php</em>&rdquo; and then delegate all the work to that .php file.</p>
+<h3 id="wp-contentpluginsrestful-servicesserviceslatest-vidclipphp">wp-content/plugins/restful-services/services/latest-vidclip.php:</h3>
+
+<figure class="code" data-lang="php" style="--ln0:1">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm">Filename: latest-post.php
+</span></span></span><span class="line"><span class="cl"><span class="cm">Service Name: Latest Post
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span>
+</span></span><span class="line"><span class="cl"><span class="k">global</span> <span class="nv">$wp_query</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$post</span> <span class="o">=</span> <span class="nv">$wp_query</span><span class="o">-&gt;</span><span class="na">post</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$file</span> <span class="o">=</span> <span class="nx">get_attached_file</span><span class="p">(</span><span class="nv">$post</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="k">empty</span><span class="p">(</span><span class="nv">$file</span><span class="p">))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">list</span><span class="p">(</span><span class="nv">$file</span><span class="p">)</span><span class="o">=</span> <span class="nx">get_enclosed</span><span class="p">(</span><span class="nv">$post</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$charset</span> <span class="o">=</span> <span class="nx">get_option</span><span class="p">(</span><span class="s1">&#39;blog_charset&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">header</span><span class="p">(</span><span class="s1">&#39;Content-Type: text/xml; charset=&#39;</span> <span class="o">.</span> <span class="nx">get_option</span><span class="p">(</span><span class="s1">&#39;blog_charset&#39;</span><span class="p">),</span> <span class="k">true</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$link</span> <span class="o">=</span> <span class="nx">get_permalink</span><span class="p">(</span><span class="nv">$post</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$html</span> <span class="o">=</span> <span class="o">&lt;</span> <span class="o">&lt;</span>      <span class="nv">$file</span>   <span class="nv">$link</span>    <span class="nx">POST</span><span class="p">;</span> <span class="k">print</span> <span class="nv">$html</span><span class="p">;</span></span></span></code></pre></div>
+</figure><p>Here is an example output returned by calling <a href="http://example.com/services/latest-post">http://example.com/services/latest-post</a>:</p>
+
+<figure class="code" data-lang="xml">
+<div class="ch"><span class="fn"></span><span class="lang">xml</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="err">&lt;</span> ?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;
+</span></span><span class="line"><span class="cl">      http://videos example.org/video1.flv   http://example.org/sample-post-1/</span></span></code></pre></div>
+</figure><p>While bare-bones, that will meet my needs for the moment since I really only have the need for one service that responds to the HTTP GET verb. However, I can see where I might end up fleshing this out and create lots of helper functions that would streamline the creation of web services for RESTful access to the entirety of the WordPress database. If I do so I&rsquo;ll be happy to donate this plugin to the community.  In the mean time if you&rsquo;d like to use this for your own use feel free but caveat emptor. However, if you&rsquo;d like to use this code to create a plugin to contribute to the community, please contact me for collaboration.  Of course if you&rsquo;d like to retain me to fully flesh it out for you, I&rsquo;m always open to that too! :-)</p>
+<p>Finally, if anyone who knows the WordPress API better than I do can tell me where I erred in my analysis, and I really hope I did, please let me know so I can architect this thing better. On the other hand, if I was spot-on in my analysis maybe this will help the WordPress team understand what needs to be done so they can empower WordPress to generate any arbitrary content type without having to resort to hacks or bypassing the WordPress index.php startup code.</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/api/">Api</a><a href="/archive/tags/php/">PHP</a><a href="/archive/tags/rest/">Rest</a><a href="/archive/tags/restful/">Restful</a><a href="/archive/tags/web-services/">Web Services</a><a href="/archive/tags/wordpress/">WordPress</a><a href="/archive/tags/software/">Software</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(38)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-5498">
+  <div class="who"><a href="http://ruinmechanic.com" rel="nofollow ugc">mattyH</a><time datetime="2008-10-03T10:51:38Z">Oct 3, 2008</time></div>
+  <p>Hey Mike, have you seen the add_feed() function in the wp-includes/rewrite.php file?  It seems like a way to add a feed like the default rss or rss2.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-17455">
+  <div class="who"><a href="http://www.rapprich.com" rel="nofollow ugc">Erik Rapprich</a><time datetime="2009-02-26T17:06:07Z">Feb 26, 2009</time></div>
+  <p>Mike,</p>
+
+<p>Thanks for this post.  I've written a whole slew of WP plugins but never anything that plays with http.  Anyway,  I'm working on a dashboard widget plugin that displays updates via CURL on the dashboard and I had everything working individually but when I tried to load the request through the plugin I kept getting a "headers already sent" error.  I think, I got now, thanks to your post.</p>
+
+<p>Good work!</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-19722">
+  <div class="who"><a href="http://www.thinkzig.com" rel="nofollow ugc">Jamie Gaines</a><time datetime="2009-03-27T16:21:20Z">Mar 27, 2009</time></div>
+  <p>Hi, Mike.</p>
+
+<p>I found your post while trying to figure out how to write my own plug-in that would allow me to expose new RESTful services in WP.  I did a bit more searching and came across this gem written a few months after your post by Joseph Scott.</p>
+
+<p>http://josephscott.org/archives/2008/11/adding-xml-rpc-methods-to-wordpress/</p>
+
+<p>I haven't tried this myself yet but it seems like it was the hook you were looking for.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-20260">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2009-04-01T01:18:34Z">Apr 1, 2009</time></div>
+  <p>Hi Jamie:</p>
+
+<p>Thanks for the comment.  The Joseph Scott article is a good one. OTOH, I want to point out that "RPC" is anathema to those of us who appreciate RESTful architectures.  Just google "<a href="http://www.google.com/search?q=REST+vs.+RPC" rel="nofollow ugc">REST vs. RPC</a>" to read more about it. Better yet, pick up a copy of "<a href="http://oreilly.com/catalog/9780596529260/" rel="nofollow ugc">RESTful Web Services</a>" as it covers the differences in depth.</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-21191">
+  <div class="who"><a href="http://josephscott.org/" rel="nofollow ugc">Joseph Scott</a><time datetime="2009-04-08T22:28:34Z">Apr 8, 2009</time></div>
+  <p>I'll skip the stab at XML-RPC for now and simply ask why you didn't use the existing AtomPub API?  Most REST fans usually hold that up as the model.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-21193">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2009-04-08T23:02:11Z">Apr 8, 2009</time></div>
+  <p>@Joseph Scott:</p>
+
+<p>Thanks for the comment.  Why don't I use AtomPub API? Because I view using it for most webservices as using a sledgehammer to swat a gnat; it's hard to do, you get tired very quickly, and the gnat almost always gets away.</p>
+
+<p>Much like we all entered the era of SOAP with high hopes, most of us have come to realize that it was way overarchitected and got it the way far more often then it helped. Similarly I've felt that the AtomPub initiative has been founded on "a great idea at the time" but in practice its overkill most of the time. I'm also seeing some of the "powers that be" in the REST community backing away from it as a panacea, at least the ones whose reputations are not too attached to the success of AtomPub.</p>
+
+<p>For example Tim Bray writes [1] "but many REST converts see complicated magic where I see a few simple easy-to-understand virtues" and [2] "I’m increasingly inclined to believe that there is a large class of simple administrative-CRUD apps where you can send those name-value pairs upstream, and the advantages may make it worthwhile living with both fighting the i18n fires and a certain loss of RESTafarian purity." Then there is Joe Gregorio [3] who writes "I'm not 100% in agreement with Tim, but I'm a lot closer than I was a few years ago....On a simpler alternative to an Atom body."</p>
+
+<p>Frankly, after much pondering and a reasonable amount of implementation I've come to the conclusion that one of the best content types for GET is "application/json" and one of the best content types for POST and PUT is "application/x-www-form-urlencoded."</p>
+
+<p>I think we should follow one overridding principle whenever possible: "Simpler is almost always better."</p>
+
+<p>-Mike<br>
+P.S. I will say though that compared to SOAP, REST+AtomPub is light years better.</p>
+
+<p>[1] http://www.tbray.org/ongoing/When/200x/2007/04/30/REST-is-easy<br>
+[2] http://www.tbray.org/ongoing/When/200x/2009/01/29/Name-Value-Pairs<br>
+[3] http://bitworking.org/news/405/webhooks</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-21204">
+  <div class="who"><a href="http://josephscott.org/" rel="nofollow ugc">Joseph Scott</a><time datetime="2009-04-09T00:18:40Z">Apr 9, 2009</time></div>
+  <p>Simplicity is one of the reasons that I like XML-RPC (aside from the fact that it's already there and works).  Using XML for the markup (instead of say JSON, which would be much nicer) makes it more verbose than needed, but I like that it only needs a few simple concepts to make it work.  There's an XML-RPC library for just about everything under the sun, making it easy to let the library deal with the encoding and focus just on the app and logic.</p>
+
+<p>I've looked at the JSON-RPC options, which looks appealing, but isn't likely to get much traction this late in the game I'm afraid.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-21207">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2009-04-09T00:33:35Z">Apr 9, 2009</time></div>
+  <p>There are so many reasons I prefer REST over (any)-RPC but it'd have to write a book to do the subject justice.  OTOH, since someone already has written a book on it (O'Reilly's RESTful Web Services) I'll defer to it. Hopefully you'll consider adding it to you backlog and come back to discuss after you've read their arguments for REST and against RPC?</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-23456">
+  <div class="who"><a href="http://www.juust.org/" rel="nofollow ugc">juust</a><time datetime="2009-05-03T23:55:59Z">May 3, 2009</time></div>
+  <p>Pardon my ignorance, Mike, do you have that search engine friendly .htaccess rule that reroutes all requests to index.php ? If that were so, that would explain a lot ;)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-23457">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2009-05-04T00:03:03Z">May 4, 2009</time></div>
+  <p>@juust - Actually, yes. That's by and large how WordPress works; it routes most PHP requests through index.php.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-23491">
+  <div class="who"><a href="http://www.juust.org/" rel="nofollow ugc">juust</a><time datetime="2009-05-04T08:54:05Z">May 4, 2009</time></div>
+  <p>If you want to write it as plugin, without modifying .htaccess or hacking into the codebase, the only option I can think of is adding the service endpoint file to your template folder as page template :<br>
+http://www.wordpressmax.com/customize-wordpress/custom-page</p>
+
+<p>And then adding the services as pages, based on the service broker template. That way wordpress handles them through 'is_single', and has the template handle the request. As long as you dont call get_header(); in the template you can dish out any filetype or data : <br>
+as poc : http://www.juust.org/index.php/services/?data=test</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-25472">
+  <div class="who"><a href="http://www.pricebonus.com/" rel="nofollow ugc">PB</a><time datetime="2009-05-27T06:38:27Z">May 27, 2009</time></div>
+  <p>Hey Mike, have you seen the add_feed() function in the wp-includes/rewrite.php file?  It seems like a way to add a feed like the default rss or rss2.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-33164">
+  <div class="who"><a href="http://www.futile.com/2009/10/links-for-2009-10-03/" rel="nofollow ugc">Futile » links for 2009-10-03</a><span class="kind">pingback</span><time datetime="2009-10-03T17:30:49Z">Oct 3, 2009</time></div>
+  <p>[...] RESTful Web Services in a WordPress Plugin? | MikeSchinkel.com (tags: development web wordpress WebService rest) [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-50520">
+  <div class="who"><a href="http://www.webspin.biz" rel="nofollow ugc">R&#39;phael Spindel</a><time datetime="2010-04-21T05:12:30Z">Apr 21, 2010</time></div>
+  <p>This was a great start in the right direction.  I just got this all figured out.  This is the appropriate way to implement a web service api in Wordpress:</p>
+
+<p>function add_my_rewrite_rules() {<br>
+global $wp_rewrite;<br>
+$my_non_wp_rule = array<br>
+		(<br>
+		'services/(.*)\.(.*)/(.*)$' =&gt;  sprintf( '%s?action=my_service_handler&amp;service=$1&amp;format=$2&amp;params=$3', 'wp-admin/admin-ajax.php' ) <br>
+		);<br>
+	$wp_rewrite-&gt;non_wp_rules = array_merge( $my_non_wp_rule, $wp_rewrite-&gt;non_wp_rules );<br>
+	}<br>
+add_action( 'generate_rewrite_rules', 'add_my_rewrite_rules' );</p>
+
+<p>function my_service_handler() {<br>
+   $service = $_REQUEST['service'];<br>
+   $format = $_REQUEST['format'];<br>
+   $params = parse_str( $_REQUEST[params'] );</p>
+
+<p>// any service logic here</p>
+
+<p>// set the output content type by sending the proper html header for content type requested<br>
+	header( 'Content-Type: text/xml' );   // for xml</p>
+
+<p>// send my service api response based on format choosen<br>
+   echo $my_service_response_xml-&gt;asXML();  // example for xml</p>
+
+<p>exit();   // seems to leave a trailing status code if not exited but not the home page!<br>
+   }</p>
+
+<p>This should solve all of your concerns mentioned in the method you proposed.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-50521">
+  <div class="who"><a href="http://www.webspin.biz" rel="nofollow ugc">R&#39;phael Spindel</a><time datetime="2010-04-21T05:16:11Z">Apr 21, 2010</time></div>
+  <p>If you have any other questions about my solution, I would be happy to discuss in more detail.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-50638">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2010-04-23T23:33:35Z">Apr 23, 2010</time></div>
+  <p>@R'pael: Thanks for the comment.</p>
+
+<p>Yeah, I think my way shown is not the way WordPress normally implements it. I was coming from a RESTful perspective new to WordPress but since writing this I've been using WordPress a lot and would do it differently. BTW, FWIW, I don't like exactly how WordPress does it but I'd rather be compatible with the defacto-standard approach even if it has warts.</p>
+
+<p>So thanks again for your comment.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-51700">
+  <div class="who"><a href="http://www.blog-sardinia.co.uk" rel="nofollow ugc">Luca</a><time datetime="2010-05-19T10:55:50Z">May 19, 2010</time></div>
+  <p>Hi did this evolve in a downloadable plugin for WP? Unfortunately I have not a clue on how to implement this but I really need to make a call to a Web Service to and display the returning xml file.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-51742">
+  <div class="who"><a href="http://www.egypt-panorama.com/" rel="nofollow ugc">panorama</a><time datetime="2010-05-21T05:00:43Z">May 21, 2010</time></div>
+  <p>There’s an XML-RPC library for just about everything under the sun, making it easy to let the library deal with the encoding and focus just on the app and logic.</p>
+
+<p>thanks MikeSchinkel</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-54671">
+  <div class="who"><a href="http://rennellgarrett.com/services" rel="nofollow ugc">Rennell</a><time datetime="2010-06-25T03:31:39Z">Jun 25, 2010</time></div>
+  <p>Mike,</p>
+
+<p>I was reading your post about the macbook.  Are you insane?  You're the first person to speak negatively about apple.  I didn't get a chance to finish the rest of the post because my eyes started hurting.  "Dissing" the mac is like speaking disrespectfully towards Tupac or Elvis.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-54675">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2010-06-25T04:17:42Z">Jun 25, 2010</time></div>
+  <p>@Rennell - Good gosh, I love your sarcasm!</p>
+
+<p>But why not comment on that post instead of this?</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-55614">
+  <div class="who"><a href="http://www.joseairosa.com" rel="nofollow ugc">José P. Airosa</a><time datetime="2010-07-14T21:11:48Z">Jul 14, 2010</time></div>
+  <p>Hello Mike,</p>
+
+<p>Nice work you have there.</p>
+
+<p>I've also been involved in developing a plugin for wordpress to enable REST API functionality.</p>
+
+<p>Would love to have some feedback on your behalf.</p>
+
+<p>http://wordpress.org/extend/plugins/wp-restful/</p>
+
+<p>Thanks and keep up the great work.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-55670">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2010-07-16T09:11:56Z">Jul 16, 2010</time></div>
+  <p>Jose: Looks like a really awesome plugin, thanks for sharing. Hope I have time to play with it in the near future.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-95078">
+  <div class="who"><a href="http://www.wordpress-it.it/2011/12/04/link-su-wordpress-4-december-2011/" rel="nofollow ugc">Link su WordPress 4 December 2011 » » WordPress ItalyWordPress Italy Blog</a><span class="kind">pingback</span><time datetime="2011-12-04T04:03:36Z">Dec 4, 2011</time></div>
+  <p>[...] RESTful Web Services in a WordPress Plugin? | MikeSchinkel.com [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-170180">
+  <div class="who">Rich<time datetime="2013-02-04T16:26:36Z">Feb 4, 2013</time></div>
+  <p>I'm having a similar problem now!  How would you suggest I handle it.  Im using the template_redirect to recognize the pattern and send to my plugin, but its still reading as a wordpress 404.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-170181">
+  <div class="who">Rich<time datetime="2013-02-04T16:26:53Z">Feb 4, 2013</time></div>
+  <p>Im having a similar problem now!  How would you suggest I handle it.  Im using the template_redirect to recognize the pattern and send to my plugin, but its still reading as a wordpress 404.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-170518">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2013-02-06T01:41:56Z">Feb 6, 2013</time></div>
+  <p>Hi @Rich,</p>
+
+<p>I wrote this article back in 2008; almost 5 years ago!  So much I've learned since then so reading this post is painful! As of end of 2012 I am now blogging much better techniques here: http://hardcorewp.com.</p>
+
+<p>Without looking at your code I'm wondering if you remembered to include an <code>exit;</code> immediately after you've output your representation?</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-225645">
+  <div class="who">NoobMe<time datetime="2013-10-23T01:12:23Z">Oct 23, 2013</time></div>
+  <p>I have this codes for wordpress</p>
+
+<p>add_action('generate_rewrite_rules', 'cs_rewrite_rules');   <br>
+add_filter('init', 'eduFlush');<br>
+function cs_rewrite_rules() { <br>
+  global $wp_rewrite; <br>
+  $new_non_wp_rules = array( <br>
+    '^generator/?$'   =&gt; 'educontent/wp-content/plugins/wordwork/admin/templates/tcpdf/samp/flashcards.php', <br>
+  ); <br>
+  $wp_rewrite-&gt;non_wp_rules += $new_non_wp_rules; <br>
+}</p>
+
+<p>function eduFlush(){<br>
+global $wp_rewrite;<br>
+  $wp_rewrite-&gt;flush_rules();<br>
+}</p>
+
+<p>i need to rewrite the url in wordpress but its not working.,. Here are my questions<br>
+1. Where I should put this codes? I tried to put it on the top of my php codes but its not working.<br>
+2. Is my codes correct?</p>
+
+<p>Thx sir .. :)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-225693">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-10-23T03:19:22Z">Oct 23, 2013</time></div>
+  <p>Hi @NoobMe,</p>
+
+<p>Thanks for your comment and your code. However, you don't really explain what you are trying to accomplish.  I can guess by looking at your code but since your code is not working then I will probably guess wrong. Please explain in English what you want to achieve.</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-225704">
+  <div class="who">NoobMe<time datetime="2013-10-23T03:37:02Z">Oct 23, 2013</time></div>
+  <p>I need to change this url</p>
+
+<p>educontent/wp-content/plugins/wordwork/admin/templates/tcpdf/samp/flashcards.php</p>
+
+<p>to</p>
+
+<p>educontent/generator</p>
+
+<p>I successfully made it work by using .htaccess, but I want to do this without using htaccess, so I used wp_rewrite in wordpress. But I cant make it work.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-225726">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-10-23T04:27:41Z">Oct 23, 2013</time></div>
+  <p>Hi @NoobMe,</p>
+
+<p>If you use WordPress' URL routing it will do a lot of work that you don't need before it loads /flashcards.php.  Actually no matter what you do WordPress will do more work than you need so modifying .htaccess is the best way from a server perspective, but not the best way if you are trying to distribute a plugin.</p>
+
+<p>For what you want to do I much prefer to use the 'do_parse_request' filter hook which allows you to see the URL before WordPress inspects it, and if it's the URL you want then you can simple load the file you want.</p>
+
+<p>I've created a Gist that has the working code I tested.  The code needs to be put in the root directory of the plugin, i.e. in the same directory as the /admin/ subdirectory:</p>
+
+<p>https://gist.github.com/mikeschinkel/7112588</p>
+
+<p>Hope this helps.</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-225781">
+  <div class="who">NoobMe<time datetime="2013-10-23T06:34:27Z">Oct 23, 2013</time></div>
+  <p>Hi sir, I added a educontent-generator-url.php on the root folder of my plugin, but it still redirect to this url</p>
+
+<p>educontent/wp-content/plugins/wordwork/admin/templates/tcpdf/samp/flashcards.php</p>
+
+<p>I have form that redirect to the url above that submit data and generate a PDF.</p>
+
+<p>$site_title = get_bloginfo( 'wpurl' );<br>
+$pdfmaker_path =  $site_title.'/wp-content/plugins/wordwork/admin/templates/tcpdf/samp/flashcards.php';</p>
+
+<p>';</p>
+
+<p>I just shortened the codes. 		 	<br>
+1st is for the dynamic path of the page<br>
+2nd is for the form that will submit the data to another page.<br>
+Im sorry for my english sir.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-225785">
+  <div class="who">NoobMe<time datetime="2013-10-23T06:41:23Z">Oct 23, 2013</time></div>
+  <p>Im not sure if I will create a new php page or just add the codes you made to my existing php page. I did tried both but still displaying the same url</p>
+
+<p>educontent/wp-content/plugins/wordwork/admin/templates/tcpdf/samp/flashcards.php</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-225918">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">Mike Schinkel</a><time datetime="2013-10-23T13:14:21Z">Oct 23, 2013</time></div>
+  <p>Hi @NoobMe,</p>
+
+<p>I don't understand what you are describing.  If you have a form and it is <em>"redirecting" (?)</em> to the URL, you should be using the new URL in your code: <code>educontent/generate</code></p>
+
+<p>If that is not it, maybe it would be better if you either create a <a href="http://gist.github.com" rel="nofollow ugc">Gist</a> for me with the code for your plugin <em>(if it is in a single file)</em> or zip it up and send to me so I can see it.</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-226109">
+  <div class="who">NoobMe<time datetime="2013-10-24T00:26:29Z">Oct 24, 2013</time></div>
+  <p>I'll just create a sample code and get back to you thx.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-226115">
+  <div class="who">NoobMe<time datetime="2013-10-24T00:47:01Z">Oct 24, 2013</time></div>
+  <p>Hi this is the gist https://gist.github.com/anonymous/7129407<br>
+in this example, it just passed the value of the textbox to another page,</p>
+
+<p>origpage.php to targetpage_is_very_long.php</p>
+
+<p>What we need to do is to rewrite the long url.. to just lets say <br>
+targetpage.php<br>
+Im sorry for my bad english, I hope you get what I'm saying.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-226144">
+  <div class="who">NoobMe<time datetime="2013-10-24T02:39:32Z">Oct 24, 2013</time></div>
+  <p>Hi Mike I'll explain what I did.<br>
+1. I added a file called educontent-generator-url.php and place your codes there.<br>
+2. I saved the the educontent-generator-url.php to the root folder of the plugin.<br>
+3. On the form where in the <br>
+"educontent/wp-content/plugins/wordwork/admin/templates/tcpdf/samp/flashcards.php"<br>
+is called I changed it to educontent-generator-url.php<br>
+so it looks like this</p>
+
+<p>form action="educontent-generator-url.php" method="POST" enctype="multipart/form-data" target ="blank" id="flashcontent" onsubmit="return check_submit(this);"&gt;';</p>
+
+<p>4. After submitting, i only get this error</p>
+
+<p>Fatal error: Call to undefined function add_filter() in C:\xampp\htdocs\educontent\educontent-generator-url.php on line 7</p>
+
+<p>I hope I explain it well XD Thx again for your help</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-226161">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-10-24T04:04:31Z">Oct 24, 2013</time></div>
+  <p>@NoobMe - Your Gist did not provide the complete plugin. If you want help you need to provide me the complete plugin otherwise I have to guess at what you are trying to do, and it's taking a lot of my time to do that.</p>
+
+<p>However, the error you get about undefined function <code>add_filter()</code> tells you that WordPress is not loaded when you run my code. Why is your form action <code>educontent-generator-url.php</code>?  If you do that of course it won't work, and it's not what you are trying to accomplish anyway.  Your form's  <code>action</code> should be <code>/educontent/generator</code>.</p>
+
+<p>If that does not help then email me a ZIP file of your complete plugin so I can see exactly what you are doing wrong.</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-226162">
+  <div class="who">NoobMe<time datetime="2013-10-24T04:12:09Z">Oct 24, 2013</time></div>
+  <p>ok i'll send you a zip file in your email.</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2008/restful-web-services-in-wordpress-plugin/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

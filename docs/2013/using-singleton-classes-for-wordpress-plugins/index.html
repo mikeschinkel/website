@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Singleton Classes for WordPress Plugins | Mike Schinkel</title>
+<meta name="description" content="In our last post &#34;Enabling Action and Filter Hook Removal from Class-based WordPress Plugins&#34; we offered the following as a suggested template for coding WordPress plugins:">
+<link rel="canonical" href="https://mikeschinkel.com/2013/using-singleton-classes-for-wordpress-plugins/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Using Singleton Classes for WordPress Plugins">
+<meta property="og:description" content="In our last post &#34;Enabling Action and Filter Hook Removal from Class-based WordPress Plugins&#34; we offered the following as a suggested template for coding WordPress plugins:">
+<meta property="og:url" content="https://mikeschinkel.com/2013/using-singleton-classes-for-wordpress-plugins/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2013-01-09T11:04:55-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2013</span>
+    <h1>Using Singleton Classes for WordPress Plugins</h1>
+    <div class="meta">
+      <time datetime="2013-01-09">January 9, 2013</time>
+      <span>4 min read</span>
+      <span>Originally on hardcorewp.com</span>
+      <span><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/wordpress/">WordPress</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2013 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>In our last post <em>&quot;<a href="/2012/enabling-action-and-filter-hook-removal-from-class-based-wordpress-plugins/">Enabling Action and Filter Hook Removal from Class-based WordPress Plugins</a>&quot;</em> we offered the following as a suggested template for coding WordPress plugins:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: Your Plugin Name
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Your_Plugin_Classname</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">private</span> <span class="k">static</span> <span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="o">=</span> <span class="nv">$this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// Your constructor code goes here
+</span></span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">static</span> <span class="k">function</span> <span class="nf">this</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// Your plugin methods go here
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">new</span> <span class="nx">Your_Plugin_Classname</span><span class="p">();</span></span></span></code></pre></div>
+</figure><p>Unfortunately there is an issue with this approach which we will fix in this post.</p>
+<h2 id="a-de-facto-singleton">A <em>De facto</em> Singleton</h2>
+<p>The structure proposed is a de facto <a href="http://en.wikipedia.org/wiki/Singleton_pattern">Singleton</a> where Singletons are defined by Wikipedia to be:</p>
+<blockquote>
+<p>A design pattern in software engineering that restricts the instantiation of a class to one object.</p>
+</blockquote>
+<p>In our template the issue lies in the <a href="http://en.wikipedia.org/wiki/De_facto_standard"><em>de facto</em></a> part. Our class template is designed for only one instance but does not stop a developer from using <code>new</code> to create additional instances of the class. A second instance would overwrite the first in <code>self::$_this</code> which would create havoc for any code that expects <code>self::$_this</code> to be the same for the life of the <em>&ldquo;page load&rdquo;</em><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>.</p>
+<h2 id="disallowing-a-second-instantiation">Disallowing a Second Instantiation</h2>
+<p>It&rsquo;s really quite simple; since a class&rsquo; <code>__construct()</code> method gets invoked whenever the <code>new</code> operator is used we need to test the <code>static</code> variable <code>self::$_this</code> to see if it has been set and if so call <code>wp_die()</code>. Note we used five lines below when we could have consolidated down to two but we wanted to ensure the code didn&rsquo;t wrap in this post:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$msg</span> <span class="o">=</span> <span class="s1">&#39;%s is a singleton class and you cannot create a second instance.&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$msg</span> <span class="o">=</span> <span class="nx">__</span><span class="p">(</span> <span class="nv">$msg</span><span class="p">,</span> <span class="s1">&#39;your-plugin-translation-domain&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">wp_die</span><span class="p">(</span> <span class="nx">sprintf</span><span class="p">(</span> <span class="nv">$msg</span><span class="p">,</span> <span class="nx">get_class</span><span class="p">(</span> <span class="nv">$this</span> <span class="p">)</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><h2 id="the-real-singleton">The Real Singleton</h2>
+<p>Adding the code snippet above to our template completes our singleton:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: Your Plugin Name
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Your_Plugin_Classname</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">private</span> <span class="k">static</span> <span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$msg</span> <span class="o">=</span> <span class="s1">&#39;%s is a singleton class and you cannot create a second instance.&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$msg</span> <span class="o">=</span> <span class="nx">__</span><span class="p">(</span> <span class="nv">$msg</span><span class="p">,</span> <span class="s1">&#39;your-plugin-translation-domain&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">wp_die</span><span class="p">(</span> <span class="nx">sprintf</span><span class="p">(</span> <span class="nv">$msg</span><span class="p">,</span> <span class="nx">get_class</span><span class="p">(</span> <span class="nv">$this</span> <span class="p">)</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="o">=</span> <span class="nv">$this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// Your constructor code goes here
+</span></span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">static</span> <span class="k">function</span> <span class="nf">this</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// Your plugin methods go here
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">new</span> <span class="nx">Your_Plugin_Classname</span><span class="p">();</span></span></span></code></pre></div>
+</figure><h2 id="a-complete-working-example">A Complete Working Example</h2>
+<p>Grabbing our code from our <a href="/2012/enabling-action-and-filter-hook-removal-from-class-based-wordpress-plugins/">last post</a> and adding the singleton logic gives us this example; to test just drop<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup> into your plugins directory:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: Thanks for Reading
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Thanks_For_Reading_Plugin</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">private</span> <span class="k">static</span> <span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="p">)</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">wp_die</span><span class="p">(</span> <span class="nx">sprintf</span><span class="p">(</span> <span class="nx">__</span><span class="p">(</span> <span class="s1">&#39;%s is a singleton class and your cannot create a second instance.&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;thanks-for-reading&#39;</span> <span class="p">),</span> <span class="nx">get_class</span><span class="p">(</span> <span class="nv">$this</span> <span class="p">)</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="o">=</span> <span class="nv">$this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">add_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span> <span class="nv">$this</span><span class="p">,</span> <span class="s1">&#39;the_content&#39;</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="nf">this</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="nf">the_content</span><span class="p">(</span> <span class="nv">$content</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nv">$content</span> <span class="o">.</span> <span class="s1">&#39;&lt;p&gt;Thanks for Reading!&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">new</span> <span class="nx">Thanks_For_Reading_Plugin</span><span class="p">();</span></span></span></code></pre></div>
+</figure><h2 id="summary">Summary</h2>
+<p>When using classes as code wrappers for WordPress plugins as we&rsquo;ve been recommending you are effectively using a Singleton without enforcing the singleton constraint. To disallow multiple instantiation use the <code>isset( self::$_this )</code> test. If you don&rsquo;t then site builders, theme coders and other plugin developers might misuse your class by instantiating it a second time and overwrite your singleton instance. And nobody wants that. :)</p>
+<h2 id="update">Update</h2>
+<p>Be sure to read our <a href="/2013/initializing-singleton-classes-used-in-wordpress-plugins/">follow up</a> to this post where we talk about ensuring that classes uses for Singletons actually are limited to a single instance.</p>
+<h2 id="related-links">Related Links</h2>
+<p>Recently <a href="http://twitter.com/ericmann">Eric Mann</a> has had a field day writing about Singletons for WordPress, three (3) posts in little over a week <em>(or should that be a &ldquo;field week?&rdquo;)</em> You&rsquo;ll note Eric recommends a slight different structure for singletons than we do. We&rsquo;ll address that in our next post:</p>
+<ul>
+<li><a href="https://web.archive.org/web/20130110074846/http://jumping-duck.com/tutorial/wordpress-plugin-structure/">WordPress Plugin Structure</a></li>
+<li><a href="https://web.archive.org/web/20130116023104/http://eamann.com/tech/the-case-for-singletons/">The Case for Singletons in WordPress</a></li>
+<li><a href="https://web.archive.org/web/20130116022903/http://eamann.com/tech/making-singletons-safe-in-php/">Making Singletons Safe in PHP</a></li>
+</ul>
+<p>About a year ago <a href="https://twitter.com/RJZaworski">RJ Zaworski</a> wrote a post offering his take on a:</p>
+<ul>
+<li><a href="http://blog.rjzaworski.com/2012/01/a-wordpress-plugin-boilerplate/">WordPress Plugin Boilerplate</a> template</li>
+</ul>
+<p>RJ has some interesting techniques that were very clearly influences by <a href="http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller">Model-view-controller</a> frameworks, approaches that are not common in the WordPress world. Nonetheless, his coding techniques are interesting.</p>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>When we refer to a <em>&ldquo;page load&rdquo;</em> we mean the entire lifecycle generated by an HTTP request where the PHP starting with <code>/index.php</code> is executed on the server and the resultant HTML is returned to the HTTP client which is typically a site visitor&rsquo;s browser.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>To test our example simply save as a file you can name <code>thanks-for-reading.php</code> in the WordPress plugins directory on your web server, typically <code>/wp-content/plugins/</code> from the root of your website and then activate it like you would any other plugin.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/plugin-classes/">Plugin Classes</a><a href="/archive/tags/singletons/">Singletons</a><a href="/archive/tags/coding-techniques/">Coding Techniques</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(4)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-346">
+  <div class="who">Janek<time datetime="2013-01-12T04:14:36Z">Jan 12, 2013</time></div>
+  <p>These tutorials are getting better and better.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-374">
+  <div class="who"><a href="http://taras.cc" rel="nofollow ugc">Taras Mankovski</a><time datetime="2013-01-14T06:06:12Z">Jan 14, 2013</time></div>
+  <p>Excellent ending to singleton for classes. I've been using this pattern in all of my plugins since you first introduced it. Its making designing plugins a lot easier.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-7551">
+  <div class="who"><a href="http://pizazzwp.com" rel="nofollow ugc">Chris Howard</a><time datetime="2013-03-30T04:13:46Z">Mar 30, 2013</time></div>
+  <p>Just to clarify, Mike, does the singleton method still allow multiple unique instances of your plugin on a page?</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-7694">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-03-30T18:35:51Z">Mar 30, 2013</time></div>
+  <p>Hi @Chris,</p>
+
+<p>Thanks for commenting.  Can you elaborate on what you mean by <em>"multiple unique instances of your plugin on a page?"</em>  Are you referring to widgets, or something else?</p>
+
+
+</div>
+
+  </div>
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2013/using-singleton-classes-for-wordpress-plugins/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

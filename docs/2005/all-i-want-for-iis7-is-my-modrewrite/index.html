@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All I want for IIS7 is my mod_rewrite! | Mike Schinkel</title>
+<meta name="description" content="I’ve recently been spending a lot of time pondering and pontificating on web architecture, and it occurs to me that Microsoft’s Internet Information Server (IIS), now in it’s sixth …">
+<link rel="canonical" href="https://mikeschinkel.com/2005/all-i-want-for-iis7-is-my-modrewrite/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="All I want for IIS7 is my mod_rewrite!">
+<meta property="og:description" content="I’ve recently been spending a lot of time pondering and pontificating on web architecture, and it occurs to me that Microsoft’s Internet Information Server (IIS), now in it’s sixth …">
+<meta property="og:url" content="https://mikeschinkel.com/2005/all-i-want-for-iis7-is-my-modrewrite/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2005-08-25T23:28:56-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2005</span>
+    <h1>All I want for IIS7 is my mod_rewrite!</h1>
+    <div class="meta">
+      <time datetime="2005-08-25">August 25, 2005</time>
+      <span>2 min read</span>
+      
+      <span><a href="/archive/topics/software-tools/">Software &amp; Tools</a> · <a href="/archive/topics/web/">Web</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2005 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>I&rsquo;ve recently been spending a lot of time <a href="/blog/WellDesignedURLsAreBeautiful.aspx">pondering</a> and <a href="/blog/IsUsingJavaScriptToEmulateClickingAnHREFABadTechnique.aspx">pontificating</a> on web architecture, and it occurs to me that Microsoft&rsquo;s Internet Information Server (IIS), now in it&rsquo;s sixth version, is still pathetically lacking in one key feature that I think it critical for properly architecting websites. And this key feature has been part of/available for Apache for a long time in the form of <a href="https://web.archive.org/web/20050801010720/http://httpd.apache.org/docs/1.3/mod/mod_rewrite.html">mod_rewrite</a>.</p>
+<p>What is this key feature? The ability to <strong>create dynamically defined virtual URLs that contain only directories</strong> - i.e. URLs that don&rsquo;t require a file name with a specific extension.  Sure, you can easily support dynamically defined virtual URLs using a custom HTTP Handler with IIS6 and ASP.NET; they will look something like this:</p>
+<blockquote>
+<p><a href="http://www.trucks.com/toyota/4runner.aspx">http://www.trucks.com/toyota/4runner.aspx</a><br>
+<a href="http://www.trucks.com/nissan/pathfinder.aspx">http://www.trucks.com/nissan/pathfinder.aspx</a><br>
+<a href="http://www.trucks.com/honda/ridgeline.aspx">http://www.trucks.com/honda/ridgeline.aspx</a></p>
+</blockquote>
+<p>But it won&rsquo;t support dynamically defined virtual URLs that look like this without some C++ derived ISAPI magic:</p>
+<blockquote>
+<p><a href="https://web.archive.org/web/20160306212204/http://www.trucks.com/toyota/4runner/">http://www.trucks.com/toyota/4runner/</a><br>
+<a href="http://www.trucks.com/nissan/pathfinder/">http://www.trucks.com/nissan/pathfinder/</a><br>
+<a href="http://www.trucks.com/honda/ridgeline/">http://www.trucks.com/honda/ridgeline/</a></p>
+</blockquote>
+<p>However, there is a reasonably inexpensive third party ISAPI filter known as <a href="http://www.isapirewrite.com/"><em>ISAPI_Rewrite</em></a> that provides this capability for IIS.</p>
+<p>In addition, there&rsquo;s another feature that is needed, and that&rsquo;s the ability to <strong>cleanse HTML output before it&rsquo;s sent to the browser</strong>.  Why would you need that?  For example, if you are using a content management system like <a href="https://web.archive.org/web/20050901005854/http://www.dotnetnuke.com">DotNetNuke</a> that has a mind of its own with respect to the URL formats it generates and you want use clean and concise URLs you need to be able to filter and transform the HTML after your CMS generates it but before IIS sends it on to the web surfer&rsquo;s brower.  There is evidently an inexpensive product named <a href="https://web.archive.org/web/20050918174238/http://speerio.net/default.aspx?tabid=752"><em>Speerio SkinWidgets DNN</em></a> with a &ldquo;widget&rdquo; called <em>PageSwiffer</em> with which you can supposedly filter and transform outbound HTML, though I&rsquo;ve not tested it.</p>
+<p>I&rsquo;m sure both of these products are great, but dang it all Microsoft, this functionality really should have been baked into IIS a long time ago. How it is something that should have been this easy to add has been for so long overlooked?</p>
+<p><strong>Anywho, here&rsquo;s hoping these features show up in IIS7.</strong></p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/asp-dotnet/">Asp-Dotnet</a><a href="/archive/tags/iis/">Iis</a><a href="/archive/tags/isapi-rewrite/">Isapi-Rewrite</a><a href="/archive/tags/mod-rewrite/">Mod-Rewrite</a><a href="/archive/tags/url-design/">URL Design</a><a href="/archive/tags/web-architecture/">Web-Architecture</a><a href="/archive/tags/software/">Software</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(3)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-331">
+  <div class="who">noreply<time datetime="2005-11-18T03:53:26Z">Nov 18, 2005</time></div>
+  <p>I had the privelge of meeting with Bill Staples the product manager of IIS 7 and he did mention that he would entertain this idea as one of the ship-to modules that come out with IIS 7. I mentioned specifically mod rewrite capability and he did mention it.</p>
+
+<p>The promising thing is that with IIS 7, I believe this type of functionality will be easy to incorporate since you will be able to &quot;compile&quot; modules (your .NET application) into IIS.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-547">
+  <div class="who"><a href="http://blogs.msdn.com/DotNetInterop" rel="nofollow ugc">Cheeso</a><time datetime="2008-06-18T15:27:55Z">Jun 18, 2008</time></div>
+  <p>As of May 2008, this feature showed up in IIS7 !</p>
+
+<p>blog post:<br>
+http://blogs.iis.net/bills/archive/2008/05/31/urlrewrite-module-for-iis7.aspx</p>
+
+<p>feature overview:<br>
+http://learn.iis.net/page.aspx/460/using-url-rewrite-module/</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-549">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2008-06-18T21:48:33Z">Jun 18, 2008</time></div>
+  <p>Hey noreply: Thanks for the comments but sorry for no reply back then. Because of using dasBlog I never saw your comment until today when Cheeso commented.</p>
+
+<p>Hey Cheeso: Thanks for the comments and the links. But as of about May 2007, a year earlier, I gave up on the Microsoft development and web hosting platform and have not looked back.  Yes in a vacuum it looks great but you can see some of my rants that led up to this decision at http://mikeschinkel.com/blog/tags/microsoft/</p>
+
+<p>I'm now working with Apache, PHP, and MySQL and could not be happier.  So many of the things about the MS platform that I had to beg and weedle and then workaround because MS didn't feel it important enough for over 10+ years to address (or in many cases still haven't) are just there on the AMP platform because of all those who need something someone almost always raises their hands (metaphorically) and just does it.</p>
+
+<p>As an aside, while I'm not a pro open-source zealot I am finding that once open-source technologies reaches a certain level of market and technical maturity it is simply impossible for commercial solutions to effectively compare or compete.</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2005/all-i-want-for-iis7-is-my-modrewrite/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

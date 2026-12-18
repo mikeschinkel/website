@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSS for Periodic Report Distribution? | Mike Schinkel</title>
+<meta name="description" content="I just had an epiphany! (So everyone, go ahead and send me 50 links that I personally have yet to run across where others have already suggested this. :)
+I’ve always wanted to …">
+<link rel="canonical" href="https://mikeschinkel.com/2004/rss-for-periodic-report-distribution/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="RSS for Periodic Report Distribution?">
+<meta property="og:description" content="I just had an epiphany! (So everyone, go ahead and send me 50 links that I personally have yet to run across where others have already suggested this. :)
+I’ve always wanted to …">
+<meta property="og:url" content="https://mikeschinkel.com/2004/rss-for-periodic-report-distribution/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2004-04-11T02:04:45-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2004</span>
+    <h1>RSS for Periodic Report Distribution?</h1>
+    <div class="meta">
+      <time datetime="2004-04-11">April 11, 2004</time>
+      <span>2 min read</span>
+      
+      <span><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/software-tools/">Software &amp; Tools</a> · <a href="/archive/topics/web/">Web</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2004 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>I just had an epiphany!  (So everyone, go ahead and send me 50 links that I personally have yet to run across where others have already suggested this. :)</p>
+<p>I&rsquo;ve always wanted to review key numbers related to my company&rsquo;s permformance on a periodic basis; i.e. each day, each week, and each month, etc.  I know this is needed by almost every person in almost every company. One method is to create an “<em>intranet dashboard.“</em>  But I find I am personally more projected-focused and don&rsquo;t look at my dashboard consistently enough.  Another is to send an email, but then I have to “<em>manage</em>“ those emails in additional to all my other emails; yuck!</p>
+<p>My epiphany was to create a single RSS feed for periodic report distribution.  When the report server generates the report, it would get pulled down by my <a href="http://www.sharpreader.com/">SharpReader</a> and a Outlook-style notification pop-up would tell me about it if I&rsquo;m at the PC otherwise next time I look at my reader I&rsquo;ll see the new report and be able to review it.  There would be no need for me to manage those reports because they&rsquo;d all be on the feed and stay there until my configured expire date, which could be different for daily, weekly, and monthly reports.  If I wanted a report that had dropped off my reader, I&rsquo;d just go run the report like I currently do today.</p>
+<p>Implementation wise, there would just be an “<em>item</em>” table in a SQL Server database where generated reports would be dumped by scheduled tasks.  The item table could have a “<em>category</em>” field that would also allow subset feeds for each category.  Super simple.</p>
+<p>Is this idea cool or what?  :-)  Maybe I should track down the <a href="http://www.microsoft.com/sql/reporting/">SQL Server Reporting Services</a> guys and ask them to consider for v1.1?  Or maybe some <a href="https://web.archive.org/web/20040401151313/http://blogs.sqlxml.org/VinodKumar/">SQL Server guru</a> somewhere could just write <a href="http://www.microsoft.com/sql/reporting/productinfo/rsarchitecture.gif">a custom output format and custom delivery target</a> and publish an article somewhere?</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/business/">Business</a><a href="/archive/tags/reporting/">Reporting</a><a href="/archive/tags/rss/">Rss</a><a href="/archive/tags/software-architecture/">Software-Architecture</a><a href="/archive/tags/sql-server/">Sql-Server</a><a href="/archive/tags/software/">Software</a><a href="/archive/tags/technology/">Technology</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(2)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-48">
+  <div class="who"><a href="http://dalejrstwin.blogspot.com" rel="nofollow ugc">Dennis</a><time datetime="2004-04-11T09:05:14Z">Apr 11, 2004</time></div>
+  <p>I've been trying to write an RSS feed from Excel. So I can use Newsgator to read the http file links all of last week, and I sent microsoft suggestions for templates a week ago, so I could use Outlook and newsgator to read feeds, that I'm puting out as reports stored that I overwrite weekly.  I've been using Excel's ability to open outlook and build a dynamic email that reads the RSS feed to generate auto-email posting that is also send to them to be able to access that stuff.  So I have two ways of doing that.. and you'll notice if you look on MSDN, microsoft covers an article that is all about blogs and RSS.  I found Outlook is not very good about building an HTML email.  And Newsgator drop in for outlook, will not read atom.xml feeds.  But what happens is that newsgator will read an RSS feed that is on the local file system.  I have some excel macros that generate the Rss feed, but saving that from Excel, even in xlMSDOSText format, will not build the feed file correctly under office 2000.  Office 2003, which has .XML framework may have this ability, but I don't have the luxury of using it at work.  So I'm stuck trying to figure out other ways to dynamically build RSS feed, into one file, for links that change.. much the way rss feed gets created, but trying to use vb and Excel to do, because I don't wanna do it by hand each week, because my auto email doesn't work.  I'm assuming you'd like to use other apps that either excel or outlook, newsgator will allow you to comment on your feeds, and that is stored just like emails in a folder for your feed.</p>
+
+<p>Dennis</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-49">
+  <div class="who"><a href="http://dalejrstwin.blogspot.com" rel="nofollow ugc">Dennis @ dalejrstwin</a><time datetime="2004-04-11T09:18:37Z">Apr 11, 2004</time></div>
+  <p>I forgot to mention, Check out my blog for some links on the subject.</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2004/rss-for-periodic-report-distribution/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

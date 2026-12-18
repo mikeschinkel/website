@@ -1,0 +1,15 @@
+[
+ {
+  "id": 380,
+  "author": "Lance",
+  "date": "2006-09-01T14:30:43Z",
+  "html": "<p>PLEASE put full text in your feed!</p>\n\n"
+ },
+ {
+  "id": 381,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-09-03T21:31:41Z",
+  "html": "<p>Thanks for the comment Lance. Well unfortunately I made that the change to eliminate the full blog post content on my home page and that had the unintended consequence of doing the same for my RSS feed. Hmm.</p>\n\n<p>Frankly I'm trying to optimize certain aspects of my blog and then plan to analyse my traffic results, which I've previously never done, so changing back right now doesn't really let me achieve my goal. On the other hand, because of the lack of flexibility I get from dasBlog, I'm seriously considering switching to TypePad in the near future.</p>\n\n<p>What's more, in the future I'm going to be mostly blogging at more focused blogs, as this post explains. I won't be using dasBlog for those new blogs either; I'll use TypePad or Community Server, depending on which blog.  I'll be sure to announce those blogs on this blog when I launch them.</p>\n\n"
+ }
+]

@@ -1,0 +1,48 @@
+[
+ {
+  "id": 15077,
+  "author": "Donald",
+  "date": "2009-01-15T02:41:16Z",
+  "html": "<p>I think I figured out why this runat=\"server\" attribute is required.</p>\n\n<p>Back in Internet Explorer 4.0 MS introduced the ability for you to declare your own custom HTML tags (see http://msdn.microsoft.com/en-us/magazine/cc301515.aspx )</p>\n\n<p>My speculation is that ASP.NET is honoring this custom HTML tag capability and instead of MS reserving the &lt;ASP: prefix instead they are just reserving the runat=\"server\" attribute.</p>\n\n<p>That is my speculation.</p>\n\n"
+ },
+ {
+  "id": 42832,
+  "author": "jerome",
+  "date": "2010-02-09T15:47:40Z",
+  "html": "<p>You're questioning why MS set up something in a verbose, uneccessary and inconvenient way?</p>\n\n<p>Have you ever used other web programming systems besides ASP?</p>\n\n"
+ },
+ {
+  "id": 42833,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-02-09T16:01:50Z",
+  "html": "<p>@jerome Hi and thanks for the comment.</p>\n\n<p>Yes, I've programmed a lot in PHP & Python and played with Ruby on the web.  I've also piddled with several other approaches like ColdFusion and Flex but never done anything serious in them.</p>\n\n"
+ },
+ {
+  "id": 44198,
+  "author": "PaulClarke",
+  "url": "http://www.dotcomstudios.co.uk",
+  "date": "2010-02-21T02:54:19Z",
+  "html": "<p>Absolutely spot on Mike.  It seems you are trying to explain common-sense logic to someone who is buried in code and can't see the wood for the trees.</p>\n\n"
+ },
+ {
+  "id": 51058,
+  "author": "Sean Noble",
+  "date": "2010-05-05T17:15:18Z",
+  "html": "<p>Thank you for bringing this up Mike - it drives us crazy seeing all those unnecessary runat=\"server\" tags in ASP.NET</p>\n\n<p>First, no one uses custom namespaced HTML tags.  Even if they did, the ASP.NET run-time should support a web.config / page level option for requiring runat=\"server\" for that namespace.</p>\n\n<p>So there is no need for runat=\"client\", no need for extra parsing, etc.</p>\n\n<p>What should be done is the next version of ASP.NET should not require the use of runat=\"server\".  Whenever a known ASP.NET / configured prefix tag is encountered it should default to runat=\"server\".  There is no performance difference using this technique, as the client-side tags would not have to be parsed.</p>\n\n<p>As such, it is completely illogical to use or require runat=\"server\".  You are correct.</p>\n\n<p>Please remove this requirement as soon as possible (MS).  If the run-time were open sourced or community driven, this change would have been made long ago.  Thanks again for your post Mike - please let us know if you open a ticket / feature request on a MS site.</p>\n\n"
+ },
+ {
+  "id": 51961,
+  "author": "Danny Dawes",
+  "date": "2010-05-28T07:23:24Z",
+  "html": "<p>One of the advantages of the runat tag is that you can use it to provide virtual paths for  tags and other standard HTML tags, which allows you to avoid having to use string literals to write out virtual paths for files.</p>\n\n"
+ },
+ {
+  "id": 591382,
+  "author": "Why does ASP.NET webforms need the Runat=“Server” attribute? | ASK AND ANSWER",
+  "url": "http://askandans.cloverink.com/why-does-asp-net-webforms-need-the-runatserver-attribute/",
+  "date": "2015-12-20T23:34:21Z",
+  "kind": "pingback",
+  "html": "<p>[...] conversation was had on Mike Schinkel&#8217;s Blog between himself and Talbot Crowell of Microsoft National Services. The relevant information is [...]</p>\n\n"
+ }
+]

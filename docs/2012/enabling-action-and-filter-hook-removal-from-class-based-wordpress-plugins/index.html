@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enabling Action and Filter Hook Removal from Class-based WordPress Plugins | Mike Schinkel</title>
+<meta name="description" content="In our tutorial &#34;Using Classes as Code Wrappers for WordPress Plugins&#34; we took a plugin that used a global function for its filter hook and converted it to using a PHP class as a …">
+<link rel="canonical" href="https://mikeschinkel.com/2012/enabling-action-and-filter-hook-removal-from-class-based-wordpress-plugins/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Enabling Action and Filter Hook Removal from Class-based WordPress Plugins">
+<meta property="og:description" content="In our tutorial &#34;Using Classes as Code Wrappers for WordPress Plugins&#34; we took a plugin that used a global function for its filter hook and converted it to using a PHP class as a …">
+<meta property="og:url" content="https://mikeschinkel.com/2012/enabling-action-and-filter-hook-removal-from-class-based-wordpress-plugins/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2012-12-26T04:10:30-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2012</span>
+    <h1>Enabling Action and Filter Hook Removal from Class-based WordPress Plugins</h1>
+    <div class="meta">
+      <time datetime="2012-12-26">December 26, 2012</time>
+      <span>5 min read</span>
+      <span>Originally on hardcorewp.com</span>
+      <span><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/wordpress/">WordPress</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2012 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>In our tutorial <em>&quot;<a href="/2012/using-classes-as-code-wrappers-for-wordpress-plugins/">Using Classes as Code Wrappers for WordPress Plugins</a>&quot;</em> we took a plugin that used a global <code>function</code> for its filter hook and converted it to using a PHP <code>class</code> as a code wrapper. Unfortunately the approach we showed didn&rsquo;t allow other plugins and/or themes to remove or chain the actions and/or filters if needed.</p>
+<p>Let&rsquo;s explore the hook removal problem. We&rsquo;ll start with the example from the prior tutorial:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: Thanks for Reading
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Thanks_For_Reading_Plugin</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">add_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span> <span class="nv">$this</span><span class="p">,</span> <span class="s1">&#39;the_content&#39;</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="nf">the_content</span><span class="p">(</span> <span class="nv">$content</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nv">$content</span> <span class="o">.</span> <span class="s1">&#39;&lt;p&gt;Thanks for Reading!&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">new</span> <span class="nx">Thanks_For_Reading_Plugin</span><span class="p">();</span></span></span></code></pre></div>
+</figure><h2 id="use-a-global-variable-for-the-instance">Use a Global Variable for the Instance?</h2>
+<p>We could assign a global variable when we create the plugin&rsquo;s instance, and that is what a lot of plugins do:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="nv">$thanks_for_reading</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Thanks_For_Reading_Plugin</span><span class="p">();</span></span></span></code></pre></div>
+</figure><p>Others could then use this approach to remove our filter:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">global</span> <span class="nv">$thanks_for_reading</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">remove_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span> <span class="nv">$thanks_for_reading</span><span class="p">,</span> <span class="s1">&#39;the_content&#39;</span> <span class="p">)</span> <span class="p">);</span></span></span></code></pre></div>
+</figure><p>Unfortunately this adds yet another global variable that may conflict with other plugins or themes. It also adds to the list of global variables making for more to scan in IDE debuggers like <a href="http://www.jetbrains.com/phpstorm/">PhpStorm</a>. For these and other reasons we don&rsquo;t recommend using global variables for plugins like this.</p>
+<h2 id="use-a-private-static-property-instead">Use a Private Static Property Instead</h2>
+<p>Rather than use <code>global</code> we&rsquo;ll declare a <code>private</code> <code>static</code> variable we&rsquo;ll call <code>$_this</code>.</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Thanks_For_Reading_Plugin</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">private</span> <span class="k">static</span> <span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="o">...</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><h3 id="the-static-declaration">The Static Declaration</h3>
+<p>The <code>static</code> declaration in PHP means that all instances of the class <em>share</em> the same single value. But as we only want one instance of this class we use static to allow us to access the instance using the class name, as you&rsquo;ll see below.</p>
+<h3 id="the-private-qualifier">The Private Qualifier</h3>
+<p>In PHP the <code>private</code> variable qualifier <em>&ldquo;hides&rdquo;</em> the variable to any code outside of the class. In our case we want to ensure other code doesn&rsquo;t change its value accidentally, again as you&rsquo;ll see below.</p>
+<h2 id="capture-the-plugins-instance">Capture the Plugin&rsquo;s Instance</h2>
+<p>Inside the constructor we&rsquo;ll assign the object&rsquo;s instance from the <code>$this</code> variable to the static variable <code>self::$_this</code>:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Thanks_For_Reading_Plugin</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">private</span> <span class="k">static</span> <span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="o">=</span> <span class="nv">$this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="o">...</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><h2 id="add-a-read-only-access-function">Add a Read-Only Access Function</h2>
+<p>Next add a <code>static</code> function to the class which we&rsquo;ll name <code>this()</code> and have it return the value of <code>self::$_this</code>. This function will be <code>public</code><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> by default providing read-only access to the single instance used by the plugin&rsquo;s class:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Thanks_For_Reading_Plugin</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">private</span> <span class="k">static</span> <span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="o">=</span> <span class="nv">$this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">static</span> <span class="k">function</span> <span class="nf">this</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="o">...</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>To access the plugin&rsquo;s instance from outside the class simply call <code>this()</code> using the syntax for calling static methods:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="nv">$instance</span> <span class="o">=</span> <span class="nx">Thanks_For_Reading_Plugin</span><span class="o">::</span><span class="na">this</span><span class="p">();</span></span></span></code></pre></div>
+</figure><h2 id="removing-the-filter">Removing the Filter</h2>
+<p>We&rsquo;ve now enabled other plugins and themes to remove or chain any of our plugin&rsquo;s filters they may need to. Here&rsquo;s code they can use to remove the <code>'the_content'</code> filter from our example plugin:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="nv">$instance</span> <span class="o">=</span> <span class="nx">Thanks_For_Reading_Plugin</span><span class="o">::</span><span class="na">this</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="nx">remove_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span> <span class="nv">$instance</span><span class="p">,</span> <span class="s1">&#39;the_content&#39;</span> <span class="p">)</span> <span class="p">);</span></span></span></code></pre></div>
+</figure><h2 id="the-complete-example">The Complete Example</h2>
+<p>Here is the entire example for viewing this post&rsquo;s code in context:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: Thanks for Reading
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Thanks_For_Reading_Plugin</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">private</span> <span class="k">static</span> <span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="o">=</span> <span class="nv">$this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">add_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span> <span class="nv">$this</span><span class="p">,</span> <span class="s1">&#39;the_content&#39;</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">static</span> <span class="k">function</span> <span class="nf">this</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="nf">the_content</span><span class="p">(</span> <span class="nv">$content</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nv">$content</span> <span class="o">.</span> <span class="s1">&#39;&lt;p&gt;Thanks for Reading!&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">new</span> <span class="nx">Thanks_For_Reading_Plugin</span><span class="p">();</span></span></span></code></pre></div>
+</figure><h2 id="summary">Summary</h2>
+<p>If you use <a href="/2012/using-classes-as-code-wrappers-for-wordpress-plugins/" title="Using Classes as Code Wrappers for WordPress Plugins">classes as code wrappers for your WordPress plugins</a>, which we recommend, you should take the tiny bit of extra effort to enable your users the flexibility they might need to remove or chain your filters. Fortunately the code required is almost completely copy-and-paste so it doesn&rsquo;t require in-depth understanding to get started; just <strong>grab the code template below</strong> and get started with your plugin:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: Your Plugin Name
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Your_Plugin_Classname</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">private</span> <span class="k">static</span> <span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span> <span class="o">=</span> <span class="nv">$this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// Your constructor code goes here
+</span></span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">static</span> <span class="k">function</span> <span class="nf">this</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$_this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// Your plugin methods go here
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">new</span> <span class="nx">Your_Plugin_Classname</span><span class="p">();</span></span></span></code></pre></div>
+</figure><p>Feel free to ask questions in the comments below.</p>
+<h2 id="related-links">Related Links</h2>
+<p>There are other posts on the web related to this topic:</p>
+<ul>
+<li><a href="http://codex.wordpress.org/Function_Reference/remove_filter" title="Function Reference/remove filter">Function Reference/remove filter</a> at WordPress Codex</li>
+<li><a href="http://codex.wordpress.org/Function_Reference/remove_action" title="Function Reference/remove action">Function Reference/remove action</a> at WordPress Codex</li>
+<li><a href="http://hakre.wordpress.com/2010/08/09/wp-plugins-how-to-remove-a-filter/" title="WP Plugins: How to remove a Filter">WP Plugins: How to remove a Filter</a> at hakre on wordpress</li>
+<li><a href="https://web.archive.org/web/20121215060500/http://blog.bluefur.com/2009/02/04/wordpress-development-removing-filters-actions/" title="WordPress Development: Removing Filters and Actions">WordPress Development: Removing Filters and Actions</a> at The Furry Blog <em>(a webhosting company)</em></li>
+<li><a href="http://wpbits.wordpress.com/2007/08/06/a-look-at-wordpress-filters-disable-wpautop-on-post-formatting/" title="A look at WordPress filters. Disable wpautop() on post formatting.">A look at WordPress filters. Disable wpautop() on post formatting.</a> at WordPress Bits</li>
+<li><a href="http://wordpress.stackexchange.com/q/71371/89" title="What is the scope and persistence of add_filter() and remove_filter()?">What is the scope and persistence of add_filter() and remove_filter()?</a> at StackExchange&rsquo;s WordPress Answers</li>
+<li><a href="http://wordpress.stackexchange.com/q/27015/89" title="How can I remove filters from custom post types?">How can I remove filters from custom post types?</a> at StackExchange&rsquo;s WordPress Answers</li>
+<li><a href="http://wordpress.stackexchange.com/q/37442/89" title="remove_filter( &#39;comment_author&#39;, &#39;floated_admin_avatar&#39; ); doesn’t work">remove_filter( &lsquo;comment_author&rsquo;, &lsquo;floated_admin_avatar&rsquo; ); doesn’t work</a> at StackExchange&rsquo;s WordPress Answers</li>
+<li><a href="http://wordpress.stackexchange.com/q/36013/89" title="remove_action or remove_filter with external classes?">remove_action or remove_filter with external classes?</a> at StackExchange&rsquo;s WordPress Answers</li>
+<li><a href="http://wordpress.stackexchange.com/q/57079/89" title="How to remove a filter that is an anonymous object?">How to remove a filter that is an anonymous object?</a> at StackExchange&rsquo;s WordPress Answers</li>
+<li><a href="https://github.com/herewithme/wp-filters-extras/" title="herewithme/wp-filters-extras project">herewithme/wp-filters-extras</a> project at GitHub</li>
+</ul>
+<p>We&rsquo;re haven&rsquo;t read each of these in-depth so can&rsquo;t vouch for them all, we&rsquo;re just telling you they exist. Caveat emptor.</p>
+<h2 id="follow-up-posts">Follow up Posts</h2>
+<p>If you&rsquo;d like to learn more about writing class-based WordPress plugins you might be interested in this post too:</p>
+<ul>
+<li><a href="/2013/using-singleton-classes-for-wordpress-plugins/" title="Using Singleton Classes for WordPress Plugins">Using Singleton Classes for WordPress Plugins</a></li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>Methods<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup> in a <code>class</code> have <a href="http://php.net/manual/en/language.oop5.visibility.php#language.oop5.visiblity-methods">public visibility</a> by default unless explicitly declared <code>private</code> or <code>protected</code>.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>For those whom the term &ldquo;method&rdquo; confuses, methods are simply functions declared within a class using the PHP <code>function</code> keyword. Methods act on instances of the class, i.e. <code>$object-&gt;get_name()</code> means that <code>$object</code> is calling it&rsquo;s <code>get_name()</code> method which would likely return a different value for each of the different instances of the class on which it was called.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/action-hooks/">Action Hooks</a><a href="/archive/tags/filter-hooks/">Filter Hooks</a><a href="/archive/tags/coding-techniques/">Coding Techniques</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(33)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-239">
+  <div class="who"><a href="http://www.werdswords.com" rel="nofollow ugc">Drew Jaynes</a><time datetime="2013-01-07T09:33:14Z">Jan 7, 2013</time></div>
+  <p>This is a neat solution to a problem I've come across several times. One thing, shouldn't the <code>function this()</code> be <code>static this()</code> in the "The Complete Example" and "Summary" code blocks?</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-242">
+  <div class="who">mikeschinkel<time datetime="2013-01-07T12:25:01Z">Jan 7, 2013</time></div>
+  <p>Hey @Drew,</p>
+
+<p>Thanks for stopping by and dropping a comment. And yes, you caught my typo! Fixed now, thanks.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-475">
+  <div class="who"><a href="http://peterrknight.com" rel="nofollow ugc">Peter Knight</a><time datetime="2013-01-21T11:57:36Z">Jan 21, 2013</time></div>
+  <p>It's such a pita to remove actions &amp; filters hooks called from classes. Makes me hate the overzealous use of classes especially in cases when there are no major benefits to use a class to start with. At least it's one step forward if authors make it a bit easier to access those hooks for removal, but it's still a nightmare for people who are not coders.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-493">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-21T23:13:15Z">Jan 21, 2013</time></div>
+  <p>Hi @Peter,</p>
+
+<p>I really appreciate your comment, thanks!</p>
+
+<p>I believe that I tend to push the limits of what's possible with WordPress given how often other plugin developers tell me they don't understand why I need the improvements to WordPress core that I ask for, but to push the limits you need a solid code architecture or you'll end up with an unmaintainable mess. But I'm also highly sensitive to the needs of people who are not yet <em>"hardcore"</em> or who do not actually want to be but instead just want to get stuff done.</p>
+
+<p>I once switched from Windows/IIS/SQL Server/ASP+VBScript after 12 years to Windows/Apache/MySQL/PHP and then to Mac OSX/Apache/MySQL/PHP so I'm very aware of how frustrating it can be to need to get something done but feel overwhelmed by the understanding required to do it. I also ran a web entrepreneur meetup for 3+ years and organized a lot of trainings for members including at least one <a href="http://www.meetup.com/atlantawebmarketers/events/9711037/" rel="nofollow ugc">training for WordPress</a> so I've seen firsthand the frustration that others feels when they want to use WordPress but it's just a bit more technical than they can grasp on their own.</p>
+
+<p>So I'd really love to explore the issues you have and how we coders who publish plugins could make it better for you.   tried to address the hook removal use-case abive and posted the code showing how to do it: <code>remove_filter( 'the_content', array( Thanks_For_Reading_Plugin::this(), 'the_content' ) );</code> which compares to: <br>
+<code>remove_filter( 'the_content', 'thanks_for_reading_the_content' );</code> Please help me understand your concerns about the former; it is just too complicated to understand for a non-coder, or it it something else? If the plugin's <code>README.TXT</code> file had instructions for hook removal, would that be sufficient? Or would this be better? <code>Thanks_For_Reading_Plugin::remove_filter( 'the_content' );</code> It seems like it's mostly a documentation issue on the part of the plugin developer, but maybe I misunderstand?</p>
+
+<p>Again, I'd really love to understand how we plugin developers could improve our plugins so theme developers and site builders can be more comfortable using and extending our plugins. Thanks in advance.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-494">
+  <div class="who"><a href="http://peterrknight.com" rel="nofollow ugc">Peter Knight</a><time datetime="2013-01-22T01:47:28Z">Jan 22, 2013</time></div>
+  <p>Well your solution is a hell of a lot better than hunting through the wp_filters global cowboy style. If this were the standard for all plugin developers that would be a step forward. Obviously, it doesn't get any easier than <code>remove_filter( 'the_content', 'thanks_for_reading_the_content' );</code>. My view is that developers should do a cost-benefit analysis from a user point of view and not just stick commonly used hooks inside classes if it can be done without.</p>
+
+<p>The problem also lies in the discoverability. If it's documented, at least a user could potentially find it. The truth is most plugins aren't going to have a ton of documentation and would a non-savvy user know what to look for? It would require more explanation.</p>
+
+<p>Some plugins just are the kinds of plugins where you are going to spend a lot of time trawling through documentation (S2Member springs to mind), in those situations I like this solution a lot if the plugin is heavily into object oriented code.</p>
+
+<p>If it's about pushing core changes, I would rather see them make remove_action &amp; remove_filter smarter so that you don't have to reference the class instance in the first place. That would retroactively make all relevant plugins easier to customize without requiring plugin authors to implement workarounds (even pretty elegant ones like yours). Are there any critical objections to that that you could think of?</p>
+
+<p>As a self taught dev who's learning was based mostly around WP projects, I am happy that most code I encountered wasn't object oriented in the early days. I've found OO much hard to grasp initially. Now that I've got some years under my belt, I'm comfortable with it (just wrote a class yesterday because it made the most sense) but I still wish to see less of it in plugins because I find it gets in the way a lot of the time. I imagine lots of new users might feel similar. I do think the offical WP docs contribute to that as well (not a ton of examples with classes etc).</p>
+
+<p>I have to say reading your story about switching between windows/iis/apache/mac environments, I realize I'm very much married to my current setup. The thought of having to change makes me feel quite inflexible. I guess it's all about having a really compelling reason to change is key. Reminds me of a recent Ohz post about learning git (when he was quite comfy with svn). I love learning like nothing else, but having to relearn how to do simple things in a different way isn't always fun (especially when you get the same result as the 'old' way).</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-496">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-22T03:30:56Z">Jan 22, 2013</time></div>
+  <p>Hi @Peter,</p>
+
+<p>I really appreciate the detailed follow up.</p>
+
+<p>Okay so my takeaway is that part of the problem is 1.) developers who don't expose a method to remove or chain hooks, 2.) <em>(lack of)</em> documentation and 3.) that anything besides <code>remove_filter( 'bar', 'foo_bar' );</code> is non-standard and thus will require discovery and/or more learning.</p>
+
+<p>So if I got it right, I hear you. <em>(Almost?)</em> everyone on our current team is very concerned about making tools the majority of WordPress site builders will find easy to use. Frankly we're a lot more interested in discussing how we can better address needs like yours than to debate the more pedantic points about alternate PHP code architectures.</p>
+
+<p>If our goals are to build significant and reusable open-source libraries &mdash; they are &mdash; and the goal of this blog is to teach people how to use them and then advocate for their use and standardization then we've got to use object-orientation. From our experience not using object-orientation in many cases leads to a level of complexity that we can't easily manage; I know, I've actually tried.</p>
+
+<p>But so far none of our posts on this blog have even gotten close to the level of complexity I'm talking about. Still we have to start with a foundation to build on.</p>
+
+<blockquote>
+If it's about pushing core changes, I would rather see them make remove_action & remove_filter smarter so that you don't have to reference the class instance in the first place.
+</blockquote>
+
+<p>If you are referring to global scope I don't see how that would be possible unless you mean to reference class name instead of instance. This approach could become standard if WordPress were to adopt <a href="https://github.com/newclarity/sidecar" rel="nofollow ugc">a base class for WordPress plugins</a> which would make this possible: <code>A_Plug_Class::remove_filter( 'hook_name' );</code>  Is that what you are suggesting?</p>
+
+<blockquote>
+...without requiring plugin authors to implement workarounds (even pretty elegant ones like yours).
+</blockquote>
+
+<p>You wouldn't know this from reading the blog as we've not yet been explicit but we plan future posts to build up to recommending the use of a defacto-standard base class for WordPress plugins and then it won't be a workaround as it will be built into the base class.  And if a lot of plugin developers follow our lead <em>(or if the core WordPress team were to adopt what a similar approach)</em> then it would become a <em>(defacto)</em> standard approach, and that's our goal.</p>
+
+<blockquote>
+As a self taught dev who's learning was based mostly around WP projects, I am happy that most code I encountered wasn't object oriented in the early days. I've found OO much hard to grasp initially. Now that I've got some years under my belt, I'm comfortable with it (just wrote a class yesterday because it made the most sense) but I still wish to see less of it in plugins because I find it gets in the way a lot of the time. I imagine lots of new users might feel similar. I do think the offical WP docs contribute to that as well (not a ton of examples with classes etc).
+</blockquote>
+
+<p>As I've mentioned in several other comments the techniques described above are not object-oriented. Unfortunately numerous WordPress-related bloggers have called the use of classes to encapsulate function names used for hooks as <em>"object oriented"</em> but that's a misnomer. All we are doing here is using the class syntax to create defacto <a href="http://en.wikipedia.org/wiki/Namespace_(computer_science)" rel="nofollow ugc">namespaces</a> <em>(since PHP doesn't support namespaces in <a href="http://wordpress.org/about/requirements/" rel="nofollow ugc">PHP 5.2.4</a>)</em> and then we also use a few syntactic techniques to ensure we get the visibility we require such as what we need to enabling filter removal. Yes, the syntax is a little more complex, I'll give you that. But it's not object-oriented.</p>
+
+<p>That said, object-orientation is critical for being able to build plugins with advanced functionality. OTOH, there's no reason real object-orientation needs to be exposed to most site builders if the plugin developers care about meeting the needs of site builders vs. just end users <em>(I know we do.)</em></p>
+
+<p>Honestly what would be great is if the core WordPress team would be open to adding more hooks for things like this.  For example, if <code>remove_filter()</code> had a filter of it's own that would allow a plugin developer to filter the <code>$function_to_remove</code> parameter then our plugin could support the following approach for removing a filter: <code>remove_filter( 'the_content', 'Thanks_For_Reading_Plugin::the_content' )</code>; would this approach be better?</p>
+
+<p>Alas, I've found the core team less than amenable to adding filters and actions; more than once they told me there's not a need which I think makes it really hard for plugin developers to make things easier for site builders in cases like this.</p>
+
+<blockquote>
+I have to say reading your story about switching between windows/iis/apache/mac environments, I realize I'm very much married to my current setup. The thought of having to change makes me feel quite inflexible. 
+</blockquote>
+
+<p>Here's what my own journey of self-discovery taught me; I really enjoy learning new things but I really don't enjoy going from highly productive to almost completely unproductive. If I have to learn how to do 5-10 new things before I can get a single new unit of work done that's when I get annoyed. So it's evolutionary learning which I embrace and revolutionary learning I abhor.</p>
+
+<blockquote>
+I guess it's all about having a really compelling reason to change is key. 
+</blockquote>
+
+<p>The reason I switched from IIS/Sql Server/ASP+VBScript to Apache/MySQL/PHP was because I became very disenchanted with the Microsoft and their web stack and the fact that most developer components were commercial meant developers could not build on other developers's work without having a commerical licensing arrangement in place. So I left the company I founded where we got all the .NET-related add-ons from vendors for free since we were a reseller and started doing web development where I had to pay for all the software I used. All of that made me switch to PHP and I even <a href="/blog/onthehuntforanewprogramminglanguage/" rel="nofollow ugc">blogged about it</a> at the start of the process of switching.</p>
+
+<p>The reason I switched to Mac was I knew lots of the people in Atlanta who were interested in building web startups and almost all of them used Mac. So when I started using Twitter and I would tweet a question asking how to do something on Windows and I would get a shitstorm of replies telling me to get a Mac and if so all my problems would be solved. Rather than fight I finally switched in hopes to be able to get help from the people I knew on Twitter and in person <em>(seriously, that's really why I switched.)</em> In hindsight they were wrong, the Mac is not a panacea. But while I don't love the Mac I do see a lot of benefits to it over Windows now that I'm proficient with it.</p>
+
+<blockquote>
+Reminds me of a recent Ohz post about learning git (when he was quite comfy with svn). 
+</blockquote>
+
+<p>Oh I struggle with Git too because it's so obtuse. OTOH I have always hated SVN. What I really like and still do is Mercurial; how I wish that GitHub supported Hg <em>(as if there were any chance of that!)</em>  One of my pet planned projects is to implement a wrapper around Git to make it more Mercurial-like and call it <em>"<a href="https://twitter.com/mikeschinkel/status/260181763484172288" rel="nofollow ugc">Rational Git</a>."</em></p>
+
+<blockquote>
+I love learning like nothing else, but having to relearn how to do simple things in a different way isn't always fun (especially when you get the same result as the ‘old' way).
+</blockquote>
+
+<p>Agreed. And I would say not only not fun but also damn frustrating.</p>
+
+<p>Anywho, I really do appreciate your comments and hope you'll feel motivated to leave similar comments on future posts because addressing the issues that people with your perspective have is one of the main reasons we launched this blog. And when we advocate for adding hooks to WordPress it would be helpful if we readers could validate that we do in fact need what we're asking for.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-540">
+  <div class="who"><a href="http://peterrknight.com" rel="nofollow ugc">Peter Knight</a><time datetime="2013-01-24T00:08:03Z">Jan 24, 2013</time></div>
+  <p>I agree with all your points,</p>
+
+<blockquote>Honestly what would be great is if the core WordPress team would be open to adding more hooks for things like this. For example, if <code>remove_filter()</code> had a filter of it’s own that would allow a plugin developer to filter the <code>$function_to_remove</code> parameter then our plugin could support the following approach for removing a filter: <code>remove_filter( 'the_content', 'Thanks_For_Reading_Plugin::the_content' );</code> would this approach be better?</blockquote>
+
+<p>I think definitely it would be better yes.</p>
+
+<p>Thanks for your thoughts, have your site in my RSS (thanks to <a href="http://geek.ryanhellyer.net" rel="nofollow ugc">Ryan Hellyer</a>)</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-698">
+  <div class="who"><a href="http://www.toppa.com/2013/dependency-injection-in-wordpress/" rel="nofollow ugc">Dependency injection in WordPress | Nothing But Words</a><span class="kind">pingback</span><time datetime="2013-01-30T04:41:43Z">Jan 30, 2013</time></div>
+  <p>[...] Mike Schinkel uses the Singleton pattern for another purpose &#8211; to avoid having the instance of a class in the global namespace. I&#8217;m not sure how much this solution helps with the overall problem: other developers trying to deal with your plugin still need to know how to find it &#8211; they&#8217;re just looking in a different place now, and have to learn this particular Singleton implementation (however I have not yet had to deal with this problem in my own work, so I may be overlooking some aspect). Based on the comments in the post, it seems like the main frustration developers have is figuring out where the hooks and filters are in someone else&#8217;s heavily object oriented plugin (where the logic can get spread out). This strikes me more as a code organization problem, not a variable scoping problem. In my plugins, I put almost all my hooks and filters in one place. This is the main method for my Shashin plugin: [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-9400">
+  <div class="who"><a href="http://www.jibo.ro" rel="nofollow ugc">Ovidiu</a><time datetime="2013-04-07T14:02:09Z">Apr 7, 2013</time></div>
+  <p>I'm trying to remove an action from a function within a Class like this:</p>
+
+<pre><code>function unhook_appthemes_notices() {
+  $instance = CP_User_Dashboard::get_id();
+  remove_action( 'appthemes_notices', array( $instance, 'show_notice'));
+}
+add_action ('appthemes_init','unhook_appthemes_notices');</code></pre>
+
+<p>The class is below ...</p>
+
+<pre><code>class CP_User_Dashboard extends APP_View_Page {
+
+<p>function __construct() {<br>
+    parent::__construct( 'tpl-dashboard.php', __( 'Dashboard', APP_TD ) );<br>
+  }</p>
+
+<p>static function get_id() {<br>
+    return parent::_get_id( __CLASS__ );<br>
+  }</p>
+
+<p>function template_redirect() {<br>
+    appthemes_auth_redirect_login(); // if not logged in, redirect to login page<br>
+    nocache_headers();</p>
+
+<p>// process actions if needed<br>
+    self::process_actions();</p>
+
+<p>add_action( 'appthemes_notices', array( $this, 'show_notice' ) );<br>
+  }</p>
+
+<p>function process_actions() {<br>
+    /* <br>
+     * Do things unrelated to the question…<br>
+     */<br>
+  }</p>
+
+<p>function show_notice() {<br>
+    if ( isset( $_GET['paused'] ) ) {<br>
+      appthemes_display_notice( 'success', __( 'Ad has been paused.', APP_TD ) );<br>
+    } elseif ( /* ... */ ) {<br>
+      /* <br>
+       * And more like this…<br>
+       */<br>
+    }<br>
+  }</p>
+
+<p>}</code></pre></p>
+
+<p>For some reason, this doesn't work. This is driving me crazy.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-9440">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-04-07T20:00:15Z">Apr 7, 2013</time></div>
+  <p>Hi @Ovidiu,</p>
+
+<p>Thanks so much for asking. I love these kind of comments, it's fun to try to deduce coding problems.</p>
+
+<p>I cannot tell for sure because you didn't provide the source code for <code>APP_View_Page::get_id()</code>; I don't know if it is returning the actual instance or another value.  If it is not providing the instance there's one of your problems; you'll need to get the actual instance used.</p>
+
+<p>Assuming you have the correct instance then the problem is almost certainly that the <code>'appthemes_init'</code> hook you are using is fired before WordPress' <code>'template_redirect'</code> hook. Instead of using <code>'appthemes_init'</code> find the priority AppThemes are using to call <code>CP_User_Dashboard::template_redirect()</code> and use the <code>'template_redirect'</code> hook with a priority at least <code>1</code> higher than they are using which will result in your code being called by WordPress to remove the hook shortly after their code that added the hook is called.</p>
+
+<p>If AppThemes are using the default priority of <code>10</code> <em>(and if <code>$instance</code> does indeed have the actual Singleton instance)</em> then using priorty <code>11</code> should probably work:</p>
+
+<pre><code>function unhook_appthemes_notices() { 
+  $instance = CP_User_Dashboard::get_id();
+  remove_action( 'appthemes_notices', array( $instance, 'show_notice') ); 
+} 
+add_action( 'template_redirect', 'unhook_appthemes_notices', 11 );</code></pre>
+
+<p>Hope this helps; please leave a reply comment to let me know either way. If not I'd be happy to figure it out for you if you can get me a full copy of the code to debug. If yes send me an email via <a href="http://about.me/mikeschinkel" rel="nofollow ugc">my about.me page</a>.</p>
+
+<p>P.S. I edited you comment for formatting and shorten it to show just the relevant code.</p>
+
+
+</div>
+
+<div class="cmt" id="comment-9756">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-04-09T02:56:22Z">Apr 9, 2013</time></div>
+  <p>Hi @Ovidiu,</p>
+
+<p>Thanks for emailing me your code.  I was able to figure out the problem and the problem is that AppThemes does not provide any method to access the Singleton instance of the class they use for their apps. In other words, they don't follow the best practices I presented in this post! :-(</p>
+
+<p>However, never fear; with WordPress there is almost always a way.  The solution is to use the excellent function <code>remove_anonymous_object_filter()</code> by <a href="http://toscho.de" rel="nofollow ugc">Thomas Scholz</a> found in <a href="http://wordpress.stackexchange.com/a/57088/89" rel="nofollow ugc">his answer</a> to the question  <em>"<a href="http://wordpress.stackexchange.com/a/57088/89" rel="nofollow ugc"><em>How to remove a filter that is an anonymous object?</em></a>"</em></p>
+
+<p>Below is the code I believe should work for you; it removes the <code>'show_notice'</code> hook from the <code>CP_Add_New</code> class. If you want to remove that hook for all classes you'll unfortunately need to call the function for each AppThemes class you want it removed from and/or write a custom version of the <code>remove_anonymous_object_filter()</code> function that can remove the hook from a list of classes.</p>
+
+<p>Here's the code:</p>
+
+<pre><code>add_action( 'template_redirect', 'unhook_appthemes_notices' );
+
+<p>function unhook_appthemes_notices() {<br>
+  $class_needing_removal = 'CP_Add_New';<br>
+  remove_anonymous_object_filter( 'appthemes_notices', $class_needing_removal, 'show_notice' );<br>
+}</p>
+
+<p>if ( ! function_exists( 'remove_anonymous_object_filter' ) ) {<br>
+  /**<br>
+   * Remove an anonymous object filter.<br>
+   *<br>
+   * @param  string $tag    Hook name.<br>
+   * @param  string $class  Class name<br>
+   * @param  string $method Method name<br>
+   *<br>
+   * @return void<br>
+   */<br>
+   function remove_anonymous_object_filter( $tag, $class, $method ) {<br>
+     $filters = false;</p>
+
+<p>if ( isset( $GLOBALS['wp_filter'][$tag] ) )<br>
+       $filters = $GLOBALS['wp_filter'][$tag];</p>
+
+<p>if ( $filters )<br>
+       foreach ( $filters as $priority => $filter ) {<br>
+         foreach ( $filter as $identifier => $function ) {<br>
+           if ( ! is_array( $function ) )<br>
+             continue;<br>
+           if ( ! $function['function'][0] instanceof $class )<br>
+             continue;<br>
+           if ( $method == $function['function'][1] ) {<br>
+             remove_filter(<br>
+               $tag,<br>
+               array( $function['function'][0], $method ),<br>
+               $priority<br>
+             );<br>
+           }<br>
+         }<br>
+       }<br>
+   }<br>
+}</code></pre></p>
+
+<p>Please do let me know in the comments if this meets your needs.</p>
+
+<p>P.S. Ironically as I added this I got an email from AppThemes announcing ClassiPress 3.3 beta; maybe they've added a way to access the Singleton instance in this beta?</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-9887">
+  <div class="who"><a href="http://www.jibo.ro" rel="nofollow ugc">Ovidiu</a><time datetime="2013-04-09T09:49:51Z">Apr 9, 2013</time></div>
+  <p>@Mike, @Thomas, you are my heroes, this totally works. Funny enough, I found that function while I was searching for a solution but couldn't get it to work as I was hooking into the wrong place.<br>
+ As for the new ClassiPress Beta 3.3, that class alone, has not been updated but since its a major release... I have a lot of code to review.<br>
+Thanks again for your help.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-10072">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-04-09T17:52:59Z">Apr 9, 2013</time></div>
+  <p>Hi @Ovidiu,</p>
+
+<p>Glad we could help. Good luck with the code review!</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-11671">
+  <div class="who">Ken<time datetime="2013-08-05T20:59:12Z">Aug 5, 2013</time></div>
+  <p>Thanks for the article. I'm still trying to grasp the whole concept. I am struggling with replacing a function that is defined in a class for a installed plug-in.</p>
+
+<p>the function is:</p>
+
+<pre><code>public function picker() {
+  global $woocommerce;
+  ?&gt;
+  &lt;table class="variations-table" cellspacing="0"&gt;
+    &lt;tbody&gt;
+      &lt;?php
+      $loop = 0;
+      foreach ($this-&gt;attributes as $name =&gt; $options) : $loop++;
+        ?&gt;
+        &lt;tr&gt;
+          &lt;td&gt;
+            &lt;label for="&lt;?php echo sanitize_title($name); ?&gt;"&gt;
+              &lt;?php echo $woocommerce-&gt;attribute_label($name); ?&gt;
+            &lt;/label&gt;
+          &lt;/td&gt;
+          &lt;td&gt;
+            &lt;?php
+            if (isset($this-&gt;swatch_type_options[sanitize_title($name)])) {
+              $picker_type = $this-&gt;swatch_type_options[sanitize_title($name)]['type'];
+              if ($picker_type == 'default') {
+                $this-&gt;render_default(sanitize_title($name), $options);
+              } else {
+                $this-&gt;render_picker(sanitize_title($name), $options);
+              }
+            } else {
+              $this-&gt;render_default(sanitize_title($name), $options);
+            }
+            ?&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;?php endforeach; ?&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+  &lt;?php
+}
+</code></pre>
+
+<p>and the class that it resides in is</p>
+
+<pre><code>class WC_Swatch_Picker</code></pre>
+
+<p>So can I just remove that function and replace it with my own based on what you show above, or do I need to re-create the entire class? If I need to show more of the class met me know.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-11770">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-09-05T04:40:12Z">Sep 5, 2013</time></div>
+  <p>Hi @Ken,</p>
+
+<p>Thanks for the comment, and sorry for the late reply.</p>
+
+<p>I'd love to answer your question but it looks like your code got eaten by the comment system and I'm not 100% sure what you are asking.  If you'll post your code into a <a href="http://gist.github.com" rel="nofollow ugc">Gist</a> and reply with a link to it I'll update your original comment and then do my best to answer.</p>
+
+<p>-Mike</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-11787">
+  <div class="who"><a href="http://www.designerken.com" rel="nofollow ugc">Ken</a><time datetime="2013-09-10T04:33:27Z">Sep 10, 2013</time></div>
+  <p>Hey Mike,</p>
+
+<p>Here is the Gist: https://gist.github.com/anonymous/6504983 it is only a portion of the full php file, but I am hoping that its enough.</p>
+
+<p>So again this is a function inside of a class. I want to take the function and replace the  code with divs. but was not clear how to do this in my functions.php file. if at all possible.</p>
+
+<p>Thanks</p>
+
+<p>Ken</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-11791">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-09-10T16:14:13Z">Sep 10, 2013</time></div>
+  <p>Hi @Ken,</p>
+
+<p>Thanks for the Gist; I updated the code in your original comment.</p>
+
+<p>On the other hand, I really want to help but I'm still confused by your description. You say you want to replace the function with divs but the former is a PHP language structure and the latter is a markup element in HTML so I'm still not sure what you mean.  Do you mean that you want to replace the function's output of <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> and <code>&lt;td&gt;</code> elements with <code>&lt;div&gt;</code> elements?  If not, can you explain in a different way?</p>
+
+<p>Also, is this part of the WooCommerce open-source code and available for download so I can look at it, or is it a paid 3rd party extension?  If the above is correct then the answer you want is likely to be to subclass the current class and override the method, but that will only work if you can override the code that instantiates the class and replace it with your extension of said class. So I need to see more of the code to be able to give better guidance.</p>
+
+<p>-Mike</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-11792">
+  <div class="who"><a href="http://www.designerken.com" rel="nofollow ugc">Ken</a><time datetime="2013-09-11T03:05:07Z">Sep 11, 2013</time></div>
+  <p>You are correct, I want to change the output of the <code>&lt;table&gt;</code> elements and use a <code>&lt;div&gt;</code> with some of my own classes.</p>
+
+<p>Unfortunately it is a 3rd party extension sold on woo's website it is for the variable swatches plug-in. That is why I only posted a snippet of that entire class. Maybe there is some other way I can share more of the class or get you the details you need?</p>
+
+
+</div>
+
+<div class="cmt" id="comment-11797">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-09-11T18:26:38Z">Sep 11, 2013</time></div>
+  <p>Hi Ken,</p>
+
+<p>Okay, thanks for sending me the plugin via email. I think I've got my head wrapped around what you need.</p>
+
+<p>First, the class <code>WC_Swatch_Picker</code> is only called from the file in the plugin directories <code>/templates/single-product/variable.php</code> which appears to be a template that is used if you don't provide your own, correct?</p>
+
+<p>Assuming that you provide your own template in place of <code>variable.php</code> then the way to achieve your goal is to subclass <code>WC_Swatch_Picker</code> and call it instead in your own template that overrides <code>variable.php</code>. Here's what that subclass code would look like, and you can put in your <code>functions.php</code> file if you like:</p>
+
+<pre><code>
+class Kens_Swatch_Picker extends WC_Swatch_Picker {
+  public function picker() {
+    // Copy WC_Swatch_Picker picker()'s code and modify for your needs.
+  }
+}
+</code></pre>
+
+<p>While there are many ways to override and extend code in WordPress, sometimes there only a few ways that are viable, and in this case that is one of the few viable ways to achieve your end goal because <a href="http://lucasstark.com/solutions/woocommerce-color-and-image-swatches/" rel="nofollow ugc">Lucas Stark</a> did not implement a official way via hooks or some other approach to achieve what you need.</p>
+
+<p>Hope this helps?</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-290768">
+  <div class="who">Anton P<time datetime="2015-05-13T19:22:53Z">May 13, 2015</time></div>
+  <p>I am converting a plugin that does not follow modern WP plugin architecture. It's a plugin that uses the ImageMagick image library for creating images instead of WP's default.</p>
+
+<p>The original plugin is just a bunch of functions and at the bottom of the code the <code>add_filter('image_make_intermediate_size','imagick_sharpen_resized_files',900);</code> filter and it works fine, both when uploading new images or with the use of the "Regenerate Thumbnails" plugin</p>
+
+<p>Now I am trying to convert the plugin, wrapping in a class with the <code>add_filter()</code> added in the <code>__construct()</code> but I get:</p>
+
+<pre><code>Warning: call_user_func_array() expects parameter 1 to be a valid callback,
+                  function \'magic_sharpen_watermark\' not found or invalid function
+                  name in /Applications/MAMP/htdocs/claireobscuur/wp-includes/plugin.php
+                  on line 213</code></pre>
+
+<p>I tried placing the filter in various positions in the class, even outside but still get the error.<br>
+I also tried your singleton method from this page but still get the error.<br>
+I am a NON coder and just want to get things done, why do they make it so diffucult for us a create a simple plugin following best practices?</p>
+
+<p>Here is my code:</p>
+
+<p><code></p>
+
+<pre><?php
+
+<p>class MySettingsPage {</p>
+
+<p>private static $_this;<br>
+	private $options;</p>
+
+<p>public function __construct() {<br>
+		self::$_this = $this;<br>
+		add_filter( 'image_make_intermediate_size', array( $this, 'magic_sharpen_watermark'), 900 );</p>
+
+<p>add_action( 'admin_menu', array( $this, 'add_plugin_page' ) );<br>
+		add_action( 'admin_init', array( $this, 'page_init' ) );<br>
+	}</p>
+
+<p>static function this() {<br>
+		return self::$_this;<br>
+	}</p>
+
+<p>public function add_plugin_page() {<br>
+		add_options_page( 'Settings Admin', 'Magic Sharpen Watermark', 'manage_options', 'msw_setting_admin', array( $this, 'create_admin_page' ) );<br>
+	}</p>
+
+<p>public function page_init() {        <br>
+		register_setting( 'msw_option_group', 'co_msw_options', array( $this, 'sanitize' ) );<br>
+		/* ... add_settings_section(), add_settings_field() etc. ... */<br>
+	}</p>
+
+<p>public function create_admin_page() {<br>
+		$this->options = get_option( 'co_msw_options' );<br>
+		/* ...</p>
+
+ ... */
+	}
+
+<p>public function magic_sharpen_watermark($resized_file) {<br>
+		$image = new Imagick($resized_file); <br>
+		/* ... */<br>
+		$image->writeImage($resized_file); <br>
+		return $resized_file;<br>
+	}</p>
+
+<p>}</p>
+
+<p>if ( is_admin() ) {<br>
+	$my_settings_page = new MySettingsPage();<br>
+	// add_filter( 'image_make_intermediate_size', array( 'MySettingsPage', 'magic_sharpen_watermark'), 900 ); // did not work<br>
+}</pre></p>
+
+<p></code></p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-290770">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-05-13T19:49:26Z">May 13, 2015</time></div>
+  <p>Hi @Anton,</p>
+
+<p>Thanks for the comment.  Sorry it's hard for a non-coder; coding is unfortunately something that can take a long while to learn.</p>
+
+<p>I reviewed your code, and even tested it, and it works fine, ignoring the parts INSIDE <code>magic_sharpen_watermark()</code>. I could not get it to trigger the same error.</p>
+
+<p>Maybe you do not have <code>Imagick</code> on your system?  Or maybe you have a really old version of PHP on your server (although I'm just guessing at that?)</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-290771">
+  <div class="who">Sunil<time datetime="2015-05-15T16:36:58Z">May 15, 2015</time></div>
+  <p>Hi Mike, I need help in removing an action of wordpress within a public function of class. I want to remove OLD function and want to define a new function against it. I tried but failed to do.</p>
+
+<p>Code looks like below:</p>
+
+<pre><code>function hook_link($c){ return  apply_filters( 'hook_link', $c);  }
+
+<p>class blue_themes {<br>
+   public function blue_themes(){<br>
+      add_action( 'hook_link', array($this, 'OLD') );<br>
+   }<br>
+   function OLD($val){ //want to remove this action<br>
+      return $val;<br>
+   }       <br>
+}<br>
+</code></pre></p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-290773">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-05-15T17:19:22Z">May 15, 2015</time></div>
+  <p>Hi @Sunil,</p>
+
+<p>Thanks for the comment.</p>
+
+<p>To remove that action you will need to get the same instance of the class that <code>blue_themes</code> is using when it added the action.  Does the class file end with an instantiation of the <code>blue_themes</code> class, with code that looks something like this?</p>
+
+<pre><code>$blue_them = new blue_theme();</code></pre>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-290774">
+  <div class="who">Sunil<time datetime="2015-05-15T17:41:59Z">May 15, 2015</time></div>
+  <p>No, the class does not file end with an instantiation of the <code>blue_themes</code> class.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-290775">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-05-15T19:33:57Z">May 15, 2015</time></div>
+  <p>@Sunil - Sounds like a good topic of a follow up post for me to write...</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-290776">
+  <div class="who">Sunil<time datetime="2015-05-15T19:39:51Z">May 15, 2015</time></div>
+  <p>@mikechinkel I am Waiting for that post because I tried some method but they are not working. May be I tried wrong syntex. Googled so many pages but still failed.</p>
+
+
+</div>
+
+<div class="cmt" id="comment-290777">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-05-16T09:44:45Z">May 16, 2015</time></div>
+  <p>@Sunil - Which plugin is it you are trying to do this with?  Can i download it from somewhere to see the full source code?</p>
+
+
+</div>
+
+<div class="cmt" id="comment-290778">
+  <div class="who">Sunil<time datetime="2015-05-17T18:04:50Z">May 17, 2015</time></div>
+  <p>Its a premium theme. I can provide full theme source code. Please contact me via email to provide source code.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+<div class="cmt" id="comment-290779">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-05-17T22:44:29Z">May 17, 2015</time></div>
+  <p>Hi @Sunil -</p>
+
+<p>I know you are anxious for the answer and I doubt I will have time to write a new post in the near term so here's the answer below.</p>
+
+<p>You told me via email that the theme was the <a href="http://www.premiumpress.com/auctiontheme/" rel="nofollow ugc">Premium Press Auction</a> theme and that you wanted to remove the hook that calls the <code>PRICE()</code> method that was added with this code:</p>
+
+<p><code></p>
+
+<pre>add_action( 'hook_price', array($this, 'PRICE') );
+</pre>
+
+<p></code></p>
+
+<p>Further you told me that the theme's <code>_config.php</code> file contained the following line:</p>
+
+<p><code></p>
+
+<pre>$CORE = new white_label_themes;  
+</pre>
+
+<p></code></p>
+
+<p>With that information I was able to provide you with a solution. Since <code>$CORE</code> is a global variable then the following line should remove the hook for you:</p>
+
+<p><code></p>
+
+<pre>remove_action( 'hook_price', array( $GLOBALS['CORE'], 'PRICE') );
+</pre>
+
+<p></code></p>
+
+<p>Here's a full plugin that should do the job:</p>
+
+<p><code></p>
+
+<pre>&lt;?php
+/**
+ * Plugin name: Remove Premium Press Auction Theme Price Hook
+ */
+class Remove_Premium_Press_Auction_Theme_Price_Hook {
+	static function on_load() {
+		add_action( 'after_setup_theme', 
+			 array( __CLASS__, '_after_setup_theme' ) );
+	}
+	static function _after_setup_theme() {
+		remove_action( 'hook_price', array( $GLOBALS['CORE'], 'PRICE') );
+	}
+}
+Remove_Premium_Press_Auction_Theme_Price_Hook::on_load();
+</pre>
+
+<p></code></p>
+
+<p>Let me know if this solves your issue.</p>
+
+<p>-Mike</p>
+
+<p>P.S. BTW, in some ways the theme appears to be well-coded but in other ways, such as naming a global variable <code>$CORE</code> the theme is awful!  A theme vendor should never create a generically named global variable, and ideally the theme vendor should create no global variables at all and instead create classes with a rather unique name, such as <code>Premium_Press_Auction</code>, for example.</p>
+
+<p>And the entire theme is filled with generically named functions, which means there's a great chance of conflict with a plugin that is also architected in a similarly poor manner.  Caveat Emptor!</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-290780">
+  <div class="who">Sunil<time datetime="2015-05-18T16:16:13Z">May 18, 2015</time></div>
+  <p>Thanks Mike. This really works. You provided me the best solution with good explanation.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-290781">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-05-18T22:21:06Z">May 18, 2015</time></div>
+  <p>Hi @Sunil -</p>
+
+<p>Of course it really works!  ;-)</p>
+
+<p>Seriously though, glad I could help.</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-290783">
+  <div class="who"><a href="http://rat-felt.ru" rel="nofollow ugc">Anastasia</a><time datetime="2015-09-06T16:48:11Z">Sep 6, 2015</time></div>
+  <p>Hello! Thanks for the article.<br>
+Sorry for my English, i'm from Russia</p>
+
+<p>I want remove filter in Yoast SEO plugin (because Yandex microdata validator gives error):</p>
+
+<pre>
+add_filter( 'language_attributes', array( $this, 'add_opengraph_namespace' ) );
+</pre>
+
+<p>the function is: https://github.com/Yoast/wordpress-seo/blob/trunk/frontend/class-opengraph.php<br>
+in line 26</p>
+
+<p>Could you help me?</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-290784">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-09-06T20:48:06Z">Sep 6, 2015</time></div>
+  <p>Hi @Anastasia,</p>
+
+<p>Thanks for your comment.</p>
+
+<p>I downloaded WordPress SEO and think this is what you need; you can add to your theme&#39;s <code>functions.php</code> file:</p>
+
+<pre><code>add_action( &#39;template_redirect&#39;, &#39;Anastasia_Remove_WP_SEO_OpenGraph_Hook&#39;, 1000 );
+function Anastasia_Remove_WP_SEO_OpenGraph_Hook() {
+    if ( ! isset( $GLOBALS[&#39;wpseo_og&#39;] ) {
+        return;
+    }
+    if ( ! is_a( $GLOBALS[&#39;wpseo_og&#39;], &#39;WPSEO_OpenGraph&#39; ) ) {
+        return;
+    }
+    remove_filter( &#39;language_attributes&#39;, array( 
+        $GLOBALS[&#39;wpseo_og&#39;], 
+        &#39;add_opengraph_namespace&#39; 
+    ));
+
+<p>}<br>
+</code></pre></p>
+
+<p>First we used a priority of <code>1000</code> which is <code>+1</code> the value of <code>999</code> that WordPress SEO used to <a href="https://github.com/Yoast/wordpress-seo/blob/trunk/wp-seo-main.php#L267" rel="nofollow ugc">set the hook here</a>.</p>
+
+<p>Next you&#39;ll notice we access the <code>global</code> object <code>$GLOBALS[&#39;wpseo_og&#39;]</code>. That object was assigned on <a href="https://github.com/Yoast/wordpress-seo/blob/trunk/wp-seo-main.php#L280" rel="nofollow ugc">this line</a> in <code>wpseo_frontend_head_init()</code>.</p>
+
+<p>The <code>$GLOBALS[&#39;wpseo_og&#39;]</code> object is an instance of the <code>WPSEO_OpenGraph</code> class that contains a <code>__construct()</code> that <a href="https://github.com/Yoast/wordpress-seo/blob/trunk/frontend/class-opengraph.php#L26" rel="nofollow ugc">sets the hook</a> you want to remove.</p>
+
+<p>Finally we call <code>removed_filter()</code> to remove the filter. This all gets called at priority <code>1000</code> on the <code>template_redirect</code> hook right after the <code>wpseo_frontend_head_init()</code> function is called at priority <code>999</code>.</p>
+
+<p>How this helps?</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2012/enabling-action-and-filter-hook-removal-from-class-based-wordpress-plugins/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the World Needs is a Markdown IDE for Programmer Documentation | Mike Schinkel</title>
+<meta name="description" content="As an active JetBrains’ PhpStorm user one of my feature requests was for First Class WYSIWYG Markdown/Markdown Extra Support. Unfortunately they told me (and others) to use a 3rd …">
+<link rel="canonical" href="https://mikeschinkel.com/2013/the-world-needs-a-markdown-ide-for-programmer-docs/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="What the World Needs is a Markdown IDE for Programmer Documentation">
+<meta property="og:description" content="As an active JetBrains’ PhpStorm user one of my feature requests was for First Class WYSIWYG Markdown/Markdown Extra Support. Unfortunately they told me (and others) to use a 3rd …">
+<meta property="og:url" content="https://mikeschinkel.com/2013/the-world-needs-a-markdown-ide-for-programmer-docs/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2013-10-01T18:18:42-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2013</span>
+    <h1>What the World Needs is a Markdown IDE for Programmer Documentation</h1>
+    <div class="meta">
+      <time datetime="2013-10-01">October 1, 2013</time>
+      <span>4 min read</span>
+      
+      <span><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/software-tools/">Software &amp; Tools</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2013 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>As an active JetBrains&rsquo; <a href="http://www.jetbrains.com/phpstorm/">PhpStorm</a> user one of my feature requests was for <a href="http://youtrack.jetbrains.com/issue/IDEA-107084">First Class WYSIWYG Markdown/Markdown Extra Support</a>. Unfortunately they told me <em>(and others)</em> to use a 3rd party plugin which given it&rsquo;s lack of quality and features turned out to be a non-starter for me. So I continue to use <a href="https://web.archive.org/web/20131013145401/http://www.markdownpro.com">Markdown Pro</a> which I love for what it is but I really need an order of magnitude more features.</p>
+<p>But today I was thinking hard about how I&rsquo;m going to implement documentation for the project I&rsquo;ve worked on over the past 3 months without killing myself. A sad realization came over me that using MarkDown Pro would be very painful to use because it&rsquo;s really nothing more than a glorified Notepad with Markdown support and a preview window; it has nothing to support me in the developer of documentation <em>projects</em>.</p>
+<p>Then it hit me; what I really need is not an ability for PhpStorm to edit markup but instead <strong>a full-featured documentation IDE targeting programmers</strong>. And frankly I think the company best positioned to offer this would be JetBrains but I&rsquo;d be happy to see <strong>any</strong> company offer it, if someone just will <em>(Maybe those <a href="http://www.macstories.net/roundups/sublime-text-2-and-markdown-tips-tricks-and-links/">Sublime</a> guys could…?)</em></p>
+<p>So if you are from JetBrains or from some other company please consider the following feature set:</p>
+<h2 id="features">Features</h2>
+<p>Here are just some of the features that I&rsquo;d love to see a Documentation IDE support</p>
+<ul>
+<li>
+<p>Manage <em>&ldquo;Documentation Projects&rdquo;</em> vs. just individual markdown files.</p>
+</li>
+<li>
+<p>Multi-pane editor like PhpStorm but with panes that support document creation.</p>
+<ul>
+<li>Vertical or horizontal split edit and preview windows.</li>
+</ul>
+</li>
+<li>
+<p>CSS-based Themes for preview.</p>
+</li>
+<li>
+<p>File Watchers for post processing LESS, Saas another other features.</p>
+</li>
+<li>
+<p>Version control support for Git, Mercurial, SVN, etc.</p>
+<ul>
+<li>Support for docs in a subdir of a code repository or as independent repo.</li>
+</ul>
+</li>
+<li>
+<p>Support for all major Markup/Markdown format including Different Dialects and HTML</p>
+<ul>
+<li>Conversion between Markup/Markdown formats</li>
+<li>Ability to configure all and/or specific documents to be edited in one format/dialect and saved in another.</li>
+</ul>
+</li>
+<li>
+<p>Ability to Publish and Maintain Documentation Websites from DocStorm</p>
+<ul>
+<li>Publish directly to <a href="http://pages.github.com">GitHub Pages</a> as well as maintain existing GitHub pages.</li>
+<li>Publish to Evernote, DropBox, etc.</li>
+<li>Offer <em>&ldquo;POST-To-Publish&rdquo;</em> feature that would allow us to publish and update using HTTP POSTs so that we could write our own server-side integrations to other locations besides GitHub such as CMS (WordPress, Ghost, etc), Wikis (Mediawiki, etc.), SaaS platforms and more using our own PHP, Ruby, Python, Node.js or other code server-side code.</li>
+</ul>
+</li>
+<li>
+<p>Navigation Between Documents</p>
+<ul>
+<li>Jump to Document via selected hyperlink</li>
+<li>Jump to Section of Document via selected hyperlink+fragment</li>
+<li>Jump to File by Name</li>
+<li>Jump to Headings in Project (find by autocomplete)</li>
+</ul>
+</li>
+<li>
+<p>Refactoring</p>
+<ul>
+<li>
+<p>Refactor Document Structure to change all affected links</p>
+<ul>
+<li>If URL changes</li>
+<li>If URL fragment changes</li>
+</ul>
+</li>
+<li>
+<p>Move selected content into a new file and insert a link to the new file.</p>
+</li>
+<li>
+<p>Provide a tree view of files and allow refactoring by drag-and-drop in tree view, with all necessary link fix-up.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Manage Images</p>
+<ul>
+<li>As part of the project, relative to the project root</li>
+<li>Enable images to be previewed inline</li>
+</ul>
+</li>
+<li>
+<p>Search and Replace <em>like the wonderful PhpStorm search &amp; replace)</em></p>
+<ul>
+<li>Regular expression search.</li>
+<li>Highlight on up/down arrow of selected options.</li>
+</ul>
+</li>
+</ul>
+<p>Also potentially valuable would be integrations with existing documentation tools although I can&rsquo;t yet envision exactly what that would look like:</p>
+<ul>
+<li>PHP: <a href="http://phpdoc.org">PhpDocumentor</a>, <a href="http://apigen.org">ApiGen</a>, etc.</li>
+<li>Ruby: <a href="https://web.archive.org/web/20131020034606/http://docs.seattlerb.org/rdoc/">RDoc</a>, <a href="http://yardoc.org">Yard</a>, etc.</li>
+<li>Python: <a href="http://docs.python.org/2/library/pydoc.html">PyDOC</a>, <a href="http://sphinx-doc.org">Sphinx</a>, etc.</li>
+<li>Java: <a href="http://www.oracle.com/technetwork/java/javase/documentation/index-jsp-135444.html">JavaDoc</a>, <a href="https://web.archive.org/web/20131001044527/http://www.stack.nl/~dimitri/doxygen/">Doxygen</a>, etc.</li>
+<li>APIs: <a href="https://developers.helloreverb.com/swagger/">Swagger</a>, <a href="http://apiary.io/how-it-works">Apiary.io</a>, etc.</li>
+</ul>
+<h2 id="benefits-to-jetbrains">Benefits to JetBrains</h2>
+<p>Back to JetBrains and why they should do this. Currently they have IDEs for Java, PHP, Ruby, Python and Javascript programmers and for the most part <em>(I would assume)</em> few of their customers cross over and purchase multiple tools. However if they were to offer a <em>&ldquo;DocStorm&rdquo;</em> then every one of their current IDE customers they might be able to up-sell a sizeable number of developers.</p>
+<p>But even if they won&rsquo;t do it, maybe someone else will? </p>
+<h2 id="update">Update</h2>
+<p>If you like this idea <a href="http://youtrack.jetbrains.com/issue/WI-20326"><strong>please vote for it</strong></a> on the JetBrains tracker</p>
+<h2 id="update-9-oct-2013">Update 9-Oct-2013</h2>
+<p>So JetBrains <a href="http://youtrack.jetbrains.com/issue/WI-20326">considered the idea</a>, but decided against it. :-(  But they have changed their mind in the past if they&rsquo;ve had enough requests, so please vote for both these tickets, if you will:</p>
+<ul>
+<li><strong><a href="http://youtrack.jetbrains.com/issue/WI-20326">Vote for WI-20326</a>!</strong> - <em>&ldquo;Launch New Product: &ldquo;DocStorm&rdquo; IDE for Markdown/Project Docs&rdquo;</em></li>
+<li><a href="http://youtrack.jetbrains.com/issue/IDEA-107084"><strong>Vote for IDEA-107084!</strong></a> - <em>&ldquo;First Class WYSIWYG Markdown/Markdown Extra Support&rdquo;</em></li>
+</ul>
+<p>Better yet, if you are in the editor space and looking to expand your market, please consider building this flavor of your product and I expect you will find many new customers.</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/documentation/">Documentation</a><a href="/archive/tags/ides/">Ides</a><a href="/archive/tags/markdown/">Markdown</a><a href="/archive/tags/phpstorm/">Phpstorm</a><a href="/archive/tags/wysiwyg/">WYSIWYG</a><a href="/archive/tags/opinion/">Opinion</a><a href="/archive/tags/software/">Software</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(7)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-217067">
+  <div class="who"><a href="http://bueltge.de/" rel="nofollow ugc">Frank</a><time datetime="2013-10-02T10:23:33Z">Oct 2, 2013</time></div>
+  <p>Currently was it not possible to switch to PHPStorm, I use always Aptana - pure practice.<br>
+In Aptana it is possible to write MD, see http://www.winterwell.com/software/markdown-editor.php</p>
+
+<p>Maybe this is a solution, there is a example for PHPStorm, a enhancement for your ticket.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-217109">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-10-02T14:42:55Z">Oct 2, 2013</time></div>
+  <p>Hey Frank,</p>
+
+<p>Thanks for the comment.  Yeah, I tried Aptana when I first started but quickly switched to PhpStorm when it was release. Maybe they've improved Aptana a lot since then; they've sure improved PhpStorm in the same time period.</p>
+
+<p>PhpStorm <a href="http://plugins.jetbrains.com/plugin?id=5970" rel="nofollow ugc">has a plugin for Markdown too</a>, unfortunately its formatting is ugly -- not like it would appear in HTML -- and not very usable.</p>
+
+<p>But what I really see a need for is a full IDE for developing documentation in Markdown; one that allows me to work on documentation projects with first class tools like PhpStorm and Aptana allow for working with PHP.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-239636">
+  <div class="who"><a href="http://learn.theartofjoomla.com" rel="nofollow ugc">Andrew Eddie</a><time datetime="2013-11-18T11:30:09Z">Nov 18, 2013</time></div>
+  <p>Let us know if you find a solution. I'm grappling with a similar problem. I did find this interesting little nugget: http://dillinger.io</p>
+
+<p>It's the first thing I've seen to recognise ```php. It doesn't seem quite there yet but it would be great to just be able to link that up to a Github repo and create a documentation site.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-239683">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-11-18T12:23:10Z">Nov 18, 2013</time></div>
+  <p>Hi @Andrew,</p>
+
+<p>Thanks for the comment, and sure thing. I do hope some IDE vendor will eventually address this.</p>
+
+<p>And if you have not already, please vote up this request to show them there is interest <em>(especially the first one):</em></p>
+
+<ul>
+
+<li><a href="http://youtrack.jetbrains.com/issue/WEB-9706" rel="nofollow ugc">http://youtrack.jetbrains.com/issue/WEB-9706</a></li>
+
+<li><a href="http://youtrack.jetbrains.com/issue/IDEA-107084" rel="nofollow ugc">http://youtrack.jetbrains.com/issue/IDEA-107084</a></li>
+
+</ul>
+
+<p><br></p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-573836">
+  <div class="who"><a href="http://about.pubblz.com" rel="nofollow ugc">Jurgen</a><time datetime="2015-09-07T17:05:30Z">Sep 7, 2015</time></div>
+  <p>Over time you should see more and more sophisticated markdown plugins for extensible editors like Atom.</p>
+
+<p>In the meantime, a site generator like pub-server (sorry, shameless plug) can produce a complete doc website with navigation and with custom design if you need it, from a directory of markdown files.</p>
+
+<p>pub-server will also watch the directory and auto-update a browser preview every time you save a file using your favorite markdown editor.</p>
+
+<p>j.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-573885">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-09-07T22:39:30Z">Sep 7, 2015</time></div>
+  <p>Hi @Jürgen,</p>
+
+<p>Thanks for the comment, and great catching up last night.</p>
+
+<p>Here, I'll include a link to your Github for you: <a href="https://github.com/jldec/pub-server" rel="nofollow ugc">pub-server</a>.</p>
+
+<p>Best of luck with it!</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-660875">
+  <div class="who"><a href="http://www.mindforger.com" rel="nofollow ugc">Martin Dvorak</a><time datetime="2018-06-01T04:04:42Z">Jun 1, 2018</time></div>
+  <p>Hi Mike,</p>
+
+<p>in recent months, I worked on a standalone application aiming to be more than just Markdown notepad. Although it doesn't have all the features you are looking for (I just did the first release), it enables IDE-style work e.g.:</p>
+
+<p>- it is able to open any number of Markdown documents to search, browse, read and edit - it scans path/directory you provide and finds all the Markdowns in (sub)directories</p>
+
+<p>- it previews Markdown document as outline - you can easily refactor sections (move/up/down/promote/demote/...)</p>
+
+<p>- it provides refactoring, cloning and extraction - you can refactor Markdown document and/or section to other Markdown document and/or section</p>
+
+<p>- it brings OOTB set of Markdown document/section stencils/templates that can be easily extended with your own</p>
+
+<p>... and more. Check</p>
+
+<p>http://www.mindforger.com and/or https://github.com/dvorka/mindforger</p>
+
+<p>Please let me know what you think.</p>
+
+<p>-- martin</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2013/the-world-needs-a-markdown-ide-for-programmer-docs/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

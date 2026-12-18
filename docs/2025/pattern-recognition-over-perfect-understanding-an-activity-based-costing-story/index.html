@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Recognition Over Perfect Understanding: An Activity-Based Costing Story | Mike Schinkel</title>
+<meta name="description" content="When consultants handed me a foot-high stack of 1800 accounting formulas to program, I spent three days sure I&#39;d fail like the previous team. Then I had an epiphany: I didn&#39;t need to understand every formula—just recognize the patterns and build a tool that could handle any formula of each type. Sometimes the best solution isn&#39;t implementing exactly what they asked for.">
+<link rel="canonical" href="https://mikeschinkel.com/2025/pattern-recognition-over-perfect-understanding-an-activity-based-costing-story/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Pattern Recognition Over Perfect Understanding: An Activity-Based Costing Story">
+<meta property="og:description" content="When consultants handed me a foot-high stack of 1800 accounting formulas to program, I spent three days sure I&#39;d fail like the previous team. Then I had an epiphany: I didn&#39;t need to understand every formula—just recognize the patterns and build a tool that could handle any formula of each type. Sometimes the best solution isn&#39;t implementing exactly what they asked for.">
+<meta property="og:url" content="https://mikeschinkel.com/2025/pattern-recognition-over-perfect-understanding-an-activity-based-costing-story/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/geometric-patterns.jpg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2025-05-27T00:37:56-05:00">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post">
+  <header>
+    
+    <h1>Pattern Recognition Over Perfect Understanding: An Activity-Based Costing Story</h1>
+    <div class="meta">
+      <time datetime="2025-05-27">May 27, 2025</time>
+      <span>5 min read</span>
+      
+      <span><a href="/topics/life-lessons/">Life Lessons</a></span>
+    </div>
+  </header>
+  <img class="feat" src="/images/geometric-patterns.jpg" alt="" decoding="async">
+  
+  <p>Several decades ago I was a professional programming instructor and I taught client&rsquo;s employees how to program in a database language named Clipper, and I even wrote a <a href="https://www.amazon.com/Programming-Clipper-5-Version-5-01/dp/0201570181">book about Clipper</a>.</p>
+<details class="wp-block-details has-background" style="background-color:#0000000f"><summary>Don't know what Clipper is? </summary>
+<p>Clipper ran on DOS and is a compiler that compiled a proprietary and extended version of the programming language embedded in the dBase III database management program. </p>
+<p>Users of dBase III could write programs and then run them within their copy of dBase III but if they wanted to distribute them to other users they would need to distribute source code, and those other users would need a copy of dBase III to run their programs.</p>
+<p>So some really <a href="https://www.linkedin.com/in/brian-russell-aa515/">sharp</a> <a href="https://www.linkedin.com/in/rich-mcconnell-947343/">guys</a> created Clipper which a dBase III developer could use to compile their program into an executable file that they could distribute to end-users. Then those end-users could run that Clipper-compiled executable program without having to pay for a dBase III license or even have dBase III installed. </p>
+<p>And Clipper is what I once specialized in teaching.</p>
+</details>
+<p>One of my training clients was a regional food distributor in Lacrosse Wisconsin and their manager who was a big fan of Clipper hired me to do <em>(at least)</em> a week of training for his team <em>(the past is fuzzy so I do not remember if it was a single one week trip or multiple trips over time.)</em></p>
+<p>At some point he told me about a project that the &ldquo;mini computer&rdquo; team was working on — possibly with a contractor — and that they were having a hard time with it and that he hoped he could convince him to try the project with Clipper, but that they still had to see if the mini-computer team would succeed or not.</p>
+<p>About six months later — if memory serves — he hired me to travel back to Lacrosse and to tackle the project with Clipper. So on a plane I hopped.</p>
+<p>When I got there they took me to a room with two consultants from Booz Allen Hamilton (BAH) and they presented me with a stack of paper that I remember to be *literally* a foot high. And on each sheet was an allocation formula which they expected me to program into the system I was hired to write. Turns out the project was for me to build an <a href="https://en.wikipedia.org/wiki/Activity-based_costing">Activity Based Costing</a> system for them.</p>
+<p>The idea, the told me, was that it was easy to track profitability of the items the sold. They could just look at how many they sold and what they cost and and that would give them the profitability per item, minus all those pesky overhead expenses.</p>
+<p>However, they said, it was much harder to determine how profitable *each customer* was for them. Some of their customers — like those that placed huge orders and were located right down the road — were immensely profitable for them. OTOH, other customers that placed small orders but required delivery a long distance away actually cost them more money to service than they made on them. And my client wanted to figure out which customers were which.</p>
+<p>Back to all those formulas. They were accounting allocations, something like this:</p>
+<blockquote>
+<p>&ldquo;For each customer take the total delivery miles for all deliveries to that customer and then divide by all delivery miles to all customers, then multiply that result by the amount BAH had determined it cost per mile to make a delivery, and finally assign that cost to that customer to later deduct from the profitability calculated for the net margin for all of their purchases.&rdquo;</p>
+</blockquote>
+<p>Besides that one formula, there were about 1800 other allocation formulas, all of which were either interim results to be used for later calculation, or results used to add to or deduct from the eventually calculated profitability for each customer.</p>
+<p>So I remember feeling like a deer in the headlights for three days as I contemplated trying to get my head around all these formulas and realizing that I was probably going to fail at this task just like the mini-computer guys did.</p>
+<p>You see the mini-computer guys were apparently trying to write SQL queries for each and every one of those allocation formulas, but maybe with 1800 unique formulas that approach become unmanageable? So that is effectively what I assumed I was supposed to do, but only do it in Clipper. And that was why I expected I was going to fail.</p>
+<p>But then I had an epiphany. <strong>I did not need to understand all ~1800 formulas</strong> I only needed to <em><strong>recognize the patterns</strong>, aka the different types</em> of formulas, and then provide the BAH guys with a tool that allowed them to enter those formulas and have those formulas calculated in the order they were needed. In other words, I only needed to do pattern matching and then write code for each pattern that I identified.</p>
+<p><strong>So that is what I did.</strong></p>
+<p>And from what I heard back from them, they were still using to determine customer profitability 7 years later.</p>
+<p>P.S. The moral of this story is for you not to take project requirements presented to you as a given — especially if you come to an impasse when trying to implement the solution — but instead look for patterns and see if you can tackle the project another way, potentially by making your solution more generic.</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/tags/activity-based-costing/">Activity-Based-Costing</a><a href="/tags/clipper/">Clipper</a><a href="/tags/consulting/">Consulting</a><a href="/tags/pattern-recognition/">Pattern-Recognition</a><a href="/tags/problem-solving/">Problem-Solving</a><a href="/tags/programming/">Programming</a><a href="/tags/requirements-analysis/">Requirements-Analysis</a><a href="/tags/software-architecture/">Software-Architecture</a><a href="/tags/strategy/">Strategy</a><a href="/tags/insight/">Insight</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2025/pattern-recognition-over-perfect-understanding-an-activity-based-costing-story/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

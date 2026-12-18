@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monolithic Complexity vs. Lots of Little Layers | Mike Schinkel</title>
+<meta name="description" content="In my opinion, there two (2) approaches to software development methodologies and resultant architectures[1].
+In the beginning: Monolithic Complexity Photo by JamesEverett
+I call …">
+<link rel="canonical" href="https://mikeschinkel.com/2006/monolithic-complexity-vs-lots-of-little-layers/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Monolithic Complexity vs. Lots of Little Layers">
+<meta property="og:description" content="In my opinion, there two (2) approaches to software development methodologies and resultant architectures[1].
+In the beginning: Monolithic Complexity Photo by JamesEverett
+I call …">
+<meta property="og:url" content="https://mikeschinkel.com/2006/monolithic-complexity-vs-lots-of-little-layers/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2006-10-23T21:42:30-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2006</span>
+    <h1>Monolithic Complexity vs. Lots of Little Layers</h1>
+    <div class="meta">
+      <time datetime="2006-10-23">October 23, 2006</time>
+      <span>3 min read</span>
+      
+      <span><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2006 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>In my opinion, there two (2) approaches to software development methodologies and resultant architectures[<a href="/blog/MonolithicComplexityVsLotsOfLittleLayers.aspx#footnote-1">1</a>].</p>
+<h2 id="in-the-beginning-monolithic-complexity">In the beginning: Monolithic Complexity</h2>
+<p><a href="http://www.flickr.com/photos/jameseverett/277938085/"><img src="/images/Monolithic.jpg" alt="Monolithic Building" width="325" height="325" class="align-none" loading="lazy"></a></p>
+<p><a href="http://www.flickr.com/photos/jameseverett/">Photo by JamesEverett</a></p>
+<p>I call the first approach: &ldquo;<em>Monolithic Complexity</em>&rdquo; which I characterize by the following:</p>
+<ol>
+<li>Grand Visions,</li>
+<li>Marketing defines Software Architecture,</li>
+<li>Significant Development Budgets,</li>
+<li>Attempt to Eliminate Constraints,</li>
+<li>Requirement to Accommodate Infinite Future Scope,</li>
+<li>Feature Sets based on Target Customer, Price Points, and Release Schedule,</li>
+<li>Divergent and Expanding Functionality,</li>
+<li>Related Teams Worked on Most Components,</li>
+<li>Minimum Utilization of External Components,</li>
+<li>Software Comprised of Complex and Highly-Coupled Components,</li>
+<li>Most Components Built to Specifically Support Application,</li>
+<li>Data and Configuration Stored in Highly Optimized Binary Format,</li>
+<li>Brute Force Development Processes,</li>
+<li>Constantly Extended Release Dates,</li>
+<li>Installation, Operation, and Extension Requires Exactness, and</li>
+<li>Planned Upgrade Cycle.</li>
+</ol>
+<p><strong>Microsoft is a <em>master</em> of Monolithic Complexity</strong>. One only need to see, use, develop for, and study the history of Windows, Visual Studio, SQL Server, and Exchange to understand just how much Microsoft fits this category. However, most modern software companies emulate this same approach regardless if they do or do not execute as well as Microsoft has.</p>
+<h2 id="then-came-lots-of-little-layers">Then came: Lots of Little Layers</h2>
+<p><a href="http://www.flickr.com/photos/decade_null/113409439/"><img src="/images/Lots-of-layers.jpg" alt="Lots of Little (Independent) Layers (Buildings)" width="325" height="325" class="align-none" loading="lazy"></a></p>
+<p><a href="http://www.flickr.com/photos/decade_null/">Photo by decade_null</a></p>
+<p>Moving on, I call the second approach: &ldquo;<em>Lots of Little Layers</em>.&rdquo; I characterize this software development methodology and resultant architecture by the following:</p>
+<ol>
+<li>Modest Visions,</li>
+<li>Developer defines Software Architecture,</li>
+<li>Little or No Development Budgets,</li>
+<li>Nothing but Constraints,</li>
+<li>Moderate Consideration of Future Scope,</li>
+<li>Feature Sets planned based on Developer&rsquo;s Needs,</li>
+<li>Cohesive and Focused Functionality,</li>
+<li>Unrelated Teams Worked on Many Components,</li>
+<li>Maximum Utilization of External Components,</li>
+<li>Software Comprised of Simple and Minimally-Coupled Components,</li>
+<li>Most Components Useable in Other Contexts,</li>
+<li>Data and Configuration Stored in Poorly Optimized Text Format,</li>
+<li>Minimization of Development Effort,</li>
+<li>Frequently Released on Schedule,</li>
+<li>Installation, Operation, and Extension Accommodates Sloppiness, and,</li>
+<li>Upgrade Cycle an Artifact of Reality.</li>
+</ol>
+<p>Anyone involved in software development in the past half decade will immediately recognize the latter: <strong>open-source development</strong>. Yes these include <a href="http://www.linux.org/">Linux</a>, <a href="http://www.apache.org/">Apache</a>, <a href="http://www.mysql.org/">MySQL</a>, and <a href="http://www.php.org/">PHP</a> as well as <a href="https://web.archive.org/web/20061019235610/http://www.rubyonrails.com/">Ruby on Rails</a>. But open source also includes software that Microsoft-centric developers probably know well including <a href="http://www.nunit.org/">NUnit</a>, <a href="http://www.nant.org/">NAnt</a>, <a href="http://www.continuousintegration.net/">CruiseControl.NET</a>, <a href="http://www.sharpdevelop.net/">SharpDevelop</a>, and <a href="http://www.dasblog.net/">dasBlog</a>.</p>
+<h2 id="all-in-life-is-gray">All in Life is Gray</h2>
+<p>Of course nothing in life is really black and white, and that applies here. Some open-source development follows the second approach less than others and it is inversely proportional to the extent with which the open-source project is shepherded by a corporate entity versus a passionate group of individuals.</p>
+<h2 id="a-uniter-not-a-divider">A Uniter not a Divider</h2>
+<p>Now I&rsquo;m not arguing against corporate entities in this short essay as I ran one for the previous twelve years and plan to again in the near future. Instead I am merely indicating differences and then drawing attention to the benefits of a specific aspect of the latter.</p>
+<h2 id="paper-covers-rock">Paper covers Rock</h2>
+<p>I am writing this not to discredit commercial software companies but because I want you to see how by its very nature open-source development results in <strong>lots of little layers</strong> of software. But more importantly, I want you to understand that this approach has significant benefits. Just as scissors cut paper and rock breaks scissors, paper covers rock[<a href="/blog/MonolithicComplexityVsLotsOfLittleLayers.aspx#footnote-2">2</a>].</p>
+<p>And finally, <strong>I want to encourage</strong> commercial software companies, <strong>especially Microsoft,</strong> to emulate this approach.</p>
+<p>And in the future, as I have time, I plan to drill down to different aspects of the &ldquo;<em>Lots of Little Layers</em>&rdquo; approach to identify why the approach is so valuable complete with examples and counter examples. In the mean time I look forward to your comments and questions on this</p>
+<hr>
+<p><a id="footnote-1"></a></p>
+<p>1 - It has also been said there are two types of people in the world; those who believe there are two types of people in the world and those who don&rsquo;t.</p>
+<p><a id="footnote-2"></a></p>
+<p>2 - Okay yes, I used a ternary metaphor to describe a binary choice. So sue me. ;-)</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/microsoft/">Microsoft</a><a href="/archive/tags/open-source/">Open-Source</a><a href="/archive/tags/opinion/">Opinion</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(2)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-386">
+  <div class="who"><a href="http://www.formax-shredder.com" rel="nofollow ugc">mike</a><time datetime="2007-05-25T11:09:34Z">May 25, 2007</time></div>
+  <p>ok, and i think it was the first and now lots other company made. and using his sites paper too much too.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-335954">
+  <div class="who"><a href="http://metaversing.com/2014/05/06/the-insanity-of-the-monolithic-metaverse/" rel="nofollow ugc">The Insanity of the Monolithic Metaverse | Metaversing</a><span class="kind">pingback</span><time datetime="2014-05-06T06:46:03Z">May 6, 2014</time></div>
+  <p>[...] between the two extremes. I bring this up only because I wanted to use some of the descriptions in Mike Schinkel&#8217;s post not to talk directly about the code, but to describe where we&#8217;ve been with virtual [...]</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2006/monolithic-complexity-vs-lots-of-little-layers/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

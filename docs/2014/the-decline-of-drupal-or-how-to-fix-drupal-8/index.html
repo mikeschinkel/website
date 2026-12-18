@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Decline of Drupal / How to Fix Drupal 8 | Mike Schinkel</title>
+<meta name="description" content="Prologue Almost 4 years ago I wrote a controversial post entitled “17 Reasons WordPress is a Better CMS than Drupal” that caused me to be persona non grata among some of my prior …">
+<link rel="canonical" href="https://mikeschinkel.com/2014/the-decline-of-drupal-or-how-to-fix-drupal-8/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="The Decline of Drupal / How to Fix Drupal 8">
+<meta property="og:description" content="Prologue Almost 4 years ago I wrote a controversial post entitled “17 Reasons WordPress is a Better CMS than Drupal” that caused me to be persona non grata among some of my prior …">
+<meta property="og:url" content="https://mikeschinkel.com/2014/the-decline-of-drupal-or-how-to-fix-drupal-8/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2014-08-31T16:16:08-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2014</span>
+    <h1>The Decline of Drupal / How to Fix Drupal 8</h1>
+    <div class="meta">
+      <time datetime="2014-08-31">August 31, 2014</time>
+      <span>11 min read</span>
+      
+      <span><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/software-tools/">Software &amp; Tools</a> · <a href="/archive/topics/tech-industry/">Tech Industry</a> · <a href="/archive/topics/web/">Web</a> · <a href="/archive/topics/wordpress/">WordPress</a> · <a href="/archive/topics/criticism/">Criticism</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2014 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <h2 id="prologue"><a id="toc_1"></a>Prologue</h2>
+<p>Almost 4 years ago I wrote a controversial post entitled <a href="/blog/17-reasons-wordpress-is-a-better-cms-than-drupal/"><em>&ldquo;17 Reasons WordPress is a Better CMS than Drupal&rdquo;</em></a> that caused me to be persona non grata among some of my prior Drupal friends.</p>
+<p>But while some of the issues I mentioned have been addressed by the Drupal community most of the issues remain in Drupal 7, and WordPress has continued to gain strength as a CMS.</p>
+<p>Unlike almost 4 years ago, I&rsquo;m now seeing many people replacing Drupal solutions with WordPress and the end users becoming happier. My team is even bidding on replacing a website so we can build a member&rsquo;s-only private site to go with it after the Drupal developers have not been able to deliver on the private site for over 2 years.</p>
+<h2 id="the-impetus"><a id="toc_2"></a>The Impetus</h2>
+<p>What triggered me to write this post was I was composing a long reply to <a href="/blog/17-reasons-wordpress-is-a-better-cms-than-drupal/#comment-399533">a comment</a> on the other post and it became clear it would be better as a new post.</p>
+<p>In the comment the commenter asserted:</p>
+<blockquote>
+<p><em>With Drupal 8 coming up, I am sure the difference in number of users between Drupal and WordPress will come down.</em></p>
+</blockquote>
+<p>However, I think that the commenter will find that the exact opposite happens. Why do I think this? I started college shortly before the IBM PC was released so I&rsquo;ve seen enough computer industry history firsthand to know a bit about the patterns that repeat related to software platforms.</p>
+<h2 id="will-drupal-8-grow-drupals-user-base"><a id="toc_3"></a>Will Drupal 8 grow Drupal&rsquo;s User Base?</h2>
+<p>I highly doubt it, and I think there is strong evidence in the history of software platforms that would support my view. Those patterns I mentioned above indicate to me that the strategy of changing Drupal&rsquo;s architecture in Drupal 8 will be a failing strategy.</p>
+<p>Let me explain.</p>
+<h2 id="fans-like-things-as-they-are"><a id="toc_4"></a>Fans Like Things As They Are</h2>
+<p>As with all software products and platforms that gain a notable level of success, Drupal 7 and earlier appealed to people who valued what Drupal had to offer. Some of those things include ease of end-user configuration and other things include hierarchical software architecture and the hook-based extensions mechanisms. Or at least those are what originally appealed to me in Drupal before I discovered all the downsides I explained in the <a href="//blog/17-reasons-wordpress-is-a-better-cms-than-drupal/#comment-399533">prior post</a>.</p>
+<p>Now <a href="http://buytaert.net/why-the-big-architectural-changes-in-drupal-8">Drupal 8 promises to be</a> a lot more <em>&ldquo;modern frameworks and platforms,&rdquo;</em> adopting <em>&ldquo;modern PHP concepts and standards, object-oriented programming, and the Symfony framework.&quot;</em> Now that sounds awesome, and on the surface should cause almost any Drupal fan to cheer.</p>
+<p>But those stated aspects require a lot more programmer skill to work with yet one of the things that appealed to a lot of Drupal users-cum-developers is that they did not have to understand object-oriented programming, nor modern frameworks and techniques. To <a href="http://www.jenlampton.com/blog/introducing-backdrop-cms-drupal-fork">quote Jennifer Lea Lampton</a>:</p>
+<blockquote>
+<p><em>Back in the day, Drupal used to be hackable. And by &ldquo;hackable&rdquo; I mean that any semi-technical yahoo (that&rsquo;s me, btw) who needed a website could get it up and running, and then poke around in the code to see how it all worked. he code was fairly uncomplicated, though often somewhat messy, and that was fine. At the end of the day, it did what you needed.</em></p>
+</blockquote>
+<p>Given the fact far fewer people have a high-level of programming skill many of those who do <em>NOT</em> see themselves as professional programmers do not want to improve their coding ability, they would rather just focus on their chosen career where Drupal is only a tool to help them.</p>
+<p>So Drupal 8 will be will be alienating all those users and they will feel abandoned. Or as Ms. Lampton says*:*</p>
+<blockquote>
+<p><em>Today, the majority of the people in our Drupal Community aren&rsquo;t CS engineers. They are self-taught Drupal experts, people less technical than myself, and people who can get by using this awesome software we&rsquo;ve developed to help make their lives easier. What is the transition to Drupal 8 going to be like to them? Well, I asked some non-core developers, and I didn&rsquo;t like what I heard.</em></p>
+<p><em><strong>A lot of professional Drupal developers already have exit strategies.</strong> &hellip;</em></p>
+</blockquote>
+<p>And my guess is that most of those alienated users and new users who would have otherwise chosen old Drupal will move to WordPress.</p>
+<h2 id="but-pros-want-to-be-pros"><a id="toc_5"></a>But Pros Want to be Pros</h2>
+<p>And on the other end of the spectrum are those who <em>DO</em> see themselves as professional programmers and those people <em>(almost)</em> always want to increase their coding skills. They will start asking themselves why they are working on a platform <em>(Drupal)</em> that still has lots of <em>&ldquo;impurities&rdquo;</em> when the could just more over to a &ldquo;real&rdquo; framework such as Symfony or even Rails or Node.js, and not have to deal with all the legacy issues of Drupal?</p>
+<p>Or as Ms. Lampton continues <em>(emphasis on <strong>WordPress</strong> mine):</em></p>
+<blockquote>
+<p><em>They may even have a day job building or maintaining Drupal 6 and/or Drupal 7 sites, but they go home at night and study Ruby, Node.js, Angular.js, even some are looking into <strong>WordPress</strong>. They want to be &ldquo;out&rdquo; before they have to learn Drupal 8. These are smart, capable people, who I&rsquo;m sure - if they wanted to - would be able to pick up Drupal 8. So, why are they leaving? Because Drupal 8 has become different enough that learning it feels like learning something new. If they are going to invest in learning something new, why not Ruby, or Node.js, or something else?</em></p>
+</blockquote>
+<h2 id="what-visual-basics-history-can-teach-us"><a id="toc_6"></a>What Visual Basic&rsquo;s History Can Teach Us</h2>
+<p>What makes me think the above scenario is likely? Because I saw it happen with Visual Basic and C#. Visual Basic pre .NET was easy to use and became arguably the world&rsquo;s most widely used programming language for a time. But it was a ugly language with many inconsistencies and was very limited in what it could do compared to C++ so it was always looked down on by <em>&ldquo;real&rdquo;</em> programmers ignoring how Visual Basic empowered so many people who never would or could develop using C++.</p>
+<p>So Microsoft envisioned a <em>&ldquo;better&rdquo;</em> way; a .NET platform on which both Visual Basic and a new language called C# would live making Visual Basic a <em>&ldquo;proper&rdquo;</em> programming language, almost on par with C+.</p>
+<p>Fast forward to today and what happened was that those who valued Visual Basic&rsquo;s simplicity continued to use the old Visual Basic <em>(for a while)</em>, abandoned it for other tools that were easier, or just quit developing and focused on other parts of their career.</p>
+<p>Those who wanted to become better professional programmers asked themselves <em>&ldquo;why stay with VB?&rdquo;</em> so most everyone just moved up and over to C#. This migration effectively killed off what 10 years ago was once the most popular programming language in was the world.</p>
+<p>And I believe a pattern similar to the Visual Basic decline will occur with Drupal starting at version 8.</p>
+<h2 id="when-upgrades-are-challenging-people-evaluate-options"><a id="toc_7"></a>When Upgrades are Challenging People Evaluate Options</h2>
+<p>And then there are those who will stick with their current version of Drupal until they can no longer maintain the solution and still get the evolving solutions they need for web and mobile.</p>
+<p>At which point these people will be forced with a choice; migrate to the newer Drupal, or migrate to a different platform? And given how little interest the Drupal core team places in 1.) <em>&ldquo;Being backward compatible&rdquo;</em> and 2.) <em>&ldquo;Creating an interface that is usable for end-users&rdquo;</em> the choice will often not be <em>&ldquo;Move to newer Drupal.&rdquo;</em></p>
+<h2 id="true-believers-will-be-true-believers"><a id="toc_8"></a>True Believers will be True Believers</h2>
+<p>Of course there will still be people who love Drupal 8. And unlike proprietary software like from Microsoft, Drupal 8+ will continue to exist as long as a group exists who are passionate enough to maintain it. But I am almost certain Drupal&rsquo;s market share will drop significantly and lose most of it to WordPress <em>(which BTW won&rsquo;t make that much different to WordPress&rsquo; marketshare, by comparison.)</em></p>
+<h2 id="dont-mess-with-my-status-quo"><a id="toc_9"></a>Don&rsquo;t Mess With My Status Quo!</h2>
+<p>And this being the open-source world, Drupal has already been forked and the fork is called <a href="http://backdropcms.org">Backdrop</a> from the same Ms. Lampton quoted above as well as <a href="https://www.lullabot.com/who-we-are/nate-haug">Nate Haug</a>. Assuming Ms. Lampton and Mr. Haug and team executes at least reasonably well then some of the more fervent believers in <em>&ldquo;Drupal Classic&rdquo;</em> will move over to Backdrop, and Drupal 8 will loose more marketshare from yet another source.</p>
+<p>But Backdrop will almost assuredly never be more than a footnote because it won&rsquo;t have the marketing muscle in IT shops that Acquia has, and IT shops have been the primary drivers of Drupal adoption from best I can tell looking in from the other side. And Backdrop being a fork won&rsquo;t have the 10+ years of supporting organization that Drupal now has. Plus, Backdrop has an unknown brand at this time and building up that brand will take time.</p>
+<h2 id="old-doesnt-inspire-it-just-fades-away"><a id="toc_10"></a>Old Doesn&rsquo;t Inspire, It Just Fades Away</h2>
+<p>Given that Backdrop is basically a stake in the ground to avoid evolving Backdrop is highly unlikely to become <em>&ldquo;the hot new thing&rdquo;</em> but will instead be like FoxPro that for years after Microsoft acquired it was <em>&ldquo;a user base Microsoft could not grow and Microsoft could not kill&rdquo;;</em> that&rsquo;s a direct quote from a former marketing manager at Microsoft.</p>
+<h2 id="the-shrinking-girth-traveling-up-the-pyramid"><a id="toc_11"></a>The Shrinking Girth: Traveling Up the Pyramid</h2>
+<p>So Drupal 8 will be pushed by Acquia into IT shops, but it will be used <a href="/blog/butmicrosoftcantscale/">by an increasingly narrow user base</a> until the user base becomes so small that Acquia can no longer survive.</p>
+<p>This long tail may take a really long time, but I am certain it is inevitable, unless of course Drupal/Acquia/Dries change strategy.</p>
+<h2 id="what-should-acquiadrupal-do-instead"><a id="toc_12"></a>What <em>SHOULD</em> Acquia/Drupal Do Instead?</h2>
+<p>So here&rsquo;s where I&rsquo;ll divert from my criticism of Drupal and advocacy of WordPress; I&rsquo;ll actually recommend what I think Drupal/Acquia/Dries should do and how they could potentially grow their business even if they do not catch WordPress in marketshare.</p>
+<h3 id="announce-the-drupal-8-will-be-drupal-7-enhanced"><a id="toc_13"></a>Announce the Drupal 8 Will Be &ldquo;Drupal 7 Enhanced&rdquo;</h3>
+<p>Dries Buytaert should do an about-face and announce that Drupal 8 will <em>NOT</em> be based on a new architecture but will instead simply be an enhanced Drupal 7, much like the about-face Tim Berners-Lee famously did <a href="http://dig.csail.mit.edu/breadcrumbs/node/166">when he announced XHTML was no longer the future of the web</a>.</p>
+<h3 id="adopt-the-backdrop-team-for-drupal-8-and-beyond"><a id="toc_14"></a>Adopt the Backdrop Team for Drupal 8 and Beyond</h3>
+<p>Dries should then work the Backdrop team and any of the Drupal 8 team who want to continue the status quo albeit with evolutionary improvements, much like how <a href="http://en.wikipedia.org/wiki/Merb">Merb</a> broke off from and <a href="http://yehudakatz.com/2008/12/23/rails-and-merb-merge/">was later merged back into Ruby on Rails</a>.</p>
+<p>Further, adopt a no-breakage policy for future Drupal releases and work to ensure backward compatibility so that people are not forced into painful upgrades if they do not want to invest a significant amount into redevelopment. <a href="http://vip.wordpress.com/2014/08/26/how-wordpress-evolves-full-transcript/">Learn from WordPress</a> how to evolve without introducing breaking changes.</p>
+<h3 id="announce-a-new-cms-called-acquia"><a id="toc_15"></a>Announce a New CMS Called &ldquo;Acquia&rdquo;</h3>
+<p>Then, take all the ideas and lessons learned with Drupal that were destined for Drupal 8 and create a clean from-the-ground-up implementation of a next generation CMS targeting those who work rather program at the level of a framework but prefer to have more of the features needs for content management ready-built and available so as not to require people to reinvent the wheel.</p>
+<p>Launching an Acquia CMS would have the benefit of being new in a way that could appeal to more than just the existing Drupal user base that does want to level up but not abandon Drupal. And Acquia is already a very strong company that has a stellar enterprise sales and support team so they would be in a great position to market a new CMS, and launching it would give them a stronger offer to sell to and support for their customers.</p>
+<p>Acquia CMS could become the better alternative to Symfony that offers more functionality without all the legacy cruft of Drupal instead of Symfony being viewed as the better alternative to the Drupal CMS that carries so much baggage which is where I think things are headed.</p>
+<h3 id="give-developers-something-new-to-adopt"><a id="toc_16"></a>Give Developers Something NEW To Adopt</h3>
+<p>And this branding is not just for technical improvements, it&rsquo;s more important for positioning reasons.</p>
+<p>Acquia CMS could have none of the negative associations developed by prior users of Drupal. Acquia CMS would be free to address all the problems I outlined in my <a href="/blog/17-reasons-wordpress-is-a-better-cms-than-drupal/">prior blog post</a>. And Acquia could once again become the CMS mindshare leader, a position that Drupal previously held IMO.</p>
+<h3 id="but-wait-dont-listen-to-me"><a id="toc_17"></a>But Wait, Don&rsquo;t Listen to Me!</h3>
+<p>If Drupal/Acquia/Dries does follow my advice, it would probably mean that I&rsquo;d loose opportunities to work on certain future projects. The type of work I do with WordPress is most often competitive with Drupal in the minds the stakeholders deciding the platform the project will use. So I really hope they do not listen. :)</p>
+<p>But hell, if they do follow this advice I would evaluate Acquia CMS and might even consider using it instead of WordPress in the future.</p>
+<p>But really Dries if you are listening, please don&rsquo;t! I&rsquo;m currently really happy with the progression of WordPress and doing this would just throw a monkey wrench into my future works.</p>
+<p>So nothing to see here; just carry on as planned. Nothing to see. :)</p>
+<h2 id="update"><a id="toc_18"></a>UPDATE</h2>
+<p>In the first version of this post I incorrectly referred to the fork as <em>&ldquo;Backstory&rdquo;</em>, not <em>&ldquo;Backdrop&rdquo;</em> and I did not include a link to the Backdrop website nor mentioned Nate Haug. I have corrected the post.</p>
+<p>Thanks to commenters Doug Vann, Brian and Jen Lampton for pointing out my error.</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/acquia/">Acquia</a><a href="/archive/tags/advice/">Advice</a><a href="/archive/tags/backdrop/">Backdrop</a><a href="/archive/tags/cms/">CMS</a><a href="/archive/tags/drupal/">Drupal</a><a href="/archive/tags/drupal-8/">Drupal 8</a><a href="/archive/tags/predictions/">Predictions</a><a href="/archive/tags/wordpress/">WordPress</a><a href="/archive/tags/marketing/">Marketing</a><a href="/archive/tags/opinion/">Opinion</a><a href="/archive/tags/software/">Software</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(64)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-399943">
+  <div class="who"><a href="http://dougvann.com" rel="nofollow ugc">Doug Vann</a><time datetime="2014-08-31T22:04:08Z">Aug 31, 2014</time></div>
+  <p>The fork of Drupal is not Backstory.<br>
+It is named, BackDrop CMS.<br>
+http://backdropcms.org/</p>
+
+<p>Full Disclosure: I have invested $ and code into BackDrop CMS</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-399952">
+  <div class="who">Brian<time datetime="2014-08-31T22:23:39Z">Aug 31, 2014</time></div>
+  <p>You mean backdrop. http://backdropcms.org</p>
+
+<p>Interesting take.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-399962">
+  <div class="who"><a href="http://backdropcms.org" rel="nofollow ugc">Jen Lampton</a><time datetime="2014-08-31T22:42:39Z">Aug 31, 2014</time></div>
+  <p>Hi Mike!</p>
+
+<p>Thanks for the great post.  The Drupal fork we are working on is called Backdrop CMS (not backstory, but that is an interesting idea for a name!)</p>
+
+<p>Even though Backdrop is a stake in the ground to avoid changing the underlying structure of the code, the product will continue change quickly (we're adopting a release model more like that of WordPress). Backdrop will evolve in the ways that matter most: adding new features often and improving user experience, in the hopes of increasing our chances of becoming "the next big thing".</p>
+
+<p>You're right in that we have a long way to go in terms of building brand, but we believe that if we build a great product, the rest will fall into place.</p>
+
+<p>I also happen to be infamous in the Drupal world for a talk I gave called "WordPress is better than Drupal", and I think all your points here are valid.  That said, I also believe that there's still a need for a CMS that reaches beyond what WordPress can deliver. I suppose only time will tell! :)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-399981">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2014-08-31T23:55:56Z">Aug 31, 2014</time></div>
+  <p>Hi Doug, Brian and Jen,</p>
+
+<p>Wow, that was fast!  Didn't expect many people to see it.</p>
+
+<p>Sorry for using the wrong name; will update the post.</p>
+
+<p>And Jen, I have seen your talk about WordPress and Drupal. Nice talk. As someone who works with WordPress to make it do things some people say it can't do, I'm not sure I buy that WordPress is limited in ways that Drupal is not.</p>
+
+<p>That said, it will be interesting to see where both Backdrop and Drupal 8 head.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-400283">
+  <div class="who"><a href="http://purkiss.com" rel="nofollow ugc">Steve Purkiss</a><time datetime="2014-09-01T11:27:18Z">Sep 1, 2014</time></div>
+  <p>I'm so glad you know the future of Drupal!</p>
+
+<p>With the recent news that the Australian Government, the city of Los Angeles, and NASA are all doing big Drupal adoption projects I am sure they will want to hear this and look at using WP instead.</p>
+
+<p>Or not ;)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-400284">
+  <div class="who">webdev<time datetime="2014-09-01T11:28:49Z">Sep 1, 2014</time></div>
+  <p>I think you're correct in assuming Drupal 8 is basically dead before it's out of the door.</p>
+
+<p>Given that it's so different to 7, now is the perfect time for developers to switch to a 'real' framework which is actually productive, enjoyable to use and employs industry best practice.</p>
+
+<p>There a number of battle tested frameworks out there (Rails, Django, Symphony), so why bother with Drupal 8 which in framework terms is in it's infancy yet comes with years of pointless baggage.</p>
+
+<p>I think Wordpress will temporarily be around for the less technical devs, but a lot of the time Wordpress projects which aren't blogs would be much better off written using an MVC framework.  As soon as a better point and click blogging platform comes along it too will be relegated because serious devs will not use Wordpress and bloggers just need a nice interface without the extranous hassles.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-400494">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2014-09-01T18:22:09Z">Sep 1, 2014</time></div>
+  <p>Hi @Steve Purkiss,</p>
+
+<p>Thanks for the comment.</p>
+
+<p>Unfortunately by your comment it seems you didn't read my post. Please read in full and then maybe my assertions will make more sense to you.</p>
+
+<p>The fact that the Australian Government, the city of Los Angeles, and NASA have embraced Drupal for projects is fully consistent with the theory I put forth in this post regarding Drupal's future.  See the sections with the headings <em>"True Believers will be True Believers"</em> and <em>"The Shrinking Girth: Traveling Up the Pyramid"</em> for reference.</p>
+
+<p>In fact my post implicitly predicts that there will be those who will continue to embrace Drupal, and those who do are likely to be the larger organizations. <em>(And I'm sure your Drupal consulting and training firm can continue to help those organizations. Lots of money can be made helping large organizations maintain an aging technology.)</em></p>
+
+<p>But those projects are an example of a micro-trend and my post is about macro-trends. History is filled with technologies that gain massive wins just before a very long and slow decline. Much like COBOL. And that's what I'm predicting in this post.</p>
+
+<p>So yes, I will continue to use WP instead in large part because <a href="http://www.google.com/trends/explore#q=wordpress%2C%20drupal&amp;cmpt=q" rel="nofollow ugc">the macro trend for WordPress</a> is growth, at the time of this writing.</p>
+
+<p>P.S. Of course if Drupal changes course like I recommended, then all bets are off.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-400509">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2014-09-01T19:06:43Z">Sep 1, 2014</time></div>
+  <p>Hi @webdev,</p>
+
+<p>Thanks for leaving your comment, and I appreciate you letting me know that my assertions about Drupal 8 resonate with you, especially on the developer end of the spectrum.</p>
+
+<p>As for <em>"a lot of the time Wordpress projects which aren’t blogs would be much better off written using an MVC framework."</em> I definitely agree, in an ideal world. But then again many if not most of those projects do not have the budget that would be need to hire and retain the level of developers with the skills to build using an MVC framework, especially ones where the sole developer is the site owner.</p>
+
+<p>WordPress enables those projects to exist whereas if the only option where an MVC framework the budget and/or skill bar would be too high and those projects would simply never launch or even be attempted. Say what you will about the value of those, but many a small business is running on the backs of WordPress <em>(including lots of web development shops staffed primarily by designers)</em> and I think those people are happy they are generating an income regardless of their favorite tool being MVC or not.</p>
+
+<p>And when you say <em>"temporarily"</em> I think you underestimate the number of people who don't have MVC budget or skills vs. those who do, and that ratio is unlikely to change. Those assertions are much like the complaints of C++ developers had about Visual Basic starting with VB 3.0 because VB was used so widely by low-skilled developers yet VB became the world's most widely used programming language at the time. So since so many without MVC budget or skills are motivated to have a website I think WordPress will exist for quite some time.</p>
+
+<p>As for a <em>"better point and click blogging platform coming along"</em> some would say that platform is <a href="http://www.squarespace.com/" rel="nofollow ugc">Squarespace</a>. And Squarespace appeals to many, but it's very nature mean that when you get beyond what it's interface makes possible you have to move to something like WordPress. That said, <a href="http://www.datanyze.com/market-share/CMS/wordpress.com-vs-squarespace/" rel="nofollow ugc">Squarespace's share of the web is a fraction of WordPress'</a>.</p>
+
+<p>Besides, my experience as a programmer/entrepreneur since 1987 is that point-and-click platforms come and go but programming platforms have staying power because point-and-click platforms have inherent limits that don't allow scaling in complexity. And almost any website that gains success will by nature grow in complexity.</p>
+
+<p>As for <em>"serious devs"</em> not choosing WordPress, assuming your argument is not using the <a href="http://en.wikipedia.org/wiki/No_true_Scotsman" rel="nofollow ugc"><em>"No true Scotsman"</em></a> fallacy then minimally I can say your assertion is false because I consider myself a serious developer and I have chosen WordPress. Beyond myself, take a look at the list of the 267 people under the heading <em>"The Crew"</em> who contributed to WordPress 3.9; I know many of them and to say some of them are not <em>"serious devs"</em> would be a significant insult.</p>
+
+<p>However it is almost certain that eventually a platform will come along that is more compelling than WordPress and it will thus supplant WordPress as the leading CMS on the web. I just don't think that is likely to happen anytime in the near future.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-400615">
+  <div class="who">anonymous<time datetime="2014-09-02T00:58:19Z">Sep 2, 2014</time></div>
+  <p>Your argument is bulletproof, because anyone who disagrees with you must be a "true believer".</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-400621">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2014-09-02T01:18:07Z">Sep 2, 2014</time></div>
+  <p>Hi @anonymous,</p>
+
+<p>That's not at all what I said;  I'm definitely not making the <a href="http://en.wikipedia.org/wiki/No_true_Scotsman" rel="nofollow ugc"><em>"No true Scotsman"</em></a> fallacy as you implied.</p>
+
+<p>My post asserted a theory about the size of Drupal's future web share and user based assuming the current strategy by Drupal/Acquia/Dries. So when Steve Purkiss provided his evidence and implied that his evidence invalidated my thesis I simply stated that my theory was consistent with his evidence and thus not invalidated.</p>
+
+<p>What I did <em>not</em> say is that <em>"True Believers"</em> should after the fact be ignored when deciding if my thesis was in fact correct. Instead I simply said I believe there will be a decline in the number of true believers over time.</p>
+
+<p>For my thesis the presence or absence of True Believers is orthogonal. An objective measure of the web share and user base over time is all that will be required to prove me wrong or right. And I will be the first to say that I might be wrong. But I would happily lay odds against it.</p>
+
+<p>BTW, you forgot quotes around "bulletproof" which is evidently what you were implying. ;)</p>
+
+<p>P.S. My post really has nothing to do with the merits of Drupal or lack thereof. That was my prior post. ;) IMO the above analysis could apply to many other platforms in the past and will apply to many others in the future. This post is all about market dynamics, not about specifics of Drupal.</p>
+
+<p>So if you are a fan of Drupal then there no reason to get your panties in a wad over this post. You might actually be better off trying to understand if I'm right, and if I am even slightly correct then your effort might be better spent lobbying Drupal/Acquia/Dries to go in another direction rather than implying something negative about me.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-400965">
+  <div class="who">EclipseGc<time datetime="2014-09-02T15:14:48Z">Sep 2, 2014</time></div>
+  <p>Mike,</p>
+
+<p>You have an interesting theory there. I have an opposing one that involves Wordpress. If you're watching the PHP world at large, you might have noticed that Drupal's adoption of Symfony is likely a small footnote in the greater PHP world when compared to the big changes that have caused the "renaissance" in PHP development. Increasingly, PHP based solutions are collaborating on components (as Drupal and Symfony CMF already have done) and other PHP components will become ubiquitous (such as Guzzle or Symfony's HTTP Foundation/Kernel).</p>
+
+<p>Standing on top of a PHP4 based solution that retains a huge market but is technically ancient is unlikely to be a winning strategy. This is doubly true when you consider that, despite WP's marketshare, you still depend on hosting providers to support your solution. Backwards compatibility is a great thing, but you can only retain it so far. PHP 5.2 is EOL, even 5.3 is EOL, WP is literally in a position to retard the adoption of new PHP versions, and yet you speak to us of embracing a WP style approach to development. At best, you are setting up hosts who specialize in WP for long term atrophy of skills and tech stack (not to mention security) and at worst, you affect the whole PHP/hosting community.</p>
+
+<p>Your point is duly noted, and I promise, much debate has ensued about this within the Drupal community. That being said, maintaining a PHP4 framework is unlikely to be a winning solution, and collectively, the Drupal community can see that. Supposing that learning something else "new" will be easier than learning Drupal 8 is sort of laughable and always has been. We saw a lot of these same comments in the D6-D7 transition, and I expect we'll see it forever. Indeed, even the WordPress community has had these sorts of discussions: http://mor10.com/wordpress-at-10-time-for-a-fork/, and the fact that some developers have had long term strategies to learn other languages or frameworks is completely unsurprising. That D8 is prompting some of those people to execute on those plans is also unsurprising and has never been indicative of a growing problem, just as the existence of zealots is not a counter-indication. You have to take these things with a grain of salt, and dig for real data. Just because something appears to be true for a small subset of people doesn't mean it applies universally. This is especially true in a culture like Drupal which is prone to lending more weight to vocal minorities than is necessary or proper.</p>
+
+<p>Drupal 8 will be far closer to Drupal 7 than any other solution, and despite the many changes, much of this is just mapping from one concept to another. The Drupal hook system has always been some crazy amalgamation of event driven programming and traditional OO. Moving it from a system inspired by those systems to the solution it was actually inspired by seems like a long term win. Hooks (specifically) were a hack to get around PHP limitations that no longer exist.</p>
+
+<p>Whether Drupal 8 will lose or gain marketshare is yet to be seen, and the FUD you're delivering here is sort of laughable. You want Acquia to build something that looks like D8, which you'd then seriously consider using, but you don't want Drupal to do that because... Wordpress. Never mind the fact that D8 is lessons learned from the D7 contrib world, or that releasing a competing CMS to the community that uses your products would be political suicide OR that the rest of the PHP world (which btw is dramatically larger than WP) is already using many of the patterns and even code Drupal just adopted (where do you think we got them?). None of that could possibly have an impact on Drupal's adoption or future. ;-)</p>
+
+<p>I'd really encourage you to delve into the current state of the PHP world at large, and see if you don't change your opinion. Also, you might try actually working with Drupal 8. It is very very pleasant at this point. (Granted, I had to learn a few things, but that's been true of every Drupal version)</p>
+
+<p>Happy trails!</p>
+
+<p>Eclipse</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-401007">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2014-09-02T16:56:58Z">Sep 2, 2014</time></div>
+  <p>Hi @EclipseGc,</p>
+
+<p>Thanks for your long, thoughtful comment.</p>
+
+<p>You might be surprised to know that, in general, I agree with you conceptually.  However I think in some cases where it appears your opinion conflicts I think we are both right in different contexts. And some of your comments are a bit below the belt, especially given you do not know my background.</p>
+
+<p>I'll comment on specifics below:</p>
+
+<blockquote><em>You have an interesting theory there. I have an opposing one that involves Wordpress. If you're watching the PHP world at large, you might have noticed that Drupal's adoption of Symfony is likely a small footnote in the greater PHP world when compared to the big changes that have caused the "renaissance" in PHP development. Increasingly, PHP based solutions are collaborating on components (as Drupal and Symfony CMF already have done) and other PHP components will become ubiquitous (such as Guzzle or Symfony's HTTP Foundation/Kernel).</em></blockquote>
+
+<p>Yes, I'm very aware of the "renaissance", and in general think it's very good for PHP.  God knows PHP has fallen behind other languages like Ruby, Python and even Javascript in many ways.  I constantly lament the things I cannot do with it that I could more easily do in other languages.</p>
+
+<blockquote><em>Standing on top of a PHP4 based solution that retains a huge market but is technically ancient is unlikely to be a winning strategy.</em></blockquote>
+
+<p>Not sure if you are referring to WordPress, Drupal 7 or both here?</p>
+
+<blockquote><em>This is doubly true when you consider that, despite WP's marketshare, you still depend on hosting providers to support your solution.</em></blockquote>
+
+<p>I'm not sure what you mean here; don't all web solutions rely on hosting providers?</p>
+
+<p>Or do you mean "rely on hosting providers to continue to support older versions of PHP?"  If <em>that</em> was what you meant, you might be surprised to learn that it has been the hosting providers holding back WordPress, <em><strong>not</strong></em> WordPress holding back the hosting providers.  There has been continued interest among the WordPress community to move the minimum PHP requirements but they have always been held back by the PHP level users are currently using, and in general I think the WordPress community believes that the hosting providers are at fault there.</p>
+
+<blockquote><em>Backwards compatibility is a great thing, but you can only retain it so far. PHP 5.2 is EOL, even 5.3 is EOL, WP is literally in a position to retard the adoption of new PHP versions, and yet you speak to us of embracing a WP style approach to development.</em></blockquote>
+
+<p>As you can see at <a href="http://wordpress.org/about/stats/" rel="nofollow ugc"><strong>here</strong></a> there are about 38% of WordPress users *still* using PHP 5.2 and about 38% on PHP 5.3. Only about 20% are on PHP 5.4 yet and only a tiny sliver are on PHP 5.5 yet.</p>
+
+<p>So don't go blaming WordPress for retarding PHP, blame hosting providers and users. I guarantee you as soon as only 10% of users are using less than PHP 5.4 WordPress will upgrade the very next release.</p>
+
+<p>Of course you might wish that WordPress would give all those users no choice but to upgrade and break their sites, but then you are asking for an upgrade to break 20 million websites, and that's just not part of the WordPress ethos. And ethos which is why so many people continue to use WordPress.</p>
+
+<blockquote><em>At best, you are setting up hosts who specialize in WP for long term atrophy of skills and tech stack (not to mention security) and at worst, you affect the whole PHP/hosting community.</em></blockquote>
+
+<p>Like I said, lay the fault with the hosting providers (or the users), not with WordPress.</p>
+
+<blockquote><em>maintaining a PHP4 framework is unlikely to be a winning solution, and collectively, the Drupal community can see that.</em></blockquote>
+
+<p>While I don't see Drupal or WordPress as a PHP4 framework for many years now, it's true they were not built using the same architecture that the professional PHP development community is advancing these days.</p>
+
+<p>But many people just like things to be left the way they were They do like incremental improvements but not <a href="http://www.webopedia.com/TERM/F/forklift_upgrade.html" rel="nofollow ugc">"fork lift upgrades."</a>  And your position is dismissing their desires and concerns as irrelevant. Yet it is those people who my essay asserts will vote with their feet when they realize that the Drupal they knew and loved has been abandoned and given the choice of moving to the more professional competent Drupal 8 is too daunting for them.</p>
+
+<p>The fact these people exist does not in any way discount your comments about the "renaissance" in PHP development, but for those people that renaissance does not matter to them.  And my guess is that that group of people is the single largest segment of the Drupal user base, so I would only dismiss their concerns at Drupal's peril.</p>
+
+<blockquote><em>Supposing that learning something else "new" will be easier than learning Drupal 8 is sort of laughable and always has been.</em></blockquote>
+
+<p>If that was your takeaway from my post either I failed you in my writing or you skimming it and didn't grok it.  I didn't say anything about <em>"easier"</em>, I said that people will be put in the decision of moving to a different platform with one option being the new platform with the same name, or any of the other potential platforms such as Symfony.  And given that choice, I anticipate that many will decide that if they are going to become a professional programmer they will <em>"go all the way"</em> and abandon Drupal because it is too much of a compromise between the old and the new. And I believe those people will choose Symfony, Rails, Node.js or some other <em>"hot new platform de jour."</em></p>
+
+<blockquote><em>Indeed, even the WordPress community has had these sorts of discussions: http://mor10.com/wordpress-at-10-time-for-a-fork/, and the fact that some developers have had long term strategies to learn other languages or frameworks is completely unsurprising.</em></blockquote>
+
+<p>So one unknown guy out of millions writes a blog post advocating that WordPress fork, a few people comment on it where only one was from on the core team and he said they tried it already and it didn't work, and now <em>"the WordPress community"</em> is discussing a fork?!? Please.</p>
+
+<blockquote><em>That D8 is prompting some of those people to execute on those plans is also unsurprising and has never been indicative of a growing problem, just as the existence of zealots is not a counter-indication. You have to take these things with a grain of salt, and dig for real data. Just because something appears to be true for a small subset of people doesn't mean it applies universally. This is especially true in a culture like Drupal which is prone to lending more weight to vocal minorities than is necessary or proper.</em></blockquote>
+
+<p>I'm not really sure what you just said there...</p>
+
+<blockquote><em>Drupal 8 will be far closer to Drupal 7 than any other solution, and despite the many changes, much of this is just mapping from one concept to another.</em></blockquote>
+
+<p>But it will still be a "new" platform filled with legacy compromises.  Better to keep the legacy platform for the laggards and build a new one without compromises <em>(with a new name)</em> for the early adopters.</p>
+
+<blockquote><em>The Drupal hook system has always been some crazy amalgamation of event driven programming and traditional OO. Moving it from a system inspired by those systems to the solution it was actually inspired by seems like a long term win. Hooks (specifically) were a hack to get around PHP limitations that no longer exist.</em></blockquote>
+
+<p>I'm not disagreeing that an OOP platform has value. That's why I suggested it be launched as Acquia.</p>
+
+<p>That said, I also don't see hooks as bad. Hooks makes it possible for less-technical people to make small changes easily without learning all they need to know to be professional programmers. And that's who Drupal is leaving behind.</p>
+
+<blockquote><em>Whether Drupal 8 will lose or gain marketshare is yet to be seen...</em></blockquote>
+
+<p>True, and honestly we should just wait to see how thing turn out rather than continue a long debate...</p>
+
+<blockquote><em>and the FUD you're delivering here is sort of laughable.</em></blockquote>
+
+<p>FUD?!?  Now I'm laughing.  Is that what you see this as?  Wasn't my intent.  My intent was to comment on how I saw things playing out after I was told in a comment on another post that Drupal 8 will be <em>"the savior" (my words in quotes.)</em></p>
+
+<blockquote><em>You want Acquia to build something that looks like D8, which you'd then seriously consider using, but you don't want Drupal to do that because... Wordpress.</em></blockquote>
+
+<p>No... that is not what I said.  I said I did not want Drupal to do this because I'm happy with WordPress.  What I instead said was that I believe their current strategy will cause them to see a web share and user base decline.  I was not speaking as a technologist, I was speaking as an analyst would.</p>
+
+<p>I am saying, from a <em><strong>marketing perspective</strong></em> I believe a new platform w/o an compatibility baggage would have a better chance of long term success then just evolving Drupal which I think will decline because it alienates the low end and delivers compromises to the high end.</p>
+
+<blockquote><em>Never mind the fact that D8 is lessons learned from the D7 contrib world</em></blockquote>
+
+<p>I explicitly proposed that "Acquia" would draw from those lessons.</p>
+
+<blockquote><em>or that releasing a competing CMS to the community that uses your products would be political suicide</em></blockquote>
+
+<p>What evidence do you have for this assertion? Fabien Potencier launched both Symfony and Silex; was that suicide?</p>
+
+<blockquote><em>OR that the rest of the PHP world (which btw is dramatically larger than WP) is already using many of the patterns and even code Drupal just adopted (where do you think we got them?). None of that could possibly have an impact on Drupal's adoption or future. ;-)</em></blockquote>
+
+<p>I feel like you didn't actually read my post.  Yes PHP is larger than WordPress, but only because WordPress is part of PHP.  But WordPress best practices are not PHP best practices, so it's more like they share a grandfather but live on opposites coasts and not like they live in the same household..</p>
+
+<p>Yes it will have an impact on Drupal adoption.  It will alienate Drupal users on the low-end and will cause Drupal users on the high end to question why they should not just go all the way and switch to Symfony, et. al.</p>
+
+<p>And yes, there will be many that continue on with Drupal. I am just projecting that over time that number will continue to decline.</p>
+
+<blockquote><em>I'd really encourage you to delve into the current state of the PHP world at large, and see if you don't change your opinion.</em></blockquote>
+
+<p>Now this is where I get annoyed.  You assume that I am ignorant of this when in fact I have spent a lot of time studying best practices in the PHP community at large.  I even recently attended Brandon Savage's OOP class for PHP just to see if I could learn anything from him. And I've been studying PHP best practices in large part to see how to apply them in a WordPress project I am working on that with any luck will land in core. Unfortunately, for many reasons, a lot of the PHP best practices are just not applicable to WordPress and vice versa.</p>
+
+<blockquote><em>Also, you might try actually working with Drupal 8. It is very very pleasant at this point.</em></blockquote>
+
+<p>When I finish that aforementioned WordPress project I'm sure I will, if for no other reason to see if I can learn something that I could apply to WordPress.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-401118">
+  <div class="who">EclipseGc<time datetime="2014-09-02T23:34:50Z">Sep 2, 2014</time></div>
+  <p>Mike,</p>
+
+<p>Let me start with an apology. None of this is meant to be "below the belt", rather I am just attempting to have a very honest conversation about the current state of legacy php projects and the php-based web. I think there are some hard truths embedded in this conversation, and if I came off antagonistic, it's just my passion for the topic shining through. You have my sincere apologies if you felt attacked.</p>
+
+<p>That said, let me respond to some of your comments:</p>
+
+<p>When I talk about php4 frameworks, I'm usually talking about Drupal 7 and before, though if I consider D7 such a thing, you can be sure I consider WP such a thing as well. This is to delineate between a PHP 5.3+ solution that adopts PHP component-like architectures leveraging namespaced classes and adopting recognizable autoloading solutions via PSR-0/4, inversion of control patterns and other common PHP 5.3+ patterns. In Drupal's case we had a consistent reliance on what we lovingly call ArrayPIs (i.e. a set of array keys as an api), custom event management through hooks and class-like structures through collections of hooks that were interdependent upon each other. So... "Yes, Drupal 7 and Wordpress are php4 style frameworks. Their exact implementation may vary, but same tune, different lyrics."</p>
+
+<p>Web hosts: Yes, we all rely on them, however the buck doesn't stop with them. They will host what the market demands. You may or may not be aware of the GoPHP5 initiative from a number of years back, suffice it to say, it was quite effective in getting many hosts to adopt PHP5 in a time when PHP4 had all the marketshare. Another alliance between the major PHP CMS/Frameworks would result in the same. Drupal 8 has a dependency on PHP 5.4. Other PHP solutions should probably join us at that bare-minimum. We're not afraid of hosting platforms not upgrading, but we also aren't quite as "down-market" as WP is (That's not an insult, just a comment on the fact that WP is expected to work on a lower end hosting provider).</p>
+
+<p>All of that said, individual class method usage from PHP is sort of an arbitrary measure of version requirements. This is why I characterize WP and Drupal 7 as PHP4 frameworks. It's not about the specific functions or class methods that they choose to use from PHP directly so much as it is their structure. Drupal 8 is leveraging Traits, so we HAVE to be PHP 5.4.x. We also use namespaced components (ours and other peoples) so we have to be 5.3.x+. We've refactored our extensive procedural code into reliable services, leveraged a service container, converted hooks to events (mostly, there are still a few we didn't get taken care of) and moved hook groups to our plugin utility (that we're releasing as a generically available PHP component). So yeah... we changed the structure a lot, but we also re-organized it so that things that were conceptually similar were grouped together in logical class structures often backed by interfaces. Will non-coders understand and appreciate what interfaces are? maybe, maybe not. I struggled with them initially, but I'm just an artist who was frustrated enough to go learn PHP. This is why I believe anyone else can too.</p>
+
+<p>This flows into the topic of "legacy compromises" in D8, which while there certainly are some, a huge portion of them are displaced pretty dramatically from the average Drupal developer's life. From your handling of that topic thus far, I am left wondering how much D8 work you've done. That's sort of the elephant in the room in this conversation thus far. So I'll ask, how much D8 have you done? Can you please cite these big legacy compromises you feel are going to hamstring D8? I'll admit to being close to the topic, so I may not see it as clearly as a new comer, or someone who's revisiting Drupal after a long absence.</p>
+
+<p>As for your numerous questions as to whether I read this article, let me answer clearly: I read every word. That being said, you're reiterating Jen &amp; Nate's basic arguments, and those are two people I respect a great deal. It doesn't mean we agree on this topic, but I've had this conversation with them. They have been (and continue to be in some ways) deeply involved in the D8 cycle. Their perspectives are technical and we can have technical conversations about the implementation(s) and what specifically they feel isn't going to work for your average Drupal developer. Developer experience has been a HUGE focus of D8, and I think it's succeeded pretty wildly in making a better experience over all at this point. Will it succeed brilliantly at everything? of course not. But this is sort of like the product with thousands of reviews. The handful of 1 star reviews don't have much weight when the overall rating is still a 4.9 out of 5.</p>
+
+<p>I don't really see a lot of meritin discussing an Acquia sponsored fork of Drupal. Whether you want to call it that or not, leveraging Acquia's resources in this way would be a fork in all the important senses of that word. The community reacted very badly to Backdrop, they'd react worse to this suggestion. I don't need to try something out to know it's a bad idea. Years of experience in the Drupal community give me all the knowledge I need on this topic. It would hack me off, and I work for Acquia... Others would react far worse than I. As far as Fabien goes, he's mashing up existing PHP (Symfony) Components for different flavors of workflow and use case. Of course it's not a problem in his world. It's like releasing different install profiles in the Drupal world. No one's going to be upset about that.</p>
+
+<p>On the topic of PHP's size... in a word, "No". If WordPress were removed from all of the PHP numbers in the world and counted separately, PHP would still have a far greater presence on the web than WordPress does. And now we're at the crux of the matter... if WordPress best practices are not PHP best practices... that should give you pause. That should make you question your architecture. I'm not saying that you'll always have a 1 to 1 mapping of WordPress ideals and PHP best practice, but if you find that you're dramatically different, then you might consider that you have a problem... which of course, you do. WordPress has traded security for user friendliness, a strategy that has paid off well. I wonder, as WP enters usage amongst a more enterprise-centric client base, whether that strategy will continue to pay off.</p>
+
+<p>I find it funny that you feel like D8's strategy will alienate the weekend warriors and the traditional developers... Most of us felt that Drupal 7 was already doing that. Too weird for serious devs, too complicated for newbies. Whatever the case, I'll go back to "Drupal 8's adoption is an unknown quantity until some time after its release." Which is why I really feel like you are just fear-mongering here. We had a fair bit of this mid D8 cycle, but D8's moved a lot and many of those voices have gained confidence in the approach. Will D8 be perfect? heck no. Will it solve everything? again no, but will it be better than D7? will it provide a better foundation from which we can continue to build effectively into the future? Absolutely yes. Whether that causes you, personally, to consider switching back or not, I can't say, but your skepticism can't discounts the countless hours of work literally thousands of people have put into D8.</p>
+
+<p>Thanks for this conversation. I hope it's shined a light on some of these questions in case they'd not been answered for others.</p>
+
+<p>Eclipse</p>
+
+<p>PS: For reference, I've looked at Symfony Full Stack before and had a number of WTF moments at compromises they'd made in their system... Things I'd have NEVER seriously considered. Every solution has these, learning one instead of another is a matter of taste, and I'd expect people who already know and love Drupal aren't going to opt for a completely non-Drupal solution just because Drupal's now asking them to learn OOP.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-401194">
+  <div class="who">James<time datetime="2014-09-03T02:57:27Z">Sep 3, 2014</time></div>
+  <p>The last thing we need is a flame war. People just tuning in might not realize that this topic has been discussed and addressed within our community.</p>
+
+<p>It's pretty clear we have been discussing this in frank terms amongst ourselves. I do recommend this much earlier astute article. http://friendlymachine.net/posts/drupal-8-who-wins-who-loses</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-401249">
+  <div class="who">Sam<time datetime="2014-09-03T04:48:59Z">Sep 3, 2014</time></div>
+  <p>This post is the equivalent of a child giving advice on correct procedures for brain surgery.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-401518">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2014-09-03T15:41:40Z">Sep 3, 2014</time></div>
+  <p>@Sam - I see.  Much like how your comment is akin to an elementary school child calling someone names while at the playground.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-401537">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2014-09-03T16:39:46Z">Sep 3, 2014</time></div>
+  <p>Hi @James - Thanks for your comment.</p>
+
+<blockquote><em>The last thing we need is a flame war.</em></blockquote>
+
+<p>I certainly hope this doesn't become a flame war. Everyone who has commented up to just before your comment has been rather civil, and I've tried to keep my replies the same.</p>
+
+<blockquote><em>I do recommend this much earlier astute article. http://friendlymachine.net/posts/drupal-8-who-wins-who-loses</em></blockquote>
+
+<p>Thanks for sharing; that was an excellent post!  I feel that his post covered similar ground to mine although his from the perspective of a Drupal optimist and mine from the perspective of a <em>(now)</em> Drupal outsider applying lessons I discovered from past attempts at similar changes.</p>
+
+<p>Even better, I think <a>@calebgilbert's comment</a> captured in a nutshell much of what my post was trying to say:</p>
+
+<blockquote><em>
+
+<p>Drupal 8's embrace of higher end comp-sci patterns/features aligns Drupal more equally with a number of popular frameworks which are already well established (or even meteorically rising) in the higher-end/cutting-edge comp-sci space. While this sounds great for Drupal on the one hand, I believe it also opens the door to re-evaluation for existing users, and places Drupal against tougher competitors than it faced before, with less to differentiate itself.</p>
+
+<p>For instance, faced with the prospect of hopping into Drupal8/PHP OOP the idea of making a move to Rails, Django, Node, Go, Java, etc may seem like a lot less of leap than it would have been before.</p>
+
+<p></em></blockquote></p>
+
+<p>IMO Caleb's comments were exactly on-point regarding the higher-skilled end of the current Drupal user-base.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-401871">
+  <div class="who">Erlend Strømsvik<time datetime="2014-09-04T08:33:30Z">Sep 4, 2014</time></div>
+  <p>Mikes: I don't understand your last post. You quote a comment from someone where they say, "hopping into Drupal8/PHP OOP the idea of making a move to Rails, Django, Node, Go, Java, etc may seem like a lot less of leap". <br>
+Is this a bad thing? <br>
+Or is it so that you think that D8 becoming more complex will alienate "small time PHP hackers"?</p>
+
+<p>From your original text:<br>
+"My team is even bidding on replacing a website so we can build a member’s-only private site to go with it after the Drupal developers have not been able to deliver on the private site for over 2 years"<br>
+The only conclusion we can really draw from this is that you/your team are better in one CMS than someone else with obviously questionable skills are with another CMS. <br>
+As an comparable example my team has taken over several projects from other teams working on implementing or having failed to implement Drupal as a CMS/web frame work. And we reimplement these projects in Drupal... So I think we can draw the conclusion that the problem is with poorly skilled programmers.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-402654">
+  <div class="who"><a href="http://teddy.fr" rel="nofollow ugc">Ronan Berder</a><time datetime="2014-09-05T20:06:59Z">Sep 5, 2014</time></div>
+  <p>A few very good points; I tend to agree with you. Drupal 7 was, IMHO, the tipping point. I wrote about it a while back: http://teddy.fr/2013/01/25/dropping-the-drop/</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-402999">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2014-09-06T13:55:32Z">Sep 6, 2014</time></div>
+  <p>Hey @Ronan - Thanks for the comment.</p>
+
+<p>That's an excellent post, very well explained. Thanks for sharing it.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-419263">
+  <div class="who">Dmitry<time datetime="2014-10-03T20:46:24Z">Oct 3, 2014</time></div>
+  <p>Drupal is a disease and became a shelter for human laziness and greed that will not be cured - grown from a good intentions of making life easier it turned into a monster built on deficient technology with tons of bugs and ugly patches and became just an avoidance option for those laziest, greediest, less curious and less productive. People are trying to delude themselves by not programming where there's no other way but the hard way.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-419264">
+  <div class="who">Dmitry<time datetime="2014-10-03T20:47:52Z">Oct 3, 2014</time></div>
+  <p>The only true way is the hard way, the way of coding, and the ugly truth is better than beautiful lies about magic platform.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-447817">
+  <div class="who"><a href="http://petergw.com" rel="nofollow ugc">Peter</a><time datetime="2014-11-02T00:52:03Z">Nov 2, 2014</time></div>
+  <p>That's my Wordpress site. my Drupal 7 site may well have been hit by the latest bungle that Drupal org allowed by not emphasising how bad the SQL invasion threat was.<br>
+I agree with you re Drupal 8.<br>
+And if my Drupal 7 site is infected, I may have to abandon it altogether.<br>
+So sad, but the only choice is WordPress</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-459596">
+  <div class="who">pffffff<time datetime="2014-11-14T09:43:26Z">Nov 14, 2014</time></div>
+  <p>By the time Drupal 8 finally releases it's going to be about 3 years out of date with modern web development.</p>
+
+<p>Nothing has really changed, it's still not MVC, it's still got stupid 'theme' functions and it's still bloated and slow.  Sadly now though it's backed by a huge community of flag waving middlemen/women who won't think twice about telling clients to update again at enormous cost to everyone, not least the devs who get to relearn how not to do things all over again.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-476947">
+  <div class="who">IT_Architect<time datetime="2014-12-09T00:44:29Z">Dec 9, 2014</time></div>
+  <p>I've worked in both a little some years back.  I liked Drupal paradigm better at the time.  I'm looking again now and will be playing with both.</p>
+
+<p>I've gone through language transitions in programming languages.  I agree with the author completely on Visual Basic.</p>
+
+<p>I work a lot with in OOP code, but not in php.  In a cursory look, it sounds like it employs the same concepts as any other OOP language.  I've been through transitions like this a few times before myself.  There are two basic problems that work against people.</p>
+
+<p>1.  Oop uses something called re usability.  Since the code can  be used for many different purposes, the code is written to be generic, which means you cannot determine its functionality by looking at the code.  The same classes are instantiated under different names.  Classes include other generic classes, so there is also a class hierarchy, which must be well documented.</p>
+
+<p>2.  Generally, there is something higher level above that assembles the classes in a way to achieve goals that aren't so abstract.  That in effect adds language extensions to the mix.  That functionality tends to be rock solid because it is debugged once, and runs everywhere.  However, creating custom classes is not nearly as straightforward.</p>
+
+<p>The question is, does it enhance web developer productivity?  In theory, yes.  In practice it nearly always benefits the language developers, seldom benefits the app developer, and at some point it ends up being an expensive re-do for the app users.  This is what prevents languages from re-gaining their former glory.  Developers have given significant parts of the life to become a master at what they do.  It is self-deception for a language developer to not believe he will also suffer if he doesn't have a good plan and porting tools to take developers and code forward with him.</p>
+
+<p>I normally end up being the devil's advocate, but in this case I find it difficult to disagree with the author.  I don't have a large investment in code and expertise in either, and have already paid some very expensive dues to transition to OOP, so I could go either way.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-479987">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2014-12-13T19:46:42Z">Dec 13, 2014</time></div>
+  <p>Hi @IT_Architect,</p>
+
+<p>Great comment, thanks for making the effort.</p>
+
+<p>Yes, PHP is pretty much similar to other OOP languages, but as you can expect they each have their nuances that can make them very different in usage.</p>
+
+<p>As for if OOP more productive, I would give a <em>qualified</em> "yes", but only "yes" in the minority of cases.  As systems become more complex they need OOP or some other good architecture to allow them to be maintained and extended without breakage.  Of course some people use unit tests to allow change without breakage but I think combining OOP with unit tests is the better of both worlds.</p>
+
+<p>That said, OOP architectures are very susceptible to the <a href="http://en.wikipedia.org/wiki/Fragile_base_class" rel="nofollow ugc"><em>"fragile base class problem"</em></a> and most developers approaching a development challenge don't have enough domain expertise when they start a new project to design a class hierarchy that is modeled correctly for the problem domain. Thus OOP architectures that are not part of a well architected framework usually become a house of cards. At least that is what I've witnessed in my experience.</p>
+
+<p>Add to that the challenge for modeling an OOP architecture correctly and now throw in the relatively lower level of OOP expertise of the average Drupal developer and you have one dangerous mix. One that I expect will implode upon the weight of it's own complexity. But of course I'm just restating what I've already said.</p>
+
+<p>Anyway, thanks again for your great and insightful comment @IT_Architect!</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-500660">
+  <div class="who"><a href="http://alex@freeenergymedia.com" rel="nofollow ugc">alex borsody</a><time datetime="2015-01-20T17:34:34Z">Jan 20, 2015</time></div>
+  <p>From simply looking at google trends I have seen this coming for a long time. I have also had plenty of friends who run development shops and event clients complain about how drupal is so complicated and how they "never have this problem with wordpress."  I maintain though wordpress can be quite buggy at times and the fact that drupal has all modules go through a strict review keeps it more stable. I think drupal will be used for larger more complex projects where strict control over the code is needed, and wordpress will continue to grow for smaller businesses and blogs.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-503576">
+  <div class="who">John_B<time datetime="2015-01-27T21:50:48Z">Jan 27, 2015</time></div>
+  <p>Your posts on Drupal are interesting. It is not a big secret that Drupal is 'climbing the pyramid': i.e. it is likely to increase its market share for large, expensive sites, and continue to loose in total number of sites. This is good for people who make a living from Drupal (as I do). In one sense it also benefits users: the Wordpress model for monetizing seems to producing premium plugins and theme frameworks whose vendors clearly imply that it is a breach of the license to use the code without paying a substantial annual fee, and often go to some lengths to close down unpaid access to the code. I assume it is the lack of opportunities for making larger sites which pushes so many in the WP software community into restricting access to code (and quite often, into fraudulent marketing and misrepresentation of the terms of GPLv2). I have paid for a lot of Wordpress software, and sometimes I have not felt robbed. Genuinely free and open software is a big plus for Drupal.</p>
+
+<blockquote>...one dangerous mix. One that I expect will implode upon the weight of it’s own complexity.
+
+<blockquote>
+The future maintainability or otherwise of Drupal 8 worries me as someone who does Drupal support (both paid, and voluntary on drupal.org), often for low-budget site owners who have got out of their depth with Drupal, and who would have had far fewer headaches with WP. However, unless I am being unfair, your comment is speculative.  Potential adopters of Drupal 8 on a relatively low budget (i.e. my clients) now need more than speculation, and would welcome an informed and fair assessment of the extent to which Drupal 8 is likely to have a greater or lesser maintenance burden than D6 or D7.</blockquote>
+
+</blockquote>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-503577">
+  <div class="who">John_B<time datetime="2015-01-27T21:52:17Z">Jan 27, 2015</time></div>
+  <p>Please note that in the above comment the blockquote is incorrectly nested: the last paragraph should be outside the tags. Sorry!</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-503601">
+  <div class="who"><a href="http://drupal.org/u/larowlan" rel="nofollow ugc">larowlan</a><time datetime="2015-01-27T23:25:47Z">Jan 27, 2015</time></div>
+  <p>Hi Mike<br>
+As a Drupal core contributor (I maintain four modules in Drupal core) I spend 7-10 hours of my free time a week working on Drupal core. On top of this my employer funds another 3-5 hours.<br>
+I specifically got involved in Drupal core development after feeling frustrated at how much I had to learn when Drupal 7 came out.<br>
+I did not want the same thing to happen when Drupal 8 came out.<br>
+Prior to being involved in Drupal core, specifically Drupal 8, I had no knowledge of design patterns, no concept of modern PHP constructs like namespaces, traits, interfaces etc and I have no CS degree.<br>
+I was and remain a self-taught 'hacker'. Throughout the Drupal 8 development cycle I have been exposed to all of these concepts. Where I did not understand a new concept I asked and other Drupal contributors were more than happy to help. In some cases they recommended further reading, which I happily did, in the process making myself a better developer. In essence I got a free CS education from Drupal core's issue queues.<br>
+Because of Drupal 8 I now understand things like design patterns and good OO principles. I know how to write unit-testable code. I know how to write decoupled and easy-to-maintain code. <br>
+I also would like to point out that the drive behind the changes in Drupal 8 did not come from Acquia. If you look at the top 20 contributors to Drupal 8 (http://drupalcores.com/) only five of them work for Acquia. And one of those only recently joined their team, most of his contributions came before he joined Acquia. If you look at the Drupal 8 initiatives (https://www.drupal.org/node/2107085) only two of these are headed by Acquia staff (Multilingual being the first and Views being the second if you count that 3/4 of that team now work for Acquia - although only one of them did when the team was first announced). The main driver behind the changes has been the core team who are fed up with maintaining the spaghetti mess that Drupal 7 had become. The driver is moving to cleaner, unit-testable code. If you're going to spend your spare time maintaining an open-source product, you want that to be an enjoyable process - and moving the code in the direction it has for Drupal 8 certainly takes us towards that goal.<br>
+You can see the frustration of core developers in issues like https://www.drupal.org/node/1255674 - in fact this is the issue where I took the jump from 'contrib developer/core queue watcher' to 'active participant'. I cared enough about Drupal and the plight of core developers to put my hand up (see https://www.drupal.org/node/1255674#comment-4913108). <br>
+But either way, I respect your decision - thank you for your contributions to Drupal - and good luck with your future endeavours.<br>
+Lee</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-510525">
+  <div class="who">Andrej Galuf<time datetime="2015-02-16T21:09:09Z">Feb 16, 2015</time></div>
+  <p>Sorry to be (very) late to this debate, but I have to throw my thoughts in here.</p>
+
+<p>I am a head web developer and support system administrator at a medium sized German online sales company. I am not sure how well you know the German market, but Drupal adoption here is very low - most companies swear by Typo3 and even Wordpress has a lower adoption rate than in most of the West.</p>
+
+<p>Still, we chose Drupal for our everyday use. Why? We've built a number of interconnected systems around our ERP that have little in common with your traditional websites. We use Drupal as a core piece of the application, (ab)using its entity and field systems to create a communication, data conversion and templating platform.</p>
+
+<p>Above, mr. Schinkel suggests that one should either adopt a simple platform such as Wordpress or move on to a true framework such as Symfony. I would argue that neither of these two options could possibly achieve as much in as little a time. Wordpress is out of the question here, it simply doesn't have the capability to pull it off. And if I had to go to my boss and tell him that building such a system would likely require 5 extra developers and about half a million in the next half a year, do you think I would fly out of the office in 3 seconds flat or would it take less?</p>
+
+<p>When one needs to screw something, a hammer might not be the best tool for the job. Likewise, if one wanted to build a relatively simple website, one could use Wordpress. After all, after install, you throw up a good theme and you're pretty much good to go, it doesn't get any simpler than that. Want an extra functionality? Activate a plugin, done. But what if I want something a bit more complex, something that not everyone does daily? What if I want to grab a set of data from our custom-adapted ERP, convert it to fit my needs, used it to assign another set of data that I want users to input in a simple system and push it back to ERP for distribution? Wordpress just won't do and as I implied above, starting from a pure framework can mean a considerable initial cost that many companies might not be willing to carry.</p>
+
+<p>Mr. Borsody above states that people claim "Drupal is so complicated and they never had this problem with Wordpress". It's true, but why? Because backend mostly isn't the selling point until the client had a bad experience in the past. Wordpress is a complete product for an enduser and has a complete backend. If one designs for it, not much thought must be placed on backend. On the contrary, Drupal is a "lego CMS" with a "lego" backend - but where frontend is mostly put together into a great looking castle, backend is usually just delivered to the client in the form of a pile of bricks, because developers are already looking at the next client to pay their bills.</p>
+
+<p>I have a major advantage here because I am working full-time for one company, building and managing internal systems that we use and update every day. What this means is that I can specifically tailor permissions and roles to the needs of individuals and quickly adapt them when a new feature is introduced. This means someone in sales doesn't need to bother with rules or views or any other module, they just open that view of theirs and use designated flags and vbo actions to do whatever they are designated to do.</p>
+
+<p>I'd argue that for most websites, a well planned "admin page" with a few view blocks, a few well planned actions and a few strategically activated permissions would be more than enough to run a website day to day. Frankly, if I was working on similar websites for a while, I'd build me a Feature for such a backend - it would probably leave a good impression on clients for little extra work.</p>
+
+<p>Anyway, the point is, we can go "grrr, Drupal" or "grrr, Wordpress" as much as we want to. In the end, it doesn't matter - what matters is which one is the right one for the job and which one gets the job done more efficiently. The only problem is, people tend to have a screw and still pick up the hammer just because they prefer it over a screwdriver - then the wall suffers.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-510597">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-02-17T01:58:53Z">Feb 17, 2015</time></div>
+  <p>Hi Andrej,</p>
+
+<p>Thanks for the comment.</p>
+
+<blockquote>
+
+<p>I am a head web developer and support system administrator at a medium sized German online sales company.... Still, we chose Drupal for our everyday use. Why? We’ve built a number of interconnected systems around our ERP that have little in common with your traditional websites. We use Drupal as a core piece of the application, (ab)using its entity and field systems to create a communication, data conversion and templating platform.</p>
+
+</blockquote>
+
+<p>I&#39;m not surprised you chose Drupal, especially for interconnection with an ERP system.  Drupal has a very <em>&quot;heavily architected&quot;</em> feel to it, which is common to ERP systems like SAP from Germany <em>(BTW, if you not aware my name &quot;Schinkel&quot; is a very German name so I am all too familiar with the desire to heavily architect things. And that&#39;s why I originally chose Drupal. Before I learned better.)</em></p>
+
+<blockquote>
+
+<p>Above, mr. Schinkel suggests that one should either adopt a simple platform such as Wordpress or move on to a true framework such as Symfony. I would argue that neither of these two options could possibly achieve as much in as little a time.</p>
+
+</blockquote>
+
+<p>I think you completely missed the point of this post. The post was not about what is the best tool for the job, the post was about my predictions that Drupal 8 is not likely to be adopted in large numbers but instead abandoned in large numbers. Given that argument, the fact you can achieve <em>&quot;as much in as little time&quot;</em>  is irrelevant to the predictions in the post <em>(assuming you actually can achieve said results, for which I&#39;m completely willing to give you the benefit for the doubt.)</em></p>
+
+<blockquote>
+
+<p>Wordpress is out of the question here, it simply doesn’t have the capability to pull it off. And if I had to go to my boss and tell him that building such a system would likely require 5 extra developers and about half a million in the next half a year, do you think I would fly out of the office in 3 seconds flat or would it take less?</p>
+
+</blockquote>
+
+<p>My strong guess is that you are simply making assumptions about the capabilities of WordPress here.  We are being brought in to develop WordPress sites to replace Drupal sites and the clients are finding us to be less expensive than their prior developers. Further, we are being brought in to develop for US$50K and 4 devs in one month what normally costs the same client US$300k in Adobe CQ <em>(admittedly not a fair comparison when we are discussion Drupal, but half a million (USD?) required for a WordPress project is just laughable. I can only dream about finding a project that would require that much development.)</em></p>
+
+<p>That said, what exactly can you do quickly in Drupal that would take a lot of time to do in WordPress?  Be specific, please.</p>
+
+<blockquote>
+
+<p>What if I want to grab a set of data from our custom-adapted ERP, convert it to fit my needs, used it to assign another set of data that I want users to input in a simple system and push it back to ERP for distribution? Wordpress just won’t do and as I implied above, starting from a pure framework can mean a considerable initial cost that many companies might not be willing to carry.</p>
+
+</blockquote>
+
+<p>How exactly does Drupal make this easy, pray tell?  <em>(Although I&#39;m not saying it would be hard with WordPress. Unless you simply are not a programmer.)</em></p>
+
+<blockquote>
+
+<p>If one designs for it, not much thought must be placed on backend. On the contrary, Drupal is a “lego CMS” with a “lego” backend - but where frontend is mostly put together into a great looking castle, backend is usually just delivered to the client in the form of a pile of bricks, because developers are already looking at the next client to pay their bills.</p>
+
+</blockquote>
+
+<p>Exactly, and for most custom site developments the developers cut corners and do not code things well because they are constrained by time and budget. Better to get a complete product that you only need to modify for the changes rather than have to handle too many things yourself.</p>
+
+<blockquote>
+
+<p>I have a major advantage here because I am working full-time for one company, building and managing internal systems that we use and update every day. What this means is that I can specifically tailor permissions and roles to the needs of individuals and quickly adapt them when a new feature is introduced. This means someone in sales doesn’t need to bother with rules or views or any other module, they just open that view of theirs and use designated flags and vbo actions to do whatever they are designated to do.</p>
+
+</blockquote>
+
+<p>Here you are arguing against Drupal for the general case, because you do your best to shield users from Drupal&#39;s issues. </p>
+
+<blockquote>
+
+<p>I’d argue that for most websites, a well planned “admin page” with a few view blocks, a few well planned actions and a few strategically activated permissions would be more than enough to run a website day to day. Frankly, if I was working on similar websites for a while, I’d build me a Feature for such a backend - it would probably leave a good impression on clients for little extra work.</p>
+
+</blockquote>
+
+<p>Again, this sounds like &quot;It works great for your use-case&quot;, but does not handle general use-cases very well.</p>
+
+<blockquote>
+
+<p>Anyway, the point is, we can go “grrr, Drupal” or “grrr, Wordpress” as much as we want to. In the end, it doesn’t matter - what matters is which one is the right one for the job and which one gets the job done more efficiently. The only problem is, people tend to have a screw and still pick up the hammer just because they prefer it over a screwdriver - then the wall suffers.</p>
+
+</blockquote>
+
+<p>I do think this is a bit of a cultural dichotomy. German culture is much more about <em>&quot;the right tool for the job&quot;</em> because Germans will work very hard to use the tool they think is best whereas Americans in general are just too lazy for that. Much of American culture is about <em>&quot;the best supported tool for the job.&quot;</em> And in that case, there is at least 10x more support available for WordPress than there is for Drupal.</p>
+
+<p>But again, this post wasn&#39;t about which was the best tool for the job <em>(which you sucked me  into arguing; well played!)</em>  This post was about whether or not Drupal 8 will be adopted or abandoned. And really the only we can know for sure is to wait for the passage of time to see what happens.</p>
+
+<p>P.S. If you can identify tangible things that are relevant to real world apps that you can easily do in Drupal that you cannot easily do in WordPress then I will give you huge kudos. But from what I&#39;ve see with WordPress, I don&#39;t expect you will be able to produce those requirements.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-512130">
+  <div class="who">Matthew Trow<time datetime="2015-02-21T19:21:07Z">Feb 21, 2015</time></div>
+  <p>Some personal dev history... I first encountered Drupal at version 4 by being literally thrown in the deep-end, developing a complicated taxonomy system for a publishing company. It was love hate.</p>
+
+<p>I had to upgrade the site to Drupal 5. That was more hate.</p>
+
+<p>I built a great deal of sites in Drupal 6, I learned the basics.</p>
+
+<p>My career shifted direction and I worked at a Symphony dev company for a while. They were busy trying to make the painful migration from Symphony 1 to 2, with some highly complex projects. I learned the basics of both Symphony 1 &amp; 2. I loved Symphony 1, but hated Symphony 2. It was so unforgiving, so 'tight', with a *massive* learning curve. I'm a free-style coder, I know PHP is messy, but I love that I can be so creative with it. Symphony 2 killed that.</p>
+
+<p>The devs at the company saw the writing on the wall, the future wasn't PHP for advanced website functionality, the web was changing rapidly. They made the move to node - to asynchronous single page web applications.</p>
+
+<p>I move company again, to a company doing serious Java projects, along with Drupal 7 based websites. I worked with Drupal 7. I'd learned a lot, I was creating modules, getting deep into the API ... but for what? Fairly simple CMS systems.</p>
+
+<p>It was, again, a love hate relationship. I'd learned to *tame* drupal to rid it of the div soup, to make it leaner - but it was such a nause.</p>
+
+<p>"Why am I constantly fighting this CMS?"</p>
+
+<p>In the interim, I'm working on an Angular front-end, Java backend hardcore web application, the websites are ticking over on Drupal 7.</p>
+
+<p>The team have decided, all future basic website work will be done in Wordpress.</p>
+
+<p>For me, Drupal is heading in completely the wrong direction - massively overcomplicated for basic CMS sites, too heavy and bloated for web applications.</p>
+
+<p>But hell, I still love Drupal 7 sometimes - despite the huge amount of fighting to get it to work, when it does, it just feels more *solid* than wordpress.</p>
+
+<p>In conclusion, I agree with this Blog, Drupal is headed for niche usage and will lose devs rapidly.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-512510">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-02-23T00:10:15Z">Feb 23, 2015</time></div>
+  <p>@Matthew Trow,</p>
+
+<p>Thanks for taking the time to comment.</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-514332">
+  <div class="who">W.M.<time datetime="2015-02-27T23:17:49Z">Feb 27, 2015</time></div>
+  <p>I have been building with Drupal since early 2009 (D6 &amp; D7). I am not so enthusiastic about start building with D8. That's due to the incredible complexity that comes with it. I still have a good deal to learn within D7 and I am satisfied with the things I can do now with it. So why should I go and learn even more complex systems?</p>
+
+<p>Couple of months ago I read that there is fund raising for Drupal. The author stated they will be hiring surely experts in OOP in order to solve core blocking issues for D8. This made it clear for me that Drupal is not going to be the same. If you will get stuck with a problem, you might not find someone to help unless you pay good money and hire D8 masters.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-515187">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-03-02T05:09:25Z">Mar 2, 2015</time></div>
+  <p>Hi @W.M.</p>
+
+<p>Thanks for dropping in to comment.</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-522224">
+  <div class="who">Mister Fresh<time datetime="2015-03-31T19:49:41Z">Mar 31, 2015</time></div>
+  <p>Drupal is the tech that got me started in web development, so I'm grateful to the community. At the same time, I think they are wrong in how they market their product, and how they position it. No, you can't build a custom web app with Drupal without coding. It does not work. And if you know how to code, there are faster, leaner ways to get the job done.</p>
+
+<p>I worked as a freelance Drupal developer for a few years before I moved on about a year ago. What caused me to switch to Symfony was being called three times in a row to try to save Drupal projects that were already late, the ones where the project lead gets fired in the end, gets a divorce and loses his house in the process (seen it).</p>
+
+<p>There's a pattern I noticed in failed Drupal projects : people think they can download a few modules, configure it in the admin page, and almost no code. No, in this way you can get a prototype, nothing more.</p>
+
+<p>When they reach the prototype stage, they think they are almost done, but really they are about to enter a world of pain. In fact the ones who are the least injured are those who can't code at all, because then they realize faster that the challenge is beyond their ability and they call a professional when it's not too late. Those who can code a bit, on the other hand, well if they don't know the "Drupal Way", they start hacking to try to force Drupal to act like what is described in their specifications sheet. So they use jQuery, CSS hacks, standalone php pages not in modules, etc. They add modules labeled "experimental" just to get a bit of functionality. I once saw 4 modules just to handle forms... The Drupal Form API is so complicated that the dev decided to download a readymade module from drupal.org, but since no module did exactly everything he needed, he downloaded 4 different and competing modules for Forms management... And at some point they end up at a roadblock when all the modules and hacks conflict with each other and create weird bugs not documented and difficult to understand. The project is already late several weeks, but they are too invested to start from scratch. That's when they call an expensive freelance Drupal expert.</p>
+
+<p>The way I used drupal.org modules in the end was just to rip them open and pick only the functionality I need, to put it in a custom module that does only what I need for this project. You can't use effectively a module that you don't understand inside out.</p>
+
+<p>I can see how this can create many freelance opportunities : company picks Drupal because White House uses it, the projects starts well, things show on the screen working fast because the dev only needs to download module and configure, in the beginning. Then , when it's time to add custom functionality and theming, when the project is half-done, roadblock, and need to hire an expensive consultant to avoid a lawsuit. But this is not a long term strategy for selling consulting services...</p>
+
+<p>So first thing, Drupal should be more upfront "Don't try this at home!". Drupal is for Drupal experts. If you already know how to code php, expect to add another 3-6 months of Drupal learning before you can build decent sites with it. If you don't know how to code, first learn how to code, then learn Drupal, and only then make real sites with it. I think the misleading marketing of Drupal has burnt many small webagencies and it gives Drupal a bad rep. Drupal is a tech that can get out of hand fast leading to nightmare projects in unexperienced hands.</p>
+
+<p>When I learned that Drupal 8 was going to be based on Symfony, I started playing around with Symfony, my only aim at the time was to get prepared for Drupal 8. But Symfony was refreshing. It seemed so much easier to get things done, you never feel like you are "fighting against" Symfony. It felt more professional and less hacked together... I haven't looked back.</p>
+
+<p>I agree that Drupal is stuck in the middle between Wordpress for low-end and Symfony for high-end, and in the current trend it will become even more niche than it already is.</p>
+
+<p>To be honest I haven't used Drupal 8, my experience is with 6 and 7, but what scared me is that one core contributor chx left the core team, explaining that Drupal 8 is neither the old hook system, nor completely based on Symfony bundles. The fact that they could not decide and kept both for increased complexity, I found disengaging.</p>
+
+<p>As for recommendations, I think they should make a CMS built *only* on Symfony bundles, to keep it simple. But I'm waiting for a stable release of Drupal 8 to try it and give an opinion on it.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-541699">
+  <div class="who">G.B<time datetime="2015-05-20T12:14:27Z">May 20, 2015</time></div>
+  <p>I set the cause for [one of?] the first Australian Government Drupal sites. <br>
+At the time, it was an absolute nightmare and most Ex-Cobalt dinosaurs were wanting proven (old) or expensive 'enterprise' CMS solutions such as Site-Core or Squizz Matrix, a player relatively unknown outside Government.</p>
+
+<p>In my brief stint in Gov I quickly realised that at a senior management level, most players (Insert Infrastructure/IT) are interested in the illusion 'enterprise solutions' provide to excuse their decisions and abdicate themselves from future blame or responsibility when things go bad. This isn't something exclusive to Government. Many CIO's I meet are ex Accountants (yikes).</p>
+
+<p>Insert Acquia.</p>
+
+<p>Customer focused players wanted something quick/cheap and marketing/customer focused. Wordpress would be great for this. But wordpress doesn't have Acquia. There is no wordpress hammer that said "we'll sign an agreement to be your enterprise patsy" - If there is, they'd get a look in...</p>
+
+<p>Until either risk management changes to a more realistic approach, Drupal will rule enterprise.  Its a good compromise.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-541823">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-05-20T20:47:43Z">May 20, 2015</time></div>
+  <p>Hi @G.B. - Thanks for a great comment.</p>
+
+<p>I think you are spot-on; they want a "throat to choke", so to speak.</p>
+
+<p>Hmm...  :)</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-542283">
+  <div class="who">Jake Wrightjkl<time datetime="2015-05-21T18:20:59Z">May 21, 2015</time></div>
+  <p>I'm from the Drupal side and it's 110% clear that this original post was written by somebody who might be a homo.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-545572">
+  <div class="who"><a href="http://www.gaminglaptopsjunky.com" rel="nofollow ugc">junky</a><time datetime="2015-05-26T11:19:36Z">May 26, 2015</time></div>
+  <p>Hi man</p>
+
+<p>I feel like you could have been more gentle and understanding for the drupal peoples and the effort. I'm pretty sure that the fact there is no "private site" is no big deal and it's not case of inability to deliver</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-546877">
+  <div class="who">Justin<time datetime="2015-05-29T07:51:35Z">May 29, 2015</time></div>
+  <p>I find debates like this very interesting and very important.</p>
+
+<p>The real question for me is about how can projects evolve and improve over time.</p>
+
+<p>A project as big and complex as Drupal or WordPress will find themselves forced to make big changes for many different reasons.</p>
+
+<p>I think what the Drupal devs are doing is very brave and I agree that there will be a big shift in their community when it is launched alienating many, but it will also attract many that avoided Drupal before because it was not MVC and Object based.</p>
+
+<p>How this shift happens and where the community will be in a few years we can only guess. I believe there will be a drop off in the beginning with a lot of migration pains, but Drupal 9 will come out fixing the mistakes of Drupal 8 and by the time 10 is hitting Beta the Drupal community will be a different landscape but will be on a common modern architecture that should provide a stable platform for many years to come.</p>
+
+<p>On the other had I think WordPress is stuck in this limbo of trying to slowly fix poor design choices from the past. To be honest I don't see WordPress as much of a framework. For me it’s too simple forcing me to do a lot of heaving lifting. Many see this as a strength and a reasons for its popularity, to me I see WordPress’s architecture as an application stuck in PHP 4 design choices trying to leverage PHP 5 and modern object models and patterns.</p>
+
+<p>I believe one day WordPress will be faced with a shrinking community, maybe not because of Drupal, it could be some other platform but they will find themselves asking hard questions of their code structure and future. The web is moving very quickly with Projects like Node.js and React forcing many to rethink how they do things, and I don’t see WordPress in its current form being able to adapt to meet this changes in expectations.</p>
+
+<p>Then WordPress will need to decide if they stay with what they have or do something big like Drupal is doing now. When this happens Drupal will already be past all the really nasty difficult stuff related to big rewrites like this and will be moving forward and looking into the future, provided they survive the migration reasonable intact as a community, that I am confident they will.</p>
+
+<p>We see this sort of thing happen all the time, Windows, Linux, Google (Android), Apple are currently forcing each other to rethink their platforms. .Net was Microsoft answer to things like Java and PHP, and they went with one Framework one language many platforms (Desktop, Mobile, Web). IE, Chrome, Firefox and soon to be released Microsoft Edge is a great example of big changes reacting to the demands of the market and changes in Market share.</p>
+
+<p>Where Drupal will end up after this big rewrite remains to be seen, I think given a few releases they will be fine. WordPress on the other hand is someday going to be faced with the same problems and will be forced to make some big decisions and we will probably be having the same discussion about WordPress we currently having about Drupal.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-549345">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-06-04T17:09:10Z">Jun 4, 2015</time></div>
+  <p>Hi @junky -</p>
+
+<p>Thanks for the comment.</p>
+
+<p>As for being more gentle and understanding for the Drupal peoples and the effort, I mean zero disrespect for anyone working with Drupal. My entire thesis is based on product, not the driving the product, and it's affect on people in the broader Drupal community.  IOW, I do not intend any ad-hominem attacks here.</p>
+
+<p>As for <em>"no 'private site' (for 2 years) being no big deal"</em>, tell that to the client! :-)</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-566497">
+  <div class="who">W.M.<time datetime="2015-08-04T20:00:45Z">Aug 4, 2015</time></div>
+  <p>Mike, any update on this? How do you see D8 is doing now one year after? Thanks :)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-574057">
+  <div class="who">Ivan<time datetime="2015-09-09T02:48:06Z">Sep 9, 2015</time></div>
+  <p>A year went by</p>
+
+<p>I would like to know what changed</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-574797">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2015-09-14T14:19:01Z">Sep 14, 2015</time></div>
+  <p>Hi @W.M. & @Ivan,</p>
+
+<p>Thanks for the comments.  Well, Drupal 8 still has not shipped so we can't really judge any predictions.</p>
+
+<p>However the one objective measure we can perform is level of interest on Google over time. There, sadly for Drupal, interest appears to be in continued decline:</p>
+
+<p></p>
+
+<p>We will have to wait for Drupal 8 to ship before we can do much more. Hopefully for Drupal's sake they will ship version 8 before another year transpires.</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-582989">
+  <div class="who">Evan<time datetime="2015-11-02T17:19:06Z">Nov 2, 2015</time></div>
+  <p>As someone who is looking to get into programming without a CS degree, it seems to be that web design is a good route into the sector.  There are many jobs and it is a related field.</p>
+
+<p>As an engineer I enjoy drupal from what I've seen of it.  I seems like it is a better excersize from a programmers perspective.  Using content types already felt like object oriented design even without Drupal 8 and combining it with entity references felt like SQL.  It seems like a more natural structure  than what I found in my (albeit brief) experience in Wordpress.</p>
+
+<p>Would you agree that the "learning cliff" involved with using Drupal is a great excersize for someone whose end-game is not web development?</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-583643">
+  <div class="who">Wendy<time datetime="2015-11-07T04:31:17Z">Nov 7, 2015</time></div>
+  <p>I recently make many conversion from WP to Drupal.</p>
+
+<p>Drupal very2 fleksible. For example I can make a page then add attachment with 4 articles below it (article 2-5) w/o coding manually. In WP this is not possible, you must coding it manually.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-587333">
+  <div class="who"><a href="https://franciskim.co" rel="nofollow ugc">Francis Kim</a><time datetime="2015-11-20T05:15:39Z">Nov 20, 2015</time></div>
+  <p>Coding in Drupal 7 didn't really 'click' to me. I think that's the main issue for Drupal. The learning curve for both the developer and the end-user.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-587934">
+  <div class="who"><a href="https://www.lewiscowles.co.uk" rel="nofollow ugc">Lewis Cowles (@LewisCowles1)</a><time datetime="2015-11-26T18:08:40Z">Nov 26, 2015</time></div>
+  <p>Maybe you are right, maybe you are wrong, but in any case; what value or progress does it add?</p>
+
+<p>As small potatoes as it may be; I feel like much smaller, nicher projects are adding much more value in 2015 and beyond. Phalcon PHP, Slim, and others are giving much better benefits; with far increased flexibility.</p>
+
+<p>Rather than jump from any sinking or doomed ship, latching ourselves to another's bow; perhaps it is prudent to adopt an attitude of deliberation; caution and tread carefully.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-588044">
+  <div class="who">DH<time datetime="2015-11-27T22:20:19Z">Nov 27, 2015</time></div>
+  <p>I'm interested in hearing what resources would best introduce the "beyond bloggin" capabilities of WP for someone like me who is migrating back from Project Manager to hands-on developer/sys admin.  I initially had that "in the past" impression of WP, but now I'd love to learn what I CAN do and compare to how I'd do it with Drupal.</p>
+
+<p>I managed several Intranet/collaboration website projects with the most recent being a big Drupal 7 project and had the same incredulous reaction to the seemingly unnecessary complexity, as well as the frustrating process of "fighting the CMS" to get the results you want.</p>
+
+<p>Initially, I felt going with an open source CMS with a strong community building out functionality through add-on modules seemed like a no-brainer winner.  Once we got into the project and our contractor/advisors kept saying things like "you don't want to develop any custom code", and "you don't want to extend/modify that module," I started to wonder "wait - didn't I pick Drupal because we COULD do those things?"</p>
+
+<p>I still wonder if they were right just because it was Drupal and it's a mess, or because custom code in general is just a stupid idea (because of cost/benefit).  In my heart of hearts I feel that the idea of our team building on to the module base, contributing to the community and writing code to do things / improve things we wanted to do was the right impulse.  Perhaps I've just got a poor business sensibility.</p>
+
+<p>Thanks for your advice on resources.  Particularly interested in using a CMS as a front end to a series of loosely connected related "apps" we build.  We would use the CMS to provide a front-end, user-base, permissions management base, and data exchange between "apps" such as a project management app, a contracts app, an inventory app, a budget planning app, etc.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-589843">
+  <div class="who"><a href="http://www.zegenie.com" rel="nofollow ugc">Ramez</a><time datetime="2015-12-12T18:55:15Z">Dec 12, 2015</time></div>
+  <p>This article and many like it are self serving and pollute the internet (this is sadly the first link on drupal 8 review)</p>
+
+<p>Here are some trends / facts for thinkers as there is no need for flame wars.</p>
+
+<p>1. Wordpress is for blogs and people who can't / don't want to code well. Ship and it forget it. Restaurant menu, artist showcase, wedding album etc. All they want is facebook integration and a contact page.</p>
+
+<p>If you really want a blog that works well, you should check out ghost (a NodeJS / Express based blog) as it allows you to use JS on both front and backend with no headaches. Given the low-threshold of reqs for blogs, Wordpress technology will be out of date slowly and is even being replaced by SaaS-like (e.g. medium, wix etc).</p>
+
+<p>2. Drupal is for service providers, boutiques and high-budget corporations. It's not meant for Mr. Joe (who will likely prefer #1). Given this point, it has evolved into a framework (hooks etc.). There is no point in reinventing the wheel, it HAS to be built on top of a known PHP framework boilerplate (Laravel, CakePHP or Symfony etc.). This is how (good) PHP apps are built. Given Drupal started a long time ago, it's time to adjust.</p>
+
+<p>3. Drupal's framework will now become app-ready. That's the future of the internet / application world. Until a NodeJS framework becomes more mature, this is the best out there for high powered custom development if you don't want to go too deep into a framework. My preference is for Meteor, and will likely move our website to that instead of migrating to Drupal 8. But this is because we are devs and can write html in a text editor and deep customize. For everyone who would rather a good UI and has REAL complex needs, Drupal 8 IS the way to go.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-591534">
+  <div class="who"><a href="http://www.cloudbrat.com" rel="nofollow ugc">BSCOOL</a><time datetime="2015-12-23T00:34:18Z">Dec 23, 2015</time></div>
+  <p>Your "What SHOULD Acquia/Drupal Do Instead?" is Perfect. I am an experienced D7 programmer and for me to "learn a whole new system" ... on a whim, is not practical. Sure, if your just starting out... don't have tons of bills coming in and lots of free time, have at it... but, for real business that need a "Solid" platform to generate income... too complicated, too much time.... and in the end, is this new relationship with Symphony going to actually work?  So... do I learn a whole new system that is even more complicated, prone to problems and bugs or do I switch to a solid and stable WordPress solution? Easy answer... <br>
+They could have made D8 so awesome as the backend of D7 was becoming so good.  1.) A great Media Manager (like WP), 2.) a solid WYSIWYG bundled with core, 3.) a simpler menu system (in Core without using Amin Tool Bar) and a few other things and Drupal could easily have matched the usability of WordPress and maybe could have once again thrown its hat into the CMS ring... But... Nooooooo... they decide to change up the whole system right when Drupal is beginning to decline... SUPER, SUPER bad business idea...</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-593201">
+  <div class="who"><a href="http://www.webthatworks.it" rel="nofollow ugc">IvanSB</a><time datetime="2016-01-07T11:44:38Z">Jan 7, 2016</time></div>
+  <p>Hi,</p>
+
+<p>I've used Drupal starting from version 4. I've developed ground up a pretty complicated ecommerce site with D5, when D6 came out I started to feel they were breaking stuff for no real reason. I got out of web development.<br>
+I still have some legacy stuff around and I'm in the process of evaluating what to do. That's the reason I stumbled into this page... I searched "drupal is dead" ;)</p>
+
+<p>I don't think the problem is learning... the problem is porting stuff (content and code).<br>
+I've always said that Drupal was a very interesting mix between a product and a framework and at the time I was working in web dev WP was completely lacking the "framework part" and the code quality was disappointing.<br>
+I don't know what WP is now so I've to trust you that now it has become a more amenable dev platform.</p>
+
+<p>Meanwhile I got interested in python micro framework and node.js.</p>
+
+<p>I don't know the details... I don't have a deep interest in web development anymore, I'm so happy I'm coding in C/C++ now ;) So please forgive me if I'm talking about stuff as if I just finished to read them on wikipedia.</p>
+
+<p>Now facebook and google use these wondrous isomorphic framework and even WP now is switching to node.js.</p>
+
+<p>Did I say I'm so happy to code in C now?</p>
+
+<p>OK, I saw people doing marvelous things in JS and...<br>
+https://www.destroyallsoftware.com/talks/the-birth-and-death-of-javascript<br>
+but JS is such a pain.</p>
+
+<p>When you deal with big projects you need good tools to manage complexity... but when you deal with small projects you need good tools/dev environment to overcome lack of capital.</p>
+
+<p>Isomorphic JS seems to make so much sense, especially because now there are apps, phonegap etc...<br>
+That would make Drupal and PHP WP old (infact we have Calypso now).</p>
+
+<p>But well unless you're building crappy things or you're google or facebook or you're just using a product and not developing... JS is such a PAIN even compared to PHP and while there is some effort to improve JS... there is a lot of legacy code around already and then... I don't think the hosting market is ready for node.js.</p>
+
+<p>It will take years before there will be something in the marketplace of "I need to put up a nice cheap web site with a small bunch of functional customization" in JS.</p>
+
+<p>But sooner or later JS won't be that toxic, finding node.js hosting will be more common and there will be a larger skill spectrum of JS programmers.</p>
+
+<p>A lot of people in the "I need to put up a nice cheap web site with a small bunch of functional customization" space have been burned too many times by Drupal breaking backward compatibility, and Drupal has no plan to move to node.js.</p>
+
+<p>Unfortunately while Drupal tried to reposition itself into the "enterprise" market and that should mean more stable API and more predictable path to upgrade... that's not the feeling you get reading the UPGRADE.txt "To upgrade from a previous major version (for example, Drupal 6 or 7), the process involves importing site configuration and content from your old site into a new Drupal 8 site. The tools and process are currently experimental..."<br>
+By the time Drupal will prove it can be upgraded smoothly (D9) the web and web dev tools may be pretty different.</p>
+
+<p>If I had to be malignant I'd say they would like to monetize on upgrades.</p>
+
+<p>If I had a longer time horizon I'd invest in moving my stuff to WP. I don't... I'll look into Backdrop, unless someone point me to a very good Drupal -&gt; WP importer that has been fully tested by enough people and support i18n ;)<br>
+I don't even want to think about Backdrop advertising itself as "resisting a move to the complexity of object-oriented programming". Things are already painful.</p>
+
+<p>While I continued to distractedly look at the technology behind "web development" (that's a pretty huge topic that as anticipated in my case could be translated into «I've just finished to read some blog post about react») I've lost any contact with the market part.<br>
+The feeling anyway is that putting something on the web with a couple of non stock features is going to get much more expensive for a while not to mention the added uncertainty that node.js is adding to the mix.</p>
+
+<p>I'll concede to myself some more days with my head under the sand then see what is the cheapest easiest path to make things last a couple more years, maybe they just forgot to update the UPGRADE.txt ;)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-594168">
+  <div class="who">Bertie<time datetime="2016-01-18T10:06:43Z">Jan 18, 2016</time></div>
+  <p>Unfortunately, I have to agree that they really spoiled Drupal with D8. It's an exercise of technical prowess, but it seems they've ignored users/developers needs. Which, at the end of the day, are just making site development easier and faster. I guess they didn't perform a realistic estimation of the effort needed to port many critical modules. It seems they've followed the 'move fast and break things' approach, but on the way they've broken a bit too many of those things.<br>
+I'm maintaining a number of Drupal sites, and I've upgraded them rather painlessly from 5 to 6 and then to 7. But when I see all the work that would be required for migrating to D8, I see it's a no-no. A real pity, because I think Drupal is indeed a much more powerful platform than WordPress when it comes to organizing contents and developing extra functionalities (and yes, I work with both at a fairly advanced level, so I can have an opinion).</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-596088">
+  <div class="who">Ole P. Pedersen<time datetime="2016-02-07T19:30:22Z">Feb 7, 2016</time></div>
+  <p>I think media companies, like the one I work for as a news editor, will look hard at other options than Drupal 8. Five years ago, when we chose Drupal, it felt like a modern, light and fairly easy to understand CMS. Today it seems outdated, very complicated compared to WP, not to mention other, light, fast and modern systems that seems to pop up (some proprietary, some not).</p>
+
+<p>A good CMS needs to deliver fast on the basics. It just takes too long to publish a story in D7 compared to WP. Also, the community that exists out there doesn't really seem to be that big in reality. The endless postponements of D8 does not bode well.</p>
+
+<p>Will WP take over the small media web sites as well as the blogosphere? I don't know. But it will surely be a candidate for us, when choosing where to go from here long term. Drupal is ok, but is it cutting edge?</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-599257">
+  <div class="who">rx2<time datetime="2016-03-09T16:52:25Z">Mar 9, 2016</time></div>
+  <p>Interesting reading. We have stayed away from Drupal for years (and WordPress), using MODX instead. But WordPress and MODX look like they're not going to bother with any true PHP Frameworks anytime soon. When we discovered that Drupal 8 was based on Symfony we are suddenly very interested in Drupal and have adopted it for the first time for a new project and thus far, we are very pleased. Drupal 8, in our case, because of what is and how it works, has made us use it rather than ignore it was we did in the past.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-602435">
+  <div class="who"><a href="http://www.drupal.org" rel="nofollow ugc">A True Drupal Fan</a><time datetime="2016-06-04T15:50:31Z">Jun 4, 2016</time></div>
+  <p>I've been a professional Drupal developer for over 6 years now (from the days of late D5/early D6). My biggest complaint is around the large-scale API changes with each release. Each subsequent version has a significantly different API from the past - albeit, doing pretty much the same things - requiring us (and clients) to completely abandon past custom code investments and rewrite modules to "fit" the new APIs.</p>
+
+<p>Now, if each API version significantly improved upon previous versions, that would be somewhat understandable and agreeable. But unfortunately, the APIs *aren't* really improving. In fact, they're getting even more complex and difficult to use - to the point where the code you develop in D8 looks more like Java with YAML annotations. Don't believe me? Just try out the "hello world" example for D8.</p>
+
+<p>Don't buy the hype that D8 is OOP - it's certainly not. As long as you have procedural hooks which are defined as global functions, it's still a "mish-mash" of procedural code with objects being passed around. It's certainly not MVC, and it just uses "Symfony components" while doing things the old "Drupal way". Serious Drupal devs are already used to this "mish-mash" and complexity, so it's not that big a deal really. However, it is raising the bar in terms of complexity for newcomers to get into, but not raising the bar in terms of quality - the API quality is pretty much the same IMO.</p>
+
+<p>Having said that, and especially because of the above points - developers who specialize in Drupal, and remain good at it, will continue to be able to charge a "premium" over most other PHP CMS systems, especially in an enterprise environment. But Drupal is likely going to lose the long-tail, which is the OPs main point - and something I pretty much agree with is already happening. Just watch the Google trends over the past 18 months and extrapolate into the future. :(</p>
+
+<p>My one advice to Drupal devs reading is this: diversify your skillsets beyond Drupal/PHP, it will make you a better programmer. I'm not advocating Wordpress like the OP, although it's not a bad option, but there is a whole universe beyond Drupal &amp; PHP.</p>
+
+<p>D8 is fine for CMS based projects where 95%+ can be covered through core/contrib modules; but for highly customized product development where more than 20% of your website is custom coded, you're better off going with a platform like Rails which is very mature and a joy to develop with (compared to D8 anyway). Or, build your whole app in a real framework and maintain it as a separate subdomain and use D8 for CMS capabilities only (you can easily share sessions &amp; cookies).</p>
+
+<p>I just hope the D6 LTS group stays active well into 2017-18 so that I can rewrite my current D6 product(s) based on lots of custom modules/code in Rails by that time! :) It's not an "exit strategy" - because I still work with D6/7/8 day-in &amp; out and will continue to do so for several years to come - but more like a "preserve my sanity strategy".</p>
+
+<p>Good luck to all Drupal devs - because we'll certainly need it in the coming few years.</p>
+
+<p>P.S. I prefer to remain anonymous because I don't want my personal opinions about the platform affecting my professional work.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-619258">
+  <div class="who"><a href="http://sina.salek.ws" rel="nofollow ugc">Sina Salek</a><time datetime="2016-12-30T14:45:54Z">Dec 30, 2016</time></div>
+  <p>You are assuming the everyone uses Drupal for the same reason. That is not true. You also ignore Drupal's unique features that no other system offers atleast not at the same level. For example Drupal's Form and Field API plus views. It is very easy to create complex structural data and represent it in many different forms with zero programming skill, this feature alone can save companies houndres thousands dollars, I experienced this first hand many times. <br>
+Also not everybody speaks English, Drupal's localization and internationalization is what made me pick Drupal 4 in the first place. I searched for alternatives many times and still Drupal is the most powerful platform for international users. In Drupal 8 all that goodness is in core so we do not even have to mess around with several modules. It is just there.<br>
+Building a weblog had never been Drupal strong point and it still is not and Drupal had never been an easy system, just search for endless topics and discussions about Drupal learning curve in the past decade.</p>
+
+<p>So what you are saying is nothing new, I have read a lot of similar articles in the past years, comparing Drupal to WordPress and that Drupal is difficult in every aspect, not user friendly, etc and here we are and despite years of delay for Drupal 8 and all the disappointment Drupal has much more people contributing to it than it had even several years ago (based on Drupal.org git and issue queue reports in drupalcon)</p>
+
+<p>The point is Drupal is complex for a reason. And that reason is the level of extensibility that makes it possible to have flexible data structure and comprehensive internationalization and even add more complicated features without having to hack core. These are not something that can easily be replicated and found elsewhere in a better more easier way or no one would have used Drupal by now including myself!</p>
+
+<p>So if you're not going to use the unique features Drupal offers, then it would be a mistake using it.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-619262">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2016-12-30T18:50:15Z">Dec 30, 2016</time></div>
+  <blockquote>You are assuming the everyone uses Drupal for the same reason. That is not true. </blockquote>
+
+<p>No I did not. Nothing in what I wrote said that.  You assumed that I assumed. <br>
+That is not true.</p>
+
+<blockquote>You also ignore Drupal’s unique features that no other system offers atleast not at the same level. For example Drupal’s Form and Field API plus views. </blockquote>
+
+<p>No I did not, I found that WordPress has 3rd party offerings that equal and surpass the Forms and Field API, and I found Views to be woefully underperformant.</p>
+
+<blockquote>It is very easy to create complex structural data and represent it in many different forms with zero programming skill, this feature alone can save companies houndres thousands dollars, I experienced this first hand many times.</blockquote>
+
+<p>Yes, it is very easy to create a nightmarish house of cards given that Drupal wants the user to create a relational structure, and non-technical people do not have the experience to create a good relational structure and every case I have every seen.  Much better to for them to use the key/value store of WordPress with 3rd party plugins and then they do not create quite the nightmare.  In Drupal, once they create this nightmare they are forced to hire a professional if they ever need to do a data conversion to a more workable data structure.</p>
+
+<blockquote>Also not everybody speaks English, Drupal’s localization and internationalization is what made me pick Drupal 4 in the first place.  I searched for alternatives many times and still Drupal is the most powerful platform for international users.</blockquote>
+
+<p>I guess you failed in your searching to find GlotPress:  https://make.wordpress.org/polyglots/handbook/tools/glotpress-translate-wordpress-org/</p>
+
+<blockquote>In Drupal 8 all that goodness is in core so we do not even have to mess around with several modules. It is just there.</blockquote>
+
+<p>Assuming all you need are the included modules.  Which happens, never.</p>
+
+<blockquote>Building a weblog had never been Drupal strong point and it still is not and Drupal had never been an easy system, just search for endless topics and discussions about Drupal learning curve in the past decade.</blockquote>
+
+<p>Funny, my post never once used the word "blog."  You are just employing <a href="https://yourlogicalfallacyis.com/strawman" rel="nofollow ugc">the strawman fallacy</a> rather than arguing against my points.</p>
+
+<blockquote>Drupal has much more people contributing to it than it had even several years ago (based on Drupal.org git and issue queue reports in drupalcon)</blockquote>
+
+<p>That sounds a lot like Microsoft's reason why would should by newer version of Windows; it crashes less often than old Windows did!  For a project that achieved some level of success, there will always be people that hang on zealously; just as Drupal has here.</p>
+
+<p>That said, WordPress still have many more people contributing, both to core and in the 3rd party ecosystem.</p>
+
+<blockquote>The point is Drupal is complex for a reason. And that reason is the level of extensibility that makes it possible to have flexible data structure and comprehensive internationalization and even add more complicated features without having to hack core.</blockquote>
+
+<p>Symfony is complicated and extensible too, but complexity and extensibility are not complete justifications in and of themselves.</p>
+
+<blockquote>These are not something that can easily be replicated and found elsewhere in a better more easier way or no one would have used Drupal by now including myself!  </blockquote>
+
+<p>If you like Drupal, knock yourself out. I am sure there will continue to be some people that love it for many years.</p>
+
+<blockquote>... it would be a mistake using (Drupal.)</blockquote>
+
+<p>And on that, we can finally agree!</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-620257">
+  <div class="who"><a href="http://www.ldnh.co.uk" rel="nofollow ugc">Neil Hoskins</a><time datetime="2017-01-19T17:13:13Z">Jan 19, 2017</time></div>
+  <p>The original (2014?) blog post here reads to me like a vision of the future. (I only skimped through the lengthy discussion following.) I'm certainly a "website builder" rather than a professional developer, and building websites is just part of my job as an eLearning Developer. I've done a few simple websites using Drupal 7 and have been fairly happy with the experience and end result. My first look at Drupal 8 on its first release made me think, "It'll be nice when it's finished."</p>
+
+<p>Fast forward FOURTEEN months, and I'm asked to do another website and set off using D8 as it seems obvious to me that it MUST be finished by now. To help me along with some aspects I'm not entirely familiar with, I get a textbook, "Beginning Drupal 8" by Todd Tomlinson. My experience over the following few weeks is little short of a nightmare.</p>
+
+<p>1) I discover that a lot of administration is now done using some appalling, archaic command-line tool called drush. The instructions of how to install this are completely unclear and I end up breaking my local WAMP server. We'll be doing without that, then.<br>
+2) Of the "Top Eleven Modules" listed by Mr Tomlinson, I find that <br>
+a)Triggers/Actions is deprecated, and you now use Rules/Actions. But Rules is in Alpha.<br>
+b) Nicemenus makes a better job of nesting than the built-in menus, but is still in Beta and my nice menus don't seem to be fully responsive and go haywire at small screen widths<br>
+c) Pathauto sounds like a very nice module that I haven't used before, but requires CTools, which is... in Alpha and 'not usable yet'. SAY WHAT??<br>
+d) Backup and Migrate sounds nice but is... still in Alpha<br>
+e) etc etc<br>
+3) Even the modules that *have* been ported successfully somehow assume a MUCH higher level of coding ability and understanding. The instructions contain statements like, "...you can do this quite simply using JavaScript", or refer to methods that have been deprecated years ago (yes, I'm talking about you, Twitter Block), then tell you to apply a patch. I do appreciate that many module contributors do stuff in their own time and get little thanks, so I'm always diplomatic when asking for support, but I have to be pragmatic here, and accept that Drupal 8 is not a useful tool for somebody like me.</p>
+
+<p>Bottom line: If you stumble across this comment using Google and are a website builder (rather than a pro coder), AVOID Drupal 8 like the plague.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-626266">
+  <div class="who">Yurii K.<time datetime="2017-04-28T22:36:20Z">Apr 28, 2017</time></div>
+  <p>Neil, I'm pro dev.. and know what? Knowledge of drush, drupal console did not help :/</p>
+
+<p>I've referenced this article for about 3 times for the last year to keep my sanity, as I've managed (nice salary bait) to sign 1 year contract on Drupal specialized company. What a nightmare this Drupal 7/8 is. was.</p>
+
+<p>After 2 months of work with Drupal 7 I got the idea of it - behind really decent admin panel was hidden horror for developer.<br>
+To get custom behavior from ubercart, or get some AJAX going.. anyway, 10 custom modules  and ~100 contrib modules in the end... card house.</p>
+
+<p>Drupal 8.. ok for 1-page site. I got some social platform on it. Know what? Custom REST, around 15 patches to core and 5 contrib modules (not much)<br>
+What a prototype I got in the end. Funny thing is most of my patches are based on comments and patches posted on their forum/tracker since 2012.</p>
+
+<p>In my conclusion, Drupal is good on salary. If company was caught in Drupal nets, it's almost impossible for it to get free. But high salary somehow did not help me to extent contract, because for me to stay in that madness I need to get ultra high one.</p>
+
+<p>p.s.<br>
+Wordpress is also stinky garbage :/</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-686311">
+  <div class="who">just-passin-thru<time datetime="2018-10-23T19:53:31Z">Oct 23, 2018</time></div>
+  <p>Fast forward to 2018 and Acquia commissioned a focus group project to better understand the lagging adoption of Drupal 8.</p>
+
+<p>Say what now? You need to commission a focus group project to learn what many many many drupal users have been trying to tell you repeatedly for over five years now?</p>
+
+<p>This post reads like a prediction from a medium.</p>
+
+<p>Over above all this though, I see a disturbing trend primarily due to what seems to be the break down of a venture capital backed BDFL model:</p>
+
+<p>1. ignore user and dev feedback and force the Overlay module into core without any direct evidence it will fix the problem. Waste TONS of core development resources to get it functional enough to do this.</p>
+
+<p>2. Reverse this bad decision and have the overlay module removed from the next major version of core. Yep all that time, effort, and money was wasted.</p>
+
+<p>3. Force symfony rewrites of basic drupal functionality why? Because symfony enables someone to say 'enterprise' (hello venture capital company). Oh and droves of symfony devs will flock to drupal!</p>
+
+<p>4. Droves of symfony devs fail to materialize. And worse, long time amazing core contributors go bye bye. Basic users also start vanishing b/c instead of customizing drupal with a quick notepad++ hook implementation they now have to get and learn an IDE and a good bit of OOP to have any clue what to do.</p>
+
+<p>5. Change the theme system to twig. Why? See #3.</p>
+
+<p>6. Droves of twig themers fail to materialize and now users are forced to learn another framework to change simple template files.</p>
+
+<p>7. Somehow drush is side lined, console materializes and fractures command line tool development.</p>
+
+<p>8. Users are forced to use composer to build a simple hobby site. Worse than that the official instructions for doing so are bad and actually instruct users to create their site in such a way that will break their site for maintenance and upgrades.</p>
+
+<p>9. Rather than fix the instructions asap, a quick if less than ideal stop gap, months of debate in the issue queue ensues on how to best update the user guide. All. The. While. Users are creating unsustainable sites.</p>
+
+<p>10. Adoption of a front end framework is proposed. Much of the nonventure capital backed development community favor one option while the venture backed people prefer which? The more incomprehensible and 'enterprise'y one. The non venture backed people propose an analysis period where all options are reviewed and evaluated. Result? The VB BDFL slams the hammer down on the 'enterprise' option.</p>
+
+<p>See a pattern here? I sure do.</p>
+
+<p>I still do drupal development with D8, but I whereas I was planning to make drupal a career choice (I spent the time and money it takes to become a 'grand master'), I am no longer. It is simply one tool in my toolbox right next to node, laravel, and vue.</p>
+
+<p>Worse than that I am now COUNTER motivated to contribute back. Where I used to feel part of the community and contribute back regularly, I now feel like a red headed step child. Sure I'm tolerated, and even invited to thanksgiving dinner, but I'm certainly not valued so why bother contributing back anymore. Clearly the Powers That Be have chosen another track for Drupal-- even if they refuse to admit it.</p>
+
+<p>And you really have to run a project to understand why Drupal 8 is not Taking Over The World?</p>
+
+<p>Really?</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-718219">
+  <div class="who"><a href="https://wplib.github.io/wplib-box/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2019-02-19T07:37:56Z">Feb 19, 2019</time></div>
+  <p>Thanks @just-passin-thru.  I really do appreciate the validation. :-)</p>
+
+
+</div>
+
+  </div>
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2014/the-decline-of-drupal-or-how-to-fix-drupal-8/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

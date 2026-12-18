@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features I REALLY want in TSQL, Part #3 | Mike Schinkel</title>
+<meta name="description" content="Refactoring.
+Yes, I want refactoring in TSQL/SQL Server. What do I mean by Refactoring in SQL?
+Specifically, I want to be able to evolve my database schema without breaking the …">
+<link rel="canonical" href="https://mikeschinkel.com/2004/features-i-really-want-in-tsql-part-3/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Features I REALLY want in TSQL, Part #3">
+<meta property="og:description" content="Refactoring.
+Yes, I want refactoring in TSQL/SQL Server. What do I mean by Refactoring in SQL?
+Specifically, I want to be able to evolve my database schema without breaking the …">
+<meta property="og:url" content="https://mikeschinkel.com/2004/features-i-really-want-in-tsql-part-3/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2004-06-12T01:35:29-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2004</span>
+    <h1>Features I REALLY want in TSQL, Part #3</h1>
+    <div class="meta">
+      <time datetime="2004-06-12">June 12, 2004</time>
+      <span>3 min read</span>
+      
+      <span><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2004 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>Refactoring.</p>
+<p>Yes, I want refactoring in TSQL/SQL Server. What do I mean by Refactoring in SQL?</p>
+<p>Specifically, I want to be able to evolve my database schema without breaking the application. For me at least, I frequently evolve the naming of my database schema as I&rsquo;m adding features to deployed apps, but it is really hard to know for sure that I&rsquo;ve updated everything that depends on those changes.</p>
+<p>I have seen tools that generally hunt down all the references to tables, views, stored procedures, fields, etc. within SQL Server objects and update them for you. Some tools even look outside in VB.NET or C# code. But those techniques are, by their very nature, incomplete. I mean, what about dynamic SQL?</p>
+<p>So what do I think is needed?</p>
+<p>The first needed feature would be <strong>aliases</strong> for SQL Server objects. If I could define an alias for any SQL Server object such as a table, view, stored procedure, field, etc and have it behave when referenced exactly as the object it aliased, I would have part of what I need. For example, I envision you could define a alias called [Item] on the table [Inventory] like so:</p>
+<blockquote>
+
+<figure class="code" data-lang="sql">
+<div class="ch"><span class="fn"></span><span class="lang">sql</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">ALIAS</span><span class="w"> </span><span class="n">Item</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Inventory</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>Then the following two SQL statements would be identical in function:</p>
+<blockquote>
+
+<figure class="code" data-lang="sql">
+<div class="ch"><span class="fn"></span><span class="lang">sql</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Inventory</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Item</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>As would these SQL statements:</p>
+<blockquote>
+
+<figure class="code" data-lang="sql">
+<div class="ch"><span class="fn"></span><span class="lang">sql</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">UPDATE</span><span class="w"> </span><span class="n">Inventory</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">Price</span><span class="o">=</span><span class="w"> </span><span class="n">Price</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1</span><span class="p">.</span><span class="mi">01</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">UPDATE</span><span class="w"> </span><span class="n">Item</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">Price</span><span class="o">=</span><span class="w"> </span><span class="n">Price</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1</span><span class="p">.</span><span class="mi">01</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>The second feature required would be the ability to tag an object as having all accesses to it logged:</p>
+<blockquote>
+
+<figure class="code" data-lang="text">
+<div class="ch"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">ALTER TABLE ALIAS Item LOG ACCESS</span></span></code></pre></div>
+</figure></blockquote>
+<p>Once you tagged a SQL Server object with &ldquo;log access&rdquo;, SQL Server would write a record to a special log table every time that object was touched in any way. Here is a potential Access Log Structure:</p>
+<blockquote>
+
+<figure class="code" data-lang="sql">
+<div class="ch"><span class="fn"></span><span class="lang">sql</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">AccessLog</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">ObjectName</span><span class="w"> </span><span class="n">nvarchar</span><span class="p">(</span><span class="mi">255</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">DateAccessed</span><span class="w"> </span><span class="n">datetime</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">AppName</span><span class="w"> </span><span class="n">nvarchar</span><span class="p">(</span><span class="mi">100</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">ConnectionString</span><span class="w"> </span><span class="n">nvarchar</span><span class="p">(</span><span class="mi">255</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">ConnectionID</span><span class="w"> </span><span class="nb">int</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">ConnectionName</span><span class="w"> </span><span class="n">nvarchar</span><span class="p">(</span><span class="mi">100</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">ExecuteStatement</span><span class="w"> </span><span class="n">nvarchar</span><span class="p">(</span><span class="mi">8000</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">ExecuteID</span><span class="w"> </span><span class="nb">int</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">ExecuteName</span><span class="w"> </span><span class="n">nvarchar</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="p">)</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>If you note some of the fields in my hypothetical access log you&rsquo;ll see data that currently does not exist to be logged, such as ConnectionName and ExecuteID. A third &ldquo;nice to have&rdquo; feature would be the ability to give unique IDs and unique names in VB.NET and C# code where a connection is made and every place in code where a SQL statement is executed just like providing error numbers in error handlers.</p>
+<p>With the first two features I could rename any SQL Server object, create an alias to that object using its old name, and then mark the alias to be logged. Then I could run my app, watch the log file, and see if I missed any references to the old names. If so I could easily use the logged data to track down the places I missed, especially if I had the third feature that allowed me to annotate ADO.NET calls with reference information. I could even deploy an app and let it run for a month or two while monitoring the access logs to make sure I didn&rsquo;t miss anything.</p>
+<p>I sure do wish SQL Server had those features. Don&rsquo;t you?</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/sql-server/">Sql-Server</a><a href="/archive/tags/t-sql/">T-Sql</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(6)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-144">
+  <div class="who"><a href="http://www.philweber.com" rel="nofollow ugc">Phil Weber</a><time datetime="2004-06-12T17:24:02Z">Jun 12, 2004</time></div>
+  <p>Hi, Mike: You may already be aware of this, but you can accomplish your &quot;alias&quot; feature today using Views. For example, if you create a View named Item and define it as SELECT * FROM Inventory, then you can SELECT * FROM Item and UPDATE Item SET Price = Price * 1.01, just as you suggest.</p>
+
+<p>I would, however, like intelligent renaming to be built into SQL Server. If I rename Item to something else, I'd still have to go through and change the name in my stored procs and code manually (or with a third-party tool).</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-146">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-06-12T21:30:25Z">Jun 12, 2004</time></div>
+  <p>Phil Weber&gt;&gt; but you can accomplish your &quot;alias&quot; feature today using Views</p>
+
+<p>Thanks for the comment Phil, but actually you can only accomplish with a view a fraction of what I envision my &quot;aliases&quot; would allow.  Views only provide &quot;read-only&quot; aliases.  I'm looking for &quot;writable&quot; aliases.  A view can't provide an alias for a stored procedure nor for a function nor for another other object besides a table or other view.  Further, a view won't provide an alias for a field name that would allow it to be updated (unless I totally misunderstand.)</p>
+
+<p>Also, views don't allow the logging which is the other critical feature.  If I don't know if a name is still be used, how can I ever get rid of it?</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-148">
+  <div class="who"><a href="http://www.philweber.com" rel="nofollow ugc">Phil Weber</a><time datetime="2004-06-13T06:00:26Z">Jun 13, 2004</time></div>
+  <p>&quot;Views only provide 'read-only' aliases. I'm looking for 'writable' aliases...A view won't provide an alias for a field name that would allow it to be updated...&quot;</p>
+
+<p>Au contraire, mon ami. Try this: Create a view in Northwind named &quot;Slaves&quot;:</p>
+
+<p>CREATE VIEW dbo.Slaves<br>
+AS<br>
+SELECT EmployeeID AS ID, LastName, FirstName, TitleOfCourtesy AS Salutation <br>
+FROM dbo.Employees</p>
+
+<p>Now go into Query Analyzer and execute the following:</p>
+
+<p>UPDATE Slaves SET Salutation = 'Mrs.' WHERE ID = 1</p>
+
+<p>Well, look at that! :-) The underlying column (TitleOfCourtesy) of the underlying table (Employees) was updated based on the value of the underlying key field (EmployeeID), even though all three were aliased.</p>
+
+<p>&quot;A view can't provide an alias for a stored procedure nor for a function nor for another other object besides a table or other view.&quot;</p>
+
+<p>Actually, a view can alias tables, functions and other views, but you're right, I know of no way to alias a stored procedure. But can't a function or a view do anything a stored proc can?</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-150">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-06-13T13:11:48Z">Jun 13, 2004</time></div>
+  <p>You got me, I didn't know an aliased field in a view could be updated.</p>
+
+<p>Still, a view doesn't give me 100% of what I'm trying to achieve.  Let's assume a table called &quot;Product.&quot;  It has a field called &quot;Description&quot;, but for consistency with names in other tables I want to change it to &quot;Name.&quot;  Now I *could* rename &quot;Product&quot; to &quot;Product2&quot; and then create a view called &quot;Product&quot; on Products2, and in that view alias &quot;Description&quot; with &quot;Name&quot;, but then that's a hack.  Why do I need to create another object &quot;Product2&quot;; that just polutes the namespace and creates further maintenance artifacts.  The aliases I proposed could handle it elegantly.  And a view still doesn't offer the logging capability I proposed so I can verify when it is used and when it is not.</p>
+
+<p>As for view being able to do anything a stored proc can?  No, it can't alias an existing stored proc, which is exactly what I need it to do.  I proposed this for refactoring, and in refactoring you can't assume a given set of conventions were used (like no stored procs); after all, isn't that the point of refactoring, to clean up old code?</p>
+
+<p>As for views aliasing functions, unless I miss my guess, they can't alias scalar functions and behave the same.  For example, assume Foo():</p>
+
+<p>USE tempdb<br>
+   CREATE FUNCTION Foo()<br>
+   RETURNS int<br>
+   BEGIN<br>
+      RETURN 1<br>
+   END</p>
+
+<p>Here is a stupid example showing it in use:</p>
+
+<p>SELECT GETDATE() WHERE Tempdb.dbo.Foo()=1</p>
+
+<p>Yes you can alias it:</p>
+
+<p>CREATE VIEW TmpFoo AS SELECT Tempdb.dbo.Foo() AS x</p>
+
+<p>But now how are you going to use TmpFoo() in the same context that you used Foo()?  None of these work:</p>
+
+<p>SELECT GETDATE() WHERE Tempdb.dbo.TmpFoo()=1<br>
+   SELECT GETDATE() WHERE dbo.TmpFoo()=1<br>
+   SELECT GETDATE() WHERE Tempdb..TmpFoo()=1</p>
+
+<p>And a view can't duplicate Users or Roles or Rules or Defaults, or User Defined Data Types (I thought about explicitly mentioning them, but then I thought &quot;Nah, everyone will assume those too.&quot;  I guess not. :)</p>
+
+<p>So in summary, my reason for proposing aliases was so a DBA/developer could make a name change without breaking any code, and then monitor the access logs to see if the old name was still used.  Yes a view can do some of the things my proposed aliases can do, but a view does not do everything I need, and in the cases it does it is not elegent which would lead to more maintenance problems, not less.</p>
+
+<p>When all you have is a hammer, every problem looks like a nail.  But I'm not satisfied with just a hammer; I want a screwdriver and a wrench too! :)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-17401">
+  <div class="who">Greg<time datetime="2009-02-25T17:05:00Z">Feb 25, 2009</time></div>
+  <p>silly, silly, silly boy...<br>
+you should use stored procedures to access your db objects.  you can have your "aliases" there as variables and it's easy to identify what you have to update after a rename using sp_depend stored proc.  also, if you need to log access to your tables, you can easily do it by creating a table you have so bravely designed and a little store procedure that writes all the details there for you.  this stored proc would be called from all stored procs that access your tables.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-17403">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2009-02-25T17:36:10Z">Feb 25, 2009</time></div>
+  <p>@Greg: silly, silly, silly boy… you should use stored procedures to access your db objects.</p>
+
+<p>Ah, just what I need.  A zealot who doesn't realize that there are often more than one applications that update a table.</p>
+
+<p>But isn't that a good definition of a zealot; someone who doesn't and usually isn't willing the recognize the valid concerns of others? ;-)</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2004/features-i-really-want-in-tsql-part-3/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

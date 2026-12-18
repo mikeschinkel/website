@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Say NO to Extending the &#34;My&#34; Classes in VB 2005, Redux | Mike Schinkel</title>
+<meta name="description" content="Last month I wrote a really long blog about the “My” Classes in VB 2005 with two hypothetical scenarios regarding the future of .NET and development because of the introduction of …">
+<link rel="canonical" href="https://mikeschinkel.com/2004/just-say-no-to-extending-the-my-classes-in-vb-2005-redux/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Just Say NO to Extending the &#34;My&#34; Classes in VB 2005, Redux">
+<meta property="og:description" content="Last month I wrote a really long blog about the “My” Classes in VB 2005 with two hypothetical scenarios regarding the future of .NET and development because of the introduction of …">
+<meta property="og:url" content="https://mikeschinkel.com/2004/just-say-no-to-extending-the-my-classes-in-vb-2005-redux/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2004-09-16T21:43:28-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2004</span>
+    <h1>Just Say NO to Extending the &#34;My&#34; Classes in VB 2005, Redux</h1>
+    <div class="meta">
+      <time datetime="2004-09-16">September 16, 2004</time>
+      <span>3 min read</span>
+      
+      <span><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2004 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>Last month I wrote <a href="/2004/extending-the-my-classes-in-vb-2005-just-say-no/">a really long blog about the &ldquo;My&rdquo; Classes in VB 2005</a> with two hypothetical scenarios regarding the future of .NET and development because of the introduction of the &ldquo;My&rdquo; classes. I had a lot of fun writing it, but afterward realized it was far too long to get across my key points. That is why I am revisiting the subject today.</p>
+<p>The &ldquo;My&rdquo; classes is a beautiful and incredibly useful addition to Visual Basic, and I applaud Microsoft for thinking of it. In hindsight, it is obvious, but isn&rsquo;t that true of all the best innovations?</p>
+<p>However, because the &ldquo;My&rdquo; classes can be extended, I believe there will be thousands of competing, incompatible implementions all crammed into that one single namespace path. The concept and implementation of namespaces in .NET was incredibly elegant and solved many problems, but &ldquo;My&rdquo; class extensions will do the exact opposite.</p>
+<p>However, when I wrote blogged last month there was one thing about &ldquo;My&rdquo; class extensions I did not know. Joe Binder, the program manager at Microsoft for the &ldquo;My&rdquo; classes whom I video interviewed several months ago, was gracious enough to provide <a href="/2004/extending-the-my-classes-in-vb-2005-just-say-no/#comments">a detailed comment regarding my post</a> explaining that thing I did not know, and I quote:</p>
+<blockquote>
+<p><em>With regard to conflicting names, it is important to note that My extensions must be added manually to each project; they will not show up by simply referencing an assembly. (My is actually a namespace nested under the root namespace of the project.) This point is especially compelling from the perspective of third-parties looking to extend My and the scenario you describe above: In order for any name conflicts to occur, users must not only reference the third-party assembly, but manually add the My extension to their project. If there is a name conflict, the user can back out the My extension and still use the third-party component living in the referenced .dll directly; or they can rename the My extension. The point is that all My extensions exist as source in the project; they cannot be pre-compiled.</em></p>
+</blockquote>
+<p>Whew! That calms my fears greatly! It means .NET components with conflicting &ldquo;My&rdquo; extensions, especially from 3rd parties, will still be able to be used together albeit in reduced usability form.</p>
+<p>However, Joe&rsquo;s comment still doesn&rsquo;t address the biggest reason I felt &ldquo;My&rdquo; class extensions will create a problem. If not somehow constrained, <strong>I believe the thousands of competiting and incompatible &ldquo;My&rdquo; class extensions will effectively shackle Microsoft and keep them from evolving the &ldquo;My&rdquo; class &ldquo;<em>standard</em>&rdquo; in future versions of VB</strong> for fear of breaking too many people working code. If I&rsquo;m right, that will be a huge loss.</p>
+<p>Let&rsquo;s hope I&rsquo;m wrong.</p>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/microsoft/">Microsoft</a><a href="/archive/tags/tools/">Tools</a><a href="/archive/tags/vb-dotnet/">Vb-Dotnet</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(4)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-219">
+  <div class="who"><a href="http://www.dotnetjunkies.com/weblog/jkimble" rel="nofollow ugc">jkimble-AT-gmail.com (Jay Kimble)</a><time datetime="2004-09-17T13:08:00Z">Sep 17, 2004</time></div>
+  <p>Mike,</p>
+
+<p>(I know this is the wrong place to mention this).  It would be nice if &quot;My&quot; namespace extensions all ended up in a standard place; for instance &quot;My.Extensions&quot; (dot whatever).  If each vendor (or Microsoft forced each vendor's extensions to) use an alternate location that specified an extension.  Then Microsoft could sometime down the road add Zip to the My namespace without blowing up any third party extensions that have already been written.</p>
+
+<p>Just my 2 cents....</p>
+
+<p>Jay</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-221">
+  <div class="who"><a href="http://www.gendotnet.com" rel="nofollow ugc">Kathleen Dollard</a><time datetime="2004-09-17T16:03:14Z">Sep 17, 2004</time></div>
+  <p>Mike,</p>
+
+<p>Joe said...</p>
+
+<p>&gt; My is actually a namespace nested under the root namespace of the project</p>
+
+<p>So, why is this any different than any other collision because someone added to a namespace in the future?</p>
+
+<p>I've been meaning to blog about the more general case of namespace collisions, and you inspired me to get it written (http://gendotnet.com/blog/archive/2004/09/17/261.aspx).</p>
+
+<p>Perhaps I'm missing something in why the My namespace presents more serious problems than the general case of future namespace collisions.</p>
+
+<p>Kathleen</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-223">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-09-19T04:48:34Z">Sep 19, 2004</time></div>
+  <p>Jay:</p>
+
+<p>&gt;&gt; in a standard place; for instance &quot;My.Extensions&quot; (dot whatever).</p>
+
+<p>AGREED!</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-224">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-09-19T04:56:11Z">Sep 19, 2004</time></div>
+  <p>Kathleen:</p>
+
+<p>&gt;&gt; So, why is this any different than any other collision because someone added to a namespace in the future?</p>
+
+<p>GREAT question.  Let me answer by analogy.  Let's say you were born outside the USA and are given immigrant status by the US goverment.  Where you gonna enter?  Ellis Island.  Where are you likely to settle?  New York City.  You *could* settle in any of the 50 states, 3000+ miles away, but chances are you are going to settle within 25 miles of Ellis Island in NYC because that's where you are when you enter (well at least that's often the way it has happened in the past.)</p>
+
+<p>So... all other namespace collisions occur at somewhat random locations.  Microsoft is inadvertently leading developers (like lemmings) to one single namespace where all those namespace collisions will occur.  Talk about a traffic jam! (as I mix my metaphors. :)</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2004/just-say-no-to-extending-the-my-classes-in-vb-2005-redux/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

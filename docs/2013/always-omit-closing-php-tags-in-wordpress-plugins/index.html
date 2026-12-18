@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Always Omit Closing PHP Tags in WordPress Plugins | Mike Schinkel</title>
+<meta name="description" content="Reader Odai left a great question in his comment today on our plugin tutorial:
+Looking at the code for The Complete Plugin, do you need to have a closing ?&gt; for the opening &lt;?php? …">
+<link rel="canonical" href="https://mikeschinkel.com/2013/always-omit-closing-php-tags-in-wordpress-plugins/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.c2b5088513ba4deb706959f030c3257ecfdb600526b9eeb5256b73d4daf7bb61.css" integrity="sha256-wrUIhRO6TetwaVnwMMMlfs/bYAUmue61JWtz1Nr3u2E=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Always Omit Closing PHP Tags in WordPress Plugins">
+<meta property="og:description" content="Reader Odai left a great question in his comment today on our plugin tutorial:
+Looking at the code for The Complete Plugin, do you need to have a closing ?&gt; for the opening &lt;?php? …">
+<meta property="og:url" content="https://mikeschinkel.com/2013/always-omit-closing-php-tags-in-wordpress-plugins/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2013-01-24T19:57:45-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main">
+<article class="post is-archived">
+  <header>
+    <span class="kicker">Archived · 2013</span>
+    <h1>Always Omit Closing PHP Tags in WordPress Plugins</h1>
+    <div class="meta">
+      <time datetime="2013-01-24">January 24, 2013</time>
+      <span>4 min read</span>
+      <span>Originally on hardcorewp.com</span>
+      <span><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/wordpress/">WordPress</a></span>
+    </div>
+  </header>
+  
+  
+  <aside class="archived-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From the archive.</strong> Kept for posterity; it reflects 2013 and isn't where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  <p>Reader <a href="http://odai.me/">Odai</a> left a great question in <a href="/2012/how-to-write-a-basic-wordpress-plugin/#comment-564">his comment</a> today on our <a href="/2012/how-to-write-a-basic-wordpress-plugin/">plugin tutorial</a>:</p>
+<blockquote>
+<p><em>Looking at the code for The Complete Plugin, do you need to have a closing <code>?&gt;</code> for the opening <code>&lt;?php</code>?</em></p>
+<p><em>Or is it okay to just end with a <code>}</code>?</em></p>
+</blockquote>
+<p>I learned the answer to this a long time ago, so long that I no longer think to mention it; thanks to Odai for asking so we could write about it.</p>
+<h2 id="an-ending-for-every-beginning">An Ending for Every Beginning?</h2>
+<p>For those of us who like order it seems like an opening PHP tag <code>&lt;?php</code> should always be matched to an closing tag <code>?&gt;</code> but in the case of PHP tags in WordPress plugins the truth is you are <strong>asking for trouble</strong> if you use the closing tag. But why?</p>
+<h3 id="php-is-for-logic-embedded-in-content">PHP is for Logic Embedded in Content</h3>
+<p>PHP is an <a href="http://en.wikipedia.org/wiki/Scripting_language#Extension.2Fembeddable_languages">embeddable scripting language</a> designed to allow you to embed logic in the form of PHP scripting into content, which is typically HTML. In that context the opening and closing tags make sense, such as in WordPress&rsquo; theme template files. Consider the <a href="http://wordpress.org/extend/themes/twentytwelve">Twenty Twelve theme</a>&rsquo;s <code>page.php</code> file sans comment header:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span> <span class="nx">get_header</span><span class="p">();</span> <span class="cp">?&gt;</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">  &lt;div id=&#34;primary&#34; class=&#34;site-content&#34;&gt;
+</span></span></span><span class="line"><span class="cl"><span class="err">    &lt;div id=&#34;content&#34; role=&#34;main&#34;&gt;
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">      &lt;?php while ( have_posts() ) : the_post(); ?&gt;
+</span></span></span><span class="line"><span class="cl"><span class="err">        &lt;?php get_template_part( &#39;content&#39;, &#39;page&#39; ); ?&gt;
+</span></span></span><span class="line"><span class="cl"><span class="err">        &lt;?php comments_template( &#39;&#39;, true ); ?&gt;
+</span></span></span><span class="line"><span class="cl"><span class="err">      &lt;?php endwhile; // end of the loop. ?&gt;
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">    &lt;/div&gt;&lt;!-- #content --&gt;
+</span></span></span><span class="line"><span class="cl"><span class="err">  &lt;/div&gt;&lt;!-- #primary --&gt;
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">&lt;?php get_sidebar(); ?&gt;
+</span></span></span><span class="line"><span class="cl"><span class="err">&lt;?php get_footer(); ?&gt;
+</span></span></span></code></pre></div>
+</figure><h3 id="except-when-its-not">Except When It&rsquo;s Not</h3>
+<p>But in plugins you don&rsquo;t want embedded content<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>, you only want programming code. Consider the simplest possible plugin we could envision, it disables the status bar that logged-in users would otherwise see on the front end:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: @Disable the Admin Bar
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">add_filter</span><span class="p">(</span> <span class="s1">&#39;show_admin_bar&#39;</span><span class="p">,</span> <span class="s1">&#39;__return_false&#39;</span> <span class="p">);</span></span></span></code></pre></div>
+</figure><h2 id="the-problem-is-trailing-white-space">The Problem is Trailing White Space</h2>
+<p>Now let&rsquo;s assume we added the closing <code>?&gt;</code> to this file and let&rsquo;s add some trailing white space such as the <strong>newlines on lines 9 through 12</strong>:</p>
+<figure class="align-none"><a href="/2013/always-omit-closing-php-tags-in-wordpress-plugins/extra-lines-after-closing-tag/"><img src="/wp-content/uploads/2013/01/extra-lines-after-closing-tag.png" alt="Extra Newlines after PHP Closing Tag" width="570" height="269" loading="lazy"></a><figcaption>Extra Newlines after PHP Closing Tag</figcaption></figure>
+<h3 id="1-http-headers-already-sent">1. HTTP Headers Already Sent</h3>
+<p>The first problem with the extra white space is the <em>&quot;<a href="http://www.tipsandtricks-hq.com/forum/topic/the-plugin-generated-xxxx-characters-of-unexpected-output">unexpected output</a>&quot;</em> error you get. What unexpected output you ask? The three (3) newlines after the closing <code>?&gt;</code> tag:</p>
+<figure class="align-none"><a href="/2013/always-omit-closing-php-tags-in-wordpress-plugins/unexpected-output/"><img src="/wp-content/uploads/2013/01/unexpected-output.png" alt="Unexpected Output Sent Before HTTP Headers" width="758" height="246" loading="lazy"></a><figcaption>Unexpected Output Sent Before HTTP Headers</figcaption></figure>
+<p>Why this happens is that the <a href="http://www.jmarshall.com/easy/http/#structure">HTTP protocol</a> first sends <a href="http://net.tutsplus.com/tutorials/other/http-headers-for-dummies/">HTTP headers</a> after which it then sends the content. If any <em>&ldquo;content&rdquo;</em> is sent first before new HTTP headers are sent the browser doesn&rsquo;t know how to respond. Since plugins are loaded early in a page load WordPress has yet to send all the headers it might send and in cases like plugin activation you get errors.</p>
+<h3 id="2-broken-ajax-requests">2. Broken AJAX Requests</h3>
+<p><span class="figure align-right"><a href="/2013/always-omit-closing-php-tags-in-wordpress-plugins/white-space-breaks-ajax/"><img src="/wp-content/uploads/2013/01/white-space-breaks-ajax.png" alt="White Space after Closing PHP Tag Breaks AJAX Calls" width="223" height="429" loading="lazy"></a><span class="figcaption">White Space after Closing PHP Tag Breaks AJAX Calls</span></span></p>
+<p>The second problem is if you are <a href="https://web.archive.org/web/20130307151642/http://yoast.com/wp-best-practice/separate-frontend-admin-code/">DOING_AJAX</a>. AJAX requests expect a rigid response format, typically either <a href="http://en.wikipedia.org/wiki/JSON#Data_types.2C_syntax_and_example">JSON</a>, <a href="http://en.wikipedia.org/wiki/Well-formed_document">XML</a> or in WordPress sometimes <a href="https://web.archive.org/web/20130307073042/http://developer.yahoo.com/php/phpserial.html">Serialized PHP</a>, and they do not work if stray characters make their way into the response.</p>
+<p>In the screen capture to the right you can see the error message when trying to add a Category from within the post editor screen while our <em>&quot;@Disable the Admin Bar&quot;</em> plugin activated.</p>
+<p>And in the screen capture below here&rsquo;s what it looks like in <a href="http://www.tuffcode.com">HTTPScoop</a> which is the <a href="http://en.wikipedia.org/wiki/Packet_analyzer">HTTP protocol sniffer</a><sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup> we use for debugging:</p>
+<p><span class="figure align-left"><a href="/2013/always-omit-closing-php-tags-in-wordpress-plugins/extra-whitespace-errors-in-httpscoop/"><img src="/wp-content/uploads/2013/01/extra-whitespace-errors-in-httpscoop.png" alt="HTTP Response Errors with Extra Whitespace in HTTP Scoop" width="480" height="296" loading="lazy"></a><span class="figcaption">HTTP Response Errors with Extra Whitespace using <a href="http://www.tuffcode.com" title="TuffCode's Website, Maker of HTTPScoop" target="_blank">HTTPScoop</a></span></span></p>
+<h2 id="again-for-themes">Again, for Themes?</h2>
+<p>Trailing whitespace after a closing <code>?&gt;</code> tag are not a problem with theme template files. Themes template files are always loaded after all HTTP headers have been sent, or at least they should be so this is a moot point for themes.</p>
+<h2 id="phpstorm-knows-all">PhpStorm Knows All</h2>
+<p>Don&rsquo;t believe us? Take a look at what HardcoreWP&rsquo;s secret weapon <a href="http://www.jetbrains.com/phpstorm/">PhpStorm</a> has to say on the subject:</p>
+<figure class="align-none"><a href="/2013/always-omit-closing-php-tags-in-wordpress-plugins/redundant-closing-tag/"><img src="/wp-content/uploads/2013/01/redundant-closing-tag.png" alt="Redundant PHP Closing Tag as Show in PhpStorm" width="513" height="268" loading="lazy"></a><figcaption>Redundant PHP Closing Tag as Show in <a href="http://www.jetbrains.com/phpstorm/" title="JetBrain's PhpStorm a.k.a. the HardcoreWP Developers' Secret Weapon" target="_blank">PhpStorm</a></figcaption></figure>
+<h2 id="but-what-if-im-careful">But, What if I&rsquo;m Careful?</h2>
+<p>Yes if you are careful you can use closing PHP tags <code>?&gt;</code> in your WordPress plugins, nothing will break and it will all be good. But why? Why risk the potential that you might inadvertently add trailing whitespace without thinking, or worse that your editor, version control system or some other tool might add trailing whitespace without you even realizing it? There&rsquo;s zero benefit to include a closing tag and only potential downsides, so why do it?</p>
+<p>We think the answer is clear.</p>
+<h2 id="update"><a id="update"></a>UPDATE</h2>
+<p>And it&rsquo;s always nice to get validation. :)</p>
+<blockquote>
+<p><a href="https://twitter.com/danhgilmore/status/301779109984481280">https://twitter.com/danhgilmore/status/301779109984481280</a> <a href="https://twitter.com/danhgilmore/status/301779350905311232">https://twitter.com/danhgilmore/status/301779350905311232</a> <a href="https://twitter.com/danhgilmore/status/301779571949326336">https://twitter.com/danhgilmore/status/301779571949326336</a></p>
+</blockquote>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>With the obvious exception being when plugins have their own special template files and/or when they contribute template files or template fragments to be used in combination with the theme.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>We use HTTPScoop on the Mac for US$15 although there are several others. There&rsquo;s <a href="http://www.charlesproxy.com">Charles</a> for US$35 which has more features but is more complicated to use, and for Windows there is Microsoft&rsquo;s free and <em>excellent</em> <a href="http://www.fiddler2.com/fiddler2/">Fiddler2</a>. I wish there was something as good as Fiddler2 for Mac OS X; almost makes me want to switch back to Windows&hellip;&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+
+  <nav class="tags post-tags" aria-label="Tags"><a href="/archive/tags/php-tags/">PHP Tags</a><a href="/archive/tags/best-practices/">Best Practices</a></nav>
+  
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(28)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-584">
+  <div class="who"><a href="http://bueltge.de/" rel="nofollow ugc">Frank</a><time datetime="2013-01-25T12:59:21Z">Jan 25, 2013</time></div>
+  <p>Great post about a evidently small thing.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-596">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-25T20:41:57Z">Jan 25, 2013</time></div>
+  <p>@Frank - Thanks. Yes, it is a tiny thing, but it was very frustrating before I new what was going wrong. Hopefully by posting it we can help others avoid the same pain.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-647">
+  <div class="who"><a href="http://bueltge.de/" rel="nofollow ugc">Frank</a><time datetime="2013-01-28T09:11:24Z">Jan 28, 2013</time></div>
+  <p>Yes, I see this also. Very often a big topic for a tiny thing. I will linked to your post; current the best and completely post about the small thinks in the php development ;)</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-657">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-28T20:40:32Z">Jan 28, 2013</time></div>
+  <p>@Frank - Thanks, appreciate it.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-590">
+  <div class="who"><a href="http://odai.me" rel="nofollow ugc">Odai</a><time datetime="2013-01-25T15:58:37Z">Jan 25, 2013</time></div>
+  <p>WOW! Thank you, Mike, thank you! :D</p>
+
+<p>I'm actually working on a plugin that ends with a closing tag. It's a widget, so if I understand, the closing tag isn't causing problems because it hooks in after the header info is sent? Either way, I'm going to remove it if it's not needed.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-595">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-25T20:40:38Z">Jan 25, 2013</time></div>
+  <p>@Odai - You are welcome. Your questions made for a good post, and lots of retweets; had no idea it would resonate so much more than my other posts have.</p>
+
+<p>Also, it doesn't matter if the plugin is a widget or not, it is still loaded early by WordPress so the problems would appear just the same. So it's good that you are removing them.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-591">
+  <div class="who"><a href="http://taras.cc" rel="nofollow ugc">Taras Mankovski</a><time datetime="2013-01-25T16:15:20Z">Jan 25, 2013</time></div>
+  <p>@mike nice post, never knew why. pretty cool!</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-597">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-25T20:42:24Z">Jan 25, 2013</time></div>
+  <p>@Taras - Thanks.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-719">
+  <div class="who"><a href="http://www.linkedin.com/in/davidmcdonald" rel="nofollow ugc">David McDonald</a><time datetime="2013-01-30T23:58:38Z">Jan 30, 2013</time></div>
+  <p>Thanks Mike, a great explanation as always.</p>
+
+<p>I'm curious, is there any advantage that HTTPScoop has over the Network Tab in Chrome Dev Tools, which also shows header information? Only one I can think of is that HTTPScoop isn't browser dependant.</p>
+
+<p>Also, whenever I read your praise of PHPStorm I am tempted to swap to it from my current editor, which is BBEdit, as it just doesn't have similar advanced debugging tools for PHP. Maybe a demonstration of hardcore PHPStorm with WordPress could be an idea for a post here?</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-728">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-31T08:09:38Z">Jan 31, 2013</time></div>
+  <p>Hi @David,</p>
+
+<p>Thanks for your comment.</p>
+
+<p>Ah yes, Chrome Dev Tools will work too, if that's all you got.  And some people may even prefer it, maybe you will too.  But with <a href="http://www.tuffcode.com/download.html" rel="nofollow ugc">a 14-day free trial</a> might as well try HTTPScoop yourself <em>(note: no affiliate link there, I'm just a user that thinks it's a useful tool.)</em></p>
+
+<p>Why is HTTPScoop better than Chrome Dev Tools for me?  Because with Browser-based tools you have too much going on in the same program and can easily often loose track of what you were debugging.  I'd rather have a standalone app off to the side that is recording my HTTP traffic and not have to worry about changing windows in the browser and loosing track of my recent traces.  But don't get me wrong, HTTPScoop has a lot it could do to improve, it's just the best I have found so far for Mac.  It's much like why I prefer Navicat for MySQL over phpMyAdmin.</p>
+
+<p>And yes PhpStorm is amazing, however it's not a perfect fit for everyone though. Some people just really like other editors such as Sublime. And I've heard users of those programs say that they don't need debuggers. More power to them if true. OTOH I've also heard a lot of them ask questions on forums that I can find the answer to myself in 5 minutes when I use PhpStorm + Zend debugger.</p>
+
+<p>But even for those who buy into PhpStorm it does require a lot of effort to configure; getting the debugger to work can be very frustrating. And then getting the keys mapped in a way that doesn't drive you crazy takes a while too. But once you get it configured it's, as I said, amazing.</p>
+
+<p>As for a demonstration of PhpStorm; yes, I plan a whole series of posts about tools.  But I have to do some research as I want to make sure I cover the important points and because I want to include screencasts so I need to research the best tools for that.  So hopefully within 12 months but I doubt I'll get to it for at least the next 3; too much other stuff to do and to write about.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-723">
+  <div class="who"><a href="http://poststat.us/why-you-shouldnt-use-closing-php-tags-in-wordpress-plugins/" rel="nofollow ugc">Why you shouldn&#39;t use closing PHP tags in WordPress plugins : Post Status</a><span class="kind">pingback</span><time datetime="2013-01-31T05:40:22Z">Jan 31, 2013</time></div>
+  <p>[...] Why you shouldn&#8217;t use closing PHP tags in WordPress plugins&nbsp;&raquo; [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-738">
+  <div class="who">ReTox<time datetime="2013-01-31T16:37:50Z">Jan 31, 2013</time></div>
+  <p>This is, simply put, why php "programming" is crap and Wordpress is a pile of shit.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-742">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-31T21:55:41Z">Jan 31, 2013</time></div>
+  <p>Hi @ReTox,</p>
+
+<p>Each of us is entitled to our own opinions.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-839">
+  <div class="who"><a href="http://www.linkedin.com/in/davidmcdonald" rel="nofollow ugc">David McDonald</a><time datetime="2013-02-05T07:05:30Z">Feb 5, 2013</time></div>
+  <p>I notice in the TwentyTwelve theme that the functions.php file doesn't have a closing PHP tag.</p>
+
+<p>Does this article apply to a theme's <code>functions.php</code> file as well, in that it shouldn't have a closing PHP tag either?</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-865">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-02-05T20:53:50Z">Feb 5, 2013</time></div>
+  <p>Hi @David,</p>
+
+<p>Great question. If you trace through how the code loads using a debugger like PhpStorm + Zend Debugger you'll see that <code>functions.php</code> is loaded shortly after plugins are loaded and both are loaded by the <code>wp-settings.php</code> file. So yes, <code>functions.php</code> in a theme follows the same rules as plugins for the omit tag.</p>
+
+<p>One way to think about it is that plugins are for theme <em>independent</em> extension code <em>(PHP/JS/CSS)</em> and <code>functions.php</code> is for theme <em>dependent</em> extension code as most everything you can do in a plugin you can do in <code>functions.php</code> and vice-versa.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-859">
+  <div class="who"><a href="http://www.deluxeblogtips.com" rel="nofollow ugc">Tran Ngoc Tuan Anh</a><time datetime="2013-02-05T18:04:56Z">Feb 5, 2013</time></div>
+  <p>It's not only true for WordPress but for all PHP apps. The header issue is really hard to debug and the closing tag is a very usual problem. AFAIK, this is also recommended in PSR - PHP Standard Recommendations.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-866">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-02-05T21:16:49Z">Feb 5, 2013</time></div>
+  <p>Hi @Tran,</p>
+
+<p>Absolutely, it's true for PHP too and it is a very annoying problem and is a frustrating one that can waste so much time to debug.</p>
+
+<p>And you are right about the PSR, it's <a href="https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md" rel="nofollow ugc">PSR-2 Coding Standards</a> <a href="https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md#22-files" rel="nofollow ugc">section 2.2 General/Files</a>.</p>
+
+<p>A note about this blog though, we're focusing on WordPress-specific issues so we don't planning to elaborate in our posts about how the topics relate to things on a broader scale than WordPress. Even more, we plan at least one post where we try to make the point that general PHP best practices are not necessarily best practices for PHP in WordPress.</p>
+
+<p>As just one example, I don't think following the <a href="https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-0.md" rel="nofollow ugc">PSR-0 directory structures</a> is a good idea when working with WordPress. Another is that <a href="https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md" rel="nofollow ugc">PSR-2</a> requires a style of <a href="https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md#41-extends-and-implements" rel="nofollow ugc">opening brace on a new line</a> for classes and functions and <a href="http://codex.wordpress.org/WordPress_Coding_Standards" rel="nofollow ugc">WordPress standards</a> imply they should <a href="http://codex.wordpress.org/WordPress_Coding_Standards#Self-Explanatory_Flag_Values_for_Function_Arguments" rel="nofollow ugc">start on the same line</a> so lots of WordPress plugin code follows that latter convention</a>.</p>
+
+<p>BTW, long time no talk.  Hope you are doing well!</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-927">
+  <div class="who"><a href="http://www.deluxeblogtips.com" rel="nofollow ugc">Tran Ngoc Tuan Anh</a><time datetime="2013-02-07T16:14:05Z">Feb 7, 2013</time></div>
+  <p>Thanks Mike for pointing the differences between PSR &amp; WordPress Coding Standards. Actually, I said that because it has a good reason for why people should do that. I prefer WordPress Coding Standards, but still look at PSR to know why it's like that. Listening to other opinions is also good, though.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-977">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-02-08T10:23:37Z">Feb 8, 2013</time></div>
+  <p>Hi @Tran,</p>
+
+<p>Yes, of course. I definitely know you've got the knowledge and experience to differentiate between the two. I was replying to your comment for future visitors who might not know that WordPress standards and PSRs can conflict.</p>
+
+<p>Again, thanks for visiting and hope to see you back again as I publish more.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-874">
+  <div class="who"><a href="http://www.brinzan.com" rel="nofollow ugc">Dumitru Brinzan</a><time datetime="2013-02-06T08:07:31Z">Feb 6, 2013</time></div>
+  <p>Because of some trailing lines I once wasted about 2 hours trying to troubleshoot the problem. When I realized what was wrong, I wanted to punch something... <br>
+Now I know how to avoid this :)</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-875">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-02-06T08:18:54Z">Feb 6, 2013</time></div>
+  <p>Hi @Dumitru,</p>
+
+<p>Thanks for taking time to comment.  Sorry I couldn't help you avoid bruised knuckles but hopefully this will help others. :)</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-1017">
+  <div class="who"><a href="http://john.do" rel="nofollow ugc">John Saddington</a><time datetime="2013-02-08T19:18:04Z">Feb 8, 2013</time></div>
+  <p>I messed this up on tons of plugins before I found a stackxchange post about it years ago. Bruised knuckles? +1 for me too.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-1023">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-02-08T20:09:52Z">Feb 8, 2013</time></div>
+  <p>Hey @John,</p>
+
+<p>Thanks for the comment!</p>
+
+<p>You know we should get together sometime given we are both in Atlanta. Maybe I could come see that wonderful new office of your sometime and we could do lunch?</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-4285">
+  <div class="who"><a href="http://chris-wallace.com/2013/01/25/always-omit-closing-php-tags-in-wordpress-plugins/" rel="nofollow ugc">Always Omit Closing PHP Tags in WordPress Plugins | Chris Wallace</a><span class="kind">pingback</span><time datetime="2013-03-11T15:14:10Z">Mar 11, 2013</time></div>
+  <p>[...] Always Omit Closing PHP Tags in WordPress Plugins → [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-4932">
+  <div class="who">Seth Packham<time datetime="2013-03-15T20:42:40Z">Mar 15, 2013</time></div>
+  <p>This is good to know, and I would have never thought this construct was true! At the very least it is not evident. Thanks for the tip.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-5064">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-03-16T18:10:51Z">Mar 16, 2013</time></div>
+  <p>Hi @Seth,</p>
+
+<p>Thanks for the comment and yes it's lack of self-evidence is what bit me in the past and triggered me to write about it.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-95403">
+  <div class="who">Ben<time datetime="2013-11-02T02:48:41Z">Nov 2, 2013</time></div>
+  <p>Nothing worse, then spending a few hours trying to find a problem, only to find that its a silly extra line behind the closing tag. Especially frustrating with Ajax calls.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-99304">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-11-02T18:37:41Z">Nov 2, 2013</time></div>
+  <p>Hi @Ben,</p>
+
+<p>Thanks for the comment.  And yep. :)</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+  </div>
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2013/always-omit-closing-php-tags-in-wordpress-plugins/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.78d313c3f0de0b0459393b548bef3db0f511273105fda6c7857660ebdb57b9b2.js" integrity="sha256-eNMTw/DeCwRZOTtUi&#43;89sPURJzEF/abHhXZg69tXubI=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>
