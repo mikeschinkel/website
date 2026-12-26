@@ -1,0 +1,74 @@
+[
+ {
+  "id": 450,
+  "author": "Mark Birbeck",
+  "url": "http://internet-apps.blogger.com/",
+  "date": "2007-01-07T21:09:15Z",
+  "html": "<p>Mike,</p>\n\n<p>You should really take a look at &lt;a href=&quot;http://skimstone.x-port.net/introduction-to-rdfa&quot;&gt;RDFa&lt;/a&gt;. It's being worked on over at the W3C by leading standards proponents from the HTML, RDF and Creative Commons communities. It is similar to microformats in that the intention is to allow HTML to carry rich metadata, so making publishing of information like vCards, calendars, items for sale, and so on, much easier.</p>\n\n<p>But a key difference is that we don't spend time trying to define vocabularies, in the way that the microformats 'community' does, since vocabularies are best defined by experts in the particular field that needs the language (and they invariably already exist anyway).</p>\n\n<p>Another major difference is that we have a generic processing model. This means that not only do you only need one RDFa parser, but it also means that the rules for making different vocabularies work together are clear. Microformats seems to be getting bogged down in the need to create and maintain parsers for each langauge, and has no clear way to work out how to combine metadata from different languages.</p>\n\n<p>One last thing worth mentioning is that RDFa takes great pains to specify what exactly something 'means' in terms of RDF. That doesn't make the syntax any more difficult--we also have &lt;code&gt;rel=&quot;license&quot;&lt;/code&gt;, for example--and it doesn't mean that authors need to know anything about RDF either. But what it does do is allow the processing of documents that embed RDFa in such a way that they can benefit from the large number of rich processing tools that already exist for the Semantic Web.</p>\n\n<p>By using RDFa with HTML we don't create an &lt;em&gt;alternative&lt;/em&gt; to the Semantic Web, but we allow HTML documents to &lt;em&gt;join&lt;/em&gt; it; as Ben Adida from Creative Commons memorably put it once, we're &lt;strong&gt;bridging&lt;/strong&gt; the clickable and semantic webs.</p>\n\n<p>There is a &lt;a href=&quot;http://rdfa.info&quot;&gt;site devoted to RDFa&lt;/a&gt; which has links to the main documentation, bookmarklets, blog entries, demos, and so on.</p>\n\n<p>All the best,</p>\n\n<p>Mark Birbeck</p>\n\n"
+ },
+ {
+  "id": 451,
+  "author": "Mark Birbeck",
+  "url": "http://internet-apps.blogspot.com/",
+  "date": "2007-01-07T21:22:02Z",
+  "html": "<p>Mmm...the form says &quot;Some html is allowed&quot;, but none of my mark-up has worked! Apologies for the way it looks.</p>\n\n<p>I've also put the wrong link to my own blog, which is actually at http://internet-apps.blogspot.com/. I mention it because it has quite a lot on RDFa, web applications, mash-ups, microformats, etc.</p>\n\n"
+ },
+ {
+  "id": 452,
+  "author": "Tantek",
+  "url": "http://tantek.com/",
+  "date": "2007-01-08T02:18:18Z",
+  "html": "<p>Thanks for a very thoughtful post.  I for one am continuing to listen to your input and feedback.</p>\n\n"
+ },
+ {
+  "id": 453,
+  "author": "Andy Mabbett",
+  "date": "2007-01-08T09:42:02Z",
+  "html": "<p>&lt;a href=&quot;http://microformats.org/wiki?title=criticism&amp;curid=2431&amp;diff=0&amp;oldid=12274&amp;rcid=21813&quot;&gt; a reference to this post&lt;/a&gt; on the microformats wiki has been censored.</p>\n\n"
+ },
+ {
+  "id": 454,
+  "author": "Andy Mabbett",
+  "date": "2007-01-08T09:49:13Z",
+  "html": "<p>&gt;I for one am continuing to listen to your input and feedback.</p>\n\n<p>While describing it as a &quot;vague emotional statement which was not actually a criticism of microformats per se&quot;</p>\n\n"
+ },
+ {
+  "id": 455,
+  "author": "Marcus",
+  "date": "2007-01-08T14:16:39Z",
+  "html": "<p>I think the most interesting thing about &quot;Microformats&quot; (sorry, gotta quote that, it's quite annoying that an intrinsically generic term would be dominated by such a limited standard), is that they feel the need for top-down control of something as wide-ranging as</p>\n\n<p>It seems clear the idea is good but the process has to essentially throw open the doors openness if they want to really succeed. Again, such a shame that such a generic term is associated with the top-down approach.</p>\n\n<p>On the other hand, the only thing that bothers me is their project name. Other than that, the concept is so simple and easy to use that proliferation certainly doesn't rely on their ideas or concepts, or even community.</p>\n\n<p>Really pretty funny this posted is labeled as vague and emotional by Tantek. Its anything but that. I think you should wear your censorship as a badge of honor.</p>\n\n<p>Design by committee == always bad for implementations. The minute they stepped out of the conceptual design, into the concrete implementation, they should have left the committee driven control far behind, but they didn't, IMHO.</p>\n\n"
+ },
+ {
+  "id": 456,
+  "author": "Tantek",
+  "url": "http://tantek.com/",
+  "date": "2007-01-08T17:15:13Z",
+  "html": "<p>Mike, it appears that your blog has been chosen by a particular individual as a place for exaggeration and drama.  I stand by my statements - your blog post as a whole is quite thoughtful, and I'm still absorbing everything in it.</p>\n\n<p>Unfortunately that particular individual chose to extract only a vague emotional statement from your blog post which was not really a criticism of microformats per se, more about enthusiasim around, and then add that statement to the &quot;criticism&quot; page, which I considered off topic and thus removed.  Furthermore, this same individual exaggerates/inflames with terms like &quot;censorship&quot; when obviously anything on a wiki is always present in diffs and therefore not censored.</p>\n\n<p>Mike, I encourage you to add to the criticism page yourself, you don't need a member of the community who is currently moderated on the mailing list due to his misbehavior speaking for you and potentially misrepresenting you.</p>\n\n<p>Thanks,</p>\n\n<p>Tantek</p>\n\n"
+ },
+ {
+  "id": 457,
+  "author": "Andy Mabbett",
+  "date": "2007-01-08T17:43:16Z",
+  "html": "<p>What a pity that Tantek feels the need to resort to dishonesty, &quot;snarky&quot; insinuation and ad hominem abuse.</p>\n\n<p>My posts to the moderated list are currently being censored by him, because I failed to comply with a *request* he made, to cease posting reasoned criticism of his unreasonable and hypocritical behaviour, before that request had even reached me.</p>\n\n<p>His claim that non-visible past-content is not censored is ludicrous. It goes against his own claims about hidden meta-data, and is akin to the censoring of books in a library by removing them from shelves and catalogues. Any fool can see through that argument.</p>\n\n<p>Tantek: If you objected to the quote I extracted from Mike's post, &quot;I've come to the conclusion that my enthusiasm for Microformats was unfortunately premature&quot; (which strikes me as a pretty fair one-sentence representation of his comments, which he titled &quot;Enthusiasm for Microformats Premature&quot;; I'm sure he'll say if that's not so), why didn't you amend it, or append your view, rather than simply censoring both it *and* the link to the comment?</p>\n\n"
+ },
+ {
+  "id": 458,
+  "author": "Tantek",
+  "url": "http://tantek.com/",
+  "date": "2007-01-08T18:43:56Z",
+  "html": "<p>Andy,</p>\n\n<p>You've proved my point about your tendency to overdramatize, inflame, and exaggerate.  In addition, you continue to provide weak arguments by analogy (wiki diffs accessible through a user interface and hidden meta-data?), perhaps for the purpose of simply being argumentative as you have on the microformats mailing list.</p>\n\n<p>The tone of discussion on Mike's blog (and his comments) is up to him to moderate, but your above statements are good examples why you have been moderated on the microformats lists.</p>\n\n<p>I want to end this on a positive note however (as this will be last comment on this post regarding your comments) - you have made some positive contributions to microformats, both on the wiki and in the mailing lists, and I continue to hope that you focus on such positive contributions and avoid negative outbursts, drama-baiting, inflaming, exaggeration, and argumentativeness.</p>\n\n<p>Thanks,</p>\n\n<p>Tantek</p>\n\n"
+ },
+ {
+  "id": 459,
+  "author": "Andy Mabbett",
+  "date": "2007-01-08T18:54:27Z",
+  "html": "<p>What a pity that Tantek again feels the need to resort to dishonesty, &quot;snarky&quot; insinuation and ad hominem abuse...</p>\n\n"
+ },
+ {
+  "id": 460,
+  "author": "l.m.orchard",
+  "url": "http://decafbad.com/",
+  "date": "2007-01-09T05:23:24Z",
+  "html": "<p>@Mark: From the sounds of it, Microformats are just not what you're looking for.  It sounds like you want RDF or GRDDL or something more explicitly constructed, maybe with an XSLT transform to make it human readable.</p>\n\n<p>The Microformat way to avoid &quot;naming conflicts in the wild&quot; is by avoiding &quot;a large number of interoperable Microformats.&quot;  As for &quot;non-visible Microformats,&quot; it says &quot;Designed for humans first and machines second&quot; right on the front page of microformats.org - what can humans do with invisible information?</p>\n\n<p>From my understanding of it, Microformats are a way to pave the cow paths already trod upon by blogs, wikis, social sites, etal.  Trying to &quot;address... vertical and vendor-specific needs&quot; seems like a different goal to me.</p>\n\n<p>It just sounds like you're just reaching for a different tool, and your hand happened to land on Microformats.</p>\n\n"
+ }
+]

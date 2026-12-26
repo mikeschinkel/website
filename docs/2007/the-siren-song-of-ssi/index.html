@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Siren Song of SSI | Mike Schinkel</title>
+<meta name="description" content="I needed to get a small content website up and running for a project a friend of mine and I are working on, and we started discussing what to use; i.e. raw HTML, a web framework, a …">
+<link rel="canonical" href="https://mikeschinkel.com/2007/the-siren-song-of-ssi/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="The Siren Song of SSI">
+<meta property="og:description" content="I needed to get a small content website up and running for a project a friend of mine and I are working on, and we started discussing what to use; i.e. raw HTML, a web framework, a …">
+<meta property="og:url" content="https://mikeschinkel.com/2007/the-siren-song-of-ssi/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2007/the-siren-song-of-ssi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Siren Song of SSI">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2007-01-31T03:08:57-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Jan 31, 2007">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2007</span>
+    <h1>The Siren Song of SSI</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2007-01-31" data-pagefind-meta="iso[datetime]">January 31, 2007</time>
+      <span data-pagefind-meta="read">8 min read</span>
+      
+      <span data-pagefind-meta="topic"><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/web/">Web</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2007 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p>I needed to get a small content website up and running for a project a friend of mine and I are working on, and we started discussing what to use; i.e. raw HTML, a web framework, a CMS, or something else. I have experience on ASP, IIS, and Windows Server using my own mini ASP-based framework but I&rsquo;ve got very little experience on our chosen deployment platform and hence am not productive on any of the common platforms in use on Linux. So my friend, thinking I was unfamiliar with SSI suggested that I just use SSI with HTML, to which I replied:</p>
+<blockquote>
+<p><em>Oh, I&rsquo;ve done that in the past; I built up a pretty robust set of SSI templates, but it took me a while to get the feel of the language and make it all work. So I don&rsquo;t want to reinvent the wheel.</em></p>
+</blockquote>
+<p>To which he replied:</p>
+<blockquote>
+<p><em>But SSI is beautifully simple. You write a couple lines for your header, say, then throw it in a file. Then you write a page containing whatever content you want, with a call to include that header file at the top of the document. Then&hellip;well, that&rsquo;s it. It takes no time to &ldquo;learn&rdquo;, requires no programming, and seems perfectly sufficient for what you want.</em></p>
+</blockquote>
+<p>Sigh.</p>
+<p>But as I was thinking about how to reply, I realized that my reply would make an interesting blog post. So here it is; I&rsquo;m going to build a simple website and use SSI to eliminate all the inevitable duplication. Let&rsquo;s see how it goes.</p>
+<p>First thing is to create a header and a footer (please forgive the lack of DOCTYPE and of obvious things we&rsquo;d add as I&rsquo;m trying to make my examples easy to follow. And the omission of DOCTYPE and other specifics won&rsquo;t affect my main points anyway):</p>
+<h3 id="headerinc"><strong>header.inc</strong>:</h3>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;&lt;</span><span class="nt">body</span><span class="p">&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<h3 id="footerinc"><strong>footer.inc</strong>:</h3>
+<blockquote>
+
+<figure class="code" data-lang="text">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&lt;/body&gt;&lt;/html&gt;</span></span></code></pre></div>
+</figure></blockquote>
+<p>Next step is to create a template for all our web pages; we&rsquo;ll start by creating the home page:</p>
+<h3 id="indexhtml"><strong>index.html</strong>:</h3>
+<blockquote>
+
+<figure class="code" data-lang="text">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/header.inc&#34; --&gt;
+</span></span><span class="line"><span class="cl">The web page&#39;s HTML content would go here
+</span></span><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/footer.inc&#34; --&gt;</span></span></code></pre></div>
+</figure></blockquote>
+<p>So far, so good.  Next let&rsquo;s add a menu to <strong>header.inc</strong> that will be on all pages in the website. We&rsquo;ll need to use CSS styling for the menu, so we&rsquo;ll add a LINK element allowing us to bring in CSS:</p>
+<h3 id="headerinc-1"><strong>header.inc</strong>:</h3>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&#34;stylesheet&#34;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;text/css&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;/style.css&#34;</span> <span class="na">mce_href</span><span class="o">=</span><span class="s">&#34;/style.css&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">ul</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;menu&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/&#34;</span><span class="p">&gt;</span>Home<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">products</span><span class="err">/&#34;</span><span class="p">&gt;</span>Products<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">downloads</span><span class="err">/&#34;</span><span class="p">&gt;</span>Downloads<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">store</span><span class="err">/&#34;</span><span class="p">&gt;</span>Purchase<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">faq</span><span class="err">/&#34;</span><span class="p">&gt;</span>FAQ<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">about</span><span class="err">/&#34;</span><span class="p">&gt;</span>About<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">contact</span><span class="err">/&#34;</span><span class="p">&gt;</span>Contact Us<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>Great! Now let&rsquo;s start building out our website. Let&rsquo;s add three, five, ten, twenty five web pages, and more. These SSI are pretty nice, no?</p>
+<p>But wait. Someone mentions to us that none of our web pages have titles. Bummer; titles are really important for usability, and super important for search engine optimization. Oops.</p>
+<p>So how are we going to fix this? Hmm, looks like we need to split header.inc into two parts and add a &lt;title&gt; element spanning the two.</p>
+<h3 id="header1inc"><strong>header1.inc</strong>:</h3>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&#34;stylesheet&#34;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;text/css&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;/style.css&#34;</span> <span class="na">mce_href</span><span class="o">=</span><span class="s">&#34;/style.css&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<h3 id="header2inc"><strong>header2.inc</strong>:</h3>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">ul</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;menu&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/&#34;</span><span class="p">&gt;</span>Home<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">products</span><span class="err">/&#34;</span><span class="p">&gt;</span>Products<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">downloads</span><span class="err">/&#34;</span><span class="p">&gt;</span>Downloads<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">store</span><span class="err">/&#34;</span><span class="p">&gt;</span>Purchase<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">faq</span><span class="err">/&#34;</span><span class="p">&gt;</span>FAQ<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">about</span><span class="err">/&#34;</span><span class="p">&gt;</span>About<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">contact</span><span class="err">/&#34;</span><span class="p">&gt;</span>Contact Us<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>Well that&rsquo;s done, but now we need to go and fixup all those three, five, ten, or twenty five odd web pages, right? I guess it&rsquo;s going to look something like this:</p>
+<blockquote>
+
+<figure class="code" data-lang="text">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/header1.inc&#34; --&gt;
+</span></span><span class="line"><span class="cl">Page title goes here
+</span></span><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/header2.inc&#34; --&gt;
+</span></span><span class="line"><span class="cl">The web page&#39;s HTML content would go here
+</span></span><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/footer.inc&#34; --&gt;</span></span></code></pre></div>
+</figure></blockquote>
+<p>I guess that wasn&rsquo;t too bad. But wait. It becomes clear some of our pages need to omit the menu. Hmm. I guess we need to split the menu out of <strong>header2.inc</strong> and into it&rsquo;s own file.</p>
+<h3 id="header2inc-1"><strong>header2.inc</strong>:</h3>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<h3 id="menuinc"><strong>menu.inc</strong>:</h3>
+<blockquote>
+
+<figure class="code" data-lang="html">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">html</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">ul</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;menu&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/&#34;</span><span class="p">&gt;</span>Home<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">products</span><span class="err">/&#34;</span><span class="p">&gt;</span>Products<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">downloads</span><span class="err">/&#34;</span><span class="p">&gt;</span>Downloads<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">store</span><span class="err">/&#34;</span><span class="p">&gt;</span>Purchase<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">faq</span><span class="err">/&#34;</span><span class="p">&gt;</span>FAQ<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">about</span><span class="err">/&#34;</span><span class="p">&gt;</span>About<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href-</span><span class="err">&#34;/</span><span class="na">contact</span><span class="err">/&#34;</span><span class="p">&gt;</span>Contact Us<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;</span></span></span></code></pre></div>
+</figure></blockquote>
+<p>I guess that means <em>NOW</em> we need to revisit those three, five, ten, or twenty five odd web pages <em>AGAIN</em>, right? They should probably all look something like this:</p>
+<blockquote>
+
+<figure class="code" data-lang="text">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/header1.inc&#34; --&gt;
+</span></span><span class="line"><span class="cl">Page title goes here
+</span></span><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/header2.inc&#34; --&gt;
+</span></span><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/menu.inc&#34; --&gt;
+</span></span><span class="line"><span class="cl">The web page&#39;s HTML content would go here
+</span></span><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/footer.inc&#34; --&gt;</span></span></code></pre></div>
+</figure></blockquote>
+<p>Sheesh! What&rsquo;s with this SSI concept? I thought it was suppose to eliminate the need to change every web page file every time we needed to modify a site&rsquo;s architecture. Why then do we have to keep making all these sweeping changes?</p>
+<p>What&rsquo;s more, those web pages are really hard to read, what with all the cryptic SSI syntax obscuring the logic in the page.</p>
+<p>So I&rsquo;ve shown two simple examples of where a web site rearchitecture requires refactoring of (almost) all of the web pages in a site when SSI is used naively. Yet I could go on. And on. And on. And on. The problem is that you can&rsquo;t easily parameterize SSI files (easily) and then capture those parameters in pure HTML. And even if you could, you&rsquo;d be programming, and you&rsquo;d have to learn how to do it! We&rsquo;re going full circle, you know?</p>
+<p>Which brings me to a question: &ldquo;<em><strong>Are Server-Side Includes Bad</strong></em>?&rdquo; And the answer is: &ldquo;<em>Of course not, but you do need to know how to use Server-Side Includes properly, and they are really only beneficial when paired with a server-side scripting language</em><a href="/2007/the-siren-song-of-ssi/#scripting-20070131">[1]</a>.&rdquo; I&rsquo;ve actually used SSI on every web project I&rsquo;ve every worked on, save the very first. But I have a rule of thumb when using SSI: I generally only use one SSI per web page file, and I include that SSI at the top of the web page file.  My single include file actually includes my library of scripting functions and is a mini-framework of sorts.</p>
+<p>So that you can see a good way to use SSI, I&rsquo;ll show a quick example. The majority of my web experience has been on programming ASP websites so I&rsquo;ll use ASP and VBScript syntax. For those not familiar, ASP/VBScript is relatively similar to programming in PHP albeit PHP has moved far beyond the capabilities of ASP since Microsoft dropped ASP and went on to focus its efforts on that that abomination they call ASP.NET<a href="/2007/the-siren-song-of-ssi/#asp.net-20070131">[2]</a>.</p>
+<h3 id="defaultasp"><strong>default.asp:</strong></h3>
+<blockquote>
+
+<figure class="code" data-lang="text">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&lt;%
+</span></span><span class="line"><span class="cl">   &#39;--Filname: /default.asp
+</span></span><span class="line"><span class="cl">%&gt;
+</span></span><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/sitedef.inc&#34; --&gt;
+</span></span><span class="line"><span class="cl">&lt;%
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">With page
+</span></span><span class="line"><span class="cl">   .Title= &#34;Page title goes here&#34;
+</span></span><span class="line"><span class="cl">   .Show()
+</span></span><span class="line"><span class="cl">End With
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Sub PageContent
+</span></span><span class="line"><span class="cl">%&gt;
+</span></span><span class="line"><span class="cl">The web page&#39;s HTML content would go here
+</span></span><span class="line"><span class="cl">&lt;%
+</span></span><span class="line"><span class="cl">End Sub
+</span></span><span class="line"><span class="cl">%&gt;</span></span></code></pre></div>
+</figure></blockquote>
+<p>For completion, I&rsquo;ll so a tiny subset of a workable <strong>sitedef.inc</strong> as showing and explaining the entire thing would be way out of scope for this article:</p>
+<h3 id="sitedefinc"><strong>sitedef.inc:</strong></h3>
+<blockquote>
+
+<figure class="code" data-lang="text">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&lt;%
+</span></span><span class="line"><span class="cl">   &#39;--Filname: /sitedef.inc
+</span></span><span class="line"><span class="cl">   Option Explicit
+</span></span><span class="line"><span class="cl">%&gt;
+</span></span><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/funclib1.inc&#34; --&gt;
+</span></span><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/funclib2.inc&#34; --&gt;
+</span></span><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/funclib3.inc&#34; --&gt;
+</span></span><span class="line"><span class="cl">&lt;!-- include virtual=&#34;/and-so-on.inc&#34; --&gt;
+</span></span><span class="line"><span class="cl">&lt;%
+</span></span><span class="line"><span class="cl">Dim pageSet page= New PageClass
+</span></span><span class="line"><span class="cl">Class PageClass
+</span></span><span class="line"><span class="cl">   ...
+</span></span><span class="line"><span class="cl">End Class
+</span></span><span class="line"><span class="cl">%&gt;</span></span></code></pre></div>
+</figure></blockquote>
+<p>A quick rundown of <strong>sitedef.inc</strong> shows the first line being a comment to document the file name for print-outs, etc.. Next is the directive <em><strong>Option Explicit</strong></em> that turns on error reporting for undeclared variables.</p>
+<p>Then you can see several times the use of embedded SSI to bring in other files from my VBScript library of functionality. As a note, at first I thought that incluing everything even if it wasn&rsquo;t needed would cause poor performance but I later realized everything was cached and there really were no performance problems at all. At least this is true on  ASP and IIS; I can&rsquo;t yet speak for PHP or other languages on Linux and Apache.</p>
+<p>Then we have the declaration of the &ldquo;<em>page</em>&rdquo; variable which you saw used in <strong>default.asp</strong> above, the creation of a new instance of the page variable, and the skeleton declaration of the &ldquo;<em>PageClass</em>&rdquo; class. Note that VBScript is case insensitive and won&rsquo;t let you reuse symbols so the &ldquo;<em>page</em>&rdquo; variable and a class named just &ldquo;<em>Page</em>&rdquo; would have clashed hence the use of the suffix &ldquo;<em>Class</em>&rdquo; on &ldquo;<em>PageClass</em>.&rdquo;</p>
+<p>With <strong>sitedef.inc</strong> we can now create our three, five, ten, twenty five, or more web pages using the template shown for <strong>default.asp</strong> and (almost) never have to modify them when we refactor the code in our server-side includes. <em><strong>Much</strong></em> more maintainable than SSI and HTML alone. Which brings me back to my friend&rsquo;s statement, a portion of which I repeat below:</p>
+<blockquote>
+<p><em>But it takes no time to &ldquo;learn&rdquo;, requires no programming, and seems perfectly sufficient for what you want.</em></p>
+</blockquote>
+<p>If you are going to use SSI and you want it to be maintainable, it actually does require you learn server-side programming. Maybe we are only talking about three or five web pages for the project today, but we all know that things change quickly and before you know it, there will be fifty web pages or more.</p>
+<p>And who wants to architect a website such that you have to rearchitecture as soon as it grows? Not me. :)</p>
+<h2 id="footnotes">Footnotes</h2>
+<p><a id="footnotes-20070131"></a></p>
+<ol>
+<li><a id="scripting-20070131"></a>When I say server-side scripting I&rsquo;m using the term &ldquo;scripting&rdquo; liberally to refer to any server-side programming solution including platforms that use Java and C#.</li>
+<li><a id="asp.net-20070131"></a>Please don&rsquo;t misquote me; it&rsquo;s not the .NET framework, .NET languages, and the common language runtime I dislike; it&rsquo;s the ASP.NET web framework that I think is misguided.</li>
+</ol>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/asp/">ASP</a><a href="/archive/tags/asp-dotnet/">ASP.net</a><a href="/archive/tags/html/">HTML</a><a href="/archive/tags/php/">PHP</a><a href="/archive/tags/ssi/">SSI</a><a href="/archive/tags/vbscript/">VBScript</a><a href="/archive/tags/web-developers/">Web Developers</a><a href="/archive/tags/web-frameworks/">Web Frameworks</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(1)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-461">
+  <div class="who"><a href="http://nmyrunsw.com" rel="nofollow ugc">kwunkdoi</a><time datetime="2007-02-22T12:28:06Z">Feb 22, 2007</time></div>
+  <p>[URL=http://sljckaua.com]faqpsivu[/URL]  &lt;a href=&quot;http://fnztzshp.com&quot;&gt;oejtpqcc&lt;/a&gt;  tsvytlyf http://bpbauhrv.com fjdpdzhu tzozcsxg</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2007/the-siren-song-of-ssi/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

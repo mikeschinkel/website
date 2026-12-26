@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Hunt for a New Programming Language | Mike Schinkel</title>
+<meta name="description" content="When it comes to programming on the modern-day GUI (post-DOS) platform, the vast majority of my coding has been, in order of experience, using T-SQL, VBScript in ASP, and about …">
+<link rel="canonical" href="https://mikeschinkel.com/2007/on-the-hunt-for-a-new-programming-language/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="On the Hunt for a New Programming Language">
+<meta property="og:description" content="When it comes to programming on the modern-day GUI (post-DOS) platform, the vast majority of my coding has been, in order of experience, using T-SQL, VBScript in ASP, and about …">
+<meta property="og:url" content="https://mikeschinkel.com/2007/on-the-hunt-for-a-new-programming-language/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2007/on-the-hunt-for-a-new-programming-language.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="On the Hunt for a New Programming Language">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2007-02-19T22:51:48-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Feb 19, 2007">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2007</span>
+    <h1>On the Hunt for a New Programming Language</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2007-02-19" data-pagefind-meta="iso[datetime]">February 19, 2007</time>
+      <span data-pagefind-meta="read">9 min read</span>
+      
+      <span data-pagefind-meta="topic"><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/web/">Web</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2007 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p>When it comes to programming on the modern-day GUI (post-DOS) platform, the vast majority of my coding has been, in order of experience, using T-SQL, VBScript in ASP, and about equal parts classic VB (v3.0 to v6.0) and VB.NET. As you can see from my order of experience, I&rsquo;m really a database guy, and since the beginning of the web I&rsquo;ve always viewed the web as somewhat of a database publishing environment (anyone remember the DOS product <a href="http://www.google.com/search?q=dbPublisher%20">dbPublisher Pro from Digital Composition Systems</a>?) What&rsquo;s more the web allows a potentially infinite number of people to use a developer&rsquo;s database publishing apps without any extra effort to distribute them. Finally, the web provides ability to capture evidence the apps were run, how often, and by how many people. Is it any wonder I have more of inclination to develop for the web as opposed to desktop applications? Back during the period from 1994 to 2006 when I ran <a href="http://www.xtras.net/">VBxtras/Xtras.Net</a> where we where a reseller of ActiveX controls and then later .NET components, I never really thought about the cost of add-on components. Almost anything I wanted to play with I can get an NFR (not-for-resale) copy just by sending an email or picking up the phone. Although I still have many of those relationships from a decade+  in the business, I hesitate to ask for NFRs these days except from my really close friends simply because this business I&rsquo;m in today has nothing to do with benefiting those people. So numerous facts have me giving up on my prior five year assumption that I would someday learn VB.NET at an advanced level and have me instead actively considering alternatives:</p>
+<ol>
+<li>As I just stated, the fact I now have to pay for third party components and tools means I&rsquo;m paying more attention to cost of acquisition,</li>
+<li>My recent favorable impressions of open-source developer tools and components, on par with some of the best tools ever sold by Xtras.Net,</li>
+<li>My increasing <a href="/2007/microsofts-obsolete-process-and-release-cycle/" title="Microsoft&#39;s Developer Division&#39;s Process and Release Cycle">frustration</a> with the Microsoft developer division&rsquo;s process and release cycle,</li>
+<li>All best web applications seem to target <a href="http://en.wikipedia.org/wiki/LAMP_%28software_bundle%29" title="Linux, Apache, MySQL, and Perl/Python/PHP">L.A.M.P.</a> such as <a href="http://www.mediawiki.org/wiki/MediaWiki">Mediawiki</a>, <a href="http://www.wordpress.org/">WordPress</a>, <a href="http://www.vbulletin.com/">vBulletin</a>, <a href="https://web.archive.org/web/20070206213424/http://subversion.tigris.org/">Subversion</a>, <a href="http://trac.edgewall.org/">Trac</a>,  <a href="https://web.archive.org/web/20061202023511/http://www.rubyonrails.com/">Ruby On Rails</a>, <a href="http://www.django.org/">Django</a>, etc. and all but one of them are free to use</li>
+<li>Completely preconfigured stacks (including O/S) that are becoming available for download as a <a href="https://web.archive.org/web/20070304122922/http://www.vmware.com/vmtn/appliances/" title="VMware Virtual Appliance Marketplace">VMware appliance</a>,</li>
+<li>Recognizing that <a href="http://www.ubuntu.org/" title="Ubuntu Linux">Ubuntu</a>&rsquo;s has an approach strategic enough to result in Microsoft being profiled in a revised edition of <a href="/2005/simple-tech-recombined-spurs-disruptive-innovation/">Clayton Christensen&rsquo;s Innovator&rsquo;s Dilemma</a> as yet another example of why great companies loose their leadership position,</li>
+<li>And lastly <a href="/2007/iis-70-too-little-too-late/">my rising disgust for ASP.NET</a> (and I promise I will blog about those specific soon&hellip;)</li>
+</ol>
+<p>By the way, even though I dislike ASP.NET, I do still really like the .NET Framework and programming model. Oh and a note about the first point; whereas there <em><strong>is</strong></em> good open-source tools available for .NET, the operative word is &ldquo;<em>tools</em>&rdquo; not components. When you compare what&rsquo;s available to freely use for .NET compared to what&rsquo;s available for any of the &ldquo;P&quot;s (Perl, Python, and PHP), .NET just can&rsquo;t compare, at least not in depth or breadth. Of course being commercial products the .NET third party components are more polished and of course have commercial support available. However, unless you are big company that needs to CYA and have a throat to choke, those are often dubious benefits especially when you consider the benefits of open-source (i.e. source code, and the ability to fix something and contribute it back so you&rsquo;ll know it stays fixed!) Anyway, I could write for hours on the pros and cons for open source vs. commercial developer components and tools but that&rsquo;s not the subject of this post. The subject is about which language I will focus the majority of my future attentions on learning and using, and I&rsquo;d love to get your input before I decide. Here are the current contenders:</p>
+<dl><dt><a target="_blank" href="http://www.php.net/">PHP</a> </dt><dd>All the major web apps I mentioned above seem to be built using PHP and I'm currently running many of those apps, PHP is pretty similar to the ASP that I know so well, it's web-specific, there is a huge support community, it runs on both Windows and Linux, and every Linux web host known to man seems to offer it preinstalled. However, there seems to be lots more crap PHP code examples littering websites than good PHP code examples making it harder to learn so it might be hard to seperate the wheat from the chafe, it is not easy to configure on Windows Servers (especially at a&nbsp;shared web host),&nbsp;and no one individual framework seems to have gotten the lion's share of the market attention so picking one would be a crap shoot. Oh, and it uses those infernal semi-colons just like C#. </dd><dt><a target="_blank" href="http://www.rubyonrails.org/">Ruby on Rails</a> </dt><dd>Ruby and it's framework Rails have gotten tons of attention and it seems all the cool kids are doing it, especially lots of the Web 2.0 startups, it is very database-centric, has <a target="_blank" href="http://www.juixe.com/techknow/index.php/2006/07/17/creating-custom-rails-routes/">very elegant URL mapping functionality</a>, and it seems you can get web apps built really fast using it. And <a target="_blank" href="https://web.archive.org/web/20070302113924/http://plas.fit.qut.edu.au/ruby.net/">Ruby.NET</a>&nbsp;is also on the horizon meaning I might be able keep my toe in .NET. However, the community comes across as just a little bit <em>too religious </em>and I'm generally alergic to that, AFAIK it doesn't&nbsp;run on Windows, or&nbsp;at least not for shared hosting. Plus I've had people I respect tell me that Ruby doesn't have nearly as many users as the &quot;P&quot; languages, that Rails it not nearly as mature as its purported to be, and that Rails makes simple thing simple but complex things extremely difficult. And the number of available web hosts that offer it is quite limited. </dd><dt><a target="_blank" href="http://www.python.org/">Python</a> </dt><dd>Unlike PHP, it seems Python is well suited for both web and desktop apps, which might come in handy from time to time, and a shipping <a target="_blank" href="http://www.ironpython.org">IronPython</a> means that I definitely can keep my toe in .NET. The <a target="_blank" href="http://www.djangoproject.com/">Django</a> framework seems to be a little more mature and have a little&nbsp;less religion than RoR, and Django also has nice <a title="Django's URL Mapping Functionality" target="_blank" href="https://web.archive.org/web/20071018204846/http://www.oreillynet.com/onlamp/blog/2006/02/url_mappings_in_django_keep_ge.html">URL mapping functionality</a>, albeit slightly less elegant than RoR. And it seems to run equally well on Linux and Windows. However, Django seems more document publishing-centric and less database-centric, there are very few web hosts that support DJango, and I've heard it is a real bitch to get working on a web host. </dd><dt><a target="_blank" href="http://en.wikipedia.org/wiki/Visual_Basic_.NET">VB.NET</a>+<a target="_blank" href="http://www.castleproject.org/">Castle</a>/<a target="_blank" href="https://web.archive.org/web/20070220224544/http://www.castleproject.org/monorail/">MonoRail</a>(+<a target="_blank" href="http://www.mono-project.com/">Mono</a>) </dt><dd>But then again, maybe I <em>will </em>stick with VB.NET. The Castle/Monorail project is supposed to be a lot like RoR, and I'd even have the option to use Mono on Linux. However, the third party tools are definitely wanting, most web hosts haven't a clue&nbsp;what Mono is, and they coded Castle/MonRail in C#, so I'd always be dealing with semi-colons... </dd><dt><a target="_blank" href="http://en.wikipedia.org/wiki/Active_Server_Pages">ASP</a>+<a title="Microsoft's Internet Information Server" target="_blank" href="http://www.iis.net/">IIS</a>+<a target="_blank" href="http://en.wikipedia.org/wiki/JScript">JScript</a> </dt><dd>I could stick with ASP, which I still like, and learn JScript to replace VBScript, the latter of which just has too many limitations when compared with the other current options. This clearly also runs on Windows and any Windows web host will&nbsp;support it, and I already know Windows backwards and forwards. On the other hand, I'll need to use <a target="_blank" href="https://web.archive.org/web/20070310070736/http://wiki.welldesignedurls.org/ISPAI_Rewrite">ISAPI Rewrite</a> for <a title="Well Designed URLs are Beautiful" target="_blank" href="/2005/well-designed-urls-are-beautiful/">clean URLs</a>, JScript on ASP&nbsp;it has no future and few code examples on the web, and <em>what third party components and tools</em> (<em>to speak of...</em>)?!? </dd><dt><a target="_blank" href="http://en.wikipedia.org/wiki/Active_Server_Pages">ASP</a>+<a title="Microsoft's Internet Information Server" target="_blank" href="http://www.iis.net/">IIS</a>+<a target="_blank" href="http://en.wikipedia.org/wiki/Visual_Basic_.NET">VB.NET</a> </dt><dd>I could also use develop VB.NET objects and call them from ASP; that's what we last did at Xtras.Net (and I think that is what they are still doing, last I checked...) Of course, calling .NET objects as ActiveX controls just doesn't <em>feel </em>right, and again there's that third party component and tools problem... </dd><dt><a target="_blank" href="http://www.microsoft.com/windowsserver2003/technologies/management/powershell/">PowerShell</a>+<a title="Microsoft's Internet Information Server" target="_blank" href="http://www.iis.net/">IIS</a>+???: </dt><dd>Of all the teams working on tools for developers over at Microsoft, the PowerShell team run by <a target="_blank" href="http://channel9.msdn.com/ShowPost.aspx?PostID=25506">Jeffrey Snover</a> is the only one that gets me excited anymore. And in an email from him (or was it a comment on my blog, I don't remember exactly) he said that PowerShell can do web, and will be able to do it more easily in the future.&nbsp;On the other hand, it's not here today, and what if webified PowerShell is just another way to do rubbish ASP.NET instead of what it should be, a url-based object-selector-and-invoker like Django or Rudy on Rails.&nbsp; And what's the chance it will ever run on Mono...? </dd><dt>Other: </dt><dd>Is there anything else do consider...? </dd></dl>
+<p>At this point I should probably explain what I&rsquo;m <em>not</em> considering, and why:</p>
+<dl><dt><a target="_blank" href="http://java.sun.com/">Java</a>&nbsp;on Anything: </dt><dd>Although I was really impressed at a <a target="_blank" href="http://developers.sun.com/events/techdays/">Sun Tech Days</a> recently here <a title="Sun Tech Days Atlanta" target="_blank" href="https://web.archive.org/web/20071018173832/http://www.oreillynet.com/onjava/blog/2007/01/sun_tech_days_atlanta.html">in Atlanta</a> , even the Sun people were all over dynamic languages with praise, like <a target="_blank" href="http://www.jython.org/">Jython</a> and <a target="_blank" href="http://jruby.sourceforge.net/">JRuby</a>.&nbsp;And though I <em>was</em> impressed with <a target="_blank" href="http://www.netbeans.org/">NetBeans</a> 5.5, all the other <em>&quot;enterprise&quot;</em> baggage like <a title="Java Enterprise Edition" target="_blank" href="http://java.sun.com/javaee/">J2EE</a> and <a title="Java Servlet Technology" target="_blank" href="http://java.sun.com/products/servlet/">Servlets</a> and <a target="_blank" href="http://java.sun.com/developer/technicalArticles/xml/WebAppDev3/">JSP Custom Tags</a> gives me the feeling I'd be jumping out of the frying pan and into the fire.&nbsp; Oh, and Java uses those infernal semi-colons too. </dd><dt><a target="_blank" href="http://en.wikipedia.org/wiki/C_Sharp">C#</a>&nbsp;on Anything: </dt><dd>One&nbsp;word: <em><strong>semi-colons!</strong></em>&nbsp; Sorry but if I'm going to go .NET, it's going to be VB.NET (or IronPython). VB.NET is so much more natural to me than C#, and there are things you just can't do in C# that you can do in VB.NET related to using &quot;implements&quot; on a method in an inherited class (I ran into that limitation of C# compared to VB.NET on a project several years ago where I was managing a pair of interns coding in C# and they hit a wall because of that limitation. I can dig it up if anyone cares, or better yet, can someone who knows the specifics explain it in comments?) </dd><dt><a target="_blank" href="http://www.perl.org/">Perl</a>&nbsp;on Apache: </dt><dd>Although my partner on <a target="_blank" href="http://t.oolicio.us/">Toolicious</a> <a target="_blank" href="http://inelegant.org/">Ben Coffey</a>&nbsp;who is a devoted&nbsp;disciple of Perl&nbsp;will cringe to hear this (yet again), I can't quite get my head around Perl, and they tide, at least today, is away from Perl. Of course Ben claims that will all change with Perl 5.0, but to me that remains to be seen and I'd rather go with a&nbsp;bird in the hand (i.e. one with a lot more active current user base) than a bird in the bush.&nbsp; But who knows, they say you should learn a new language every year; at&nbsp;any rate if he's right maybe I'll try and pick up Perl 5.0 in around 2012. :) </dd></dl>
+<p>So there you have it: my potential choices and non-choices. Any thoughts I which I should choose?  Any and all input will be appreciated and considered seriously.</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/asp-dotnet/">ASP.net</a><a href="/archive/tags/c-sharp/">C#</a><a href="/archive/tags/dbpublisher/">DBPublisher</a><a href="/archive/tags/dotnet/">DotNet</a><a href="/archive/tags/iis/">Internet Information Server</a><a href="/archive/tags/perl/">Perl</a><a href="/archive/tags/php/">PHP</a><a href="/archive/tags/powershell/">PowerShell</a><a href="/archive/tags/python/">Python</a><a href="/archive/tags/ruby-on-rails/">Ruby on Rails</a><a href="/archive/tags/ubuntu/">Ubuntu</a><a href="/archive/tags/url-design/">URL Design</a><a href="/archive/tags/vb-dotnet/">VB.net</a><a href="/archive/tags/virtualization/">Virtualization</a><a href="/archive/tags/web-based-apps/">Web-based Apps</a><a href="/archive/tags/opinion/">Opinion</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(27)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-482">
+  <div class="who">malcontent<time datetime="2007-02-20T07:23:36Z">Feb 20, 2007</time></div>
+  <p>Statistically speaking you will use something MS made. The overwhelming majority of windows developers only use languages made by MS. Even when clearly superior alternatives exist (see delphi) windows developers by and large will ignore it and opt for whatever MS puts out.</p>
+
+<p>Having said that let's presume that you will go against history and use a non MS language here is my advice.</p>
+
+<p>Use rails. While everybody has an ORM activerecord has more features and is easier to use then all of them. Rails has an awesome testing framework. Capistrano is the best deployment system out there. Migrations rock.</p>
+
+<p>It really is head and shoulders above everything else out there including ASP.NET.</p>
+
+<p>Oh and ruby is a joy.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-483">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2007-02-20T07:28:48Z">Feb 20, 2007</time></div>
+  <p>malcontent: Now you wouldn't be stereotyping, now would you? ;-)  (You should note has much I've been ranting about Microsoft and ASP.NET lately...)</p>
+
+<p>But seriously, thanks for the comment. Can I assume you are a Rails developer? What did you use before?  Have you programmed with ASP.NET? Do you have any experience with PHP or with Python? I will of course hold my thoughts so as not to bias anyone else's comments.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-484">
+  <div class="who">John S<time datetime="2007-02-20T09:16:34Z">Feb 20, 2007</time></div>
+  <p>You forgot to mention that Perl uses semi-colons. Also, version 5.0 of Perl came out years ago. You obviously haven't looked at that alternative too closely.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-485">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2007-02-20T09:29:01Z">Feb 20, 2007</time></div>
+  <p>John S: You are absolutely correct, I haven't looked at Perl too closely; there are only so many hours in the day. If version 5.0 came out years ago, it must have been 6.0 that Ben referred to. But it really doesn't matter because there are numerous things I'm looking at and I already know that Perl doesn't suit *me*.  I am not saying anything negative about it, just that it is not my preference. I far prefer something that has an active community where there is currently a lot of attention. I know that Perl has had an active community in the past, but in my view there is more activity in other areas today.  Besides that, I'm looking for a language that is more readable, like VB.NET compared to C#, one that doesn't use lots of complex idioms which I know Perl does. I guess in summary, I think Perl is for a more skilled programmer than I will ever be.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-486">
+  <div class="who"><a href="http://anthonyeden.com/" rel="nofollow ugc">Anthony Eden</a><time datetime="2007-02-20T11:54:46Z">Feb 20, 2007</time></div>
+  <p>Mike: I was a Java developer for the last 10 years, a Perl developer prior to that, and have used Python and PHP in the past, and now I develop most of what I do in Ruby. Ruby is definitely not a perfect language but it for the most part it is a joy to work with, and Rails really is a much better web framework than most of what's out there.<br>
+&lt;p&gt;<br>
+At work we deploy Rails apps on Windows using Apache as a proxy to mongrel (which is a fast server written in a mix of C and Ruby) and it works OK. It is not as performant as the same setup on Linux, but it's usable. There is work going on right now to get a new IIS FastCGI processor with one of their primary goals being to execute Rails apps, so we'll say how that goes. Also, there is a &lt;a href=&quot;http://www.sapphiresteel.com/&quot;&gt;Rails IDE built on Visual Studio&lt;/a&gt; which may be of interest.<br>
+&lt;p&gt;<br>
+In summary, you should give Ruby a try. If nothing else then perhaps you will find a useful tool for your toolbox, even if you don't end up going whole hog with it.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-487">
+  <div class="who"><a href="http://anthonyeden.com/" rel="nofollow ugc">Anthony Eden</a><time datetime="2007-02-20T11:55:42Z">Feb 20, 2007</time></div>
+  <p>Eh, sorry about the HTML in that last comment, I thought it would go through.</p>
+
+<p>You need a preview option. ;-)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-488">
+  <div class="who">hammett<time datetime="2007-02-20T12:00:05Z">Feb 20, 2007</time></div>
+  <p>Is your disgust about ASP.Net or WebForms?</p>
+
+<p>If I had 10 million dollars (ie didnt have to work), I'd embrace Ruby, albeit Rails is not perfect, the language is so so beautiful. But Ruby/Rails is simply not prepared for enterprise for a lot of reasons, so I'd stick with .Net platform and C#.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-489">
+  <div class="who">Ray<time datetime="2007-02-20T16:07:47Z">Feb 20, 2007</time></div>
+  <p>I've deployed Django on Linux and Windows without problems. The point you raise about it being &quot;document publishing-centric&quot; is a myth that stems from the fact that Django evolved in a newspaper publishing business. However, you can build any conceivable &quot;non-CMS-only&quot; app with it, the database access API is powerful and complete. Off the web, Python plays well as a general-purpose language overall; you'll have fun with it. It's mature and solid in a Windows environment too.<br>
+Of course, don't take anyone's word for anything -- try it out yourself. Just my 2c.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-490">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2007-02-20T19:29:17Z">Feb 20, 2007</time></div>
+  <p>Anthony Eden: Are there any good (an thorough) tutorials on getting Ruby working on Windows. I currently work from home and w/o other experienced programmers around to solve the installation and integration issues which I don't enjoy and have never been good with, an important criteria for me is that it doesn't require rocket science to get set up and use.  Also, I will probably try to learn everything I listed in some form or another, for example I need to learn some PHP as I can't write WordPress plugins using Ruby or Python and I'm sure there will in the future emerge a great apps on RoR and Django I want to run, but as there is only so much time in the day one will get the lion's share of my attention.</p>
+
+<p>Regarding the preview option, tell that to the developers of dasBlog!</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-491">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2007-02-20T19:40:52Z">Feb 20, 2007</time></div>
+  <p>hammet: I'm actually not 100% sure the distrinction between ASP.NET and WebForms; are they not one and the same? If you can detail the distinction, I'll clarify my feelings.</p>
+
+<p>I've run both dasBlog and DotNetNuke as well as tried to run .Text/CommunityServer and I can't be more unhappy with them and the HTML they generate and the architecture choice they made (both because of what's typical fo ASP.NET and because of what is prescribed by ASP.NET.)  OTOH, I have run Mediawiki, vBulletin, and WordPress and think they are much better web apps then anything I've seen on ASP.NET.</p>
+
+<p>As for being &quot;enterprise ready&quot;, I could care less about that. Not everyone is coding for use within the Fortune 1000 (though it is  certainly a worthy requirement for those who are.) I'm interested in building web apps that are quick to build, scale nicely, and have lots of support on the web. For example, Yahoo uses PHP and Google Python, so while those might not be &quot;enterprise ready&quot;, they do scale to global heights. And I can configure and run a Linux VM in Amazon's computing cloud and pay by the CPU cycle, but I can't do that with anything Windows.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-492">
+  <div class="who"><a href="http://hammett.castleproject.org" rel="nofollow ugc">hammett</a><time datetime="2007-02-20T19:47:05Z">Feb 20, 2007</time></div>
+  <p>You might not care, but your employer cares. And you dont need to be on Fortunate 1000 to have the need for data integrity across resources (ie more than one database), that only a 2PC can provide.</p>
+
+<p>And I'm not defending WebForms here. I think it's the second worst thing on earth, losing only to the fist EJB versions. But you dont need WebForms to have web application on .net.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-493">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2007-02-20T19:49:15Z">Feb 20, 2007</time></div>
+  <p>Ray: Thanks for your input.  How do you get Django running on Windows; IIS or Apache? If IIS, how?  As for the &quot;document publishing-centric&quot; being a myth, I'll admit 100% I'm going on hearsay at this point (hey, that's why I wrote this post, to try to get some clarity on the issues!)  However, I have noticed there does seem to be a lot of somewhat nasty infighting between Django folks and the rest of the Python community; what's all that about? I'm so tired of religious wars, I just want to get something useful developed and really enjoy the language I'm programming in. :)</p>
+
+<p>I have heard that Python is good for general-purpose language and works well on Windows (I couldn't do without my SpamBayes, for example!) And I have seen a lot of people in the W3C standards community are using Python (I wonder if that means it's like Pascal in the 80's; a great teaching language but not necessarily the best for serious work? Just asking...)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-494">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2007-02-20T20:27:51Z">Feb 20, 2007</time></div>
+  <p>hammet: I know my employer doesn't care, because I am my employer. :)</p>
+
+<p>And as far as I know, companies using open-source databases are not known for losing data; if that were the case many people would be making a huge stink but I don't see/hear that. Maybe I wouldn't build a banking apps on MySQL w/o transactions, but I could use Postgres. OTOH, I'm not going to be writing bank apps!</p>
+
+<p>Can you explain your distinction between ASP.NET vs. WebForms?  Don't get me wrong, I really *like* .NET or I wouldn't keep pounding Microsoft about things here on my blog. I just do not like ASP.NET or the limitations of IIS6, and IIS7 won't be widely deployed for years[1]. I even looked at maybe writing my own framework, but that just seemed like so much duplication of effort, and clearly I'd be on my own in extending it.</p>
+
+<p>Anyway, I just placed your name; you are the hammett from the CastleProject. Yes, I was interested in Castle, but one key thing turned me away from Castle, both because of what I might be required to do to get started using it, but more importantly what I said to me about the community. This thread[2] offered a sample VS2005 project using Castle yet had a broken link. After both my request and someone else's request to get an updated link to the project were ignored, I got the impression that Castle/MonRail wasn't a very active project and probably has a lot of yet-to-be-implemented functionality, and that if I started using it and ran into trouble I might not get timely help with using it (timely as in days, not months.) Now maybe my impression was wrong, but the fact the community abandonded a thread that offered a ready-to-run sample left me with a strong negative impression of the ongoing viability of the project.</p>
+
+<p>For an open-source project to gain significant momentum, which is a requirement for me to use it as a core platform, it really needs to make sure that initial success experiences come as quickly and as easily as possible. Just look at the wild success of Ubuntu Linux after only a few years. I tell you this not to rag on you but hopefully to impress upon you how important it is and to see you elevate to a high priority the creation of ready-to-run sample apps for VS2003, VS2005, *and especially* Visual Web Developer Express.  If you did the latter I'd download and try it out ASAP.  And if you link from the Castle Project home page, I bet a *lot* more people would too. I'll even be your guinea pig and give you feedback on a VWDE project if you like...</p>
+
+<p>P.S. If you can't trust anything besides .NET, why are you using phpbb for your forum, and not Community server?</p>
+
+<p>[1] http://www.mikeschinkel.com/blog/iis70toolittletoolate/<br>
+[2] http://forum.castleproject.org/viewtopic.php?t=35&amp;</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-495">
+  <div class="who"><a href="http://hammett.castleproject.org" rel="nofollow ugc">hammett</a><time datetime="2007-02-20T21:03:35Z">Feb 20, 2007</time></div>
+  <p>Mike, where did I say something against OSS databases? I mentioned 2PC, which I think all mainstream OSS database support, but not all platforms/languages API.</p>
+
+<p>About the community, any OSS project has difficult dealing with newbies. You request a file that was posted by someone else (not from the Castle Team), how can we support that. After all, to create a project on MR, just install the MSI and open VS.Net. Where's the difficulty?</p>
+
+<p>If you got that &quot;bad impression&quot; from Castle, well, sorry, but I guess it was a not very rational impression. Access our forum today and see that we have 4654 articles. More than 2k registered users. Also check our development lists on google groups... MR is our second most used project, losing only to ActiveRecord.</p>
+
+<p>About the WebForms and ASP.Net distinction, check the IHttpHandler documentation. WebForms is just a framework around an IHttpHandler implementation (on the Page class). Asp.net is the whole infrastructure that bridges .Net and the web, provides session management, authentication/authorizatioan and whatnot.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-496">
+  <div class="who"><a href="http://hammett.castleproject.org" rel="nofollow ugc">hammett</a><time datetime="2007-02-20T21:07:54Z">Feb 20, 2007</time></div>
+  <p>Last but not least, you seem to have a tendency to bend people words.</p>
+
+<p>&quot;P.S. If you can't trust anything besides .NET, why are you using phpbb for your forum, and not Community server?&quot;</p>
+
+<p>I use the best tool for the job, I'm not a .net freak. As I mentioned early I love Ruby, it is my preferred language, but I can't make money from it (at least not today) and I dont think it will be the best tool for the kind of project I'm involved, so I'd stick with .Net which is, well, nice. The best tool for the job also might indicate that I should use Java for a project, or PHP, or anything. It's not passion that drives a technology selection, but the project's scenario and goals.</p>
+
+<p>Community server does not offer me the flexibility that I can get from phpBB. Period.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-497">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2007-02-20T21:50:06Z">Feb 20, 2007</time></div>
+  <p>I thought you implied OSS databases, my apoligies.  But if it isn't the OSS databases that make it unworthy for enterprise development, what is missing?</p>
+
+<p>I disagree that any OSS project has difficult with newbies. Ubunutu and Ruby on Rails spring to mind. But I think the people behind both of those projects don't just think like heads-down developers and isntead have a strong marketing mindset. Unfortunately gaining significant marketshare requires good marketing.</p>
+
+<p>You can't necessarily support a file posted by someone else, but you can offer alternatives. Maybe you do but they were not obvious to me. But even so, as a steward for your community you should want to make sure such things are not left hanging because whether you like it or not, they make your community look bad. If people throw trash in your front yard, your neighbors judge you based on your homes appearance, they do not consider who threw the trash.</p>
+
+<p>Also, 4500+ articles is to me an indication of not much interest. Checking the forums on www.asp.net (admittedly sponsored by Microsoft) there are over 250,000 articles. And the Rails section on the Ruby forum proably gets 4500 articles in a week. I can't tell for Python as they are mailing list, but they have tons of them. And I can't even count how many on the PHP Developer's Network.</p>
+
+<p>And why no articles about Castle/MonoRail on places like SitePoint? (I only see it mentioned here [1]) Someone really needs to evangelize Castle/MonoRail and write articles at all the places web developers read, or it will continue to be a nice idea with little traction.</p>
+
+<p>And please don't attack the messenger on this; Frankly I'd *love* to see Castle/MonoRail because the well known alternate to ASP.NET so I'm only offering this in hopes to help, not criticize.</p>
+
+<p>Now you can attack my &quot;rationalism&quot; is you like, but when every day I am bombarded with a 100 times more information than I can process, I have to make snap judgements and move on and not every one of those judgements will be sound. I am only human. But I expect I'm no different than most in the amount of innundataion I experience so you can either take my experience as a data point to consider, or you can condescend me and make yourself feel superior. However I would offer than the former approach would help achieve great market penetration and that latter approach would be harmful to what I assume your goals are for the project.</p>
+
+<p>As for just installing the MSI, does it work out of the box for VWDE? Or SharpDevelop? I've decided I explicitly want a more agile environment than the full Visual Studio. And something tells me I'm not alone, especially since the former are free and the latter is not (although I do have it in my MSDN.)</p>
+
+<p>As for WebForms vs. ASP.NET, most of my complains are about WebForms, but some are about ASP.NET. It hides too many things making debugging difficult. For example, why does one have to post twice the comments twice on this blog to get it to take? That's a weird caching problem that I'm still not sure if dasBlog has fixed. And it's probably loosing me tons of comments (Grrr..); I don't have that problem with WordPress.</p>
+
+<p>And why does ASP.NET unload itself if no one has accessed a page in a while, making small traffic websites *painfully* slow to load a page? However, I don't know all the facts yet, these are just my impressions about the ASP.NET aspects. I'll need to do more ressearch on those before I can state conclusively what I feel the problems are.</p>
+
+<p>P.S. I almost lost this post because of dasBlogs/ASP.NET's caching issues. Grrr...</p>
+
+<p>[1] http://www.sitepoint.com/forums/showthread.php?p=3251117</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-498">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2007-02-20T22:03:23Z">Feb 20, 2007</time></div>
+  <p>&gt;&gt; Last but not least, you seem to have a tendency to bend people words. <br>
+&quot;P.S. If you can't trust anything besides .NET, why are you using phpbb for your forum, and not Community server?&quot;</p>
+
+<p>No more than you :)  Seriously, you justified .NET as being the only solution because the other solutions where not &quot;enterprise ready&quot; when I made no mention of such a requirement but instead I mentioned my interest in publishing data to the web. Given that your answer could easily be read as &quot;the only valid solution for the web is .NET and C#&quot; (and not even VB.NET), my question was fair. Now I'm *not* attacking you, I'm merely addressing that fact that you said I twisted your words which I do not think is a fair accusation given the context.  I also still don't know what your valid criticsm is of Ruby on Rails (or PHP or Python/Django) other than you currently can't find clients willing to pay you to program in them (admittedly, a strong concern for those who make their money programming for others!)</p>
+
+<p>As for the right tool for the job I agree, especially when dealing with clients. My situation is I'm looking for a language I can use for *my* projects where *I* set the requirements. Given I'm not nor will I ever be a full time developer it's critical for me to use something where I can be be as productive as possible and where I don't run into all kind of configuration issues.</p>
+
+<p>As for Community server vs. phpBB, as an owner of a Community Server Professional license, I COULD NOT AGREE MORE.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-499">
+  <div class="who"><a href="http://illuminosity.net/" rel="nofollow ugc">Lach</a><time datetime="2007-02-21T21:56:50Z">Feb 21, 2007</time></div>
+  <p>Hey Mike,</p>
+
+<p>Personally I'd avoid PHP. I don't liek the mindset in a good deral of the PHP community when it comes to community, and the language itself just seems so ugly and cumbersome these days. If my web site was written in Django instead of PHP I'd have fixed the comment problems on my blog by now. :)</p>
+
+<p>When it comes to Django, I just have a few comments to make. Like Ray says, it's really not document-centric. The reason this misconception is widespread is just because most of the famous early Django websites were document-centric. Take a look at Tabblo &lt;http://www.tabblo.com/&gt; or Chicago Crime &lt;http://chicagocrime.org/&gt; for an example of Django being used for more application-style sites. The reality is Django makes easy, pedantic web design a joy whether you're going for a document or application style website.</p>
+
+<p>As for hosting, I've hosted several sites through Web Faction &lt;http://webfaction.com/&gt; and it's been extremely stable and easy to set-up. They have one step installers for official Django releases, or you can just grab the trunk copy if you want to run on that.</p>
+
+<p>Best of luck to you whatever technology you pick.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-500">
+  <div class="who"><a href="http://blogs.codegear.com/nickhodges" rel="nofollow ugc">Nick Hodges</a><time datetime="2007-02-21T22:26:58Z">Feb 21, 2007</time></div>
+  <p>Is there something else to consider?  Yes -- how about Delphi?</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-501">
+  <div class="who"><a href="http://www.runtimefree.com" rel="nofollow ugc">alex@OZ</a><time datetime="2007-02-22T02:23:29Z">Feb 22, 2007</time></div>
+  <p>I love these discussions esp as I've been searching for the 'Holy Grail' for all my developer life. Like many I work with .net (VB.NET/C#/ASP.NET) most of my time with clients (they're in the corporate sector). However recently I've been looking for open source web alternatives for other projects. As I see it, .net and java primarily address the corporate sectors. I think that's true despite the appearance of scripting languages such as Boo, Groovy, JRuby and so on. For example, .net is dominated by professional development tools, frameworks and components. I use IronSpeed Developer on a regular basis to develop 50-150 page database-driven intranet applications for clients and its enterprise license costs US$2000.</p>
+
+<p>I've just started looking at RoR. Of course it stood out with its very enthusiastic community, high publicity and so on. It's the first open-source web-framework I've played with even though I've read a few others, MonoRail, Grails, Django and TurboGears included. Ruby seems simple to use - well initially - but experienced users love writing very tricky (obscure/clever?) code. Just look at the 99 bottles site! I do like Rails and am happy with the integration, range of features and even their concept of magic. I have two concerns so far. I'd like more direct control over database schema by the model classes. You have to write database-oriented rules in the model classes to control referiential integrity in the application and then write separately the specific referential SQL in the migration classes for the database. Why can't the framework do that for me? Also you seem to end up with quite complex Ruby code mixed in the HTML in the views. Is this looking like bad old ASP. Admittedly 'partials' do hide code in separate pages. Even if I don't use RoR ultimately it's giving me an excellent example MVC in action especially compared to Microsoft's webform approach to code/presentation separation.</p>
+
+<p>Once I've deployed the RoR app to my web-site I'll start looking at two Python frameworks I mentioned as a comparison. I guess I really won't be able to test performance in any meaningful way - that's pretty hard to do except from experience. Still I'm having the most fun I have had for some time.</p>
+
+<p>PS: to respond to the Delphi question. I used and loved Delphi many years ago. It was definitely a VB killer. However it's lost its way with trying to be all things to all people - still supporting BDE but with ADO and .NET support as well. In general my feeling is go with a market leaders if your working with corporates - .net/java and use one of the newer open-source scripting based languages for dynamic web applications.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-502">
+  <div class="who"><a href="http://www.tapsellferrier.co.uk/nicferrier/" rel="nofollow ugc">Nic Ferrier</a><time datetime="2007-02-23T15:51:53Z">Feb 23, 2007</time></div>
+  <p>Most of the LAMP languages have a dirty little secret. Python, PHP, Perl, Ruby and just about every other one you care to mention all share the same problem:</p>
+
+<p>their interpreters are not thread safe.</p>
+
+<p>What does that mean? Well, it drastically reduces scalability. Effectively the interpreter can only run one thread at a time. So if you have an HTTP server handling thousands of incomming requests you'll only be pushing one of those requests through the interpreter at a time.</p>
+
+<p>This is in contrast to Java which has proper posix threading built in.</p>
+
+<p>There is one dynamic language which has a proper thread implementation and that's Guile (http://www.gnu.org/software/guile). Guile is an implementation of the Scheme programming language.</p>
+
+<p>Some people might say &quot;ugh! lisp&quot; but you should test that bad reaction before confirming it. Scheme is a really, really elegant language. Much more powerfull than any of the languages stated above which all borrow from it extensively.</p>
+
+<p>Give it a try.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-503">
+  <div class="who"><a href="http://www.lazycoder.com" rel="nofollow ugc">Scott</a><time datetime="2007-03-01T15:48:08Z">Mar 1, 2007</time></div>
+  <p>Nic,</p>
+
+<p>Python, Perl, and PHP are thread safe. AFAIK. PHP can be compiled thread safe, but many of the libraries that it links to aren't TS. So depending on what you can, you may run into some issues.</p>
+
+<p>re: Languages that are way out there. Smalltalk? The Seaside framework for Smalltalk looks really promising. Very small, but vocal, userbase.</p>
+
+<p>re: Ruby and hosts. They just posted on the IIS blog the other day about a FastCGI module for IIS 6 and IIS 7. Meaning you could deploy your RoR app on either of those hosts easily. The bonus of deploying RoR to a Windows boxz is that it's easier to connect RoR to SQL Server. I've created several Rails prototype applications using legacy SQL Server 2000 databases. Right now, the best bet for deploying RoR to a Windows box is to use the mongrel server in your app and install the app as a Windows service (you can't install a RoR app as a service easily  using Webrick).</p>
+
+<p>re:Python - DJango isn't the only web framework out there. I've heard a lot of positive things about the Turbogears framework for Python.</p>
+
+<p>I wonder if web development using ASP.NET will get easier once more of the dynamic languages, like Ironpython and Ruby, are firmly entrenched in the .NET framework?</p>
+
+<p>Oh, and Rails migrations rock. I'm considering using them by themselves in conjunction with a legacy ASP app I've had to maintain and extend.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-504">
+  <div class="who">Richard LeBer<time datetime="2007-03-14T03:06:30Z">Mar 14, 2007</time></div>
+  <p>Mike,</p>
+
+<p>I'm late to the party on your blog, but... if you just want to get up and running to play with Rails on Windows, I highly recommend &quot;Instant Rails&quot;. (http://instantrails.rubyforge.org/wiki/wiki.pl) It comes with a couple of demo applications, Ruby, Rails, several common frameworks, the Scite editor, RadRails IDE, MySQL, Apache, Mongrel, and a slick little GUI for managing your apps. It took me less than a half-hour. Just download, unzip, and away you go.</p>
+
+<p>Of course, if you're trying to build something closer to a production environment, then you might want to try something like the Installing Rails on Windows tutorial at http://allaboutruby.wordpress.com/2006/01/09/installing-rails-on-windows-step-by-step-tutorial/</p>
+
+<p>Richard</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-505">
+  <div class="who"><a href="http://secretgeek.net/monadRail.asp" rel="nofollow ugc">lb</a><time datetime="2007-05-03T02:03:42Z">May 3, 2007</time></div>
+  <p>hi mike -- thanks for your comments at secretGeek.</p>
+
+<p>i think that the powershell team are doing some tricky stuff for the next release to let powershell be webified more easily.</p>
+
+<p>they ought to be involved in the DLR -- but weren't mentioned there as far as i could see.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-506">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2007-05-03T03:09:07Z">May 3, 2007</time></div>
+  <p>lb&gt; i think that the powershell team are doing some tricky stuff <br>
+lb&gt; for the next release to let powershell be webified more easily.</p>
+
+<p>I asked Jeffrey when I was in Redmond and he said it would be nice if someone did something for web but they were instead focused on system managability for several years.</p>
+
+<p>lb&gt; they ought to be involved in the DLR -- but weren't mentioned <br>
+lb&gt; there as far as i could see.</p>
+
+<p>DLR?</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-507">
+  <div class="who">Freaky<time datetime="2007-07-04T19:53:30Z">Jul 4, 2007</time></div>
+  <p>Ok, now I'm really late to the party, but I would like to know what the limitation is of C# with the implements??</p>
+
+<p>I've worked for a few years with C# and never run into a problem implementing an interface.  On the otherhand, C# is usually first to the party with implementation of new tech out of MS.  Anonymous delegats, Generics (although i think they shipped at the same time), the refactoring stuff in VS, InternalsVisibleTo attribute, to name a few.</p>
+
+<p>The only reason I know any of that is because I've had to recently do a VB.Net app at work, and found it quite limiting.</p>
+
+<p>And just to add some other stuff into the mix, how about Software Factories for VS.  Really speeds up certain parts of your development, and if you have a common framework, could do quite a bit more.</p>
+
+<p>Enjoy</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-12957">
+  <div class="who"><a href="http://www.besttravestiler.com" rel="nofollow ugc">travesti</a><time datetime="2008-12-11T17:52:32Z">Dec 11, 2008</time></div>
+  <p><a href="http://www.besttravestiler.com/" rel="nofollow ugc">travesti</a></p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2007/on-the-hunt-for-a-new-programming-language/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenDNS to Force Improved DNS Standard? | Mike Schinkel</title>
+<meta name="description" content="
+So I was reading Hanselman and came across his OpenDNS post. I’d not heard of it, but evidently it is a free service comprised of a network of ‘smart’ DNS servers that can correct …">
+<link rel="canonical" href="https://mikeschinkel.com/2007/opendns-to-force-improved-dns-standard/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="OpenDNS to Force Improved DNS Standard?">
+<meta property="og:description" content="
+So I was reading Hanselman and came across his OpenDNS post. I’d not heard of it, but evidently it is a free service comprised of a network of ‘smart’ DNS servers that can correct …">
+<meta property="og:url" content="https://mikeschinkel.com/2007/opendns-to-force-improved-dns-standard/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2007/opendns-to-force-improved-dns-standard.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenDNS to Force Improved DNS Standard?">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2007-02-24T09:49:54-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Feb 24, 2007">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2007</span>
+    <h1>OpenDNS to Force Improved DNS Standard?</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2007-02-24" data-pagefind-meta="iso[datetime]">February 24, 2007</time>
+      <span data-pagefind-meta="read">5 min read</span>
+      
+      <span data-pagefind-meta="topic"><a href="/archive/topics/web/">Web</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2007 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p><a href="http://www.opendns.com" title="OpenDNS Logo"><img src="/images/opendns-logo.png" alt="OpenDNS" width="234" height="82" class="align-right" loading="lazy"></a></p>
+<p>So I was reading <a href="http://www.hanselman.com/" title="Scott Hanselman&#39;s blog">Hanselman</a> and came across his <a href="http://www.hanselman.com/blog/OpenDNS.aspx">OpenDNS</a> post. I&rsquo;d not heard of it, but evidently it is a free service comprised of a network of &lsquo;smart&rsquo; DNS servers that can correct spelling errors (i.e. convert craigslist.ogr to craigslist.org) and provide warnings when users attempt to go to a phishing sites. Cool!</p>
+<p>Reading Scott&rsquo;s post also led me to a <a href="http://tongodeon.livejournal.com/500326.html" title="Discussion about OpenDNS">discussion</a> on <a href="http://tongodeon.livejournal.com/profile">mrneutrongodeon</a>&rsquo;s LiveJournal about OpenDNS where <a href="https://web.archive.org/web/20080906162247/http://dr-strych9.livejournal.com/">dr_strych9</a> commented (emphasis mine):</p>
+<blockquote>
+<p><em>Part of your problem here is that BIND just plain sucks. I would expect similar results from djbdns, for example.</em></p>
+<p><em>I also don&rsquo;t like that &ldquo;spelling correction&rdquo; or &ldquo;anti-phishing&rdquo; feature. <strong>That doesn&rsquo;t belong in the cache; it belongs at the resolver</strong>. &hellip; OpenDNS is unsuitable for use as an enterprise DNS cache. It might be a good solution for people who want to run their own personal cache on a local node.</em></p>
+</blockquote>
+<p>When challenged by someone who did not understand that the term &ldquo;resolver&rdquo; had a defined meaning, <a href="https://web.archive.org/web/20080906162247/http://dr-strych9.livejournal.com/">dr_strych9</a> clarified (emphasis mine):</p>
+<blockquote>
+<p><em>The &ldquo;resolver&rdquo; in the DNS protocol is the agent that sends questions and receives answers. Contrast with the other two kinds of agents in the DNS protocol, i.e. the &ldquo;server&rdquo; and the &ldquo;cache&rdquo; agents. The &ldquo;server&rdquo; sends answers to recursive questions, and the &ldquo;cache&rdquo; sends answers to non-recursive questions.</em></p>
+<p><em>I&rsquo;m saying the &ldquo;resolver&rdquo; agents are where this name fiddling code belongs, not in the &ldquo;cache&rdquo; agents where OpenDNS is doing it. <strong>Technically, OpenDNS is running an alternative &ldquo;public&rdquo; DNS horizon for its users. I think more than one &ldquo;public&rdquo; DNS horizon is a very bad idea. We only need one: the global public DNS horizon.</strong></em></p>
+<p><em>Also, I really hate designs that try to make the network protect the nodes from one another, particularly designs that outsource security to somebody I have no reason to trust. A much more secure and sensible approach to this problem would be to be the spelling correction in the DNS content servers (by registering multiple spellings and redirecting) and optionally the resolvers (by making them ask the right questions), and put the anti-phishing protection into just the resolvers, i.e. your web browser should protect you, not your DNS server.</em></p>
+</blockquote>
+<p>And what follows are both my response and my analysis of the situation:</p>
+<blockquote>
+<p><em>I agree. And I disagree. :)</em></p>
+<p><em>What OpenDNS has done is recognize a way to improve on the DNS protocol. This could be argued to be a limitation in the vision of the DNS protocol, and OpenDNS have offered a solution that is of interest to a reasonably significant segment of users. Unfortunately, that solution violates the spirit of the existing DNS protocol. You can say that it should be in the client, but the &ldquo;cost&rdquo; (in the technological sense) of requiring clients to be updated to get this functionality is unrealistic when you compare it with the cost of updating a well-defined set of servers.</em></p>
+<p><em>And whenever the spirit of a protocol is violated it causes lots of hand-wringing among the <a href="https://web.archive.org/web/20060913000000/http://en.wikipedia.org/wiki/Standardista">standardistas</a> <a id="standardistas-20070224-ref"></a><a href="/2007/opendns-to-force-improved-dns-standard/#standardistas-20070224" title="My thoughts on Internet and Web Standardistas">[1]</a>. That happened a lot during the browser wars, but it forced the standards bodies to address the needs people were having as opposed to pontificating on abstracts at a glacial pace which is the nature of standards bodies when there is no market pressure to drive them. This market pressure spurs standards bodies into action to as quickly as possible reign in fragmenting yet proven technologies and codify them into a standard instead of spending years debating a hypothetical envisioned use (can you say &lsquo;Semantic Web?&rsquo;)</em></p>
+<p><em>Yes some negative can result when market pressure is applied to force standards but I also think negative can also result when a hypothetical is standardized without a lot of proven implementations. All-in-all, I believe the accelerated pace of standards development resulting from market pressure is almost always a net positive.</em></p>
+<p><em>Given OpenDNS has identified a way to add value to the DNS protocol I think it would make sense for the standards bodies to extend the DNS protocol in a backward compatible way to incorporate this functionality. When up-level clients and servers are paired they can use the newer functionality but when a client attaches to or server where one is down-level, the transactions would work as it always has.</em></p>
+<p><em>And if OpenDNS were to work to update the DNS standard, they could move from being a novelty for most web users and a rouge element to the standardistas to potentially gaining a huge market share and capitalization. At the same time this newer version of the DNS protocol could provide added value across the broader Internet and provide value-appropriate revenue opportunities for a large number of people and vendors to support companies who want to update to their DNS infrastructure.</em></p>
+<p><em>JMTCW, anyway.</em></p>
+</blockquote>
+<p>In closing, I just want to remind readers that I definitely do like the idea of OpenDNS, that is unless and until someone points out some aspect of it where it really should be considered harmful that I hadn&rsquo;t really considered.</p>
+<p><a id="footnotes-20070224"></a></p>
+<h3 id="footnotes">Footnotes</h3>
+<ol>
+<li><a id="standardistas-20070224"></a>NOTE: I don&rsquo;t mean the term &lsquo;standardistas&rsquo; perjoratively; I actually consider myself to be one, albeit a little more pragmatic than most. <a href="#standardistas-20070224-ref" class="fn-back" title="Back to the text" aria-label="Back to the text">↩︎</a></li>
+</ol>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/dns/">DNS</a><a href="/archive/tags/language/">Language</a><a href="/archive/tags/standards/">Standards</a><a href="/archive/tags/marketing/">Marketing</a><a href="/archive/tags/opinion/">Opinion</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(2)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-70750">
+  <div class="who">Malcolm<time datetime="2011-02-15T13:26:54Z">Feb 15, 2011</time></div>
+  <p>There is a major down side to openDNS. It is also a web censoring system based on assumption and prejudice instead of objective consideration of what causes harm. The result is that it perpetuates myths particularly prevalent in the USA which are known to result in widespread and often serious harm. It is not coincidence that Denmark (and smiilar countries) is much less up tight over the body and nudity than the USA and also has about one tenth the teenage pregnancy rate. The pattern is similar for other body related indicators, everything from promiscuity to eating disorders and for other international comparisons. More prudish gives worse outcomes and openDNS is a significant contributor to the problem.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-70757">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2011-02-15T14:30:53Z">Feb 15, 2011</time></div>
+  <p>Hi @Malcolm - Thanks for the comment.  I can't say I disagree with you; actually I agree with your premise as strongly as I can.  So yes, four years later maybe OpenDNS is not such a good thing after all...</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2007/opendns-to-force-improved-dns-standard/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

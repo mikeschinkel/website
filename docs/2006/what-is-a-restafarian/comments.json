@@ -1,0 +1,62 @@
+[
+ {
+  "id": 55265,
+  "author": "inkdroid › linking things and common sense",
+  "url": "http://inkdroid.org/journal/2010/07/07/linking-things-and-common-sense/",
+  "date": "2010-07-07T21:29:36Z",
+  "kind": "pingback",
+  "html": "<p>[...] at the identifier level can have it. It would also mean that the Linked Data space can accommodate RESTafarians, and other mere mortals who don&#8217;t want to ponder whether their resources are information [...]</p>\n\n"
+ },
+ {
+  "id": 125018,
+  "author": "How RESTful is Your API? | BitNative",
+  "url": "http://www.bitnative.com/2012/08/19/how-restful-is-your-api/",
+  "date": "2012-08-27T03:37:01Z",
+  "kind": "pingback",
+  "html": "<p>[...] answer depends on your faith. I say faith because a group of RESTafarians defend Roy&#8217;s initial vision with near spiritual fervor. Yet, those with such devotion must [...]</p>\n\n"
+ },
+ {
+  "id": 169208,
+  "author": "REST services may not have standards, but they should follow conventions « Ben Morris. Software architect.",
+  "url": "http://www.ben-morris.com/rest-services-may-not-have-standards-but-they-should-follow-conventions",
+  "date": "2013-01-19T22:35:38Z",
+  "kind": "pingback",
+  "html": "<p>[...] and immediate to work with then it should be predictable. This does not necessariy require an over-zealous and meticulous reading of the finer points of RESTful service design, but a service should conform to some basic [...]</p>\n\n"
+ },
+ {
+  "id": 237724,
+  "author": "Danut Prisacaru",
+  "date": "2013-11-14T19:15:09Z",
+  "html": "<p>If I take the color blue and I add to it a little yellow I end up with what some people may call green but I still call it blue and if you disagree with me I'll call you a Blue-farian!</p>\n\n<p>The main point Fielding is making and it touches the common sense is that he defines REST in a certain way and that is REST. You may want to adopt REST and use it as Roy defines it or you may want to use HTTP and build your own architecture style, it is up to you but if you are doing something different than what REST is by definition then why be stubborn and still call it REST?</p>\n\n<p>It is also about communication. If I do REST by the book then it is easy to communicate with other people, I just tell them: \"My API is RESTful\" and I stop there.</p>\n\n<p>But if I tell them I do REST with the following exceptions: ... and a few pages of  documentation follows then what is the point of calling it REST?</p>\n\n<p>I can take SOAP with http biding and still calling it REST, it only uses POST for everything, it does not care about hyperlinks, the client gets XML no matter what it specifies in the Accept header, etc.</p>\n\n"
+ },
+ {
+  "id": 237725,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-11-14T19:17:54Z",
+  "html": "<p>Hi @Danut,</p>\n\n<p>Thanks for the comment.  And yes, I think you are correct. It is, as you say, common sense. :)</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 353142,
+  "author": "Tutorial - REST API design and implementation with Jersey and Spring | Codingpedia.org",
+  "url": "http://www.codingpedia.org/ama/tutorial-rest-api-design-and-implementation-in-java-with-jersey-and-spring/",
+  "date": "2014-05-31T05:19:38Z",
+  "kind": "pingback",
+  "html": "<p>[...] I am a developer and not a RESTafarian yet I would do the URL option. All I would have to do on the implementation side for this example, [...]</p>\n\n"
+ },
+ {
+  "id": 437519,
+  "author": "The RESTafarian flame wars – common points of disagreement over REST API design « Ben Morris. Software architect.",
+  "url": "http://www.ben-morris.com/the-restafarian-flame-wars-common-points-of-disagreement-over-rest-api-design",
+  "date": "2014-10-23T18:13:44Z",
+  "kind": "pingback",
+  "html": "<p>[...] phrase “RESTafarian” was coined to by Mike Schinkel describe over-zealous proponents of REST who are aggressively meticulous when debating the finer [...]</p>\n\n"
+ },
+ {
+  "id": 629652,
+  "author": "John Anderson",
+  "url": "http://opensourcemissions.wordpress.com",
+  "date": "2017-07-17T17:15:27Z",
+  "html": "<p>Cool! You got a direct response from Roy. I'd love to be able to link to that for some question I asked...even if I got smacked down.</p>\n\n<p>I suppose I'm RESTafarian who has come to understand that most people don't really care about Chapter 5 and just want to build stuff. I do hope that perhaps as an industry we will move past JSON-RPC-over-HTTP, but in the meantime, I'm happy to make a buck here or there and dream about that day. :)</p>\n\n<p>Thanks for this post.</p>\n\n"
+ }
+]

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual C&#43;&#43; and LINQ - is it Needed? | Mike Schinkel</title>
+<meta name="description" content="Esther Schindler who is the editor of the email newsletter DevSource Update recently wrote about Visual C&#43;&#43; and Microsoft’s LINQ Project that adds the ability to use SQL code …">
+<link rel="canonical" href="https://mikeschinkel.com/2005/visual-c-and-linq-is-it-needed/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Visual C&#43;&#43; and LINQ - is it Needed?">
+<meta property="og:description" content="Esther Schindler who is the editor of the email newsletter DevSource Update recently wrote about Visual C&#43;&#43; and Microsoft’s LINQ Project that adds the ability to use SQL code …">
+<meta property="og:url" content="https://mikeschinkel.com/2005/visual-c-and-linq-is-it-needed/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2005/visual-c-and-linq-is-it-needed.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Visual C&#43;&#43; and LINQ - is it Needed?">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2005-09-26T12:59:41-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Sep 26, 2005">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2005</span>
+    <h1>Visual C&#43;&#43; and LINQ - is it Needed?</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2005-09-26" data-pagefind-meta="iso[datetime]">September 26, 2005</time>
+      <span data-pagefind-meta="read">3 min read</span>
+      
+      <span data-pagefind-meta="topic"><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2005 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p><a href="mailto:esther@bitranch.com">Esther Schindler</a> who is the editor of the email newsletter <a href="http://www.devsource.com/newsletter_manage/">DevSource Update</a> recently <a href="http://ct.eletters.ziffdavis-announces.com/rd/cts?d=180-170-11-116-3106-3256-0-0-0-1">wrote</a> about Visual C++ and <a href="http://msdn.microsoft.com/netframework/future/linq/">Microsoft&rsquo;s LINQ Project</a> that adds the ability to use SQL code directly in VB and C# programs (emphasis mine):</p>
+<blockquote>
+<p><em>Ever since the PDC, developers and the press have been talking about the LINQ technology that Microsoft showed off. The overwhelming response appears to be positive, and from all I can tell (I haven&rsquo;t taken the time to read the tech docs) it seems to be justified. But I can&rsquo;t help it if I see the plot holes in a movie, and it&rsquo;s my job to ask the questions that everybody is trying not to ask. After all, what we saw at the PDC wasn&rsquo;t a product. It wasn&rsquo;t even a technology preview. We (rather gratefully) got a peek at what the Smart Folks at Microsoft are scribbling on their white boards. This is the time to point out any problems &ndash; when they can be incorporated into the final design documents.</em></p>
+<p><em>For instance, I carefully noted that, in all the LINQ demos, <strong>nobody so much as mentioned C++.</strong> (A Microsoft PR person later told me that each language group sets its own priorities, and the Visual C++ team hasn&rsquo;t decided yet where LINQ will fit.) Also, everybody has asked programmers about the wondrous capabilities of LINQ; what do the DBAs think? I realize that DBAs and programmers rarely drink at the same bars, but still&hellip;!</em></p>
+</blockquote>
+<p>My response to her concerns about LINQ and Visual C++ is:</p>
+<blockquote>
+<p><em>You should use the right tool for the right job. Anyone programming databases with C++ is almost certainly using the wrong tool. VB.NET and C# are much better tools for doing database development. Hopefully this is so obvious I don&rsquo;t have to explain why.</em></p>
+</blockquote>
+<p>She continued with (emphasis mine):</p>
+<blockquote>
+<p><em>The larger question, though, is about the much-vaunted ability for a Visual Studio programmer to <strong>access databases without knowing SQL or XML particularly well</strong>. I&rsquo;m wary of anything that promises &ldquo;ease of use&rdquo; by assuring someone that it&rsquo;s okay to remain ignorant. I remember, far too well, how the computer industry promised to make computers &ldquo;idiot-proof.&rdquo; The result? We now have a lot of idiots using computers. Sometimes, making things simpler _isn&rsquo;t_ a good idea.</em></p>
+<p><em>I&rsquo;m not saying that LINQ is a bad thing. Far from it: I suspect it&rsquo;s an elegant solution of the &ldquo;Duh, why didn&rsquo;t we think of this before?&rdquo; variety. However, this is the time to raise the uncomfortable questions, and I don&rsquo;t see very many people doing so.</em></p>
+</blockquote>
+<p>Uh, as far as I can see, <a href="https://web.archive.org/web/20051001050919/http://www.panopticoncentral.net/archive/2005/09/13/10501.aspx">LINQ doesn&rsquo;t hide SQL or XML</a>, it just gives a much cleaner syntax for accessing that can be syntax checked at compile time.  A developer would still need to write SQL and to understand XML. For example, this looks like to me it requires knowing SQL:</p>
+<blockquote>
+<p>Dim custs() As Customer = &hellip;<br>
+Dim waCusts = Select c.Name, c.City From c In custs Where c.State = “WA”</p>
+</blockquote>
+<p>Did Esther really look at LINQ before writing this editorial?  Maybe people aren&rsquo;t asking the questions because the questions are not relevent?</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/c-sharp/">C#</a><a href="/archive/tags/microsoft/">Microsoft</a><a href="/archive/tags/t-sql/">T-SQL</a><a href="/archive/tags/vb-dotnet/">VB.net</a><a href="/archive/tags/xml/">XML</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(2)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-332">
+  <div class="who">Eric K.<time datetime="2005-09-26T19:27:57Z">Sep 26, 2005</time></div>
+  <p>I'm *so* looking forward to adopting this in our development, but haven't had much time to look into it myself.</p>
+
+<p>What I'd like to see, however, would be fewer examples of select statements rewritten in C# and some examples of calls to stored procedures.</p>
+
+<p>Making it easier to directly manipulate data using commands native to the language doesn't, in my opinion, entirely justify mixing the data access in with the rest of the code.</p>
+
+<p>Unless people are really paying attention when they start using it, we're going to end up with a lot of the same sort of program design as when people first started using SQL with VB or ASP:  Naked select statements sprinkled throughout unrelated code.</p>
+
+<p>The fact that the select statement is dressed up all pretty and looks a little more like C# won't eliminate the need to ensure that your program and your database are well-designed.</p>
+
+<p>I like keeping my SQL and my VB/C# code separate.  I like the fact that my stored procedures can limit what the program can do, defining an 'interface' that the program and its users must adhere to in order to manipulate data.  I like security that keeps the program and/or its users from dropping tables if they've found a bug that I haven't.</p>
+
+<p>What I hope to enjoy from LINQ is a much less painful method of accessing and working with recordsets.  I could care less about slapping a dress on T-SQL and calling it C#.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-333">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2005-09-30T11:43:07Z">Sep 30, 2005</time></div>
+  <p>&gt;&gt; What I'd like to see, however, would be fewer examples of select statements rewritten in C# and some examples of calls to stored procedures.</p>
+
+<p>I definitely agree with that!</p>
+
+<p>&gt;&gt; Making it easier to directly manipulate data using commands native to the language doesn't, in my opinion, entirely justify mixing the data access in with the rest of the code.</p>
+
+<p>Yeah, but if you look more at LINQ, you'll see they are applying set logic to all data, not just database. For example, you could do a select on an array of objects and return an array.  So it is bigger than just SQL databases.</p>
+
+<p>&gt;&gt; I like keeping my SQL and my VB/C# code separate. I like the fact that my stored procedures can limit what the program can do, defining an 'interface' that the program and its users must adhere to in order to manipulate data.</p>
+
+<p>I agree, but damn wouldn't it be nice if they would make SQL stored procedures more object-oriented, or at least more modular?  The lack of encapsulation features in SQL is maddening to me.</p>
+
+<p>&gt;&gt; What I hope to enjoy from LINQ is a much less painful method of accessing and working with recordsets. I could care less about slapping a dress on T-SQL and calling it C#.</p>
+
+<p>One of the benefits I see is from LINQ is not much being able to execute a database select natively, but a larger move to integration of languages where you don't have to build commands for other environments using a string that can't be syntax checked.  For example, I'd love to see the ability to integrate JavaScript into VB.NET for sending to a browser.  Who knows, maybe they'll be doing that with ATLAS.</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2005/visual-c-and-linq-is-it-needed/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

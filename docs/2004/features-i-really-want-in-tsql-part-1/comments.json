@@ -1,0 +1,64 @@
+[
+ {
+  "id": 76,
+  "author": "Olivier Travers",
+  "url": "http://www.oliviertravers.com/",
+  "date": "2004-05-04T18:06:58Z",
+  "html": "<p>Yes, but is this really necessary since SQL Server 2005 will support stored procedures written in C# and VB?</p>\n\n"
+ },
+ {
+  "id": 79,
+  "author": "Wes Brown",
+  "url": "http://www.weslandia.org",
+  "date": "2004-05-04T18:11:31Z",
+  "html": "<p>Wow... that seems like a great idea.  Almost seems like a domain object stored in the DB instead of your business layer.  I wonder if this concept breaks some of the set-logic used by relational db's?</p>\n\n<p>I hope the MS SQL team is listening to you!</p>\n\n"
+ },
+ {
+  "id": 81,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-04T19:08:01Z",
+  "html": "<p>&gt;&gt; Yes, but is this really necessary since SQL Server 2005 will support stored procedures written in C# and VB?</p>\n\n<p>hehe.  C#/VB stored procs won't directly access fields in this way, as far as I know.  Also,  have you seen how they plan to implment stored procedures in C# and VB?!?  I have read about it, and I am not impressed (I plan to blog about it on a future blog.)</p>\n\n"
+ },
+ {
+  "id": 86,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-04T19:10:21Z",
+  "html": "<p>&gt;&gt; Wow... that seems like a great idea.</p>\n\n<p>Thanks.  That's my strength; great ideas.  (My weakness is my inability to get them implemented. :)</p>\n\n<p>&gt;&gt; Almost seems like a domain object stored in the DB instead of your business layer. I wonder if this concept breaks some of the set-logic used by relational db's?</p>\n\n<p>As I see it, if required it could even be implemented at a higher level so that the engine could compose existing SQL statements before passing them on to be processed, so I doubt it could break any set logic.</p>\n\n"
+ },
+ {
+  "id": 90,
+  "author": "Eliel Mamousette",
+  "url": "http://www.carlton-ave.net",
+  "date": "2004-05-06T14:48:16Z",
+  "html": "<p>This is an interesting idea and it does make for readability of one's SQL statements.</p>\n\n<p>The only issue I take is that you are targeting your enhancement idea only to Transact-SQL instead of proposing a change to the SQL standard.</p>\n\n<p>BEGIN RANT<br>\nSince I, like you, take issue with non-maintainable code, one of the things that I find contribute to this is vendor-specific enhancements to language standards.</p>\n\n<p>One aspect of a code maintainer's life is being asked to move existing applications from one system to another, or even upgrading software versions.  These language extensions tend to be the gotcha's that take up a lot of time because one's tendency is to say &quot;oh that part of the system is written in [SQL, C++, JAVA], so that should convert fairly easily from version X to version Y]&quot;  only to get tripped up because the one &quot;enhancement&quot; that a specific vendor made is not compatbile with the standard or another's implementation of a similar feature.<br>\nEND RANT</p>\n\n<p>So, since this idea of yours has great merit, I suggest a more formal write-up of it and a sumbission of it to the the standards groups (I don't have time to look up which one is handling SQL right now).</p>\n\n"
+ },
+ {
+  "id": 94,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-06T21:29:02Z",
+  "html": "<p>&gt;&gt; The only issue I take is that you are targeting your enhancement idea only to Transact-SQL instead of proposing a change to the SQL standard.</p>\n\n<p>Point taken.  I mentioned this to a Microsoft employee at SQL Connections in Orlando and a fellow attendee said &quot;Why not for the entire SQL standard?&quot;</p>\n\n<p>Here's why I push for TSSQL first: I believe good improvements come much faster when driven by a vendor as a defacto standard then waiting for the standards committee to address something.  Except in the early days of the web, standards committees are always slow.  If left for the SQL standards committee, my fears are I won't see the feature for another 5 or 10 years.  I need it today.</p>\n\n<p>I think standards committees are best to see what vendors have created that sticks, and then creating a standard from that.  Sure, it leaves some non-standard legacy code in implementations, but it gets the features to the developers who need it much sooner.</p>\n\n<p>So in summary I do believe it should go into the SQL standard but I think the path sooner than later to get there is adding to TSQL.</p>\n\n<p>&gt;&gt; Since I, like you, take issue with non-maintainable code, one of the things that I find contribute to this is vendor-specific enhancements to language standards. One aspect of a code maintainer's life is being asked to move existing applications from one system to another, or even upgrading software versions.</p>\n\n<p>I guess that is where I get selfish.  We've a 100% SQL Server shop, partly to reduce the problems associated with interoperability.  I do get your point and see your pain, but selfishly if I could get the feature into TSQL it would help me greatly.</p>\n\n<p>Once again; I'm a huge believe in standards, but I believe more strongly in defacto standards than annointed ones.</p>\n\n<p>&gt;&gt; So, since this idea of yours has great merit, I suggest a more formal write-up of it and a sumbission of it to the the standards groups</p>\n\n<p>Ah, I wish I had the time for this.  Unfortunately, this blog post was more time than I could probably afford to devote to it.</p>\n\n"
+ },
+ {
+  "id": 97,
+  "author": "Blaine Vande Berg",
+  "date": "2004-05-06T21:56:13Z",
+  "html": "<p>Nice ideas but easily accomplished in SQL server if you use the system views and bit of dynamic SQL.</p>\n\n<p>The one feature that SQL Server really needs is UPSERT.  SQL-99 compliancy wouldn't be bad either.</p>\n\n"
+ },
+ {
+  "id": 100,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-07T08:39:15Z",
+  "html": "<p>&gt;&gt; Nice ideas but easily accomplished in SQL server</p>\n\n<p>How?</p>\n\n<p>&gt;&gt; if you use .. bit of dynamic SQL</p>\n\n<p>I suppose, but that's like saying a programming language doesn't need to be object-oriented if you've got a preprocessor.  Sure, you can emulate the same thing in some cases, but dynamic SQL is weak in at least two key areas: performance and robustness.  Since dynamic SQL never gets precompiled your performance can suffer, but far more importantly dynamic SQL has no built-in error checking until run-time, which suffers huge robustness penalties in my book.</p>\n\n<p>Also, dynamic SQL is only a technique, and one of my reasons for wanting these features is so that SQL IDES and other tools like MS-Access will begin to support the features.  SQL IDEs and other tools won't support any home-grown dynamic SQL hacks.</p>\n\n<p>At best, dynamic SQL is a partial workaround to what I'm trying to accomplish above.</p>\n\n"
+ },
+ {
+  "id": 103,
+  "author": "Olivier Travers",
+  "url": "http://www.oliviertravers.com/",
+  "date": "2004-05-07T09:09:58Z",
+  "html": "<p>&gt;#/VB stored procs won't directly access fields in this way, as far as I know. Also, have you seen how they plan to implment stored procedures in C# and VB?!? I have read about it, and I am not impressed (I plan to blog about it on a future blog.)</p>\n\n<p>I confess I haven't read about the actual implementation, I'll be watching what you post about it as this new feature sounded like a great idea. I'm struggling with T-SQL!</p>\n\n"
+ }
+]

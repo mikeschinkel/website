@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding Delegation to PHP | Mike Schinkel</title>
+<meta name="description" content="In summary I am proposing the PHP leverage the use statement like the PHP trait does, but with a class modifier to allow for automatic delegation of method calls to contained instances.
+
+Also I am proposing we leverage the disambiguation syntax that is already available for traits, and extend it in a few ways that traits do not address such as:
+
+Use as to allow for renaming from the property names for delegate classes,Add include or exclude to allow including or excluding specific methods, andAdd use method to allow for including specific methods.">
+<link rel="canonical" href="https://mikeschinkel.com/2020/adding-delegation-to-php/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Adding Delegation to PHP">
+<meta property="og:description" content="In summary I am proposing the PHP leverage the use statement like the PHP trait does, but with a class modifier to allow for automatic delegation of method calls to contained instances.
+
+Also I am proposing we leverage the disambiguation syntax that is already available for traits, and extend it in a few ways that traits do not address such as:
+
+Use as to allow for renaming from the property names for delegate classes,Add include or exclude to allow including or excluding specific methods, andAdd use method to allow for including specific methods.">
+<meta property="og:url" content="https://mikeschinkel.com/2020/adding-delegation-to-php/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/2020/02/rube-goldberg-machine.jpeg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2020-02-16T09:40:42Z"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Feb 16, 2020">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2020</span>
+    <h1>Adding Delegation to PHP</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2020-02-16" data-pagefind-meta="iso[datetime]">February 16, 2020</time>
+      <span data-pagefind-meta="read">8 min read</span>
+      <span data-pagefind-meta="origin">Originally on mikeschinkel.org</span>
+      <span data-pagefind-meta="topic"><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2020 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  <img class="feat" src="/images/2020/02/rube-goldberg-machine.jpeg" alt="" decoding="async">
+  <p>Recently <a href="https://github.com/nikic">Nikita Popov</a> posted a pull request for PHP named <a href="https://github.com/php/php-src/pull/5168"><em>&ldquo;Add support for &ldquo;decorator&rdquo; pattern.&rdquo;</em></a> I started to comment on the PR but soon realized I was writing a full-on blog post, so here ya go.</p>
+<p>I actually have been thinking about the need for delegation for months now, so I have had plenty of time to develop my thoughts about how delegation could be implemented in PHP from a <a href="https://stackoverflow.com/questions/31273413/what-does-userland-mean-in-the-php-manual">userland</a> perspective.</p>
+<p>Note that I am referring to this feature as <em>&ldquo;Delegation&rdquo;</em> vs. <em>&ldquo;Decoration&rdquo;</em> because I believe it is a better description of the feature, and because several other people said the same on the PR.</p>
+<p>My concept of delegation[1]  is informed both by <a href="/tags/golang/">my Go experience</a>, and <a href="/tags/php/">my experience in PHP</a> specifically with respect to using PHP traits.</p>
+<h2 id="delegation-in-goaka-type-embedding"><a id="toc_0"></a>Delegation in Go <em>(aka Type Embedding)</em></h2>
+<p>First about delegation/type delegation in Go <em>(you can <a href="https://play.golang.org/p/WTtxjGN16ae">play with this code</a> in the Go playground to see how it works for yourself):</em></p>
+<p><img src="https://user-images.githubusercontent.com/153285/74598016-771c7b00-5037-11ea-832e-7b3a51d8b250.png" alt="go-delegation" class="align-none" loading="lazy"></p>
+<p>Basically Go simply allows you to specify the <code>struct</code>[3] name in the declaration of another struct and that embeds an instance of the struct to delegate to into the delegating struct. This example embeds the struct <code>Bar</code> in the struct <code>Foo</code> and automatically instantiates an instance of Bar.[4] </p>
+<p>The automatic instantiation is possible because Go does not have nor require constructors[2]. </p>
+<h2 id="delegating-to-multiple-classes-with-conflicting-methods-names"><a id="toc_1"></a>Delegating to multiple classes with conflicting methods names</h2>
+<p>One of the big questions that always comes up is <em>&ldquo;How can we deal with naming conflicts?&quot;</em> In Go, they just punt. Go does not allow it, as you can see here <em>(also <a href="https://play.golang.org/p/tZ4eQfmxrEg">in playground</a>):</em></p>
+<p><img src="https://user-images.githubusercontent.com/153285/74598363-396f2080-503e-11ea-849a-9d5d5cb77eef.png" alt="method-name-conflicts" class="align-none" loading="lazy"></p>
+<p>Of note, with Go we can use <em>&ldquo;object initializers&rdquo;</em> as you see on lines <code>16-19</code> to package struct instantiation and initialization into one expression <em>and</em> retain type safety. The example above uses Go&rsquo;s object initializers to instantiate <code>Greeting</code> in one expression. </p>
+<blockquote>
+<p><em>&ldquo;My kingdom for <a href="https://externals.io/message/106947">object initializers in PHP</a>! But I digress&hellip;&rdquo;</em></p>
+<p>me</p>
+</blockquote>
+<h2 id="resolving-method-naming-conflicts-in-go"><a id="toc_2"></a>Resolving method naming conflicts in Go</h2>
+<p>Go allows you to call same-named methods by naming their classes explicitly:</p>
+
+<figure class="code" data-lang="go">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">go</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="nx">g</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">Greeting</span><span class="p">{}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">g</span><span class="p">.</span><span class="nx">English</span><span class="p">.</span><span class="nf">SayHello</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nx">g</span><span class="p">.</span><span class="nx">French</span><span class="p">.</span><span class="nf">SayHello</span><span class="p">()</span></span></span></code></pre></div>
+</figure><p>You can also do this inside the struct itself to solve the method naming conflicts. Create a same-named method in the embedding struct and then by explicit disambiguating the embedded structs in code, for example <em>(which is <a href="https://play.golang.org/p/bWS2bgAZtLf">also in the playground</a>:</em></p>
+<p><img src="https://user-images.githubusercontent.com/153285/74598288-fe202200-503c-11ea-960d-cd70380ee3b2.png" alt="resolving-conflicts-go" class="align-none" loading="lazy"></p>
+<h2 id="using-gos-approach-in-php"><a id="toc_3"></a>Using Go&rsquo;s approach in PHP</h2>
+<p>If we were to model object delegation/type embedding in PHP it might look like this:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">English</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="nf">say_hello</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">printf</span><span class="p">(</span> <span class="s1">&#39;%s\n&#39;</span><span class="p">,</span> <span class="s2">&#34;hello&#34;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">French</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="nf">say_hello</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">printf</span><span class="p">(</span> <span class="s1">&#39;%s\n&#39;</span><span class="p">,</span> <span class="s2">&#34;bonjour&#34;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Greeting</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span> <span class="nv">$language</span> <span class="nx">string</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span> <span class="nx">English</span><span class="p">;</span> <span class="c1">//allows Greeting to delegate to an instance of English
+</span></span></span><span class="line"><span class="cl">    <span class="k">public</span> <span class="nx">French</span><span class="p">;</span>  <span class="c1">//allows Greeting to delegate to an instance of French
+</span></span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="nf">say_hello</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">switch</span> <span class="p">(</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">language</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> <span class="s2">&#34;english&#34;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">            <span class="nv">$g</span><span class="o">-&gt;</span><span class="na">English</span><span class="o">-&gt;</span><span class="na">say_hello</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> <span class="s2">&#34;french&#34;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">            <span class="nv">$g</span><span class="o">-&gt;</span><span class="na">French</span><span class="o">-&gt;</span><span class="na">say_hello</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="k">echo</span> <span class="s2">&#34;unknown language: </span><span class="si">{</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">language</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$greet</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Greeting</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$greet</span><span class="o">-&gt;</span><span class="na">language</span> <span class="o">=</span> <span class="s1">&#39;english&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$greet</span><span class="o">-&gt;</span><span class="na">English</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">English</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$greet</span><span class="o">-&gt;</span><span class="na">French</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">French</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nv">$greet</span><span class="o">-&gt;</span><span class="na">say_hello</span><span class="p">()</span> <span class="p">);</span>          <span class="c1">// prints &#34;hello&#34;
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nv">$greet</span><span class="o">-&gt;</span><span class="na">language</span> <span class="o">=</span> <span class="s2">&#34;french&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$greet</span><span class="o">-&gt;</span><span class="na">say_hello</span><span class="p">();</span>            <span class="c1">// prints &#34;bonjour&#34;
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nv">$greet</span><span class="o">-&gt;</span><span class="na">language</span> <span class="o">=</span> <span class="s2">&#34;esperanto&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$greet</span><span class="o">-&gt;</span><span class="na">say_hello</span><span class="p">();</span>            <span class="c1">// prints &#34;unknown language: esperanto&#34;
+</span></span></span></code></pre></div>
+</figure><p>I think this could work well, but something tells me the developers with a vote on PHP internals won&rsquo;t go for <code>public &lt;embeddedClassName&gt;</code> inside an embedding class as a syntax to support automatic delegation of methods to embedded classes in PHP.</p>
+<p>No worries though, I have another, better proposal that follows and I discuss delegations similarity to PHP&rsquo;s Traits.</p>
+<h2 id="traits-in-php-vs-delegation"><a id="toc_4"></a>Traits in PHP vs. Delegation?</h2>
+<p>Looking at the proposed <a href="https://github.com/php/php-src/pull/5168">PR</a> I am struck by how similar the <a href="https://www.php.net/manual/en/language.oop5.traits.php">PHP <code>trait</code></a> is to the concept of delegating method calls to an instance of one class to the methods of an instance of another class. </p>
+<p>I am not speaking of internal implementation of traits — I do not actually know how they are implemented — just the concept. After all, a trait is a collection of methods and properties with a symbol name that can be <code>use</code>d by a class and have its properties treated as part of that class. That is eerily similar to the proposed delegation solution in the PR. </p>
+<h3 id="use-the-syntax-for-traits-with-modifications"><a id="toc_5"></a>Use the syntax for traits, with modifications</h3>
+<p>Taking what we know from PHP traits, I propose that we extend the <code>use</code> statement with a <code>class</code>modifier, like so:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Greeting</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">use</span> <span class="k">class</span> <span class="nc">English</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">use</span> <span class="k">class</span> <span class="nc">French</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">English</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">English</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">French</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">French</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>The above example would tell PHP that any methods called on <code>Greeting</code> that do not exist in <code>Greeting</code>but do exist in either <code>English</code> or <code>French</code> will be delegated to the applicable instance automatically, assuming a valid instance has been instantiated to embed in the instance of <code>Greeting</code>.</p>
+<p>One thing this does is <strong>provide a default name for delegated classes so we do not have to declare them separately</strong> <a href="https://github.com/php/php-src/pull/5168#issue-373566626">as Nikita&rsquo;s proposal requires</a>. You will see how this benefits us below.</p>
+<h3 id="automatic-delegated-instance-instantiation"><a id="toc_6"></a>Automatic delegated instance instantiation</h3>
+<p>Further, if the constructor for the delegated classes have no parameters PHP could automatically instantiate any delegated classes. This is the first benefit of the default property names.</p>
+<p>So automated delegated instance creation makes the above example as simple as:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Greeting</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">use</span> <span class="k">class</span> <span class="nc">English</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">use</span> <span class="k">class</span> <span class="nc">French</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>When the constructor for any delegated class <strong>does have</strong> parameters then the developer would need to assign them a valid properly-typed instance before first use, such as in <code>__construct()</code>, in <code>__get()</code>methods, or in <code>get_&lt;property&gt;</code> methods.</p>
+<p>A nice optimization would be to assign a closure to the delegate property that would be executed on first access[5] thus instantiating and capturing the instance of the delegated-to class. </p>
+<h3 id="disambiguating-conflicting-methods-names"><a id="toc_7"></a>Disambiguating conflicting methods names</h3>
+<p>The nice part of using the Trait syntax is that traits <a href="https://riptutorial.com/php/example/7271/conflict-resolution">already handle disambiguation</a>. This would give us the following syntax:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Greeting</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span> <span class="nv">$language</span> <span class="nx">string</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">use</span> <span class="k">class</span> <span class="nc">English</span><span class="p">,</span> <span class="nx">French</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">English</span><span class="o">::</span><span class="na">say_hello</span> <span class="k">as</span> <span class="nx">say_english_hello</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">French</span><span class="o">::</span><span class="na">say_hello</span> <span class="k">as</span> <span class="nx">say_french_hello</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="nf">say_hello</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">switch</span> <span class="p">(</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">Language</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> <span class="s2">&#34;english&#34;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">            <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">say_english_hello</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">case</span> <span class="s2">&#34;french&#34;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">            <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">say_hello_in_french</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">default</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">            <span class="k">echo</span> <span class="s2">&#34;unknown language: </span><span class="si">{</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">language</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>And I would assume that the code to parse this type of syntax has already been implemented?</p>
+<h3 id="renaming-delegated-properties"><a id="toc_8"></a>Renaming delegated properties</h3>
+<p>Another concern is that using the class names as properties won&rsquo;t work well if the classes are in different namespaces. Or maybe developers just don&rsquo;t want to use class naming syntax for properties. That&rsquo;s an easy fix by using <code>as</code>:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Greeting</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">use</span> <span class="k">class</span> <span class="nc">English</span> <span class="k">as</span> <span class="nv">$english</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">use</span> <span class="k">class</span> <span class="nc">French</span> <span class="k">as</span> <span class="nv">$french</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">english</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">English</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">french</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">French</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><h3 id="including-or-excluding-methods"><a id="toc_9"></a>Including or excluding methods</h3>
+<p>Yet another concern might be that you want to delegate to some of the methods but not all. If we add <code>include</code> and <code>exclude</code> options, then a developer could use one or the other:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Greeting</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">use</span> <span class="k">class</span> <span class="nc">English</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">include</span> <span class="nx">cater_to_customers</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">};</span>
+</span></span><span class="line"><span class="cl">    <span class="k">use</span> <span class="k">class</span> <span class="nc">French</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">exclude</span> <span class="nx">close_on_sundays</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">English</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="nf">cater_to_customers</span><span class="p">()</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="nf">shopping_in_sweatpants</span><span class="p">()</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="nf">order_french_fries</span><span class="p">()</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">French</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="nf">close_on_sundays</span><span class="p">()</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="nf">order_nutella</span><span class="p">()</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="nf">order_baguette</span><span class="p">()</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><h3 id="including-or-excluding-methods-1"><a id="toc_10"></a>Including or excluding methods</h3>
+<p>Some developers might prefer to name each method individually instead of using would want to delegate only specific methods from a large class, and would prefer to detail them individually instead of using <code>include</code> and/or <code>exclude</code>. </p>
+<p>For this we could again extend the <code>use</code> statement with a <code>method</code> modifier. </p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Greeting</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">use</span> <span class="nx">method</span> <span class="nx">English</span><span class="o">::</span><span class="na">cater_to_customers</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">use</span> <span class="nx">method</span> <span class="nx">French</span><span class="o">::</span><span class="na">order_nutella</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">use</span> <span class="nx">method</span> <span class="nx">French</span><span class="o">::</span><span class="na">order_baguette</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><h6><a id="summary"></a></h6>
+<h2 id="summary">Summary</h2>
+<p>In summary I am proposing the PHP leverage the <code>use</code> statement like the PHP <code>trait</code> does, but with a <code>class</code> modifier to allow for automatic delegation of method calls to contained instances. </p>
+<p>Also I am proposing we leverage the disambiguation syntax that is already available for traits, and extend it in a few ways that traits do not address such as:</p>
+<ol>
+<li>Use <code>as</code> to allow for renaming from the property names for delegate classes,</li>
+<li>Add <code>include</code> or <code>exclude</code> to allow including or excluding specific methods, and</li>
+<li>Add <code>use method</code> to allow for including specific methods.</li>
+</ol>
+<h2 id="footnotes"><a id="toc_12"></a>Footnotes</h2>
+<p>[1] This PR feels more like delegation — vs. decoration — as several others have mentioned. [2] In Go structs are its closest equivalent to classes.</p>
+<p>[3] Many Go developers creates functions to construct structs that need initialization, For example a developer might create a function named NewFoo() that requires a <code>Bar</code> parameter and returns an initialized <code>Foo</code>.</p>
+<p>[4] Since Go supports pointers you can also embed a pointer to another struct and that won&rsquo;t automatically initialize the pointer, but is out of scope of this comment to explain further.</p>
+<p>[5] This is something we cannot currently do in PHP, but would be a useful performance-enhancing feature given typed properties in PHP. For example, if a property is typed to contain an instance of a class it could be assigned a closure that returns an instance of the required class, and PHP would execute the closure first access of the property to create the required instance. But this is probably better in another RFC.</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/delegation/">Delegation</a><a href="/archive/tags/embedding/">Embedding</a><a href="/archive/tags/golang/">GoLang</a><a href="/archive/tags/php/">PHP</a><a href="/archive/tags/proposal/">Proposal</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2020/adding-delegation-to-php/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

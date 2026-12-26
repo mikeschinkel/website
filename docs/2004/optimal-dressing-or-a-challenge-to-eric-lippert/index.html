@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal Dressing, or A challenge to Eric Lippert | Mike Schinkel</title>
+<meta name="description" content="Ah the memories Eric Lippert’s blog post about partial order sorting was, as always, interesting and well written. However, this specific post brought back memories of a project I …">
+<link rel="canonical" href="https://mikeschinkel.com/2004/optimal-dressing-or-a-challenge-to-eric-lippert/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Optimal Dressing, or A challenge to Eric Lippert">
+<meta property="og:description" content="Ah the memories Eric Lippert’s blog post about partial order sorting was, as always, interesting and well written. However, this specific post brought back memories of a project I …">
+<meta property="og:url" content="https://mikeschinkel.com/2004/optimal-dressing-or-a-challenge-to-eric-lippert/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2004/optimal-dressing-or-a-challenge-to-eric-lippert.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Optimal Dressing, or A challenge to Eric Lippert">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2004-03-19T01:28:37-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Mar 19, 2004">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2004</span>
+    <h1>Optimal Dressing, or A challenge to Eric Lippert</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2004-03-19" data-pagefind-meta="iso[datetime]">March 19, 2004</time>
+      <span data-pagefind-meta="read">8 min read</span>
+      
+      <span data-pagefind-meta="topic"><a href="/archive/topics/personal/">Personal</a> · <a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2004 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <h2 id="ah-the-memories">Ah the memories</h2>
+<p><a href="http://blogs.msdn.com/ericlippert/">Eric Lippert&rsquo;s</a> blog post about <a href="http://blogs.msdn.com/ericlippert/archive/2004/03/16/90851.aspx">partial order sorting</a> was, as always, interesting and well written. However, this specific post brought back memories of a project I did for Gateway Foods of Lacrosse Wisconsin back in the early 90&rsquo;s. (I googled them and they don&rsquo;t appear to no longer exist.)</p>
+<p>Though my project was not as fun or easy to understand as Eric&rsquo;s example, Gateway wanted to perform the &ldquo;hot and new&rdquo; business analysis called Activity-Based Costing, or ABC. Instead of just looking at which food items were most profitable, they looked at which <em>customers</em> were most profitable.</p>
+<h2 id="aced-out-by-the-sql-dude">Aced-out by the SQL dude</h2>
+<p>They hired one of the big eight firms (remember when they were called &ldquo;the big eight?) Booze-Allen-Hamilton to do the analysis and then went looking for a programmer. I heard about the project from my contact &ldquo;George&rdquo; for whom <a href="/2004/a-little-background-is-in-order/">I had delivered a training course on Clipper</a> earlier. I got excited, but really had no chance at it because the IT department didn&rsquo;t believe in PCs, so they hired a SQL programmer to implement.</p>
+<p>A few months went by and George called to tell me the project was going no where. A few more later George cakked to tell me the project was in real trouble. A few month more still, and I got a call from George asking if I could I start on the project that week in hopes of salvaging it (of course they had already spent most of the budget on the SQL guy, but what can you do?)</p>
+<h2 id="be-careful-what-you-wish-for">Be careful what you wish for</h2>
+<p>Later that week I arrived and met with the people from Booze, and they proceeded to hand me a stack of paper <em>10 inches thick</em> that contained the allocation formulas! (I kid you not.) My job was to write a Clipper program to apply those formulas to a <strong>HUGE</strong> 300Mb database (remember, this was the early 90s and 300Mb <em>was</em> huge back then.) The allocation formulas were for things like &ldquo;<em>Allocate the cost of fuel to deliver to each customer based on the miles required to travel to customer. Sum the cost of fuel and multiply by the miles traveled for each customer divided by total miles traveled to all customers</em>.&rdquo; And so on. Around 1800+ formulas in all.</p>
+<p>For the next three days, my eyes glazed over as they tried to understand the formulas. I starting thinking &ldquo;<em>What the hell have I got myself into? There is no way I will ever be able to understand all of these formulas well enough to encode them into a program. No wonder the SQL guy failed. I am screwed too!</em>&rdquo; But finally, it started to dawn on me; &ldquo;<em>Don&rsquo;t learn the formulas, learn the patterns</em>.&rdquo; I&rsquo;ve always been extremely good at pattern recognition so why didn&rsquo;t I see it immediately? (which contrasts nicely with all the other things at which I&rsquo;m extremely bad.)</p>
+<h2 id="patterns-what-a-concept">Patterns; what a concept!</h2>
+<p>The initial database had number tables like fooditems, customers, and order. It turned out there were only three patterns:</p>
+<ol>
+<li>Scan a table and perform a calculation like sum or average and write the output to a one-record table. Examples included calculating total sales, average order size, etc.</li>
+<li>Scan a table and perform a calculation like sum or average for each fooditem, or customer, or similar, and write the output to a table that has one record for every fooditem, customer, or similar.</li>
+<li>Scan a table and perform a calculation like every record and write the output to a table with the same number of records as the scanned table.</li>
+</ol>
+<p>That&rsquo;s it. Three patterns. All 1800+ formulas boiled down to three patterns. SQL gurus know the following are examples of the above three patterns:</p>
+<ol>
+<li></li>
+</ol>
+
+<figure class="code" data-lang="sql">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">sql</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="w">   </span><span class="k">SELECT</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">SUM</span><span class="p">(</span><span class="n">SubTotal</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">TotalPrice</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">INTO</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">OneRec</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">FROM</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">Orders</span></span></span></code></pre></div>
+</figure><ol start="2">
+<li></li>
+</ol>
+
+<figure class="code" data-lang="sql">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">sql</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="w">   </span><span class="k">SELECT</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">CustomerID</span><span class="p">,</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">SUM</span><span class="p">(</span><span class="n">SubTotal</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">TotalOrdered</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">INTO</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">OnePerCustomer</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">FROM</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">Orders</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">CustomerID</span></span></span></code></pre></div>
+</figure><ol start="3">
+<li></li>
+</ol>
+
+<figure class="code" data-lang="sql">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">sql</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="w">   </span><span class="k">SELECT</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">opc</span><span class="p">.</span><span class="n">CustomerID</span><span class="p">,</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">opc</span><span class="p">.</span><span class="n">TotalOrdered</span><span class="o">/</span><span class="k">c</span><span class="p">.</span><span class="n">TotalDeliveryMiles</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">SalesPerMile</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">INTO</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">CustomerFactors</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">FROM</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">Customer</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">INNER</span><span class="w"> </span><span class="k">JOIN</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">OnePerCustomer</span><span class="w"> </span><span class="n">opc</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">opc</span><span class="p">.</span><span class="n">CustomerID</span><span class="o">=</span><span class="k">c</span><span class="p">.</span><span class="n">ID</span></span></span></code></pre></div>
+</figure><h2 id="technique-triumphs-over-toolset">Technique triumphs over toolset</h2>
+<p>Ultimately I succeeded using Clipper where the SQL programmer had failed. He didn&rsquo;t fail because he used SQL and my success was not because I used Clipper. He failed because he tried to hand-code all 1800+ formulas and I succeeded because I wrote a Clipper program to handle the three patterns, not the 1800+ formulas. In hindsight given the tools available at the time, the best solution would probably have used Turbo Pascal and SQL, but such is life.</p>
+<p>The Gateway people entered the allocation formulas from Booze into a grid in my program, my program then determined which formulas to calculate and in which order, and then program executed those formulas. I used Clipper&rsquo;s &ldquo;<em>macro</em>&rdquo; capability to allow me to execute the text formulas much like how Execute() can be used in VBScript. However, VB.NET programmer could do the same thing today by writing a program that generates SQL and then passing that SQL to ADO.NET to execute.</p>
+<h2 id="back-to-erics-post">Back to Eric&rsquo;s Post</h2>
+<p>The &ldquo;<em>which formulas in which order</em>&rdquo; was the part I was reminded of by Eric&rsquo;s <a href="http://blogs.msdn.com/ericlippert/archive/2004/03/16/90851.aspx">post</a>. It actually took me three weeks to write that first program. 12 hours a day. 7 days a week. In the dead of winter. In Lacrosse Wisconsin. Brrrrr. (I&rsquo;m from the south in Atlanta and I am a wuss when it comes to frigid weather!) Today I could probably write that same program in VB.NET and SQL in an afternoon. But then hardware is a lot faster now.</p>
+<h2 id="intermediate-representations">Intermediate Representations</h2>
+<p>Why three weeks? My program took almost two days to apply the 1800+ formulas to the 300Mb database! Ever try to debug a program where you have to step through code for 24 hours before you get to see the next bug? Not very productive. It was here I actually learned the tremendous value of creating an &ldquo;<em>intermediate representation</em>.&rdquo; HTML is a perfect example: one program can generate HTML and another can display it. SQL, XML, and MSIL are also immediate representations. One of the benefits of an intermediate representation is you can validate output without having to observe behavior. In essense intermediate representations provide much the same benefits as <a href="https://web.archive.org/web/20040404020904/http://www.xtras.net/products/statecoder.asp">state machines</a>.</p>
+<p>I split my program into two modules; one that compiled the formulas, and a second that executed the compiler&rsquo;s output. My &ldquo;compiler&rdquo; took only about 2 hours to run which allowed me to debug my program in this lifetime. It still took two days to execute the formulas, but at least those formulas executed correctly!</p>
+<h2 id="just-when-i-thought-i-was-out">Just when I thought I was out&hellip;</h2>
+<p>I went home victorious. Or so I thought. A few weeks later I get a call. (They tracked me down while I was on vacation, no less!) The Gateway people decided they wanted to modify the formulas and run &ldquo;what-ifs.&rdquo; After each &ldquo;what-if&rdquo; it took them two days to get an answer. &ldquo;<em>Couldn&rsquo;t I make this thing any faster?</em>&rdquo; (Imagine if the SQL guy had succeeded in encoding all those formulas into a SQL script? He would have had a job for life! A boring-as-hell job, but job nonetheless. Until Gateway realized all the money they were wasting and then threw him out on his ear.)</p>
+<p>My original program, except for the compiler part, was almost exactly what Eric Lippert blogged about a few days ago. I was damn proud I wrote it. However, optimizing it was <em>much, much</em> harder. Turns out what was happening was each pass on each of the tables took a really, really long time (we knew that), but also there were formulas that could be performed on the same pass, but I doing a complete pass for each formula.</p>
+<p>Well, to finally cut a long story short, another three weeks and I was able to implement an optimizer which batched together formulas that could run at the same. That version took only about 6 hours to run. Good enough, and that was the last of Gateway foods for me (I never was very good at milking clients; guess that&rsquo;s why never made much money while in consulting.)</p>
+<h2 id="optimal-dressing">Optimal Dressing</h2>
+<p>So, back to Eric&rsquo;s example. Let&rsquo;s assume it took one minute for each seperate Eric put on, but if he was able to put on multiple items &ldquo;<em>at the same time</em>&rdquo;, then each batch of items would only takes him 1.5 minutes to put on. His original program&rsquo;s output, which dressed him in this manner:</p>
+<blockquote>
+
+<figure class="code" data-lang="text">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">      tophat      : [ ]
+</span></span><span class="line"><span class="cl">      shirt       : [ ]
+</span></span><span class="line"><span class="cl">      bowtie      : [&#34;ashirt&#34;a]
+</span></span><span class="line"><span class="cl">      socks       : [ ]
+</span></span><span class="line"><span class="cl">      vest        : [&#34;ashirt&#34;a]
+</span></span><span class="line"><span class="cl">      pocketwatch : [&#34;avest&#34;a]
+</span></span><span class="line"><span class="cl">      underpants  : [ ]
+</span></span><span class="line"><span class="cl">      trousers    : [&#34;aunderpants&#34;a]
+</span></span><span class="line"><span class="cl">      shoes       : [&#34;atrousers&#34;a, &#34;asocks&#34;a]
+</span></span><span class="line"><span class="cl">      cufflinks   : [&#34;ashirt&#34;a]
+</span></span><span class="line"><span class="cl">      gloves      : [ ]
+</span></span><span class="line"><span class="cl">      tailcoat    : [&#34;avest&#34;a]</span></span></code></pre></div>
+</figure></blockquote>
+<p>This would take Eric 12 minutes to dress. However, if he batched items that could be done at the same time (i.e. items that had no prior dependencies), Eric could dress in 4.5 minutes:</p>
+<blockquote>
+
+<figure class="code" data-lang="text">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">      tophat      : [ ]
+</span></span><span class="line"><span class="cl">      socks       : [ ]
+</span></span><span class="line"><span class="cl">      shirt       : [ ]
+</span></span><span class="line"><span class="cl">      underpants  : [ ]
+</span></span><span class="line"><span class="cl">      gloves      : [ ]
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  then
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      trousers    : [&#34;aunderpants&#34;a]
+</span></span><span class="line"><span class="cl">      bowtie      : [&#34;ashirt&#34;a]
+</span></span><span class="line"><span class="cl">      vest        : [&#34;ashirt&#34;a]
+</span></span><span class="line"><span class="cl">      cufflinks   : [&#34;ashirt&#34;a]
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  then
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">      pocketwatch : [&#34;avest&#34;a]
+</span></span><span class="line"><span class="cl">      shoes       : [&#34;atrousers&#34;a, &#34;asocks&#34;a]
+</span></span><span class="line"><span class="cl">      tailcoat    : [&#34;avest&#34;a]</span></span></code></pre></div>
+</figure></blockquote>
+<h2 id="the-challenge">The Challenge:</h2>
+<p>So here&rsquo;s my challenge Eric (and I hope you don&rsquo;t hate me for it): Implement an optimizer that will generate batched output where items in each batch have no interrelated dependencies, as shown in the last example above. It was a bitch to write in Clipper; how about in JScript?</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/clipper/">Clipper</a><a href="/archive/tags/eric-lippert/">Eric Lippert</a><a href="/archive/tags/gateway-foods/">Gateway Foods</a><a href="/archive/tags/jscript/">JScript</a><a href="/archive/tags/la-crosse-wi/">La Crosse, WI</a><a href="/archive/tags/microsoft/">Microsoft</a><a href="/archive/tags/patterns/">Patterns</a><a href="/archive/tags/people/">People</a><a href="/archive/tags/sql/">SQL</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(4)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-24">
+  <div class="who"><a href="http://blogs.msdn.com/EricLippert" rel="nofollow ugc">Eric Lippert</a><time datetime="2004-03-19T08:35:11Z">Mar 19, 2004</time></div>
+  <p>That's a straightforward modification of the existing toposort algorithm.</p>
+
+<p>Call the &quot;height&quot; of a given dependency the length of the LONGEST path from that dependency to a dependency with no children.</p>
+
+<p>Notice in your example that in the first group, it is all nodes with height zero, then the next group is height one, then the next group is height two, and so on.</p>
+
+<p>THerefore the problem reduces to computing the height of every node.  We modify the algorithm so that Visit returns the height of the visited node, where a node with no children has height zero, and the height of a node with dependents is equal to one plus the maximum height returned by the recursive step.</p>
+
+<p>That's a sketch, anyway.  It would be fairly easy to come up with an implementation with an asymptotic run time of O(V + E), where V is the number of nodes and E is the total number of children in all nodes.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-25">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-03-20T03:03:36Z">Mar 20, 2004</time></div>
+  <p>Wow!  That was a fast reply.  It felt like no sooner had I posted than you answered the challenge.  And sir, I believe you are correct.</p>
+
+<p>When I saw your response, I had two emotions: 1.) Cool, he got it, and 2.) Darn, I hope he's wrong.  Why the latter?  Because I worked really hard on optimizing it 10+ years ago, and it couldn't have been *that* easy.  Certainly you misunderstood?  Or maybe I didn't phrase the question correctly?  Or maybe that's what a high IQ and a CS degree from Waterloo will get you? :-)</p>
+
+<p>So I have a follow up question: is this a pattern you recognized, or was it something you solved?</p>
+
+<p>Still, I think the original problem I solved was more difficult than the problem I posed you (my mistake.)  I think maybe I was trying to minimize the time required to traverse the tree to count the height.  Remember, this was pre-Pentium and 640k limit days; nothing like the computer power we have today.</p>
+
+<p>In trying to recreate how I (would have) solved it, I think I traversed the tree I built in memory (Clipper had ragged arrays) and any nodes that did not have a parent node got collected, deleted from the tree, and then output as a batch by my compiler. I must have continued this until all nodes were deleted.  But that seems too easy.  There must have been something more to it.</p>
+
+<p>I only wish I could remember how I solved it (if it were important enough I'm sure I could find the code *somewhere*.)  <br>
+Ah, the mists of time.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-26">
+  <div class="who"><a href="http://blogs.msdn.com/ericlippert" rel="nofollow ugc">Eric Lippet</a><time datetime="2004-03-22T17:34:00Z">Mar 22, 2004</time></div>
+  <p>&gt; is this a pattern you recognized, or was it something you solved?</p>
+
+<p>Both -- though I'm sure that I've never seen an optimized-for-parallelism topological sort before, it was fairly easy to figure out the algorithm by recognizing the pattern.  I wasn't quite sure what you were asking, so I drew out the dependency tree and marked on it the &quot;set order&quot; that you describe.  Once I did that, it was obvious that the &quot;set order&quot; was in fact the greatest path length to a leaf, and that's a well-known algorithm.</p>
+
+<p>&gt; maybe I was trying to minimize the time required to traverse the tree to count the height.</p>
+
+<p>The algorithm I came up with is I believe O(V + E), which is the best you can do asymptotically.</p>
+
+<p>&gt; think I traversed the tree I built in memory (Clipper had ragged arrays) and any<br>
+&gt; nodes that did not have a parent node got collected, deleted from the tree, and then<br>
+&gt; output as a batch by my compiler.</p>
+
+<p>What you're describing is an alternate algorithm for topological sort.  We could implement your variation on toposort like this:</p>
+
+<p>1) find all the &quot;bottoms&quot; -- the nodes with no children  (if you can't find any and there are still nodes under consideration, you have a cycle!)<br>
+2) output them as the latest cohort<br>
+3) remove them all from the child lists of all of their parents<br>
+4) repeat until there are no more nodes.</p>
+
+<p>The hard part of that algorithm is implementing it efficiently.  This turns into an O(V^3) algorithm if you implement it naively, and if there are cycles then you have to implement a cycle detector that doesn't go into an infinite loop.  The other irritating part of this algorithm is that it is &quot;destructive&quot; -- you destroy the input structure as you process it.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-27">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-03-28T06:02:47Z">Mar 28, 2004</time></div>
+  <p>&gt;&gt; The other irritating part of this algorithm is that it is &quot;destructive&quot; -- you destroy the input structure as you process it.</p>
+
+<p>Yeah.  But that was actually a good thing in Clipper with a 640k DOS limit...  :-)</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2004/optimal-dressing-or-a-challenge-to-eric-lippert/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

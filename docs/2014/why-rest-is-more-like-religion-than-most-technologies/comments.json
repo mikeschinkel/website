@@ -1,0 +1,125 @@
+[
+ {
+  "id": 288145,
+  "author": "Kin Lane",
+  "url": "http://apievangelist.com",
+  "date": "2014-02-05T04:20:04Z",
+  "html": "<p>WOW! Great post. Gonna leave this one open for a while, let it digest, and stimulate similar thoughts I've been having lately.</p>\n\n"
+ },
+ {
+  "id": 288147,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-02-05T04:22:24Z",
+  "html": "<p>Hi Kin,</p>\n\n<p>I can't think of anyone I'm more honored to have appreciate this post than <em>\"<a href=\"http://www.apievangelist.com/\" rel=\"nofollow ugc\">The API Evangelist</a>.\"</em>  Seriously, thank you!</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 288183,
+  "author": "Mark O'Neill",
+  "url": "http://www.soatothecloud.com",
+  "date": "2014-02-05T06:40:54Z",
+  "html": "<p>Fantastic post. I've drawn out the analogy a bit more here in a blog post - I see parallels between the REST \"revolution\" against SOAP and the Reformation -&gt; http://www.soatothecloud.com/2014/02/rest-soap-religion-and-reformation.html</p>\n\n"
+ },
+ {
+  "id": 288317,
+  "author": "Ruben Verborgh",
+  "url": "http://ruben.verborgh.org/",
+  "date": "2014-02-05T20:39:08Z",
+  "html": "<p>Your post has the same flaw many texts about religion nowadays have: it confuses the religion with its followers, judges the “religion” by its fanatics.</p>\n\n<p>Seeing Fielding as REST's God is incorrect. If we stick to the Old Testament, Moses is likely the better metaphor. Moses wrote down a bunch of rules that happen to work nicely for an orderly society. Fielding has done the same: there are some rules that appeared to work nicely for the Web; he found them and wrote them down. And the Web was not the work of one man. It has a whole history behind it. For this one solution that works, there were a hundred more that didn't. One could say that the Web is the result of “natural” selection: many hypertext systems existed back in the days, the Web was apparently the only one with a design that enabled to scale globally. Fielding was interested in why the Web has these particularly interesting architectural properties, and he formalized this into a conceptual framework called “REST”. That hardly resembles the one God imposing rules on us.</p>\n\n<p>It also indicates why it is meaningless to call “REST” a platform: the Web is a platform. The two tablets with the Ten Commandments don't do anything themselves; it is societies that adhere to these and/or related ethical rules that carry value. What can you build on top of “REST”? Nothing; you build on top of the Web. The term “<a href=\"http://en.wikipedia.org/wiki/Computing_platform\" rel=\"nofollow ugc\">Computing platforms</a>”—which is not as vaguely defined as the mentioned “<a href=\"http://en.wikipedia.org/wiki/Platform_technology\" rel=\"nofollow ugc\">Platform technology</a>”—refers to environments, not technologies. REST is not an environment and thus cannot be called a platform, notwithstanding the fact that REST environments such as the Web do exist.</p>\n\n<p>Observing that a certain number of people tend to defend a certain paradigm in a religious way does not change the validity of that paradigm. Similarly, the existence of a <a>http://en.wikipedia.org/wiki/Flying_Spaghetti_Monster</a> doesn't suddenly turn spaghetti into a religion. The same thing applies here: even though some fanatics might act “religiously”, that doesn't turn REST into a religion. It's not something you have to believe or have to follow to be “right”; it is what it is: an architectural style.</p>\n\n<p>If you follow the style, you will get certain architectural properties which might or might not be useful to the application you are building. If you don't follow that style, you will get different architectural properties that might or might not be useful. It's a technological decision and nothing more. Don't blame the “religion”, blame the religious fanatics that try to turn it into something it's not.</p>\n\n<p>And finally, I <a href=\"https://www.google.com/search?q=vim+emacs\" rel=\"nofollow ugc\">highly</a> <a href=\"http://en.wikipedia.org/wiki/Browser_wars\" rel=\"nofollow ugc\">doubt</a> the <a href=\"https://www.google.com/search?q=ruby+python+better\" rel=\"nofollow ugc\">“more”</a>.</p>\n\n"
+ },
+ {
+  "id": 288410,
+  "author": "Dale McCrory",
+  "date": "2014-02-06T04:42:16Z",
+  "html": "<p>I really enjoyed this article. In contract with Ruben, I would highlight that the variety of expression of religion (in context with Biblical interpretation) is not the work of zealots but the strength of the foundational concepts (like the above mentioned 10 Commandments).</p>\n\n<p>The principles behind REST are true and effective. That every possible variation of thought on REST principles is not completely written out does not nullify the value of the principles or the value of the REST-like variants. There isn't a right or a wrong in a lot of REST conversations, just general \"rightness\" (except for strong SOAP advocates) and some consternation on the details.</p>\n\n<p>In general, REST is a pretty good world view on network and application architecture. I would say that the Bible is similar on living life. Precision isn't there, but satisfaction is...</p>\n\n"
+ },
+ {
+  "id": 288456,
+  "author": "Kjetil Kjernsmo",
+  "date": "2014-02-06T07:41:05Z",
+  "html": "<p>I seriously don't understand the problem. Why can't people just stop using the term REST if they don't want to adhere to the constraints that Fielding proposed? Is buzzword compliance really that important?</p>\n\n"
+ },
+ {
+  "id": 290641,
+  "author": "Manfred",
+  "url": "http://manfredbo.tumblr.com/",
+  "date": "2014-02-12T19:44:02Z",
+  "html": "<p>Interesting thoughts. I believe there is absolutely no harm done with all the (sometimes really religious) debastes around what REST is and what not. In fact, I believe it is fruitful.<br>\nI agree with Mike, though, some more contributions by Dr Fielding and his perspective today would certainly be very interesting.</p>\n\n"
+ },
+ {
+  "id": 290775,
+  "author": "Irakli Nadareishvili",
+  "url": "http://www.freshblurbs.com",
+  "date": "2014-02-13T05:11:00Z",
+  "html": "<p>Interesting perspective.</p>\n\n<p>I actually think, Roy is much more a \"Physicist\", than a \"religious leader\" :) in the sense that his work was to solve the puzzle, to explain something that existed: World Wide Web. Much like a Physicist is trying to deduce rules of nature, but isn't inventing them, Roy wasn't trying to just make-up things, he was trying to understand what architectural traits make web work, once web had already proven that it is scalable and sustainable.</p>\n\n<p>In that sense, I don't think \"Roy's\" REST is a religion. Now the mess that masses made out of it… OK, that's a different story :)</p>\n\n<p>P.S. Fun fact. While the description of REST per se is in Chapter 5, Roy actually explains what \"REST\" is at the end of Chapter 4. Could be why a lot of people seem to have never read that: \"The next chapter introduces and elaborates the Representational State Transfer (REST) architectural style for distributed hypermedia systems, as it has been developed to represent the model for how the modern Web should work. REST provides a set of architectural constraints that, when applied as a whole, emphasizes scalability of component interactions, generality of interfaces, independent deployment of components, and intermediary components to reduce interaction latency, enforce security, and encapsulate legacy systems.\"</p>\n\n"
+ },
+ {
+  "id": 291684,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-02-15T21:29:28Z",
+  "html": "<p>Hi @Ruben,</p>\n\n<p>Thanks for taking the time to post a detailed reply. Sorry for the late followup.</p>\n\n<blockquote>\n\n<p>Your post has the same flaw many texts about religion nowadays have: it confuses the religion with its followers, judges the “religion” by its fanatics.</p>\n\n</blockquote>\n\n<p>Maybe, but in my world view a religion <strong><em>is</em></strong> equal to its followers. Without followers a religion would simply not exist; you cannot disconnect the two. </p>\n\n<p>And I believe religions must be <em>judged</em> by their fanatics because it is the non-fanatics who give license to the fanatics ability to be fanatical <em>in the name of</em> their religion. If moderate followers were to actively disavow and excommunite fanantics then the fanatics would have no quarter. But the moderates <em>(almost?)</em> never do this. </p>\n\n<p>Thus, <em>for practical purposes</em>:</p>\n\n<pre><code>A religion == Its followers == Its fantics\n</code></pre>\n\n<p>And that&#8217;s the view of a secular humanist. But we digress.</p>\n\n<blockquote>\n\n<p>Seeing Fielding as REST’s God is incorrect. </p>\n\n</blockquote>\n\n<p>It cannot be <em>&#8220;incorrect&#8221;</em> as it is my perception. You may have a different perception but that does not make your perception <em>&#8220;correct&#8221;</em>; by definition it is correctly, and only, <em>your perception.</em></p>\n\n<blockquote>\n\n<p>If we stick to the Old Testament, Moses is likely the better metaphor. Moses wrote down a bunch of rules that happen to work nicely for an orderly society. </p>\n\n</blockquote>\n\n<p>I was going to go with Moses when I wrote this but I did my homework beforehand. <a href=\"http://en.wikipedia.org/wiki/Moses#Mount_Sinai_and_the_Ten_Commandments\" rel=\"nofollow ugc\">God inscribed the first tablets; Moses only inscribed their replacements after he destroyed the first set</a>. But again, we digress.</p>\n\n<blockquote>\n\n<p>Fielding has done the same: there are some rules that appeared to work nicely for the Web; he found them and wrote them down. And the Web was not the work of one man. It has a whole history behind it. For this one solution that works, there were a hundred more that didn’t. </p>\n\n</blockquote>\n\n<p>Don&#8217;t disagree with any of that. Nor does it conflict with anything in the post.</p>\n\n<blockquote>\n\n<p>One could say that the Web is the result of “natural” selection: many hypertext systems existed back in the days, the Web was apparently the only one with a design that enabled to scale globally. </p>\n\n</blockquote>\n\n<p>One could definitely say that, and I look forward to and will applaud your blog post where you explain that analogy as you see it. We need more perspectives on understanding REST, not less.</p>\n\n<blockquote>\n\n<p>Fielding was interested in why the Web has these particularly interesting architectural properties, and he formalized this into a conceptual framework called “REST”. That hardly resembles the one God imposing rules on us.</p>\n\n</blockquote>\n\n<p>But that&#8217;s where you started to miss the point of my post. REST should be considered a conceptual framework for what works, but instead it have been interpreted by followers as rules that must be obey, hence my comparison with REST to religion.</p>\n\n<blockquote>\n\n<p>It also indicates why it is meaningless to call “REST” a platform: the Web is a platform. &#8230; What can you build on top of “REST”? Nothing; you build on top of the Web. The term “Computing platforms”—which is not as vaguely defined as the mentioned “Platform technology”—refers to environments, not technologies. REST is not an environment and thus cannot be called a platform, notwithstanding the fact that REST environments such as the Web do exist. </p>\n\n</blockquote>\n\n<p>Did you actually <em>read</em> my post, or just skim it? </p>\n\n<p><a>I stated explicitly that REST was not a platform</a>. I also exaid that I was comparing them because REST shares some attributes with platforms. You may see my comparison as a stretch and that&#8217;s your perogative, but I felt it was a comparison worth making.</p>\n\n<blockquote>\n\n<p>The two tablets with the Ten Commandments don’t do anything themselves; it is societies that adhere to these and/or related ethical rules that carry value. </p>\n\n</blockquote>\n\n<p>You seem to be making my point that <code>a religion == its followers</code>. :)</p>\n\n<blockquote>\n\n<p>Observing that a certain number of people tend to defend a certain paradigm in a religious way does not change the validity of that paradigm. </p>\n\n</blockquote>\n\n<p>Where did you find me saying anything about the validity of the REST platform?!? Stated explicitly I believe that REST is a very good architectural style, especially when compared with the architectural style(s) people are purportadly replacing with is such as SOAP, CORBA, COM and others that came before it. </p>\n\n<p>It appears you simply <em>assumed</em> that I was being critical of REST; I was not. I wrote this post as a precursor to a post that I hope I have the time to write in the near future. In it I plan to layout what I think should define REST and what I think almost everyone who writes about it is missing. But I&#8217;ll leave that for another day.</p>\n\n<blockquote>\n\n<p>Similarly, the existence of a http://en.wikipedia.org/wiki/Flying_Spaghetti_Monster doesn’t suddenly turn spaghetti into a religion. </p>\n\n</blockquote>\n\n<p>But if the Flying Spaghetti Monster were taken seriously and were to acquire believers <em>then</em> by my definition it would be a religion <em>(believers a.k.a. followers):</em></p>\n\n<pre><code>IF ( a_belief_system has followers ) THEN\n  is_religion = true;\nEND IF\n</code></pre>\n\n<p>And since I&#8217;m not advocating that my definition be applied to law or have any broad societal consequences I&#8217;m happy to say that, on my blog, my definition of religion stands. :)</p>\n\n<blockquote>\n\n<p>The same thing applies here: even though some fanatics might act “religiously”, that doesn’t turn REST into a religion. It’s not something you have to believe or have to follow to be “right”; it is what it is: an architectural style.</p>\n\n</blockquote>\n\n<p>Ah but here on my blog, having fanatics means that it <em><strong>is</strong></em> a religion. But it can <em>also</em> be an architectural style; <strong>the two are not mutually exclusive</strong>.</p>\n\n<p>Even so, that&#8217;s not the point; you are throwing the baby out with the bathwater. The point of the post <strong><em>was not</em></strong> to define REST as a religion but instead point out that debates on what defines REST have a religious tenor, and how the absentee nature of the <em>one and only man</em> who could mediate these debates results in inability to reconcile these debates. Again, I wrote this because I want to point back to it when I ultimately make my case for what I think REST requires and why.</p>\n\n<p>BTW, <strong>I am not being critical of Dr. Roy Fielding</strong> as one commentor on Twitter surmised, I believe Fielding has every right to choose not to participate in the REST debates, and I bear him no ill will because he does not. I also hope that nobody else will bear him ill will either. I simply wanted to portray what I see to be the result of Fielding&#8217;s lack of involvement after establishing the concept in hopes that maybe we as a group of <a href=\"/2006/what-is-a-restafarian/\" rel=\"nofollow ugc\">RESTafarians</a> will start to formulate a better way forward. Just call me Martin Luther. :)</p>\n\n<blockquote>\n\n<p>If you follow the style, you will get certain architectural properties which might or might not be useful to the application you are building. If you don’t follow that style, you will get different architectural properties that might or might not be useful. It’s a technological decision and nothing more. </p>\n\n</blockquote>\n\n<p>I could not agree with that statement any more than I do. Or, I agree that it should be that way.</p>\n\n<blockquote>\n\n<p>Don’t blame the “religion”, blame the religious fanatics&#8230; </p>\n\n</blockquote>\n\n<p>Sorry, on this blog they are one and the same.</p>\n\n<blockquote>\n\n<p>blame the religious fanatics that try to turn it into something</p>\n\n</blockquote>\n\n<p>Funny, that was exactly the point of my post; to call out the religious fanaticsm and implicitly <em>(and in a future post, explicitly)</em> call for a way forward. </p>\n\n<p>Thanks again for taking the time to comment in depth.</p>\n\n"
+ },
+ {
+  "id": 291690,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-02-15T22:06:37Z",
+  "html": "<p>Hi @Dale,</p>\n\n<blockquote>\n\n<p>I really enjoyed this article. </p>\n\n</blockquote>\n\n<p>Thanks for comment, glad you liked it.</p>\n\n<blockquote>\n\n<p>In contract with Ruben, I would highlight that the variety of expression of religion (in context with Biblical interpretation) is not the work of zealots but the strength of the foundational concepts (like the above mentioned 10 Commandments).</p>\n\n</blockquote>\n\n<p>Hmm, you got me on that one. I&#8217;ll need more elaboration to be able to contemplate it.</p>\n\n<blockquote>\n\n<p>The principles behind REST are true and effective. That every possible variation of thought on REST principles is not completely written out does not nullify the value of the principles or the value of the REST-like variants. There isn’t a right or a wrong in a lot of REST conversations, just general “rightness” (except for strong SOAP advocates) and some consternation on the details.</p>\n\n<p>In general, REST is a pretty good world view on network and application architecture. I would say that the Bible is similar on living life. Precision isn’t there, but satisfaction is…</p>\n\n</blockquote>\n\n<p>Hopefully I didn&#8217;t imply that I was being critical of REST; not at all! I believe REST has great value, if not frequently misunderstood. And I believe that misunderstanding is universal with the exception being Roy himself.</p>\n\n<p>My hope we <a href=\"/2006/what-is-a-restafarian/\" rel=\"nofollow ugc\">RESTafarians</a> come to a canonical agreement on what exactly REST is, and move on from there.</p>\n\n"
+ },
+ {
+  "id": 291694,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-02-15T22:23:11Z",
+  "html": "<p>Hi @Kjetil,</p>\n\n<blockquote>\n\n<p>I seriously don’t understand the problem. Why can’t people just stop using the term REST if they don’t want to adhere to the constraints that Fielding proposed? Is buzzword compliance really that important?</p>\n\n</blockquote>\n\n<p>It&#8217;s not a &quot;<em>problem&quot;</em> per se, just an analysis of the situation as I currently see it.</p>\n\n<p>There are three (3) broad categories of people involved with Web APIs that have adopted the term REST:</p>\n\n<ol>\n\n<li>\n\n<p>Those who don&#8217;t pay much attention to or don&#8217;t really care what REST really means and choose to apply the term to their own API which is essentially JSON over HTTP. For the former, it&#8217;s an education concern and for the latter you won&#8217;t get them to change until a better marking buzzword comes along. </p>\n\n</li>\n\n<li>\n\n<p>Those who pay a lot of attention to what REST means and then advocate for REST as they see it to be by participating on forums, writing blog posts, writing books and hosting and/or speaking at conferences. And I guess I&#8217;d have to add myself to this group, at least the first two activities.</p>\n\n</li>\n\n<li>\n\n<p>Those who don&#8217;t understand REST yet means but really want to learn what it means and apply their their own technical and/or business problem.</p>\n\n</li>\n\n</ol>\n\n<p>I ignored the first group and wrote this post for the latter two audiences to illustrate the confusion about REST is occuring and why I think the confusion exists. And as I have time I&#8217;ll be writing at least one follow up post on this subject.</p>\n\n"
+ },
+ {
+  "id": 291697,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-02-15T22:29:23Z",
+  "html": "<p>Hi @Manfred,</p>\n\n<blockquote>\n\n<p>Interesting thoughts. </p>\n\n</blockquote>\n\n<p>Thanks for the comment.</p>\n\n<blockquote>\n\n<p>I believe there is absolutely no harm done with all the <em>(sometimes really religious)</em> debates around what REST is and what not. In fact, I believe it is fruitful.</p>\n\n</blockquote>\n\n<p>Hmm. Well, as a secular humanist I tend to think that religious tenor tends to drown out rational debate, so I do think there is harm done whenever fanatics dominate the discussion</p>\n\n<blockquote>\n\n<p>I agree with Mike, though, some more contributions by Dr Fielding and his perspective today would certainly be very interesting.</p>\n\n</blockquote>\n\n<p>Yes. As I said in another comment I don&#8217;t blame Fielding one iota for his choice not to participate in the discussions, but if had my druthers I would love to see him become more active in settling the debates and, even better, to have him start writing blog posts explaining the finer points. But, that&#8217;s totally up to him.</p>\n\n"
+ },
+ {
+  "id": 291703,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-02-15T22:39:50Z",
+  "html": "<p>Hi @IraKli,</p>\n\n<blockquote>\n\n<p>Interesting perspective.</p>\n\n</blockquote>\n\n<p>Thanks for taking the time to comment.</p>\n\n<blockquote>\n\n<p>I actually think, Roy is much more a “Physicist”, than a “religious leader” :) in the sense that his work was to solve the puzzle, to explain something that existed: World Wide Web. Much like a Physicist is trying to deduce rules of nature, but isn’t inventing them, Roy wasn’t trying to just make-up things, he was trying to understand what architectural traits make web work, once web had already proven that it is scalable and sustainable.</p>\n\n</blockquote>\n\n<p>Have you ever read the book <em>&#8220;<a href=\"http://en.wikipedia.org/wiki/The_True_Believer\" rel=\"nofollow ugc\">The True Believer; Thoughts on the Nature of Mass Movements</a>?&#8221;</em> Brilliant book. The author analyses mass movements related to religion, nationalism, ethnicity, etc. and illustrates many commonalities, of which I see several in REST. </p>\n\n<p>For a mass movement to occur you need <em>&#8220;Men of Words&#8221;</em> and <em>&#8220;Men of Action.&#8221;</em> Read it and I think you&#8217;ll see the parallel between Dr. Fielding and <em>Men of Words</em>. </p>\n\n<blockquote>\n\n<p>In that sense, I don’t think “Roy’s” REST is a religion. Now the mess that masses made out of it… OK, that’s a different story :)</p>\n\n</blockquote>\n\n<p>Read <a>my reply to @Ruben</a> above :)</p>\n\n<blockquote>\n\n<p>P.S. Fun fact. While the description of REST per se is in Chapter 5, Roy actually explains what “REST” is at the end of Chapter 4&#8230;</p>\n\n</blockquote>\n\n<p>Thanks for mentioning that. I was not aware but I will definitely scour the end of Chapter 4 in the near future.</p>\n\n"
+ },
+ {
+  "id": 291710,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-02-15T22:59:53Z",
+  "html": "<p>Hi @Mark,</p>\n\n<blockquote>\n\n<p>Fantastic post. </p>\n\n</blockquote>\n\n<p>Thanks for the comment and glad you liked it.</p>\n\n<blockquote>\n\n<p>I’ve drawn out the analogy a bit more here in a blog post - I see <a href=\"http://www.soatothecloud.com/2014/02/rest-soap-religion-and-reformation.html\" rel=\"nofollow ugc\">parallels between the REST “revolution” against SOAP and the Reformation</a>.</p>\n\n</blockquote>\n\n<p>Interesting post yourself, thanks for sharing. Looking forward to more posts on REST from you in the future.</p>\n\n"
+ },
+ {
+  "id": 348378,
+  "author": "Paul Schrum",
+  "date": "2014-05-22T15:40:45Z",
+  "html": "<p>Astonishing clarity of insight, both into programming and into the nature of religion and exegesis.  I don't even know what REST is.  But I don't have to know what it is to get the benefit from this blog post, which is a sure sign of a well written essay.</p>\n\n"
+ },
+ {
+  "id": 348379,
+  "author": "Andres Glavina",
+  "date": "2014-05-22T15:41:39Z",
+  "html": "<p>RPC (Remote Procedure Call) also surged from a PhD definition.</p>\n\n"
+ },
+ {
+  "id": 348443,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-05-22T18:48:34Z",
+  "html": "<p>Hi @Paul,  Thanks so much for the comment, appreciate that kudos.</p>\n\n<p>Hi @Andres, Thanks also for the comment. Really? Did not know that. I googled for it and found <a href=\"http://en.wikipedia.org/wiki/Remote_procedure_call#History_and_origins\" rel=\"nofollow ugc\">RPC on Wikipedia</a> where it said he coined the term while working at Xerox PARC at the same time he was pursuing his PhD.  Interesting nonetheless, thanks for sharing!</p>\n\n"
+ },
+ {
+  "id": 518048,
+  "author": "A Completely New Look on REST",
+  "url": "https://www.api2cart.com/blog/remarkable-find-week-completely-new-look-rest/",
+  "date": "2015-03-11T16:29:25Z",
+  "kind": "pingback",
+  "html": "<p>[...] may find the original source here. Schedule a FREE ConsultationThe following two tabs change content below.BioLatest Posts     Lexy [...]</p>\n\n"
+ }
+]

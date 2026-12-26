@@ -1,0 +1,23 @@
+[
+ {
+  "id": 628,
+  "author": "Phil Weber",
+  "url": "http://www.philweber.com/",
+  "date": "2008-07-07T22:01:46Z",
+  "html": "<p>Hey, Mike, welcome back! But what's up with the excerpts in your RSS feed? I don't want to have to visit your site to read every post.</p>\n\n"
+ },
+ {
+  "id": 629,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2008-07-07T22:03:43Z",
+  "html": "<p>Hey Phil,  Thanks for stopping by, good to hear from you.  Hope you are doing well.  Excerpts in the RSS feed?  I guess that was the default WordPress install, it wasn't a conscious decision. I'll see about changing the configuration.</p>\n\n"
+ },
+ {
+  "id": 630,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2008-07-07T22:56:45Z",
+  "html": "<p>I found the option under /wp-admin/options-reading.php (Admin >> Options >> Reading >> Syndication Feeds, at least for WP2.3).  Let me know if that didn't fix it (after you clear your cache...)</p>\n\n"
+ }
+]

@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Mike Schinkel</title>
+    <link>https://mikeschinkel.com/</link>
+    <description>Go and building software with AI. Writing in public since 2004.</description>
+    <language>en-US</language>
+    <atom:link href="https://mikeschinkel.com/index.xml" rel="self" type="application/rss+xml" /><lastBuildDate>Tue, 27 May 2025 00:37:56 -0500</lastBuildDate>
+    <item>
+      <title>Pattern Recognition Over Perfect Understanding: An Activity-Based Costing Story</title>
+      <link>https://mikeschinkel.com/2025/pattern-recognition-over-perfect-understanding-an-activity-based-costing-story/</link>
+      <guid isPermaLink="true">https://mikeschinkel.com/2025/pattern-recognition-over-perfect-understanding-an-activity-based-costing-story/</guid>
+      <pubDate>Tue, 27 May 2025 00:37:56 -0500</pubDate><category>Activity-based Costing</category><category>Clipper</category><category>Consulting</category><category>Pattern Recognition</category><category>Problem Solving</category><category>Programming</category><category>Requirements Analysis</category><category>Software Architecture</category><category>Strategy</category><category>Insight</category>
+      <description>When consultants handed me a foot-high stack of 1800 accounting formulas to program, I spent three days sure I&#39;d fail like the previous team. Then I had an epiphany: I didn&#39;t need to understand every formula—just recognize the patterns and build a tool that could handle any formula of each type. Sometimes the best solution isn&#39;t implementing exactly what they asked for.</description>
+      <content:encoded><![CDATA[<p>Several decades ago I was a professional programming instructor and I taught client&rsquo;s employees how to program in a database language named Clipper, and I even wrote a <a href="https://www.amazon.com/Programming-Clipper-5-Version-5-01/dp/0201570181">book about Clipper</a>.</p>
+<details><summary>Don't know what Clipper is? </summary>
+<p>Clipper ran on DOS and is a compiler that compiled a proprietary and extended version of the programming language embedded in the dBase III database management program. </p>
+<p>Users of dBase III could write programs and then run them within their copy of dBase III but if they wanted to distribute them to other users they would need to distribute source code, and those other users would need a copy of dBase III to run their programs.</p>
+<p>So some really <a href="https://www.linkedin.com/in/brian-russell-aa515/">sharp</a> <a href="https://www.linkedin.com/in/rich-mcconnell-947343/">guys</a> created Clipper which a dBase III developer could use to compile their program into an executable file that they could distribute to end-users. Then those end-users could run that Clipper-compiled executable program without having to pay for a dBase III license or even have dBase III installed. </p>
+<p>And Clipper is what I once specialized in teaching.</p>
+</details>
+<p>One of my training clients was a regional food distributor in Lacrosse Wisconsin and their manager who was a big fan of Clipper hired me to do <em>(at least)</em> a week of training for his team <em>(the past is fuzzy so I do not remember if it was a single one week trip or multiple trips over time.)</em></p>
+<p>At some point he told me about a project that the &ldquo;mini computer&rdquo; team was working on — possibly with a contractor — and that they were having a hard time with it and that he hoped he could convince him to try the project with Clipper, but that they still had to see if the mini-computer team would succeed or not.</p>
+<p>About six months later — if memory serves — he hired me to travel back to Lacrosse and to tackle the project with Clipper. So on a plane I hopped.</p>
+<p>When I got there they took me to a room with two consultants from Booz Allen Hamilton (BAH) and they presented me with a stack of paper that I remember to be *literally* a foot high. And on each sheet was an allocation formula which they expected me to program into the system I was hired to write. Turns out the project was for me to build an <a href="https://en.wikipedia.org/wiki/Activity-based_costing">Activity Based Costing</a> system for them.</p>
+<p>The idea, the told me, was that it was easy to track profitability of the items the sold. They could just look at how many they sold and what they cost and and that would give them the profitability per item, minus all those pesky overhead expenses.</p>
+<p>However, they said, it was much harder to determine how profitable *each customer* was for them. Some of their customers — like those that placed huge orders and were located right down the road — were immensely profitable for them. OTOH, other customers that placed small orders but required delivery a long distance away actually cost them more money to service than they made on them. And my client wanted to figure out which customers were which.</p>
+<p>Back to all those formulas. They were accounting allocations, something like this:</p>
+<blockquote>
+<p>&ldquo;For each customer take the total delivery miles for all deliveries to that customer and then divide by all delivery miles to all customers, then multiply that result by the amount BAH had determined it cost per mile to make a delivery, and finally assign that cost to that customer to later deduct from the profitability calculated for the net margin for all of their purchases.&rdquo;</p>
+</blockquote>
+<p>Besides that one formula, there were about 1800 other allocation formulas, all of which were either interim results to be used for later calculation, or results used to add to or deduct from the eventually calculated profitability for each customer.</p>
+<p>So I remember feeling like a deer in the headlights for three days as I contemplated trying to get my head around all these formulas and realizing that I was probably going to fail at this task just like the mini-computer guys did.</p>
+<p>You see the mini-computer guys were apparently trying to write SQL queries for each and every one of those allocation formulas, but maybe with 1800 unique formulas that approach become unmanageable? So that is effectively what I assumed I was supposed to do, but only do it in Clipper. And that was why I expected I was going to fail.</p>
+<p>But then I had an epiphany. <strong>I did not need to understand all ~1800 formulas</strong> I only needed to <em><strong>recognize the patterns</strong>, aka the different types</em> of formulas, and then provide the BAH guys with a tool that allowed them to enter those formulas and have those formulas calculated in the order they were needed. In other words, I only needed to do pattern matching and then write code for each pattern that I identified.</p>
+<p><strong>So that is what I did.</strong></p>
+<p>And from what I heard back from them, they were still using to determine customer profitability 7 years later.</p>
+<p>P.S. The moral of this story is for you not to take project requirements presented to you as a given — especially if you come to an impasse when trying to implement the solution — but instead look for patterns and see if you can tackle the project another way, potentially by making your solution more generic.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Can your coding standards do this?</title>
+      <link>https://mikeschinkel.com/2019/can-your-coding-standards-do-this/</link>
+      <guid isPermaLink="true">https://mikeschinkel.com/2019/can-your-coding-standards-do-this/</guid>
+      <pubDate>Mon, 22 Apr 2019 23:16:07 &#43;0000</pubDate><category>Coding Patterns</category><category>Best Practices</category>
+      <description>&lt;p&gt;I am not a researcher so I don&amp;rsquo;t have the statistics to back up my assertions for the post, but I have mostly written programs for a living for over 25 years — in my opinion — there is one hugely important aspect of coding standards rarely discussed and that is: &lt;em&gt;&lt;strong&gt;reproducability&lt;/strong&gt;&lt;/em&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;reproducability-defined&#34;&gt;&lt;em&gt;&amp;ldquo;Reproducability&amp;rdquo;&lt;/em&gt; defined&lt;/h2&gt;
+&lt;p&gt;What do I mean when I say &lt;em&gt;&amp;ldquo;reproducability?&amp;rdquo;&lt;/em&gt; I mean your coding standards should be such that — if you are following them religiously and given the same set of requirements — you will write &lt;em&gt;the exact same code&lt;/em&gt; today as you will write it in six (6) months, and as you did write two (2) years ago. &lt;em&gt;Reproducability&lt;/em&gt; is consistency taken to the extreme, but in a good way.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>I am not a researcher so I don&rsquo;t have the statistics to back up my assertions for the post, but I have mostly written programs for a living for over 25 years — in my opinion — there is one hugely important aspect of coding standards rarely discussed and that is: <em><strong>reproducability</strong></em>.</p>
+<h2 id="reproducability-defined"><em>&ldquo;Reproducability&rdquo;</em> defined</h2>
+<p>What do I mean when I say <em>&ldquo;reproducability?&rdquo;</em> I mean your coding standards should be such that — if you are following them religiously and given the same set of requirements — you will write <em>the exact same code</em> today as you will write it in six (6) months, and as you did write two (2) years ago. <em>Reproducability</em> is consistency taken to the extreme, but in a good way.</p>
+<p>But you ask <em>&ldquo;What about learning? Shouldn&rsquo;t I be constantly improving my code?&rdquo;</em> And to that I answer, <em>&ldquo;Yes, of course! Reproducability is something to strive for <strong>in your coding standards,</strong> not something that you will or even should always achieve.&rdquo;</em></p>
+<h2 id="a-key-coding-standard-metric">A key coding standard metric</h2>
+<p>You should constantly be striving to improve your coding standards. But I am proposing that one of of the most important metrics should be the level of reproducability you can achieve given the current state of your coding standards.</p>
+<blockquote>
+<p>&ldquo;One of of the most important metrics should be the level of <em><strong>reproducability</strong></em> you can achieve given the current state of your coding standards.&rdquo;</p>
+<p>Me</p>
+</blockquote>
+<h2 id="not-just-for-you-but-for-your-team">Not just for you, but for your team</h2>
+<p>Unless you are a hobbyist or the rare programmer who can make a living never working with other developers and where no other developer ever has to work on your code then your coding standards should be team coding standards, not just personal coding standards.</p>
+<blockquote>
+<p><em>&ldquo;Your coding standards should be team coding standards, not just personal coding standards.&rdquo;</em></p>
+<p>Me</p>
+</blockquote>
+<h2 id="dont-just-take-my-word-for-it">Don&rsquo;t just take my word for it</h2>
+<p>But who am I? Just another programmer with an opinion? Yes, but don&rsquo;t take my word on this alone, consider what others have to say about highly correlated topics.</p>
+<ul>
+<li>Consider one of the <a href="https://talks.golang.org/2012/splash.article">primary goals of Google&rsquo;s GoLang team</a>: <em>&ldquo;Go must work at scale &hellip; with large teams of programmers working on them.&rdquo;</em></li>
+<li>And why the Google team added <code>go fmt</code> as standard tooling <em>(<strong>emphasis mine</strong>)</em>: <em>&ldquo;Gofmt&rsquo;d code is easier to write, easier to read, easier to maintain, and <strong>uncontroversial</strong>&rdquo;</em></li>
+<li>Or what CircleCI&rsquo;s evangelist <a href="https://circleci.com/blog/enforce-build-standards/">had to say</a>: <em>&ldquo;When developing software with a team, it’s important to ensure code is formatted consistently between contributors.&rdquo;</em></li>
+<li>Or what one of the authors of the <a href="https://spf13.com/post/announcing-cobra/">widely used Go library</a> Cobra <a href="https://spf13.com/post/go-fmt/">had to say</a>: <em>&ldquo;We’ve had decades of endless argument and debate about the correct format of software. &hellip; Golang has done away with these endless debates once and for all by shipping a formatter that ensures that all go code follows the exact same format.&rdquo;</em></li>
+<li>Or what Andrew Gerrend from Google <a href="https://talks.golang.org/2014/names.slide#2">had to say</a> about coding quality: <em>&ldquo;Readability is the defining quality of good code.&rdquo;</em></li>
+<li>Or what the team as Stream <a href="https://getstream.io/blog/switched-python-go/">had so say</a> about enforced code formatting: <em>&ldquo;It’s important that formatting is consistent, but the actual formatting standard doesn’t really matter all that much. Gofmt avoids all of this discussion by having one official way to format your code.&rdquo;</em></li>
+<li>Or lastly <a href="https://golang.org/doc/effective_go.html#formatting">from the online book <em>&ldquo;Effective Go&rdquo;:</em></a> <em>&ldquo;People can adapt to different formatting styles but it&rsquo;s better if they don&rsquo;t have to, and less time is devoted to the topic if everyone adheres to the same style.&rdquo;</em></li>
+</ul>
+<p>Yes, the above is almost exclusively from the perspective of Go and almost exclusively about code formatting. But Go is <a href="https://talks.golang.org/2012/splash.article">a language designed in service</a> to <a href="/2019/what-is-software-engineering/">software engineering</a>, and probably the most common aspects of coding standards is formatting.</p>
+<p>The question then is, why not extend your coding standards well beyond formatting?</p>
+<h2 id="your-standards-should-prescribe-patterns">Your standards should prescribe <em><strong>patterns</strong></em></h2>
+<p>More importantly than coding conventions, your team standards should prescribe as many <a href="https://en.wikipedia.org/wiki/Software_design_pattern">common coding patterns</a> as you can reasonable codify, enabling them to in-fact reproduce effectively the same code across different times and with different developers.</p>
+<p>Note I am not referring to low-level <a href="https://web.archive.org/web/20190820140328/https://springframework.guru/gang-of-four-design-patterns/">Gang of four design patterns</a> but instead <strong>higher-level</strong> coding patterns that are typically specific to the language(s), library(s), framework(s) and/or CMS(es) that you use to deliver your software solutions.</p>
+<h2 id="standards-shouldnt-need-good-judgment"><a id="mce_21"></a>Standards shouldn&rsquo;t need good judgment</h2>
+<p>The best coding patterns are ones you do not have to think about but instead that you just apply. The thinking should have been done when the patterns were developed, and then during coding you should just apply them.</p>
+<p>Now you might argue that this makes programming uncreative, a rote task, and one that does not leverage the intelligence of the developer. But nothing could be further from the truth.</p>
+<p>You can never codify everything into a code pattern or standard, so there will always be problems to solve. Standardizing the code patterns once and then reusing them allows more time to tackle the hard, interesting problems that energizes most developers, not the least of which is because said standardization can significantly reduce the number of bugs you need to track down.</p>
+<h2 id="example-code-patterns-for-your-standards">Example code pattern(s) for your standards</h2>
+<p>I would have liked to have provided copious examples of <strong>higher-level</strong> coding patterns to help you visualize what I an discussing here. But doing so would mean postponing pressing the &ldquo;Publish&rdquo; button, probably indefinitely. So instead I will leave you with one for PHP, and then plan to add the <a href="/tags/coding-patterns/">coding-patterns</a> tag on future blog posts so that — if you are reading this in the future — hopefully I will have blogged about many examples since publishing this post.</p>
+<h3 id="the-breakcontinue-guard-clause-pattern">The Break/Continue Guard Clause pattern</h3>
+<p>This is an example of a PHP coding pattern I recommend from my prior post on <a href="/2019/better-alternative-to-return-early-php-wordpress/">avoiding early returns in your functions/methods.</a> It refactors WordPress&rsquo; <code>wp_setup_nav_menu_item()</code> function using <code>break</code> with <code>do {...} while (false)</code> instead of early returns. And I will be writing about this pattern more in-depth in the future:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">wp_setup_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">do</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nx">_wp_setup_taxonomy_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;nav_menu_item&#39;</span> <span class="o">!==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nx">_wp_setup_post_type_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">_wp_setup_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">while</span> <span class="p">(</span> <span class="k">false</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;wp_setup_nav_menu_item&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><h2 id="summary"><a id="mce_37"></a>Summary</h2>
+<p>In closing I leave you with the core message of this post:</p>
+<blockquote>
+<p>Strive for <em>Reproducability</em> in your Coding Standards</p>
+<p>Me</p>
+</blockquote>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>The drawbacks of D.R.Y.</title>
+      <link>https://mikeschinkel.com/2019/the-drawbacks-of-d-r-y/</link>
+      <guid isPermaLink="true">https://mikeschinkel.com/2019/the-drawbacks-of-d-r-y/</guid>
+      <pubDate>Wed, 03 Apr 2019 09:04:00 &#43;0000</pubDate><category>Best Practices</category>
+      <description>&lt;p&gt;&lt;strong&gt;D.R.Y.&lt;/strong&gt;, or &lt;em&gt;&amp;ldquo;Don&amp;rsquo;t Repeat Yourself&amp;rdquo;&lt;/em&gt; has become a mantra for developers in recent years to the level of becoming dogma. Unfortunately, as with most dogma, it is often viewed more of an absolute rule and less of a general guideline that often should be ignored.&lt;/p&gt;
+&lt;h2 id=&#34;the-opposite-of-dry&#34;&gt;The opposite of D.R.Y.&lt;/h2&gt;
+&lt;p&gt;Since we have this nice cheesy acronym for eliminating redundant code it helps to discuss the topic with an equally cheesy acronym to refer to the reciprocal: &lt;strong&gt;W.E.T.&lt;/strong&gt;, or &lt;em&gt;&amp;quot;&lt;a href=&#34;https://web.archive.org/web/20191009181305/https://www.codementor.io/joshuaaroke/dry-code-vs-wet-code-89xjwv11w&#34;&gt;Write Everything Twice&lt;/a&gt;.&amp;quot;&lt;/em&gt;&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p><strong>D.R.Y.</strong>, or <em>&ldquo;Don&rsquo;t Repeat Yourself&rdquo;</em> has become a mantra for developers in recent years to the level of becoming dogma. Unfortunately, as with most dogma, it is often viewed more of an absolute rule and less of a general guideline that often should be ignored.</p>
+<h2 id="the-opposite-of-dry">The opposite of D.R.Y.</h2>
+<p>Since we have this nice cheesy acronym for eliminating redundant code it helps to discuss the topic with an equally cheesy acronym to refer to the reciprocal: <strong>W.E.T.</strong>, or <em>&quot;<a href="https://web.archive.org/web/20191009181305/https://www.codementor.io/joshuaaroke/dry-code-vs-wet-code-89xjwv11w">Write Everything Twice</a>.&quot;</em></p>
+<h2 id="what-is-worse-than-wet">What is worse than W.E.T.?</h2>
+<p><a href="https://en.wikipedia.org/wiki/Coupling_%28computer_programming%29"><strong>Coupling</strong></a> is often worse than writing code that is not D.R.Y. And when D.R.Y. is taken to its extreme by dogmatic programmers they often end up with highly-coupled code where code that was similar becomes intertwined to avoid &ldquo;repeating&rdquo; and thus multiple use-cases all have to be handled by the same code, increasing complexity and with it test permutations and likelihood of errors in the code.</p>
+<h2 id="a-real-world-example">A real-world example</h2>
+<p>We are building a desktop app in Go for a developer productivity platform that helps programmers developer and debug their projects. The app itself scans directories for potential programs and load the list as part of loading the app&rsquo;s JSON-format configuration file. Then each user&rsquo;s project itself has its own JSON-format configuration file. Finally JSON is generated by the app as part of an API that allows other programs to call and interact with it.</p>
+<h2 id="doing-it-wrongtm"><em>Doing-it-Wrong(tm)</em></h2>
+<p>When I first started developing the desktop app I defined a single type[1] of <em>&ldquo;Project&rdquo;</em> object. However, as the project evolved I found a constant need to refactor and it became harder and harder to get my Project object to work in all use-cases.</p>
+<p>And then it hit me. I was doing it wrong.</p>
+<h2 id="make-each-use-case-independent">Make each use-case independent</h2>
+<p>So the solution was to create a separate Go package for each use-case and had a different Project object designed specifically for each use-case:</p>
+<ol>
+<li>Lightweight <em>Project</em> object for the app&rsquo;s config</li>
+<li>Heavy <em>Project</em> object for reading and writing each project&rsquo;s config.</li>
+<li>Heavy <em>Project</em> object optimized for outputting and update project information via the API</li>
+<li>Several partitioned <em>Project objects for actually working with the project in the app.</em></li>
+</ol>
+<h2 id="coupling-becomes-explicit-and-easy-to-debug"><a id="mce_30"></a>Coupling becomes explicit, and easy to debug</h2>
+<p>In addition to these use-cases I added factory methods to accept one type of project object and transform into another type. While this resulted in a lot more code with what appears to be a lot of duplication, each project object was decoupled from the others and free to address its use-case without all the complexity.</p>
+<p>The coupling required to transform from one to another was based on the identities of the objects and not complex logic flow meaning this type of code is much easier to maintain.</p>
+<h2 id="find-your-own-truth">Find your own truth</h2>
+<p>The moral of this story? No matter what &ldquo;conventional wisdom&rdquo; says or which <em>&ldquo;guru&rdquo;</em> taught it to you, always ask yourself if they actually make sense. Then seek a tangible answer to your own questions before you simply assuming the convention wisdom is correct.</p>
+<p>Quite often you will find conventional wisdom was developed prior to more recent discoveries — especially in programming — or the series of storytellers who propagated it so distorted it — as experienced when playing the <a href="https://icebreakerideas.com/telephone-game/">game of telephone</a> — that it now bares little resemblance to its original intent.</p>
+<p>Caveat emptor!</p>
+<h2 id="footnotes">Footnotes</h2>
+<p>[1] <em>For non-Go developers, Go does not have classes. Go uses <code>struct</code></em> s for what would be most similar to a class in Java, PHP, Python, Ruby, .NET and many other programming languages.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Go&#39;s unfortunate err != nil idiom</title>
+      <link>https://mikeschinkel.com/2019/gos-unfortunate-err-nil-idiom/</link>
+      <guid isPermaLink="true">https://mikeschinkel.com/2019/gos-unfortunate-err-nil-idiom/</guid>
+      <pubDate>Fri, 22 Mar 2019 20:55:36 &#43;0000</pubDate><category>GoLang</category><category>Essay</category>
+      <description>&lt;p&gt;All-in-all, I am a big proponent of the &lt;a href=&#34;https://blog.golang.org/errors-are-values&#34;&gt;errors-as-values&lt;/a&gt; approach to error handling in Go. I definitely agree with the general wisdom of handling errors when and where they occur, and not delegating them using exceptions. So this post is not about how many people find needed to handle errors through code an annoyance. To me, that is just part of what it takes to write robust programs.&lt;/p&gt;
+&lt;p&gt;Instead, what I have found is that instead of just errors, I want to keep track of &lt;em&gt;&lt;strong&gt;status&lt;/strong&gt;&lt;/em&gt;, which can be an error, &lt;em&gt;or&lt;/em&gt; it can be information about a success. Where this is useful is when writing packages designed to be used consumed by more than one context, specifically in my cases either a CLI or an API.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>All-in-all, I am a big proponent of the <a href="https://blog.golang.org/errors-are-values">errors-as-values</a> approach to error handling in Go. I definitely agree with the general wisdom of handling errors when and where they occur, and not delegating them using exceptions. So this post is not about how many people find needed to handle errors through code an annoyance. To me, that is just part of what it takes to write robust programs.</p>
+<p>Instead, what I have found is that instead of just errors, I want to keep track of <em><strong>status</strong></em>, which can be an error, <em>or</em> it can be information about a success. Where this is useful is when writing packages designed to be used consumed by more than one context, specifically in my cases either a CLI or an API.</p>
+<p>In the case of the API I want to be able to return meaningful message like <em>&ldquo;widget &lsquo;foo&rsquo; created.&rdquo;</em> The idiomatic 2nd parameter that typically returns an <code>error</code> is a perfect affordance for storing this information.</p>
+<p>However, by storing success information in what has been used only for errors we violate the Go error idiom and break any code that calls our code but assumes the <code>err != nil</code> approach to testing for errors.</p>
+<p>What could an alternate idiom be, assuming the Go language designers had chosen that route, <strong>or might choose that route</strong> for Go 2.0?</p>
+<p>Go could offer a built-in <code>iserror(err error)</code> function which could test for either <code>err == nil</code> meaning <em>&ldquo;no error&rdquo;,</em> or if <code>err != nil</code> then is could check to see if it implements <code>IsError()</code> and if so test for error using the <code>IsError()</code> method instead.</p>
+<p>Here is what the code for <code>iserror()</code> could look like:</p>
+
+<figure class="code" data-lang="go">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">go</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="kd">type</span><span class="w"> </span><span class="nx">ErrorIser</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="nf">IsError</span><span class="p">()</span><span class="w"> </span><span class="kt">bool</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">iserror</span><span class="p">(</span><span class="nx">err</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="nx">ei</span><span class="p">,</span><span class="w"> </span><span class="nx">ok</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">err</span><span class="p">.(</span><span class="nx">ErrorIser</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">!</span><span class="nx">ok</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="nx">ei</span><span class="p">.</span><span class="nf">IsError</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>With the <code>iserror()</code> method the idiom could change from this:</p>
+
+<figure class="code" data-lang="go">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">go</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>To this:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">if iserror(err) {
+</span></span><span class="line"><span class="cl">   return err
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+</figure><p><em>Another plus would be less typing of exclamation points (</em><code>!</code><em>) minimizing medical bills related to carpal tunnel syndrome! But I digress&hellip;</em></p>
+<p>Anyway, if <code>iserror()</code> were idiomatic I could implement a <code>status</code> package and pass around an object that implements a <code>Status</code> interface instead of an <code>error</code>, and know that my code would not break idiom.</p>
+<p>Here is a hypothetical <code>status</code> package <em>(which is simpler than what I am actually using):</em></p>
+
+<figure class="code" data-lang="go">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">go</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="kn">package</span><span class="w"> </span><span class="nx">stat</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="s">&#34;fmt&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">type</span><span class="w"> </span><span class="nx">Status</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="nf">Message</span><span class="p">()</span><span class="w">   </span><span class="kt">string</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="nf">Cause</span><span class="p">()</span><span class="w">     </span><span class="kt">error</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="nf">IsError</span><span class="p">()</span><span class="w">   </span><span class="kt">bool</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">type</span><span class="w"> </span><span class="nx">status</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="nx">success</span><span class="w">   </span><span class="kt">bool</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="nx">message</span><span class="w">   </span><span class="kt">string</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="nx">cause</span><span class="w">     </span><span class="kt">error</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">Wrap</span><span class="p">(</span><span class="nx">err</span><span class="w"> </span><span class="kt">error</span><span class="p">,</span><span class="nx">msg</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="nx">Status</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">status</span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nx">success</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nx">message</span><span class="p">:</span><span class="w"> </span><span class="nx">msg</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nx">cause</span><span class="p">:</span><span class="w"> </span><span class="nx">err</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">Success</span><span class="p">(</span><span class="nx">msg</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">args</span><span class="w"> </span><span class="o">...</span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="nx">Status</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">status</span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nx">success</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nx">message</span><span class="p">:</span><span class="w"> </span><span class="nx">fmt</span><span class="p">.</span><span class="nf">Sprintf</span><span class="p">(</span><span class="nx">msg</span><span class="p">,</span><span class="w"> </span><span class="nx">args</span><span class="o">...</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">me</span><span class="w"> </span><span class="o">*</span><span class="nx">status</span><span class="p">)</span><span class="w"> </span><span class="nf">Message</span><span class="p">()</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="nx">me</span><span class="p">.</span><span class="nx">message</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">me</span><span class="w"> </span><span class="o">*</span><span class="nx">status</span><span class="p">)</span><span class="w"> </span><span class="nf">Cause</span><span class="p">()</span><span class="w"> </span><span class="kt">error</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="nx">me</span><span class="p">.</span><span class="nx">cause</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">me</span><span class="w"> </span><span class="o">*</span><span class="nx">status</span><span class="p">)</span><span class="w"> </span><span class="nf">IsError</span><span class="p">()</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="nx">me</span><span class="p">.</span><span class="nx">cause</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">!</span><span class="nx">me</span><span class="p">.</span><span class="nx">success</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>Using the above <code>status</code> and a desired <code>iserror()</code>function enabling a revised idiom we could write code like this:</p>
+
+<figure class="code" data-lang="go">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">go</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">me</span><span class="w"> </span><span class="nx">ProjectMap</span><span class="p">)</span><span class="w"> </span><span class="nf">AddProject</span><span class="p">(</span><span class="nx">name</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nx">status</span><span class="w"> </span><span class="nx">Status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">for</span><span class="w"> </span><span class="k">range</span><span class="w"> </span><span class="s">&#34;1&#34;</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nx">status</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">ValidateProjectName</span><span class="p">(</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">ValidateArgs</span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">         </span><span class="nx">MustNotBeEmpty</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">         </span><span class="nx">MustNotExist</span><span class="p">:</span><span class="w">   </span><span class="kc">true</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="p">})</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="nf">iserror</span><span class="p">(</span><span class="nx">status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">         </span><span class="k">break</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nx">p</span><span class="p">,</span><span class="w"> </span><span class="nx">status</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">NewProject</span><span class="p">(</span><span class="nx">name</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="nf">iserror</span><span class="p">(</span><span class="nx">status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">         </span><span class="k">break</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nx">me</span><span class="p">[</span><span class="nx">name</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">p</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nx">status</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">Success</span><span class="p">(</span><span class="s">&#34;project &#39;%s&#39; added&#34;</span><span class="p">,</span><span class="nx">name</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="nx">status</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>Of course, I can implement the <code>iserror()</code> method today and start using it immediately — which in actuality I am already doing — but I cannot change the idiom across the Go community that all other Go programmers are familiar with and encouraged to use and so I can&rsquo;t publish my code that uses this approach with about shame and lots of caveats.</p>
+<p>FWIW.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>In defense of &#34;Syntactic Sugar&#34;</title>
+      <link>https://mikeschinkel.com/2019/in-defense-of-syntactic-sugar/</link>
+      <guid isPermaLink="true">https://mikeschinkel.com/2019/in-defense-of-syntactic-sugar/</guid>
+      <pubDate>Mon, 18 Mar 2019 03:36:32 &#43;0000</pubDate><category>Programming</category><category>Software Engineering</category><category>Syntactic Sugar</category><category>Essay</category>
+      <description>&lt;p&gt;One of my biggest career pet peeves as a software developer is when I see other developers derisively write &lt;em&gt;&amp;ldquo;Well, that is just&lt;/em&gt; &lt;a href=&#34;https://en.wikipedia.org/wiki/Syntactic_sugar&#34;&gt;&lt;em&gt;syntactic sugar&lt;/em&gt;&lt;/a&gt;&lt;em&gt;&amp;rdquo;&lt;/em&gt; in response to a proposal for improving a programming language.&lt;/p&gt;
+&lt;p&gt;So today I want to write in defense of this often maligned underdog, and explain why &lt;a href=&#34;https://www.quora.com/What-is-syntactic-sugar-in-programming-languages&#34;&gt;syntactic sugar&lt;/a&gt; not only &lt;em&gt;should not be scorned&lt;/em&gt; but it is instead that the type of syntactic sugar that exists is &lt;em&gt;one of the more important considerations&lt;/em&gt; when selecting a programming language.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>One of my biggest career pet peeves as a software developer is when I see other developers derisively write <em>&ldquo;Well, that is just</em> <a href="https://en.wikipedia.org/wiki/Syntactic_sugar"><em>syntactic sugar</em></a><em>&rdquo;</em> in response to a proposal for improving a programming language.</p>
+<p>So today I want to write in defense of this often maligned underdog, and explain why <a href="https://www.quora.com/What-is-syntactic-sugar-in-programming-languages">syntactic sugar</a> not only <em>should not be scorned</em> but it is instead that the type of syntactic sugar that exists is <em>one of the more important considerations</em> when selecting a programming language.</p>
+<p>Or as a friend of mine would often say <em>&ldquo;Besides that Mrs Lincoln, how was the play?&rdquo;</em></p>
+<p>But before I go on let me say what I am advocating for is well-designed and well-vetted syntactic sugar that solidly addresses well-known use-cases, and not just any old whim some random developer has an idea for.</p>
+<h2 id="it-can-improve-clarity">It can improve clarity</h2>
+<p>Good syntactic sugar can significantly improve clarity. A one point in time the venerable <code>foreach</code> loop — now found in different dialects in many different modern languages — was considered syntactic sugar because you could of course do the same thing with a <code>for</code> loop where you manually need to set and then increment an index variable.</p>
+<h2 id="it-can-eliminate-entire-classes-of-errors">It can eliminate entire classes of errors</h2>
+<p>Syntactic sugar can, when applied to the right problems, can minimize and/or eliminate certain class of errors. Consider again the venerable <code>foreach</code> loop and the magnitude of <em>&ldquo;off-by-one</em>&rdquo; errors that eliminated by software developers allowed to use it instead of being required to use the lower-level <code>for</code> loop.</p>
+<h2 id="it-can-minimizes-maintenance-requirements">It can minimizes maintenance requirements</h2>
+<p>This is probably the most insidious problem that syntactic sugar can address, the difficulty of maintaining a program that, by definition was either developed by a different developer or long enough ago that many aspects of the internal code have been forgotten. Now add to that the need to understand code that is less clear that it could be. This adds up to a problem.</p>
+<p>Thus is lack of a requested syntactic sugar results in software that is harder to maintain then IMO it is hard to justify its exclusion, especially if said feature can minimize the need for future refactoring.</p>
+<h2 id="it-can-increase-productivity">It can increase productivity</h2>
+<p>It should come as a forgone conclusion that if a syntactic sugar can eliminate the need to thinking through an algorithm and also can eliminate certain classes of errors that syntactic sugar can increase, and potentially significantly increase programmer productivity.</p>
+<p>Assuming that said syntactic sugar does not negatively impact performance, isn&rsquo;t that almost the entire reason we have programming languages to being with? Otherwise why are we now all still programming in assembler?</p>
+<h2 id="it-can-make-programming-feel-fun"><a id="mce_8"></a>It can make programming feel &ldquo;fun&rdquo;</h2>
+<p>Scientists have effectively proven that <a href="https://www.scientificamerican.com/article/thinking-hard-calories/">using one&rsquo;s brain depletes one&rsquo;s physical energy</a>, and solving low-value problems again and again can feels tedious and for smart people can be very demotivating.</p>
+<p>So although <em>&ldquo;fun&rdquo;</em> is probably the most subjective of justifications, a good syntactic sugar makes programming feel like less effort, and thus allows developer to feel like they are having more fun when programming. And it would seem intuitively obvious that people of all stripes would gravitate to tasks that are more fun vs. less when given the option.</p>
+<h2 id="it-can-increase-language-adoption"><a id="mce_9"></a>It can increase language adoption</h2>
+<p>Which brings us to programming language adoption. The people I have seen most often argue against syntactic sugar are the very developers who would likely end up having to implement it so to them <em>&ldquo;syntactic sugar&rdquo;</em> represents a negative.</p>
+<p>However, if those same developers consider ever-greater adoption of their programming language a positive then I posit they would do best to reconsider their aversion to <em>&ldquo;syntactic sugar&rdquo;</em> and embrace it rather than deride it.</p>
+<h2 id="ps-in-offense-of-bad-syntactic-sugar">P.S. In offense of bad syntactic sugar</h2>
+<p>But not all syntactic sugar is good. Many things that could be consider syntactic sugar fly in the face of the reasons you should want to add said sugar. <a href="https://web.archive.org/web/20050630001450/http://weblogs.java.net/blog/arnold/archive/2005/06/generics_consid_1.html">Generics</a>, <a href="https://dave.cheney.net/tag/generics">for example</a>.</p>
+<h2 id="tldr"><a id="mce_41"></a>tldr;</h2>
+<p><strong>Do not argue against</strong> syntactic sugar <strong>in it&rsquo;s own right</strong> because good syntactic sugar can make for much better programs.</p>
+<p>Instead argue <strong>against bad syntactic sugar</strong>, meaning changes to a programming language that makes source code less clear and harder to maintain, makes coding more error prone,and that adds tedium to the task of programming.</p>
+<h2 id="ask-these-questions">Ask these questions</h2>
+<p>So when considering syntactic sugar:</p>
+<ol>
+<li>Will it <strong>clarify</strong> code?</li>
+<li>Will it <strong>minimize</strong> errors?</li>
+<li>Will it <strong>simplify</strong> maintenance?</li>
+<li>Will it <strong>improve</strong> productivity?</li>
+<li>Will it <strong>reduce</strong> mental burden?</li>
+<li>Will it <strong>increase</strong> adoption?</li>
+</ol>
+<!--THE END-->
+<ol>
+<li>Will it <strong>diminish</strong> code clarity?</li>
+<li>Will it <strong>increase likelihood</strong> of errors?</li>
+<li>Will it <strong>complicate</strong> maintenance?</li>
+<li>Will it <strong>reduce</strong> productivity?</li>
+<li>Will it <strong>increase</strong> mental burden?</li>
+<li>Will it <strong>lessen</strong> adoption?</li>
+</ol>
+<p>If for any given syntactic sugar proposal the answer is <em>&ldquo;yes&rdquo;</em> for at least several of the <strong>first</strong> six (6) questions and not <em>&ldquo;no&rdquo;</em> for any of the <strong>remaining</strong> six (6) questions then — at least in my opinion — the proposed feature should be a slam-dunk for addition to the language.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>A Crash Course in Software Quality</title>
+      <link>https://mikeschinkel.com/2014/a-crash-course-in-software-quality/</link>
+      <guid isPermaLink="true">https://mikeschinkel.com/2014/a-crash-course-in-software-quality/</guid>
+      <pubDate>Sat, 08 Feb 2014 11:59:23 -0500</pubDate><category>Bertrand Meyer</category><category>Compatibility</category><category>Correctness</category><category>Ease of use</category><category>Economy</category><category>Efficiency</category><category>Extendibility</category><category>Functionality</category><category>Integrity</category><category>Object-oriented Software Construction</category><category>Portability</category><category>Programming</category><category>Repairability</category><category>Reusability</category><category>Robustness</category><category>Software Quality</category><category>Timeliness</category><category>Verifiability</category><category>Software</category>
+      <description>&lt;p&gt;It occurred to me recently that while intuitively obvious to many the concept of &lt;em&gt;“Software Quality”&lt;/em&gt; is probably something never actually studied by the average developer who doesn’t have a formal computer science education.&lt;/p&gt;
+&lt;p&gt;Yet understanding software quality beyond intuition has been extremely helpful to me over the years as a programmer and software architect. And while there are many amazing self-taught developers it’d be a shame for me not to blog about it since I can cover the essence of software quality so quickly.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>It occurred to me recently that while intuitively obvious to many the concept of <em>“Software Quality”</em> is probably something never actually studied by the average developer who doesn’t have a formal computer science education.</p>
+<p>Yet understanding software quality beyond intuition has been extremely helpful to me over the years as a programmer and software architect. And while there are many amazing self-taught developers it’d be a shame for me not to blog about it since I can cover the essence of software quality so quickly.</p>
+<h2 id="a-bit-of-personal-history"><a id="abitofpersonalhistory"></a>A Bit of Personal History</h2>
+<p>It was back around 1988 I was first learning OOP, also known as <em>“object-oriented programming”</em>. One of the few books avaiable on the subject was <a href="http://www.amazon.com/Object-Oriented-Software-Construction-Prentice-Hall-International/dp/0136290493/"><em>“Object-Oriented Software Construction”</em></a> by Bertrand Meyer, but of the books available I probably learned more from it than any other. I’ve learned an amazing amount since but it was from that book I learned many of the foundational principles I still use daily as a software architect.</p>
+<p>I still think most of what was covered in the book’s 2nd edition is relevant. If you are interested in reviewing it to decide if you want to read it I <a href="https://code.google.com/p/frankproj/source/browse/trunk/CSE3311/Object.Oriented.Software.Construction.%28Bertrand.Meyer%29.pdf">found a copy online</a> but you can buy a used one for US$0.01 on Amazon.com</p>
+<h2 id="the-external-factors-of-software-quality-named"><a id="theexternalfactorsofsoftwarequalitynamed"></a>The External Factors of Software Quality, Named</h2>
+<p>The first chapter in OOSC covers Software Quality. To explain the concept Meyer simply defined numerous related terms, which he called <em>“External Factors”</em>, and wrote a few paragraphs about each. I’ve edited his definitions slightly, for brevity, and I’ve included them here as your crash course in software quality. Enjoy!</p>
+<ul>
+<li><strong>Correctness</strong> - <em>The ability of software to perform its exact tasks, as defined by its specification</em>.</li>
+<li><strong>Robustness</strong> - <em>The ability of software to react appropriately to abnormal conditions.</em></li>
+<li><strong>Extendibility</strong> - <em>The ease of adapting software to changes of specification.</em></li>
+<li><strong>Reusability</strong> - <em>The ability of software elements to be used to construct different applications.</em></li>
+<li><strong>Compatibility</strong> - <em>The ease of combining software elements with others.</em></li>
+<li><strong>Efficiency</strong> - <em>To place as few demands as possible on processor, memory and bandwidth.</em></li>
+<li><strong>Portability</strong> - <em>The ease of transferring software to different computing environments.</em></li>
+<li><strong>Ease of use</strong> - <em>The ease with which various people can learn to use software to solve problems.</em></li>
+<li><strong>Functionality</strong> - <em>The extent of possibilities provided by a system.</em></li>
+<li><strong>Timeliness</strong> - <em>The ability for software to be usable when or before its users need it</em>.</li>
+<li><strong>Verifiability</strong> - <em>The ability to detect failures and to trace errors during operation.</em></li>
+<li><strong>Integrity</strong> - The ability of software to protect code and data from unauthorized access/modification._</li>
+<li><strong>Repairability</strong> - <em>The ability to facilitate the repair of defects.</em></li>
+<li><strong>Economy</strong> - <em>The ability of a system to be completed on or below budget.</em></li>
+</ul>
+<p>Take these terms and commit them to memory. And when building software ask yourself <em>“How does my software fare with respect to these factors?”</em> If you can answer that your software fares well then you can rest easy in knowing that you are probably a developer who builds quality software.</p>
+<p>As a side-note, after having learned OOP in the late 80’s I’m still surprised when a professional WordPress developer says, in 2014, that <em>“I don’t really understand OOP.”</em> Time to get with the program, I say!</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>25 Best Practices for Meetup Organizers</title>
+      <link>https://mikeschinkel.com/2010/25-best-practices-for-meetup-organizers/</link>
+      <guid isPermaLink="true">https://mikeschinkel.com/2010/25-best-practices-for-meetup-organizers/</guid>
+      <pubDate>Sat, 20 Mar 2010 17:35:46 -0500</pubDate><category>Atlanta Web Marketers</category><category>Best Practices</category><category>Meetups</category><category>Startup Atlanta</category><category>Atlanta GA</category><category>Marketing</category><category>Opinion</category><category>Social Media</category>
+      <description>&lt;p&gt;&lt;img src=&#34;https://mikeschinkel.com/images/meetup-logo-300x220.jpg&#34; alt=&#34;Meetup.com Logo&#34; title=&#34;Meetup.com Logo&#34; width=&#34;300&#34; height=&#34;220&#34; class=&#34;align-right&#34; loading=&#34;lazy&#34;&gt;I&amp;rsquo;ve been organzing &lt;a href=&#34;http://www.meetup.com&#34;&gt;meetups&lt;/a&gt; in the Atlanta area since January 2007.  Over that time I&amp;rsquo;ve organized over 50 meetup events, they&amp;rsquo;ve typically achieved average ratings of 4.5 of 5 or better, they&amp;rsquo;ve typically had 50 or more people attend, I&amp;rsquo;ve helped at least five (5) other people launch their meetup groups, and the member list for &lt;a href=&#34;http://atlantawebmarketers.org&#34;&gt;my original meetup group&lt;/a&gt; has grown to having more members than all but &lt;a href=&#34;http://www.meetup.com/AtlantaBlackProfessionals/&#34;&gt;one other business-focused meetup group&lt;/a&gt; in the Atlanta area. During that time I&amp;rsquo;ve learned a bit about what it takes to be a good meetup organizer.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p><img src="/images/meetup-logo-300x220.jpg" alt="Meetup.com Logo" title="Meetup.com Logo" width="300" height="220" class="align-right" loading="lazy">I&rsquo;ve been organzing <a href="http://www.meetup.com">meetups</a> in the Atlanta area since January 2007.  Over that time I&rsquo;ve organized over 50 meetup events, they&rsquo;ve typically achieved average ratings of 4.5 of 5 or better, they&rsquo;ve typically had 50 or more people attend, I&rsquo;ve helped at least five (5) other people launch their meetup groups, and the member list for <a href="http://atlantawebmarketers.org">my original meetup group</a> has grown to having more members than all but <a href="http://www.meetup.com/AtlantaBlackProfessionals/">one other business-focused meetup group</a> in the Atlanta area. During that time I&rsquo;ve learned a bit about what it takes to be a good meetup organizer.</p>
+<p>Recently someone asked me yet again for advice on how to grow their meetup so I decided this time to blog about it. Let me give the caveat that this is what has worked for me and for my type of meetup but it might not be perfect for yours. My groups have been focused on web/startup/marketing/tech and so I don&rsquo;t know what works best for a mom&rsquo;s meetup, for a hiking group or a singles club. Still, people are people and I&rsquo;m sure anyone organizing a meetup can find something of value here. Here they are, in no particular order (some I fail to do consistently though I know I should; sometimes life just gets in the way):</p>
+<ol>
+<li>New organizers always try &ldquo;<em>to get input from everyone</em>.&rdquo; From experience I&rsquo;ve found that to be a waste of time. Find two (2) other people and form a planning team. Map out 5-6 topics, possibly starting with a &ldquo;101&rdquo; meetup and build from there.</li>
+<li>Meet quarterly with your planning team to plan so you always have 3 events on the calendar, more if possible.</li>
+<li>Do listen to feedback, but don&rsquo;t wait for feedback before moving forward. Most people just want to attend meetings, few actually are willing to contribute a significant effort on a consistent basis even if they say or think they will. If people promise to contribute expect they will not follow through until they have proven otherwise.</li>
+<li>As much as possible be the catalyst and facilitator, not the featured speaker at every meeting (people will get tired of you if you do.)</li>
+<li>Schedule 3 to 6 presenters for a monthly meetup (more than 6 works if it&rsquo;s a workshop and they are there to provide expertise.) It gives multiple perspectives and it keeps you from having failed meetings from building anticipation for a meeting, having lots of people show up and then only to learn that your featured presenter&rsquo;s &ldquo;<em>kid got sick&rdquo;</em> so they decided to cancel.</li>
+<li>Do your best to get people from outside the people who usually attend your meetings to present. There&rsquo;s the old saw &ldquo;<em>Familiarity breeds Contempt</em>&rdquo; (i.e. &ldquo;<em>I don&rsquo;t need to attend to hear them talk; I know them already and can talk to them whenever I want.</em>&rdquo;) Bringing in outsiders also makes people aware of your group that might not normally seek it out or attend. If they have an influence base such as on Twitter they will promote your group because it promotes them.</li>
+<li>Only ever schedule a person to present to the group once per year. If you frequently schedule the same people to present your members will think &ldquo;<em>I&rsquo;ve already seen them, I don&rsquo;t need to see them again</em>.&rdquo; That means be sure to get them to talk on the topic where they are the best sui have the most bang for the buck since a lot of people will jump at any chance to present and you really want to get them where they will shine.</li>
+<li>Post a meetup page for each meetup event that includes links about the people who will be presenting including their Twitter account and a short bio. I like to link to their LinkedIn page for consistency, and also link to their company. Be sure to include an evening agenda so people can see when it starts and when it ends. Here&rsquo;s <a href="https://web.archive.org/web/20100307184318/http://www.meetup.com/atlantawebmarketers/calendar/11954596/">an example meetup page</a> that has all these things.</li>
+<li>Set up a Twitter account and a Facebook fan page. Always tweet and post about your events in advance and to thank your presenters/participants afterwards.</li>
+<li>Set up a Twitter hashtag for your meetup group (i.e. <a href="http://twitter.com/StartupAtlanta">@StartupAtlanta</a> and <a href="http://search.twitter.com/search?q=#OnStage">#OnStage</a>.)  Give people a handout at each meetup with the account, the hashtag and all the presenter&rsquo;s/participants Twitter accounts and ask your members to tweet about the event.</li>
+<li>Send out emails in advance of your meetups that are hand formatted to look different from the one&rsquo;s send out automatically by meetup as people tend not to read those. Here&rsquo;s <a href="http://www.meetup.com/startupatlanta/messages/9350522/">an example notification email</a>.</li>
+<li>Send an email out about the most recently meeting and reminding them about the next meeting and thank the people who participated/presented.</li>
+<li>For my groups I have focus mostly on featuring local people for our regular meetings but when nationally known people are presented I make them special events. Some organizers always try to get one national calibre &ldquo;rock star&rdquo; for their events, and that works for them. Pick what works for your group.</li>
+<li>Keep vendor influence to a minimum; keep it about the people attending.</li>
+<li>Run a meetup only if you really want to help people and/or build a solid community and not if you&rsquo;ve just got the idea &ldquo;Hey I can sell my services to this group.&rdquo; The latter can be a serendipitous result but it&rsquo;s painfully clear to practically everyone who might attend that if your motivations are to sell them (almost) nobody will want to attend.</li>
+<li>Pay it forward, focus on what&rsquo;s good for the group and the community you envision building, not what&rsquo;s you are hoping to get out of organizing</li>
+<li>Shake up the format. Have presentations, panel discussions, roundtables, workshops, etc. The topic should make the format obvious. For workshops, recruit lots of helpers. Don&rsquo;t over worry about format, try a bunch of them, communication will happen ad-hoc (suggest Twitter or make a Google group), and let the topics you pick determine the level of competency. The more detailed your topic announcement the more likely you&rsquo;ll get the right people.</li>
+<li>Don&rsquo;t be afraid to ask anybody to present. I&rsquo;ve never once been turned down except for people simply not being available at the given time.</li>
+<li>Look for ways to hold joint meetups with other groups that have cross-over. (Beg meetup on their forums to more easily enable <a href="https://web.archive.org/web/20080619000810/http://www.meetup.com/boards/thread/4475844/0">shared meetups</a>.) If possible take the lead in these joint meetups and get people to RSVP at your meetup group&rsquo;s page (if possible, and at least until meetup enables shared events.) If you do these frequently you&rsquo;ll all get lots of benefit and you&rsquo;ll grow your group.</li>
+<li>Charge for meetings, $5 to $10, starting with your 3rd meeting (assuming you are gaining momentum.) If you don&rsquo;t charge more than half of your RSVPs will be no-shows. If you charge, only between 10-30% will be no-shows.</li>
+<li>Be aware that many of the people who attend your meeting early on will start attending only sporatically as their lives evolve. That&rsquo;s normal and don&rsquo;t take it personally.</li>
+<li>Don&rsquo;t try to do too many different groups. Unless you are able to make a living from organizing meetups, which is a potential but a really hard way to make a living, it&rsquo;s really hard to do more than one well, two at the max. I&rsquo;ve made that mistake and I&rsquo;ve recently pared back to two with a potential to phase out of one of them in the near future assuming I can find the right people to take over.</li>
+<li>Find a good place to have meetings, not a restaurant unless its set up for meetings in a special room. This is the hardest part. Look for a local coworking space like <a href="http://www.ignitionalley.com">Ignition Alley</a>. A college or university may also be very open to hosting community meetings as <a href="http://www.gatech.edu">Georgia Tech</a> has been for some of my meetups.</li>
+<li>As for location, you&rsquo;ll need to decide what works here. In Atlanta you&rsquo;ll find a bulk of in-town people and a bulk of &ldquo;up 400&rdquo; people, and then everyone else is scattered. Pick one and let someone else do the other (you can&rsquo;t please everyone, so don&rsquo;t try.)</li>
+<li>Finally, set a consistent date, time, and location. Always have it there so people can get used to it, and if at all possible, never cancel a planned meetup or many people will loose faith in your ability and stop RSVPing for your events.</li>
+</ol>
+<p>Well that&rsquo;s about it for today. I&rsquo;m sure I missed a few of my own &ldquo;best practices&rdquo; and I&rsquo;m sure there are a ton of other&rsquo;s I have yet to uncovered but these should get you started.</p>
+<p>If anybody has other suggestions please give your best practices in the comments. Be sure to mention your group(s) and how long you&rsquo;ve been organizing,  and include links to their pages on Meetup.com.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Conventional Wisdom, Assumptions, and Pot Roast</title>
+      <link>https://mikeschinkel.com/2006/conventional-wisdom-assumptions-and-pot-roast/</link>
+      <guid isPermaLink="true">https://mikeschinkel.com/2006/conventional-wisdom-assumptions-and-pot-roast/</guid>
+      <pubDate>Sat, 16 Dec 2006 23:48:02 -0500</pubDate><category>About</category><category>Favorites</category><category>Inc 500</category><category>Sociology</category><category>VBxtras</category><category>Xtras</category><category>Xtras.net</category>
+      <description>&lt;p&gt;&lt;a href=&#34;https://web.archive.org/web/20070119153414/http://www.ratajik.com/cooking/PotRoast/&#34; title=&#34;Pot Roast&amp;lt;br&amp;gt;&amp;lt;/a&amp;gt;  By Greg &amp;amp; Susan Ratajik&#34;&gt;&lt;img src=&#34;https://mikeschinkel.com/images/Pot-Roast.jpg&#34; alt=&#34;Pot Roast&#34; width=&#34;252&#34; height=&#34;200&#34; class=&#34;align-none&#34; loading=&#34;lazy&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Conventional wisdom is filled with assumptions. One of the things that makes conventional wisdom right most of the time is that those assumptions are usually valid. But sometimes they are not. One of my favorite little anecdotes that illustrates this is the tale of the pot roast:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;em&gt;A newly-wed husband noticed that every time his wife cooked a pot roast she would first cut an inch off either end before putting it in the oven. When he asked why, she said &amp;ldquo;Because that&amp;rsquo;s how you are supposed to cook pot roast.&amp;rdquo; Unsatisfied with her answer he pushed until she admitted that she learned it from her mother.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Waiting until a visit with his wife&amp;rsquo;s mother, the husband asked &amp;ldquo;Your daughter tells me you taught her to cook pot roast by first cutting an inch off each end?&amp;rdquo; to which the mother replied &amp;ldquo;Well of course, that&amp;rsquo;s how pot roast is cooked.&amp;rdquo; But the husband was not to be deterred, and after pressing his mother-in-law on the subject she finally admitted that she&amp;rsquo;d learned if from *her&lt;/em&gt; mother.*&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;This meant the husband had to ask the wife&amp;rsquo;s grandmother. When he finally got his chance he asked: &amp;ldquo;Your granddaughter&amp;rsquo;s mother told me you taught her to cut an inch off each end of a pot roast before cooking. She swore it was a requirement, but I&amp;rsquo;m dying to know why? Is there any sane reason to throw away two inches of perfectly good meat in order to cook a pot roast?!?&amp;rdquo;&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Laughing, the grandmother said &amp;ldquo;Oh, heaven&amp;rsquo;s no! You see in those days we were very poor and didn&amp;rsquo;t own much cookware. I cut the ends off the pot roast so it would fit in my only pan!&amp;rdquo;&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;And so ends the story&amp;hellip;&lt;/em&gt;&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+      <content:encoded><![CDATA[<p><a href="https://web.archive.org/web/20070119153414/http://www.ratajik.com/cooking/PotRoast/" title="Pot Roast&lt;br&gt;&lt;/a&gt;  By Greg &amp; Susan Ratajik"><img src="/images/Pot-Roast.jpg" alt="Pot Roast" width="252" height="200" class="align-none" loading="lazy"></a></p>
+<p>Conventional wisdom is filled with assumptions. One of the things that makes conventional wisdom right most of the time is that those assumptions are usually valid. But sometimes they are not. One of my favorite little anecdotes that illustrates this is the tale of the pot roast:</p>
+<blockquote>
+<p><em>A newly-wed husband noticed that every time his wife cooked a pot roast she would first cut an inch off either end before putting it in the oven. When he asked why, she said &ldquo;Because that&rsquo;s how you are supposed to cook pot roast.&rdquo; Unsatisfied with her answer he pushed until she admitted that she learned it from her mother.</em></p>
+<p><em>Waiting until a visit with his wife&rsquo;s mother, the husband asked &ldquo;Your daughter tells me you taught her to cook pot roast by first cutting an inch off each end?&rdquo; to which the mother replied &ldquo;Well of course, that&rsquo;s how pot roast is cooked.&rdquo; But the husband was not to be deterred, and after pressing his mother-in-law on the subject she finally admitted that she&rsquo;d learned if from *her</em> mother.*</p>
+<p><em>This meant the husband had to ask the wife&rsquo;s grandmother. When he finally got his chance he asked: &ldquo;Your granddaughter&rsquo;s mother told me you taught her to cut an inch off each end of a pot roast before cooking. She swore it was a requirement, but I&rsquo;m dying to know why? Is there any sane reason to throw away two inches of perfectly good meat in order to cook a pot roast?!?&rdquo;</em></p>
+<p><em>Laughing, the grandmother said &ldquo;Oh, heaven&rsquo;s no! You see in those days we were very poor and didn&rsquo;t own much cookware. I cut the ends off the pot roast so it would fit in my only pan!&rdquo;</em></p>
+<p><em>And so ends the story&hellip;</em></p>
+</blockquote>
+<p>To me the moral here is that whenever someone starts quoting dogma you really should try and explore its origins. You may find that those <strong>firmly-held beliefs are based on mostly unconscious and invalid assumptions</strong>.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Pricing, and the Economics of Value Creation</title>
+      <link>https://mikeschinkel.com/2004/pricing-and-the-economics-of-value-creation/</link>
+      <guid isPermaLink="true">https://mikeschinkel.com/2004/pricing-and-the-economics-of-value-creation/</guid>
+      <pubDate>Sun, 19 Sep 2004 21:27:16 -0500</pubDate><category>Business</category><category>Economics</category><category>Pricing</category><category>Marketing</category><category>Opinion</category>
+      <description>&lt;p&gt;I&amp;rsquo;m not an Economist; during my high school and college, economics was for me in the category of &amp;ldquo;&lt;em&gt;couldn&amp;rsquo;t be more boring.&lt;/em&gt;&amp;rdquo; But time has passed and both events of the world and my life have increasingly interested me in economics, especially as they relate to making business decisions. And I&amp;rsquo;ve read a lot about the topic econmics in recent years including books and magazines. I love to pick up the Economist from time to time, but since it takes me a week to read an weekly issue, I don&amp;rsquo;t subscribe to it for fear I&amp;rsquo;d get nothing else done! :)&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>I&rsquo;m not an Economist; during my high school and college, economics was for me in the category of &ldquo;<em>couldn&rsquo;t be more boring.</em>&rdquo; But time has passed and both events of the world and my life have increasingly interested me in economics, especially as they relate to making business decisions. And I&rsquo;ve read a lot about the topic econmics in recent years including books and magazines. I love to pick up the Economist from time to time, but since it takes me a week to read an weekly issue, I don&rsquo;t subscribe to it for fear I&rsquo;d get nothing else done! :)</p>
+<p>Anyway, today I&rsquo;m writing about a concept I&rsquo;ve both witnessed and studied many times over the past several decades: the economics of value creation. I&rsquo;m going to use examples, but am trying to keep it very short so I won’t be referencing other factors that might complicate the picture.</p>
+<p><a href="https://web.archive.org/web/20040917085204/http://www.claytonchristensen.com/">Clayton Christensen</a> argued in <a href="http://www.amazon.com/exec/obidos/tg/detail/-/0066620694">Innovator&rsquo;s Dilemma</a> that good companies trend &ldquo;Northeast&rdquo; by which he meant companies typically strive to increase prices and margins (the direction Northeast refers to the trend of the graph of margin over time.) If you speak to any enthusiastic sales rep, you&rsquo;ll see the same desire; to close as big a deal as possible.</p>
+<p>So the tendancy to strive for higher prices is ingrained but often, doing so it counterproductive. What I believe people often fail to consider is the value provided to the potential customer. Yes there are value-based pricing models, but those are focused on convincing a prospect of the &ldquo;value&rdquo; to justify a higher price. Instead, I&rsquo;m referring to the value that can be derived from each and every potential customer; the lower the price the more potential customers can derive value from the service or item sold. Further, I&rsquo;m focusing specially on services and items used by businesses to create things of even greater value.</p>
+<p>Let me explain by using a contrived example:</p>
+<blockquote>
+<p><em>Let&rsquo;s assume a small US town somewhere in the 1800s far away from any other town or city (i.e. essentially a closed system.) Let&rsquo;s assume most inhabitants were farmers, and someone opened a fertilizer plant. Let&rsquo;s consider two of the farmer&rsquo;s crops: squash and tomatoes.</em></p>
+<p><em>Each crop requires a certain amount of fertilizer; let&rsquo;s assume one (1) unit to grow a squash and three (3) units to grow a tomato. Further, let&rsquo;s assume that one (1) squash produced twice (2 times) as much food as a tomato, but the town&rsquo;s people would buy twice as many tomatoes if price were no object.</em></p>
+<p><em>At first the fertilizer plant owner charged 0.2 cents per unit of fertilizer, and the market set the prices for squash and tomatoes at 5 cents each prior to adding the cost of fertilizer. The town&rsquo;s average monthly purchases for squash and tomatoes were 10,000 and 20,000, resectively. The fertilizer plant owner made $370 per month, and the farmers made $1640 per month in aggregate for those two crops.</em></p>
+<p><em>Later, the fertilizer plant owner decided he could raise his prices since he had a local monopoly. He increased by 0.3 cents per unit to 0.5 cents. This forced the farmers to raise their prices to six (6) cents for squash and seven (7) cents for tomatoes. Times being hard, that extra cent for the tomatoes caused the townspeople to rethink their spending habits. Consumption changed to 17,500 squash and only 5000 tomatoes (remember that a squash provided twice as much food as a tomato.)</em></p>
+</blockquote>
+<p>Guess the net result? The fertilizer plant owner lost $101 per month in sales, and what&rsquo;s far more tragic, the farmers lost $352.50 per month in aggregate because of a decision they could not control. Well the squash farmers were dancing a jig while the tomato farmers were devastated, but that&rsquo;s not the point. :) Here&rsquo;s a table showing the details:<br>
+<a id="pricing-economics"></a></p>
+<table border="0" cellPadding="0" cellSpacing="0">
+<tr>
+<th width="64">Prices</th>
+<th width="161" class="left">Description</th>
+<th width="74">Squash</th>
+<th width="74">Tomatoes</th>
+<th width="64">Totals</th>
+</tr>
+<tr>
+<td></td>
+<td class="left">Units of Fertilizer Req'd</td>
+<td>1</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td class="left">Food Units Produced</td>
+<td>2</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td class="left">Fertilizer Unit/Food Unit</td>
+<td>0.5</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td colSpan="5"></td>
+</tr>
+<tr>
+<td></td>
+<th colSpan="3" class="left">Original Price of Fertilizer = 5 units for 1 cent</th>
+<td></td>
+</tr>
+<tr>
+<td>0.002</td>
+<td class="left">Original Fertilizer Price/Food Unit</td>
+<td>0.002</td>
+<td>0.006</td>
+<td></td>
+</tr>
+<tr>
+<td>0.05</td>
+<td class="left">Original Food Unit Price as Farmed</td>
+<td>0.052</td>
+<td>0.056</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td class="left">Original Food Items Consumed</td>
+<td>10,000</td>
+<td>20,000</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td class="left">Original Fertilizer Units Needed</td>
+<td>5000</td>
+<td>60000</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td class="left">Original Food Units Consumed</td>
+<td>20,000</td>
+<td>20,000</td>
+<td>40,000</td>
+</tr>
+<tr>
+<td></td>
+<td class="left">Original Fertilizer Revenue</td>
+<td>$10</td>
+<td>$360</td>
+<td class="highlight">$370</td>
+</tr>
+<tr>
+<td></td>
+<td class="left">Original Aggregate Farmer's Revenue</td>
+<td>$520</td>
+<td>$1120</td>
+<td class="highlight">$1640</td>
+</tr>
+<tr>
+<td colSpan="5"></td>
+</tr>
+<tr>
+<td></td>
+<th colSpan="3" class="left">New Price of Fertilizer = 2 units for 1 cent</th>
+<td></td>
+</tr>
+<tr>
+<td>0.005</td>
+<td class="left">New Fertilizer Price/Food Unit</td>
+<td>0.005</td>
+<td>0.015</td>
+<td></td>
+</tr>
+<tr>
+<td>0.05</td>
+<td class="left">New Food Price as Farmed</td>
+<td>0.055</td>
+<td>0.065</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td class="left">New Food Units Consumed</td>
+<td>17,500</td>
+<td>5,000</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td class="left">New Fertilizer Units Needed</td>
+<td>8750</td>
+<td>15000</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td class="left">New Food Units Consumed</td>
+<td>35,000</td>
+<td>5,000</td>
+<td>40,000</td>
+</tr>
+<tr>
+<td></td>
+<td class="left">New Fertilizer Revenue</td>
+<td>$43.75</td>
+<td>$225</td>
+<td class="highlight">$269</td>
+</tr>
+<tr>
+<td></td>
+<td class="left">New Aggregate Farmer's Revenue</td>
+<td>$963</td>
+<td>$325</td>
+<td class="highlight">$1288</td>
+</tr>
+<tr>
+<td colSpan="5"></td>
+</tr>
+<tr>
+<td></td>
+<td colSpan="3" class="left">Lost Revenue Totals</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td class="left">Lost Fertilizer Revenue</td>
+<td class="negative">($33.75)</td>
+<td>$135</td>
+<td class="highlight">$101.00</td>
+</tr>
+<tr>
+<td></td>
+<td class="left">Aggregate Lost Farmer Revenue</td>
+<td class="negative">($442.50)</td>
+<td>$795</td>
+<td class="highlight">$352.50</td>
+</tr>
+</table>
+<p>Real life is not as clear cut as my example so the fertilizer plant owner would probably not realize the direct cause and effect. Of course in the world today someone would notice that the fertilizer plant owner was raping the farmers, build a second fertilizer plant, and possibly put the first out of business. Hopefully you can see from my example that raising prices doesn&rsquo;t automatically increase revenue. Sure you might bring up the well known supply and demand curve as evidence this is a no-brainer, the most discussions of supply and demand don&rsquo;t contemplate the effect of value creation downstream such as the value created by the fertilizer in producing tomatoes. At a <em>reasonable</em> price consumers would buy the tomatoes even though they provided less food. Once the price got too high, their consumption dropped, and so did the fortunes of the fertilizer plant owner and the farmers who grew those specific crops.</p>
+<p>Let me bring it back to the real world and give more direct examples:</p>
+<ul>
+<li>Imagine if a business having a toll free telephone number cost $10,000 per year and $1 per minute. How many business would never have started using them, and imagine how much business based on toll free access just would not happen?</li>
+<li>What if the least expensive computer cost $5000 each, like the first PCs used to? Think about how many businesses that offer services today using computers couldn&rsquo;t offer those services because they couldn&rsquo;t afford those computers.</li>
+<li>What if there had been no free browser software; if browser software was sold for $199 each, for example? Do you think the world-wide web would have developed?</li>
+</ul>
+<p>I could go on and on with examples, but they all boil down to the following:</p>
+<blockquote>
+<p><em>Items and services used to create added-value items and services follow a different economics model than pure supply and demand. If the price it too high for those initial items and services, overall value creation will be retarded. Conversely, if the price of those initial items and services is lowered, it can empower greater value creation, and the demand for the original items and services may increase exponentially.</em> This definition assumes the value ultimately created supplies an existing demand, or empowers creation of new goods or services for which demand evolves.</p>
+</blockquote>
+<p>I&rsquo;ll finish with this final example and follow it with a few parting rhetorical questions:</p>
+<blockquote>
+<p>Imagine you invented a process to create an alternative for oil that did not pollute, only cost you one (1) dollar per barrel to produce, and you had no limits on the quantity you could produce. Let&rsquo;s also imagine you were able to secure exclusive worldwide rights to this process. You could price your oil alternative competitively with the current price of oil or even higher because it did not pollute. If you were a modern day oil company, you would probably do that. Since you controlled the process, you&rsquo;d probably maintain your high price indefinitely. However, imagine if instead you priced it at half the cost of a barrel of oil? You&rsquo;d quickly become the leading supplier of fuel in the world (and you would devastate the Middle Eastern economy, but I digress.) And then imagine you continued to slowly lower your price, approaching &ldquo;essentially free&rdquo; over time. In this scenario, if fuel were essentially free and it did not pollute, how many entrepreneurs do you think would find ways to create value in new and previously unconsidered ways? How much of your fuel do you think would ultimately be consumed?</p>
+</blockquote>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In defense of &#34;Syntactic Sugar&#34; | Mike Schinkel</title>
+<meta name="description" content="One of my biggest career pet peeves as a software developer is when I see other developers derisively write “Well, that is just syntactic sugar” in response to a proposal for …">
+<link rel="canonical" href="https://mikeschinkel.com/2019/in-defense-of-syntactic-sugar/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="In defense of &#34;Syntactic Sugar&#34;">
+<meta property="og:description" content="One of my biggest career pet peeves as a software developer is when I see other developers derisively write “Well, that is just syntactic sugar” in response to a proposal for …">
+<meta property="og:url" content="https://mikeschinkel.com/2019/in-defense-of-syntactic-sugar/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/2019/03/sylvanus-urban-302505-unsplash.jpg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2019-03-18T03:36:32Z">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post" data-pagefind-body data-pagefind-filter="status:Current" data-pagefind-meta="date:Mar 18, 2019">
+  <header>
+    
+    <h1>In defense of &#34;Syntactic Sugar&#34;</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2019-03-18" data-pagefind-meta="iso[datetime]">March 18, 2019</time>
+      <span data-pagefind-meta="read">4 min read</span>
+      <span data-pagefind-meta="origin">Originally on mikeschinkel.org</span>
+      <span data-pagefind-meta="topic"><a href="/topics/software-engineering/">Software Engineering</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    <div>Be aware this post is from 2019, so it might not be 100% as relevant as when it was first published.</div></aside>
+  
+  
+  <img class="feat" src="/images/2019/03/sylvanus-urban-302505-unsplash.jpg" alt="" decoding="async">
+  <p>One of my biggest career pet peeves as a software developer is when I see other developers derisively write <em>&ldquo;Well, that is just</em> <a href="https://en.wikipedia.org/wiki/Syntactic_sugar"><em>syntactic sugar</em></a><em>&rdquo;</em> in response to a proposal for improving a programming language.</p>
+<p>So today I want to write in defense of this often maligned underdog, and explain why <a href="https://www.quora.com/What-is-syntactic-sugar-in-programming-languages">syntactic sugar</a> not only <em>should not be scorned</em> but it is instead that the type of syntactic sugar that exists is <em>one of the more important considerations</em> when selecting a programming language.</p>
+<p>Or as a friend of mine would often say <em>&ldquo;Besides that Mrs Lincoln, how was the play?&rdquo;</em></p>
+<p>But before I go on let me say what I am advocating for is well-designed and well-vetted syntactic sugar that solidly addresses well-known use-cases, and not just any old whim some random developer has an idea for.</p>
+<h2 id="it-can-improve-clarity">It can improve clarity</h2>
+<p>Good syntactic sugar can significantly improve clarity. A one point in time the venerable <code>foreach</code> loop — now found in different dialects in many different modern languages — was considered syntactic sugar because you could of course do the same thing with a <code>for</code> loop where you manually need to set and then increment an index variable.</p>
+<h2 id="it-can-eliminate-entire-classes-of-errors">It can eliminate entire classes of errors</h2>
+<p>Syntactic sugar can, when applied to the right problems, can minimize and/or eliminate certain class of errors. Consider again the venerable <code>foreach</code> loop and the magnitude of <em>&ldquo;off-by-one</em>&rdquo; errors that eliminated by software developers allowed to use it instead of being required to use the lower-level <code>for</code> loop.</p>
+<h2 id="it-can-minimizes-maintenance-requirements">It can minimizes maintenance requirements</h2>
+<p>This is probably the most insidious problem that syntactic sugar can address, the difficulty of maintaining a program that, by definition was either developed by a different developer or long enough ago that many aspects of the internal code have been forgotten. Now add to that the need to understand code that is less clear that it could be. This adds up to a problem.</p>
+<p>Thus is lack of a requested syntactic sugar results in software that is harder to maintain then IMO it is hard to justify its exclusion, especially if said feature can minimize the need for future refactoring.</p>
+<h2 id="it-can-increase-productivity">It can increase productivity</h2>
+<p>It should come as a forgone conclusion that if a syntactic sugar can eliminate the need to thinking through an algorithm and also can eliminate certain classes of errors that syntactic sugar can increase, and potentially significantly increase programmer productivity.</p>
+<p>Assuming that said syntactic sugar does not negatively impact performance, isn&rsquo;t that almost the entire reason we have programming languages to being with? Otherwise why are we now all still programming in assembler?</p>
+<h2 id="it-can-make-programming-feel-fun"><a id="mce_8"></a>It can make programming feel &ldquo;fun&rdquo;</h2>
+<p>Scientists have effectively proven that <a href="https://www.scientificamerican.com/article/thinking-hard-calories/">using one&rsquo;s brain depletes one&rsquo;s physical energy</a>, and solving low-value problems again and again can feels tedious and for smart people can be very demotivating.</p>
+<p>So although <em>&ldquo;fun&rdquo;</em> is probably the most subjective of justifications, a good syntactic sugar makes programming feel like less effort, and thus allows developer to feel like they are having more fun when programming. And it would seem intuitively obvious that people of all stripes would gravitate to tasks that are more fun vs. less when given the option.</p>
+<h2 id="it-can-increase-language-adoption"><a id="mce_9"></a>It can increase language adoption</h2>
+<p>Which brings us to programming language adoption. The people I have seen most often argue against syntactic sugar are the very developers who would likely end up having to implement it so to them <em>&ldquo;syntactic sugar&rdquo;</em> represents a negative.</p>
+<p>However, if those same developers consider ever-greater adoption of their programming language a positive then I posit they would do best to reconsider their aversion to <em>&ldquo;syntactic sugar&rdquo;</em> and embrace it rather than deride it.</p>
+<h2 id="ps-in-offense-of-bad-syntactic-sugar">P.S. In offense of bad syntactic sugar</h2>
+<p>But not all syntactic sugar is good. Many things that could be consider syntactic sugar fly in the face of the reasons you should want to add said sugar. <a href="https://web.archive.org/web/20050630001450/http://weblogs.java.net/blog/arnold/archive/2005/06/generics_consid_1.html">Generics</a>, <a href="https://dave.cheney.net/tag/generics">for example</a>.</p>
+<h2 id="tldr"><a id="mce_41"></a>tldr;</h2>
+<p><strong>Do not argue against</strong> syntactic sugar <strong>in it&rsquo;s own right</strong> because good syntactic sugar can make for much better programs.</p>
+<p>Instead argue <strong>against bad syntactic sugar</strong>, meaning changes to a programming language that makes source code less clear and harder to maintain, makes coding more error prone,and that adds tedium to the task of programming.</p>
+<h2 id="ask-these-questions">Ask these questions</h2>
+<p>So when considering syntactic sugar:</p>
+<ol>
+<li>Will it <strong>clarify</strong> code?</li>
+<li>Will it <strong>minimize</strong> errors?</li>
+<li>Will it <strong>simplify</strong> maintenance?</li>
+<li>Will it <strong>improve</strong> productivity?</li>
+<li>Will it <strong>reduce</strong> mental burden?</li>
+<li>Will it <strong>increase</strong> adoption?</li>
+</ol>
+<!--THE END-->
+<ol>
+<li>Will it <strong>diminish</strong> code clarity?</li>
+<li>Will it <strong>increase likelihood</strong> of errors?</li>
+<li>Will it <strong>complicate</strong> maintenance?</li>
+<li>Will it <strong>reduce</strong> productivity?</li>
+<li>Will it <strong>increase</strong> mental burden?</li>
+<li>Will it <strong>lessen</strong> adoption?</li>
+</ol>
+<p>If for any given syntactic sugar proposal the answer is <em>&ldquo;yes&rdquo;</em> for at least several of the <strong>first</strong> six (6) questions and not <em>&ldquo;no&rdquo;</em> for any of the <strong>remaining</strong> six (6) questions then — at least in my opinion — the proposed feature should be a slam-dunk for addition to the language.</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/tags/programming/">Programming</a><a href="/tags/software-engineering/">Software Engineering</a><a href="/tags/syntactic-sugar/">Syntactic Sugar</a><a href="/tags/essay/">Essay</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2019/in-defense-of-syntactic-sugar/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

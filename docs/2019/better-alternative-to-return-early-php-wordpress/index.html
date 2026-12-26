@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A better alternative to &#34;return early&#34; - PHP / WordPress edition | Mike Schinkel</title>
+<meta name="description" content=" Yes, complex conditionals are worse. But there is a third, better way. And no, it does not involve GOTOs.
+Me
+This post is about a coding pattern I have never seen used by anyone …">
+<link rel="canonical" href="https://mikeschinkel.com/2019/better-alternative-to-return-early-php-wordpress/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="A better alternative to &#34;return early&#34; - PHP / WordPress edition">
+<meta property="og:description" content=" Yes, complex conditionals are worse. But there is a third, better way. And no, it does not involve GOTOs.
+Me
+This post is about a coding pattern I have never seen used by anyone …">
+<meta property="og:url" content="https://mikeschinkel.com/2019/better-alternative-to-return-early-php-wordpress/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/2019/04/jacob-townsend-771573-unsplash-e1555564533906.jpg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2019-04-18T05:08:28Z"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Apr 18, 2019">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2019</span>
+    <h1>A better alternative to &#34;return early&#34; - PHP / WordPress edition</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2019-04-18" data-pagefind-meta="iso[datetime]">April 18, 2019</time>
+      <span data-pagefind-meta="read">14 min read</span>
+      <span data-pagefind-meta="origin">Originally on mikeschinkel.org</span>
+      <span data-pagefind-meta="topic"><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/wordpress/">WordPress</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2019 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  <img class="feat" src="/images/2019/04/jacob-townsend-771573-unsplash-e1555564533906.jpg" alt="" decoding="async">
+  <blockquote>
+<p>Yes, complex conditionals are worse. But there is a third, better way. And no, it does not involve GOTOs.</p>
+<p>Me</p>
+</blockquote>
+<p>This post is about a coding pattern I have never seen used by anyone else for writing <a href="https://en.wikipedia.org/wiki/Guard_%28computer_science%29">guard clauses</a>, especially when those guard clauses are complex. This pattern results in code that is significantly <strong>more reliable, maintainable</strong> and <strong>easier to write</strong> than using either nested conditionals OR early returns.</p>
+<h2 id="dogma-status-achieved">Dogma status achieved</h2>
+<p>But first, let us review the <a href="https://en.wikipedia.org/wiki/Cargo_cult_programming">cargo cultism</a> of using early returns. Google <a href="https://www.google.com/search?q=return%20early%20pattern">return early pattern</a> and you will find literally pages of advocacy for returning early. Here are examples from the first two (2) search result pages:</p>
+<ul>
+<li><a href="http://www.itamarweiss.com/personal/2018/02/28/return-early-pattern.html">The &ldquo;return early&rdquo; pattern</a></li>
+<li><a href="https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html">Replace Nested Conditional with Guard Clauses</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Return_statement#Multiple_return_statements">Return statement —</a> <a href="https://en.wikipedia.org/wiki/Return_statement#Multiple_return_statements"><em>Multiple return statements</em></a></li>
+<li><a href="https://www.altcademy.com/questions/return-early-pattern-for-functions">Return Early Pattern for Functions</a></li>
+<li><a href="https://doc.rust-lang.org/rust-by-example/error/result/early_returns.html">Rust — Early Returns</a></li>
+<li><a href="https://doc.rust-lang.org/rust-by-example/error/result/early_returns.html">Return Early Pattern for Functions, freeCodeCamp Basic Javascript - YouTube</a></li>
+<li><a href="https://github.com/freeCodeCamp/wiki/blob/master/deprecated%20wiki/Challenge-Return-Early-Pattern-For-Functions.md">Challenge Return Early Pattern for Functions</a></li>
+<li><a href="https://arne-mertz.de/2016/12/early-return/">Return early and clearly</a></li>
+<li><a href="https://codeburst.io/code-js-in-stlye-early-return-3462323e30d1">Code JS in Stlye (sic): Early Return</a></li>
+<li><a href="https://web.archive.org/web/20190405052819/http://blog.timoxley.com/post/47041269194/avoid-else-return-early">Avoid Else, Return Early</a></li>
+<li><a href="https://www.freecodecamp.org/forum/t/the-return-early-pattern/19364">The Return Early Pattern</a></li>
+<li><a href="https://www.reddit.com/r/programming/comments/878zi2/avoid_else_return_early/">Avoid Else, Return Early — reddit</a></li>
+</ul>
+<p>However, at least there is one (1) voice of reason, albeit without proposing a viable alternate:</p>
+<ul>
+<li><a href="https://www.quora.com/Why-are-programmers-still-using-early-returns-Why-is-this-controversial">Why are programmers still using early returns? Why is this controversial?</a></li>
+</ul>
+<h2 id="why-do-developers-return-early">Why do developers return early?</h2>
+<p>Frankly, the answer is simple. Returning early can result in code that is <strong>easier to read and follow</strong> compared with having <a href="https://stackoverflow.com/questions/36707/should-a-function-have-only-one-return-statement">only one return statement</a> at the end of a function and using complex conditionals to enable that one return statement.</p>
+<p>But that <strong>does not make returning early the best solution</strong>.</p>
+<p>To illustrate how difficult code with conditional complex logic can be to comprehend by only reading it consider an example that does not return early. From the WordPress core codebase I have copied <code>wp_setup_nav_menu_item()</code> below, but with comments removed to make the code shorter.</p>
+<p><em>(And yes, PHP developers who do not work with WordPress will almost certainly argue that WordPress&rsquo; codebase is suboptimal, but for the purpose of this example, that is exactly the point.)</em></p>
+<p>I assume we can all agree that the method below is a disaster of complex logic? <em>(But please do leave a comment if you think this code is easy to follow):</em></p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">wp_setup_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;nav_menu_item&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">db_id</span>            <span class="o">=</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">menu_item_parent</span> <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">menu_item_parent</span> <span class="p">)</span> <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_menu_item_parent&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span> <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">menu_item_parent</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span>        <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span> <span class="p">)</span> <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_object_id&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span> <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span>           <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span> <span class="p">)</span> <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_object&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span> <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span>             <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span> <span class="p">)</span> <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_type&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span> <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;post_type&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$object</span> <span class="o">=</span> <span class="nx">get_post_type_object</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span> <span class="nv">$object</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">labels</span><span class="o">-&gt;</span><span class="na">singular_name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">_invalid</span>   <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;trash&#39;</span> <span class="o">===</span> <span class="nx">get_post_status</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">_invalid</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span>  <span class="o">=</span> <span class="nx">get_permalink</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$original_object</span> <span class="o">=</span> <span class="nx">get_post</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="sd">/** This filter is documented in wp-includes/post-template.php */</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$original_title</span> <span class="o">=</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;the_title&#39;</span><span class="p">,</span> <span class="nv">$original_object</span><span class="o">-&gt;</span><span class="na">post_title</span><span class="p">,</span> <span class="nv">$original_object</span><span class="o">-&gt;</span><span class="na">ID</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;&#39;</span> <span class="o">===</span> <span class="nv">$original_title</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">          <span class="cm">/* translators: %d: ID of a post */</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$original_title</span> <span class="o">=</span> <span class="nx">sprintf</span><span class="p">(</span> <span class="nx">__</span><span class="p">(</span> <span class="s1">&#39;#%d (no title)&#39;</span> <span class="p">),</span> <span class="nv">$original_object</span><span class="o">-&gt;</span><span class="na">ID</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">title</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span> <span class="o">?</span> <span class="nv">$original_title</span> <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span> <span class="s1">&#39;post_type_archive&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$object</span> <span class="o">=</span> <span class="nx">get_post_type_object</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span> <span class="nv">$object</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">title</span>      <span class="o">=</span> <span class="s1">&#39;&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span> <span class="o">?</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">labels</span><span class="o">-&gt;</span><span class="na">archives</span> <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$post_type_description</span> <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">description</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">_invalid</span>   <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$post_type_description</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nx">__</span><span class="p">(</span> <span class="s1">&#39;Post Type Archive&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$post_content</span>          <span class="o">=</span> <span class="nx">wp_trim_words</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_content</span><span class="p">,</span> <span class="mi">200</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$post_type_description</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span> <span class="o">==</span> <span class="nv">$post_content</span> <span class="o">?</span> <span class="nv">$post_type_description</span> <span class="o">:</span> <span class="nv">$post_content</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span>        <span class="o">=</span> <span class="nx">get_post_type_archive_link</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span> <span class="s1">&#39;taxonomy&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$object</span> <span class="o">=</span> <span class="nx">get_taxonomy</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span> <span class="nv">$object</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">labels</span><span class="o">-&gt;</span><span class="na">singular_name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">_invalid</span>   <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$term_url</span>       <span class="o">=</span> <span class="nx">get_term_link</span><span class="p">(</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span><span class="p">,</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span> <span class="o">=</span> <span class="o">!</span> <span class="nx">is_wp_error</span><span class="p">(</span> <span class="nv">$term_url</span> <span class="p">)</span> <span class="o">?</span> <span class="nv">$term_url</span> <span class="o">:</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$original_title</span> <span class="o">=</span> <span class="nx">get_term_field</span><span class="p">(</span> <span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span><span class="p">,</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span><span class="p">,</span> <span class="s1">&#39;raw&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span> <span class="nx">is_wp_error</span><span class="p">(</span> <span class="nv">$original_title</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">          <span class="nv">$original_title</span> <span class="o">=</span> <span class="k">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">title</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span> <span class="o">?</span> <span class="nv">$original_title</span> <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nx">__</span><span class="p">(</span> <span class="s1">&#39;Custom Link&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">title</span>      <span class="o">=</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span>        <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span> <span class="p">)</span> <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_url&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span> <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">target</span>     <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">target</span> <span class="p">)</span> <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_target&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span> <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">target</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">attr_title</span> <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">attr_title</span> <span class="p">)</span> <span class="o">?</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;nav_menu_attr_title&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_excerpt</span> <span class="p">)</span> <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">attr_title</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="k">if</span> <span class="p">(</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">description</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">description</span> <span class="o">=</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;nav_menu_description&#39;</span><span class="p">,</span> <span class="nx">wp_trim_words</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_content</span><span class="p">,</span> <span class="mi">200</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">classes</span> <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">classes</span> <span class="p">)</span> <span class="o">?</span> <span class="p">(</span><span class="k">array</span><span class="p">)</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_classes&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span> <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">classes</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">xfn</span>     <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">xfn</span> <span class="p">)</span> <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_xfn&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span> <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">xfn</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">db_id</span>            <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">menu_item_parent</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span>        <span class="o">=</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span>             <span class="o">=</span> <span class="s1">&#39;post_type&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$object</span>                <span class="o">=</span> <span class="nx">get_post_type_object</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span>     <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">labels</span><span class="o">-&gt;</span><span class="na">singular_name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;&#39;</span> <span class="o">===</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span> <span class="o">=</span> <span class="nx">sprintf</span><span class="p">(</span> <span class="nx">__</span><span class="p">(</span> <span class="s1">&#39;#%d (no title)&#39;</span> <span class="p">),</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">title</span>       <span class="o">=</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span>         <span class="o">=</span> <span class="nx">get_permalink</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">target</span>      <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">attr_title</span>  <span class="o">=</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;nav_menu_attr_title&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">description</span> <span class="o">=</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;nav_menu_description&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">classes</span>     <span class="o">=</span> <span class="k">array</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">xfn</span>         <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span>               <span class="o">=</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">term_id</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">db_id</span>            <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">menu_item_parent</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span>        <span class="o">=</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">term_id</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_parent</span>      <span class="o">=</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">parent</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span>             <span class="o">=</span> <span class="s1">&#39;taxonomy&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nv">$object</span>                <span class="o">=</span> <span class="nx">get_taxonomy</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span>     <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">labels</span><span class="o">-&gt;</span><span class="na">singular_name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">title</span>       <span class="o">=</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span>         <span class="o">=</span> <span class="nx">get_term_link</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="p">,</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">target</span>      <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">attr_title</span>  <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">description</span> <span class="o">=</span> <span class="nx">get_term_field</span><span class="p">(</span> <span class="s1">&#39;description&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">term_id</span><span class="p">,</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">classes</span>     <span class="o">=</span> <span class="k">array</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">xfn</span>         <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;wp_setup_nav_menu_item&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span><span class="k">null</span></span></span></code></pre></div>
+</figure><h2 id="refactoring-wp_setup_nav_menu_item-to-return-early">Refactoring <code>wp_setup_nav_menu_item()</code> to return early</h2>
+<p>Let us first refactor to return early to illustrate the difference. If we collapse the above code down we get the following:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">wp_setup_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;nav_menu_item&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="o">...</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span>  <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="o">...</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;wp_setup_nav_menu_item&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>Refactoring the above to allow us to use early returns gives us the following:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">wp_setup_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;nav_menu_item&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="o">...</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>Our refactored early return code is much easier to understand at a glance, right?</p>
+<p><em>(Note that I happen to know that <code>$menu_item-&gt;post_type</code> and <code>$menu_item-&gt;taxonomy</code> are mutually exclusive so it is okay that I swapped them, otherwise my refactor my produce a different result than the original code.)</em></p>
+<p>Unfortunately I omitted one detail in the above refactored code. That code did not include <code>apply_filters()</code> on the <code>return</code> statement, which <em>is</em> included in the next example. Hopefully you will agree that this code is not as easily to follow — and probably why WordPress core did not use early returns — but is arguably still easier to grok than the original version:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">wp_setup_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;wp_setup_nav_menu_item&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;wp_setup_nav_menu_item&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;nav_menu_item&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;wp_setup_nav_menu_item&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="o">...</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;wp_setup_nav_menu_item&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>The above code does commit one unforgivable sin in the eyes of many developers; it violates the <a href="/2019/the-drawbacks-of-d-r-y/"><em>&ldquo;dreaded&rdquo;</em></a> <a href="/2019/the-drawbacks-of-d-r-y/">D.R.Y. principle</a>, and in this case they would be right to be concerned.</p>
+<h2 id="what-is-wrong-with-returning-early">What is wrong with returning early?</h2>
+<p>Thus far in this post I have only given you positive reasons for using early returns. <strong>So what are the negatives?</strong></p>
+<h3 id="1-multiple-return-points">1. Multiple return points</h3>
+<p>Avoiding multiple return points in a function/method is the <strong>most common argument</strong> against returning early, even though <a href="https://en.wikipedia.org/wiki/Return_statement#Multiple_return_statements">some argue</a> the old admonition to <a href="https://www.tomdalling.com/blog/coding-tips/coding-tip-have-a-single-exit-point/">always have one exit point in a subroutine</a> is old-school thinking and that returning early is more enlightened than those old school laggards.</p>
+<p>But — and this is a true <code>&lt;rant&gt;</code> for me — I will argue it is <strong>almost <strong>borderline sociopathic</strong></strong> for developers to return early because of how the pattern negatively affects the debugging sessions run by future developers trying to either learn or maintain the code.</p>
+<p>In the case of trying to grok a codebase one of the techniques is to set breakpoints in code and debug into the code and then <em>&ldquo;look around&rdquo;</em> to witness the call tree and values of variables.</p>
+<p>But I cannot state emphatically enough how infuriating it is to set a breakpoint on a <code>return</code> statement, run the debugger, and have it continue beyond the intended breakpoint because some <em>jerk</em> programmer decided to return early in the function being breakpointed.</p>
+<p>This is not a mere inconvenience. Multiple returns in code often takes significantly longer for the developer debugging the code to track down and breakpoint <strong>all</strong> the potentially relevant return statements, restart the debugger, and then repeat the process until they are able to understand what they were trying to understand in the first place.</p>
+<p>Not to mention the mental disruption of having to figure out why the debugger was not behaving at first as they expected it to. <code>&lt;/rant&gt;</code></p>
+<h3 id="2-inability-to-execute-common-final-or-cleanup-code">2. Inability to execute common final or &ldquo;cleanup&rdquo; code</h3>
+<p>While developers who do not use debuggers will often rationalize the prior point as being the other developer&rsquo;s problem <em>(I did mention it was borderline sociopathic behavior, didn&rsquo;t I?)</em> this second reason to avoid early returns affects everyone.</p>
+<p>Sure, not every function will need shared exit code, but when it is needed you will either have to abandon the pattern or refactor the code to allow it to more easily share common exit code, which may or may not be the ideal way to structure your code.</p>
+<p>In my experience, having used my proposed alternative for several years now, most functions that appear not to need common exit code at first will eventually evolve to have such a need. It is best to start with a pattern you won&rsquo;t have to change significantly — to avoid introducing bugs — as the code evolves, and the early return pattern is not that pattern.</p>
+<h3 id="3-returning-early-can-only-handle-one-level-of-exit-per-function">3. Returning early can only handle one level of exit per function</h3>
+<p>While this may be harder to understand at first, once you start using the alternative I propose I submit you will soon discover how limiting it can be do not be able to use an early bypass branch more than once per function or method.</p>
+<p>So without further ado&hellip;</p>
+<h2 id="why-not-use-a-bypass-pattern-with-no-real-downsides"><a id="mce_39"></a>Why not use a bypass pattern with no real downsides?</h2>
+<p>So instead of accepting the downsides of the early return, why not use a pattern that has not real downsides? Why not use a pattern that:</p>
+<ul>
+<li>Has a single exit point per function/method,</li>
+<li>Eliminates complex conditional logic,</li>
+<li>Allows bypassing unnecessary code, just like the early return,</li>
+<li>Can be employed more than once per function/method, and</li>
+<li>Supports running common exit code cleanly.</li>
+</ul>
+<h2 id="introducing-the-breakcontinue-guard-clause-pattern">Introducing: <em>The Break/Continue Guard Clause pattern</em></h2>
+<p>Instead of using early returns, use PHP&rsquo;s existing control structures — the <code>do</code> and <code>for</code> loops — and then write guard clauses that use <code>break</code>/<code>continue</code> to bypass code when said code does not need to be executed.</p>
+<p>The most common subpattern I had found from this pattern leverages <code>break</code> with <code>do {...} while ( false );</code> and it looks like this:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">example</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">do</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$value</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>  <span class="c1">// Initialize your default return value
+</span></span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="nx">some_guard_clause</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">       <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="nx">some_other_guard_clause</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">       <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// Run the guarded use-case code here
+</span></span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">while</span> <span class="p">(</span> <span class="k">false</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="o">...</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// run common code here
+</span></span></span><span class="line"><span class="cl">  <span class="o">...</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nv">$value</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>In other cases, if you are <em>already</em> in a <code>for</code> loop for — you know, looping purposes — you should often use <code>continue</code> instead of <code>break</code>, albeit the latter may still be the most appropriate:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">example</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$value</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>  <span class="c1">// Initialize your default return value
+</span></span></span><span class="line"><span class="cl">  <span class="k">foreach</span><span class="p">(</span> <span class="nv">$list</span> <span class="k">as</span> <span class="nv">$index</span> <span class="o">=&gt;</span> <span class="nv">$item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="nx">some_continuing_guard_clause</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">       <span class="k">continue</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="nx">some_breaking_guard_clause</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">       <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// Run the guarded use-case code here
+</span></span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nv">$value</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><h2 id="refactoring-with-dowhilefalse-and-break">Refactoring with <code>do{...}while(false)</code> and <code>break</code></h2>
+<p>Now let us revisit our earlier example from WordPress core of refactoring the top level logic of <code>wp_setup_nav_menu_item()</code> but this time using <code>break</code> in conjunction with <code>do {...} while (false)</code>:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">wp_setup_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">do</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="o">...</span>
+</span></span><span class="line"><span class="cl">      <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;nav_menu_item&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="o">...</span>
+</span></span><span class="line"><span class="cl">      <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">  <span class="k">while</span> <span class="p">(</span> <span class="k">false</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="o">...</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;wp_setup_nav_menu_item&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><h2 id="the-final-example">The Final Example</h2>
+<p>This time let us use some concrete code. Assuming I refactored most of the function&rsquo;s code into other functions the above logic might look like this:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">wp_setup_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">do</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">_wp_setup_taxonomy_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;nav_menu_item&#39;</span> <span class="o">!==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">_wp_setup_post_type_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">_wp_setup_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">while</span> <span class="p">(</span> <span class="k">false</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;wp_setup_nav_menu_item&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>Hopefully you will concur that the above code is the easiest to follow of all the code presented thus far on this blog post?</p>
+<p>And, for posterity, here is the rest of the refactored bits of <code>wp_setup_nav_menu_item()</code>:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">_wp_setup_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">db_id</span>            <span class="o">=</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">menu_item_parent</span> <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">menu_item_parent</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_menu_item_parent&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">menu_item_parent</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span>        <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_object_id&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span>           <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_object&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span>             <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_type&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="k">switch</span> <span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">case</span> <span class="s1">&#39;post_type&#39;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">_wp_setup_nav_menu_post_type_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">case</span> <span class="s1">&#39;post_type_archive&#39;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">_wp_setup_nav_menu_post_type_archive_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">case</span> <span class="s1">&#39;taxonomy&#39;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">_wp_setup_nav_taxonomy_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">default</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">_wp_setup_nav_default_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">      <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">target</span>     <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">target</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_target&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">target</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">attr_title</span> <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">attr_title</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">?</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;nav_menu_attr_title&#39;</span><span class="p">,</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_excerpt</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">attr_title</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">description</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">description</span> <span class="o">=</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;nav_menu_description&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">wp_trim_words</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_content</span><span class="p">,</span> <span class="mi">200</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">classes</span> <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">classes</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">?</span> <span class="p">(</span><span class="k">array</span><span class="p">)</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_classes&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">classes</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">xfn</span>     <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">xfn</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_xfn&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">xfn</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">_wp_setup_nav_menu_post_type_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$object</span> <span class="o">=</span> <span class="nx">get_post_type_object</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">do</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="nv">$object</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">labels</span><span class="o">-&gt;</span><span class="na">singular_name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">_invalid</span>   <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">while</span> <span class="p">(</span> <span class="k">false</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;trash&#39;</span> <span class="o">===</span> <span class="nx">get_post_status</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">_invalid</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span>  <span class="o">=</span> <span class="nx">get_permalink</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$original_object</span> <span class="o">=</span> <span class="nx">get_post</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="sd">/** This filter is documented in wp-includes/post-template.php */</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$original_title</span> <span class="o">=</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;the_title&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$original_object</span><span class="o">-&gt;</span><span class="na">post_title</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$original_object</span><span class="o">-&gt;</span><span class="na">ID</span>
+</span></span><span class="line"><span class="cl">  <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;&#39;</span> <span class="o">===</span> <span class="nv">$original_title</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="cm">/* translators: %d: ID of a post */</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$original_title</span> <span class="o">=</span> <span class="nx">sprintf</span><span class="p">(</span> <span class="nx">__</span><span class="p">(</span> <span class="s1">&#39;#%d (no title)&#39;</span> <span class="p">),</span> <span class="nv">$original_object</span><span class="o">-&gt;</span><span class="na">ID</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">title</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span>
+</span></span><span class="line"><span class="cl">    <span class="o">?</span> <span class="nv">$original_title</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">_wp_setup_nav_menu_post_type_archive_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$object</span> <span class="o">=</span> <span class="nx">get_post_type_object</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">do</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span> <span class="nv">$object</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">title</span>      <span class="o">=</span> <span class="s1">&#39;&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span>
+</span></span><span class="line"><span class="cl">        <span class="o">?</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">labels</span><span class="o">-&gt;</span><span class="na">archives</span>
+</span></span><span class="line"><span class="cl">        <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$post_type_description</span> <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">description</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">      <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">_invalid</span>   <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$post_type_description</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">while</span> <span class="p">(</span> <span class="k">false</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nx">__</span><span class="p">(</span> <span class="s1">&#39;Post Type Archive&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$post_content</span>          <span class="o">=</span> <span class="nx">wp_trim_words</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_content</span><span class="p">,</span> <span class="mi">200</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$post_type_description</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span> <span class="o">==</span> <span class="nv">$post_content</span>
+</span></span><span class="line"><span class="cl">    <span class="o">?</span> <span class="nv">$post_type_description</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="nv">$post_content</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span>        <span class="o">=</span> <span class="nx">get_post_type_archive_link</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">_wp_setup_nav_taxonomy_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$object</span> <span class="o">=</span> <span class="nx">get_taxonomy</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="nv">$object</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">labels</span><span class="o">-&gt;</span><span class="na">singular_name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">_invalid</span>   <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$term_url</span> <span class="o">=</span> <span class="nx">get_term_link</span><span class="p">(</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span><span class="p">,</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span> <span class="o">=</span> <span class="o">!</span> <span class="nx">is_wp_error</span><span class="p">(</span> <span class="nv">$term_url</span> <span class="p">)</span> <span class="o">?</span> <span class="nv">$term_url</span> <span class="o">:</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$original_title</span> <span class="o">=</span> <span class="nx">get_term_field</span><span class="p">(</span> <span class="s1">&#39;name&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;raw&#39;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="nx">is_wp_error</span><span class="p">(</span> <span class="nv">$original_title</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$original_title</span> <span class="o">=</span> <span class="k">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">title</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span> <span class="o">==</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span>
+</span></span><span class="line"><span class="cl">    <span class="o">?</span> <span class="nv">$original_title</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">_wp_setup_nav_default_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nx">__</span><span class="p">(</span> <span class="s1">&#39;Custom Link&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">title</span>      <span class="o">=</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span>        <span class="o">=</span> <span class="o">!</span> <span class="nx">isset</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">?</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;_menu_item_url&#39;</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">:</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">_wp_setup_post_type_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">db_id</span>            <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">menu_item_parent</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span>        <span class="o">=</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span>             <span class="o">=</span> <span class="s1">&#39;post_type&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$object</span>                      <span class="o">=</span> <span class="nx">get_post_type_object</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_type</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span>           <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span>       <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">labels</span><span class="o">-&gt;</span><span class="na">singular_name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span> <span class="s1">&#39;&#39;</span> <span class="o">===</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span> <span class="o">=</span> <span class="nx">sprintf</span><span class="p">(</span> <span class="nx">__</span><span class="p">(</span> <span class="s1">&#39;#%d (no title)&#39;</span> <span class="p">),</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">title</span>       <span class="o">=</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_title</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span>         <span class="o">=</span> <span class="nx">get_permalink</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">target</span>      <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">attr_title</span>  <span class="o">=</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;nav_menu_attr_title&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">description</span> <span class="o">=</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s1">&#39;nav_menu_description&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">classes</span>     <span class="o">=</span> <span class="k">array</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">xfn</span>         <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">_wp_setup_taxonomy_nav_menu_item</span><span class="p">(</span> <span class="nv">$menu_item</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">ID</span>               <span class="o">=</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">term_id</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">db_id</span>            <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">menu_item_parent</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object_id</span>        <span class="o">=</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">term_id</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">post_parent</span>      <span class="o">=</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">parent</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type</span>             <span class="o">=</span> <span class="s1">&#39;taxonomy&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nv">$object</span>                <span class="o">=</span> <span class="nx">get_taxonomy</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">object</span>     <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">type_label</span> <span class="o">=</span> <span class="nv">$object</span><span class="o">-&gt;</span><span class="na">labels</span><span class="o">-&gt;</span><span class="na">singular_name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">title</span>       <span class="o">=</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">url</span>         <span class="o">=</span> <span class="nx">get_term_link</span><span class="p">(</span> <span class="nv">$menu_item</span><span class="p">,</span> <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">target</span>      <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">attr_title</span>  <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">description</span> <span class="o">=</span> <span class="nx">get_term_field</span><span class="p">(</span> <span class="s1">&#39;description&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">term_id</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">taxonomy</span>
+</span></span><span class="line"><span class="cl">  <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">classes</span>     <span class="o">=</span> <span class="k">array</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">$menu_item</span><span class="o">-&gt;</span><span class="na">xfn</span>         <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>In closing, I hope that you will seriously consider using this pattern instead of the <em>&ldquo;early return&rdquo;</em> pattern, if not for yourself but instead for those programmers who, in the future, will be in the position to maintain the code you write today.</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/coding-patterns/">Coding Patterns</a><a href="/archive/tags/early-returns/">Early Returns</a><a href="/archive/tags/guard-clauses/">Guard Clauses</a><a href="/archive/tags/php/">PHP</a><a href="/archive/tags/wordpress/">WordPress</a><a href="/archive/tags/best-practices/">Best Practices</a><a href="/archive/tags/how-to/">How To</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2019/better-alternative-to-return-early-php-wordpress/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

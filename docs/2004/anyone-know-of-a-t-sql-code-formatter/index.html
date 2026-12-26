@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anyone know of a T-SQL Code Formatter? | Mike Schinkel</title>
+<meta name="description" content="I know I’m the tool man (with Xtras.Net) but I can’t seem to find a T-SQL code formatter and wondered if anyone else knows about one? I’m got someone inhouse who writes his SELECT, …">
+<link rel="canonical" href="https://mikeschinkel.com/2004/anyone-know-of-a-t-sql-code-formatter/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Anyone know of a T-SQL Code Formatter?">
+<meta property="og:description" content="I know I’m the tool man (with Xtras.Net) but I can’t seem to find a T-SQL code formatter and wondered if anyone else knows about one? I’m got someone inhouse who writes his SELECT, …">
+<meta property="og:url" content="https://mikeschinkel.com/2004/anyone-know-of-a-t-sql-code-formatter/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2004/anyone-know-of-a-t-sql-code-formatter.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anyone know of a T-SQL Code Formatter?">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2004-07-20T18:09:13-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Jul 20, 2004">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2004</span>
+    <h1>Anyone know of a T-SQL Code Formatter?</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2004-07-20" data-pagefind-meta="iso[datetime]">July 20, 2004</time>
+      <span data-pagefind-meta="read">2 min read</span>
+      
+      <span data-pagefind-meta="topic"><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2004 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p>I know I&rsquo;m the tool man (with Xtras.Net) but I can&rsquo;t seem to find a T-SQL code formatter and wondered if anyone else knows about one? </p>
+<p>I&rsquo;m got someone inhouse who writes his SELECT, INSERT, and UPDATE statements in stored procs as if his monitor were infinitely wide, and only ever uses the tab or enter key if forced to do so.  His SQL code has no whitespace, and his statements never line up; whenever I have to touch anything he does I have to spend 15 to 30 minutes reformatting his code.  He also won&rsquo;t comment his code telling me &ldquo;<em>I&rsquo;m in development on it which is why I don&rsquo;t format or comment; I&rsquo;ll clean it up later when its finished</em>&rdquo; which of course never happens. I&rsquo;m pretty much a standard&rsquo;s zealot yet no matter what I do, I can&rsquo;t get him to change.  I feel like the pious Baptist minister whose teenage daughter drinks, smokes, listens to rock music, and is having sex with the entire football team! </p>
+<p>We just had a big blow up for the n<em>th</em> time about it and his response to me was &ldquo;<em>Then adopt my style, I like it better, I can&rsquo;t read your code when you format it</em>.&rdquo; (If you want to see how I format T-SQL, you can read <a href="/archive/tags/t-sql/">some of read my prior posts</a>.)  Jeesh I&rsquo;m frustrated.  Do any of you have to deal with this situation?  Is it me?  Any thoughts about how to get him to feel like there is value to working with standards everyone on a team can agree on?</p>
+<p>Does anyone know of a T-SQL code formatting tool and standards management tool I can run on an entire SQL Server database?</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/people/">People</a><a href="/archive/tags/sql-server/">SQL Server</a><a href="/archive/tags/t-sql/">T-SQL</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(21)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-201">
+  <div class="who"><a href="http://sastools.com/b2/" rel="nofollow ugc">Sanjay Sheth</a><time datetime="2004-07-21T02:18:09Z">Jul 21, 2004</time></div>
+  <p>There's a number of tools out there that can handle reformatting SQL but many require purchase.</p>
+
+<p>One handy free online Java-based tool that I have come across is at http://www.sqlformatter.de/</p>
+
+<p>You can use it to do what you want with little trouble.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-202">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-07-21T08:10:47Z">Jul 21, 2004</time></div>
+  <p>Thanks. I don't mind purchase at all, but don't want to but a full toolset when one screwdriver will do!  I'm actually most interested in something that I could point at my SQL Server database and have it run the formatting on it.  Of course it would need to be flawless in execution. :)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-203">
+  <div class="who"><a href="http://blogs.geekdojo.net/pdbartlett" rel="nofollow ugc">Paul Bartlett</a><time datetime="2004-07-21T11:47:46Z">Jul 21, 2004</time></div>
+  <p>Not sure about the formatting one, but for &quot;standards management&quot; there is of course the SQL Server Best Practice Analyser as a free download from MS...</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-204">
+  <div class="who"><a href="http://www.ericgharrison.com/blog" rel="nofollow ugc">Eric G. Harrison</a><time datetime="2004-07-21T13:57:59Z">Jul 21, 2004</time></div>
+  <p>Without trying to sound like a jerk, I'd have to say, he works for you (he does, right?) and it is part of his job to format the T-SQL code in the way that you and your company have adopted.  It's not up to him to decide how he is going to work and tell you to adjust...  Of course, this doesn't help with the existing code so the need for a tool is still there, but it would stop the insanity!</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-205">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-07-21T20:54:51Z">Jul 21, 2004</time></div>
+  <p>&gt;&gt; Without trying to sound like a jerk, I'd have to say, he works for you (he does, right?) and it is part of his job to format the T-SQL code in the way that you and your company have adopted. It's not up to him to decide how he is going to work and tell you to adjust... Of course, this doesn't help with the existing code so the need for a tool is still there, but it would stop the insanity!</p>
+
+<p>I agree completely.  But after working with him for 5+ years, I can't get him to change. I can either fire him or put up with it.  But I don't want to fire him because otherwise he's a great employee.</p>
+
+<p>Actually, it does make me feel totally inadequate as a manager... There, I just bared one of my failings to the world! :-(</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-206">
+  <div class="who">Eric Koske<time datetime="2004-07-28T15:23:51Z">Jul 28, 2004</time></div>
+  <p>The response to his statement &quot;I'm in development on it which is why I don't format or comment; I'll clean it up later when its finished&quot; should probably be &quot;If you don't have time to do it right, when will you have time to do it over?&quot;</p>
+
+<p>And when it comes to formatting and comments, which are intended to assist others in working with your code, skipping those steps is doing it wrong.  Comment the code as you write it (and remember to explain what the code is *supposed to do* so even if we know what it's doing, we can understand if what it's actually doing is *correct*).</p>
+
+<p>Always write your code so that it's easily understandable and maintainable by others.  Obscure code might buy you some small measure of job security, but it'll hold you back as well.  You can't be promoted if you're the only person who can understand a mission-critical application.  And why would they promote you when the code you write is so hard to maintain anyway?</p>
+
+<p>His quote &quot;Then adopt my style, I like it better, I can't read your code when you format it.&quot; confuses me to the point where I can't think of a direct response to it.  How can someone actually *like* unformatted code?  How can they read it when they refer back to it?  How can they seriously expect others to prefer it?  And what could possibly make unformatted code easier for him to understand than formatted code?</p>
+
+<p>Of course, I'm likely biased, as I was converted over to zealotry during my time working for Mike at Xtras :)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-207">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-07-30T06:54:30Z">Jul 30, 2004</time></div>
+  <p>Hi Eric!  You of course are preaching back to the choir that indoctrinated you way back when!  Hope you are doing well!</p>
+
+<p>BTW, you know who I'm talking about, though I won't name him.  Of course, you couldn't get him to provide you the data in the format you needed it from his object on that one project, could you? So I'm sure you know how I feel. :(</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-208">
+  <div class="who"><a href="http://sastools.com/b2/" rel="nofollow ugc">Sanjay Sheth</a><time datetime="2004-08-02T04:16:55Z">Aug 2, 2004</time></div>
+  <p>Here's another SQL formatter I just ran across: http://software.topcoder.com/catalog/c_component.jsp?comp=10029208&amp;ver=1</p>
+
+<p>It's a Java component that could be easily embedded in a little custom app for your purposes.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-209">
+  <div class="who"><a href="http://weblogs.asp.net/guercheLE" rel="nofollow ugc">Luciano Evaristo Guerche</a><time datetime="2004-08-09T20:48:54Z">Aug 9, 2004</time></div>
+  <p>Hey,</p>
+
+<p>Can you gess how do I figure out whether my boss has messed my stored procedures or not? Maybe, she is your employee's sister.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-210">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2006-11-22T19:21:19Z">Nov 22, 2006</time></div>
+  <p>Good one Luciano! :-)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-211">
+  <div class="who"><a href="http://www.xdx.com" rel="nofollow ugc">rafeeq</a><time datetime="2007-04-27T18:27:45Z">Apr 27, 2007</time></div>
+  <p>This is the best formatter</p>
+
+<p>http://orafaq.com/utilities/sqlformatter.htm</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-212">
+  <div class="who">Majid Shams<time datetime="2007-05-07T15:04:39Z">May 7, 2007</time></div>
+  <p>Have you checked red-gate's SQL Refactor:<br>
+http://redgate.com/products/SQL_Refactor/index.htm</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-213">
+  <div class="who">Ilian<time datetime="2007-08-27T08:11:50Z">Aug 27, 2007</time></div>
+  <p>You can check: http://www.ubitsoft.com/products/sqlenlight/</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-23960">
+  <div class="who"><a href="http://markpm.blogspot.com" rel="nofollow ugc">Mark Maher</a><time datetime="2009-05-08T12:59:23Z">May 8, 2009</time></div>
+  <p>Try out http://www.tsqltidy.com (It uses standard Microsoft objects for most of the formatting)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-57910">
+  <div class="who"><a href="http://www.equinoxbase.com" rel="nofollow ugc">Marton</a><time datetime="2010-09-02T09:40:39Z">Sep 2, 2010</time></div>
+  <p>Here is my command line T-Sql Formatter (not free): http://www.equinoxbase.com/ttsf. Unlike many others, actually it formats T-Sql , not just Sql.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-57918">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2010-09-02T15:37:43Z">Sep 2, 2010</time></div>
+  <p>Hi @Marton,</p>
+
+<p>Thanks for the comment. Unfortunately (for me) you are about 5 years too late. I haven't used TSQL since 2005; MySQL all the way for me now...</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-57923">
+  <div class="who"><a href="http://www.equinoxbase.com" rel="nofollow ugc">Marton</a><time datetime="2010-09-02T17:11:39Z">Sep 2, 2010</time></div>
+  <p>Right...</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-100213">
+  <div class="who">kranthi<time datetime="2012-01-10T10:22:23Z">Jan 10, 2012</time></div>
+  <p>this is the good one <br>
+http://sqlserverlearner.com/online-tools/tsql-code-formatter</p>
+
+<p>does good sql formatting</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-172059">
+  <div class="who"><a href="http://blogs.msdn.com/b/arvindsh" rel="nofollow ugc">Arvind</a><time datetime="2013-02-28T17:03:06Z">Feb 28, 2013</time></div>
+  <p>You could also try my PowerShell script based formatter http://blogs.msdn.com/b/arvindsh/archive/2013/02/28/t-sql-formatter-a-powershell-script.aspx</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-176381">
+  <div class="who">Diane Bruster<time datetime="2013-05-15T14:29:00Z">May 15, 2013</time></div>
+  <p>Free online SQL formatter http://www.sql-format.com/ powered by Devart's SQL Complete , my favorite thing about it is that it allows loading code directly from your computer, and that means no more boring copy-paste.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-224344">
+  <div class="who">kishan kishore<time datetime="2013-10-20T02:44:12Z">Oct 20, 2013</time></div>
+  <p>Another good online tsql code formatter and beautifier:</p>
+
+<p>http://sqlserverlearner.com/online-tools/tsql-code-formatter</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2004/anyone-know-of-a-t-sql-code-formatter/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+[
+ {
+  "id": 67,
+  "author": "Phil Weber",
+  "url": "http://www.philweber.com",
+  "date": "2004-05-02T03:10:52Z",
+  "html": "<p>&gt; I've even heard some C# developers pooh-pooh “My” as something <br>\n&gt; to make .NET easy enough for VB developers, such as here.</p>\n\n<p>Did you notice that that link is at a .My domain? ;-)</p>\n\n"
+ },
+ {
+  "id": 69,
+  "author": "Kathleen Dollard",
+  "url": "http://www.gendotnet.com",
+  "date": "2004-05-02T14:26:08Z",
+  "html": "<p>Mike,</p>\n\n<p>&gt;&gt; P.S. Some people are using the term “speed dial” to describe the “My” classes. IMO that analogy doesn't work fit, and I think it discredits the “My” classes by implication. FWIW.<br>\n&lt;&lt;</p>\n\n<p>OK, &quot;My&quot; has no real meaning, &quot;Speed Dial&quot; is appropriate only for a subset of functionality, so what do you call this thing? I don't like everything in it, I'm not crazy about Singleton forms, but I can't wait to get my hands on some aspects of it. To me the strongly typed resources rank right up there at the top.</p>\n\n<p>Kathleen</p>\n\n"
+ },
+ {
+  "id": 71,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-02T18:24:46Z",
+  "html": "<p>&gt;&gt; Did you notice that that link is at a .My domain? ;-)</p>\n\n<p>NO, I didn't!  What irony!!!</p>\n\n"
+ },
+ {
+  "id": 73,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-02T18:29:52Z",
+  "html": "<p>&gt;&gt;  so what do you call this thing?</p>\n\n<p>Well, not sure so I didn't want to propose an alternate. I know, I know; don't mention a problem unless you mention a solution; guilty!</p>\n\n"
+ },
+ {
+  "id": 75,
+  "author": "Chris Kinsman",
+  "date": "2004-05-03T21:24:11Z",
+  "html": "<p>You do realize that #1 is at least partially incorrect.  It isn't strictly .NET Framework classes.  There is also some compiler magic that the VB team is doing to make sure the right My is hooked up for the type of project you are using, etc.</p>\n\n<p>This is the main reason that while some of the My functionality will be available to C# programmers it won't have the same friction free usage that VB developers will get automatically.</p>\n\n"
+ },
+ {
+  "id": 78,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-04T03:11:11Z",
+  "html": "<p>&gt;&gt; You do realize that #1 is at least partially incorrect? It isn't strictly .NET Framework classes.</p>\n\n<p>If I understand you correctly, your point is well taken. I think you are referring to the &quot;My&quot; *feature* including more than just the &quot;My&quot; *classes*.</p>\n\n<p>In the case of the additional features beyond the classes, I agree and neglected to make that point in my post.  OTOH, I haven't really seen or read about the non-class features of &quot;My.&quot;  What I read about and was impressed by were the &quot;My&quot; classes by themselves, which makes my post still valid, though I can see how it might confuse by not explicitly making the point you did.</p>\n\n<p>(Although I haven't seen the additional features, I think it is a shame &quot;My&quot; wasn't limited to classes and just made available to the .NET framework. But I might change my mind after I see those other features. FWIW.)</p>\n\n"
+ }
+]

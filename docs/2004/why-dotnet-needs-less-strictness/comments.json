@@ -1,0 +1,29 @@
+[
+ {
+  "id": 28,
+  "author": "Paul Gibson",
+  "date": "2004-03-20T09:46:20Z",
+  "html": "<p>Man, you are right on about this topic.  Please keep championing this cause because you're absolutely right.  I'm a VB.Net developer but when I need a quick and dirty test program, or some ADSI code, or I just want to try out a few lines of code to drive some existing COM object I always fire up VB6 because its so much easier and faster.  Starting VS.Net is like getting in your monstrous Winnebago to run to the corner quicky mart for some milk.  Just give me a moped or something, no what I mean?</p>\n\n"
+ },
+ {
+  "id": 29,
+  "author": "Kathleen Dollard",
+  "url": "http://www.gendotnet.com",
+  "date": "2004-03-21T00:49:09Z",
+  "html": "<p>Mike,</p>\n\n<p>I agree with your overall comments. I'm not sure I agree with the idea of relaxing typing, which, unless I misunderstand you, you can do today. I do think beginners need fewer types - 6 - string, date, integer, fractional, boolean, and I don't care. The difference between single, double, and decimal, or typed and untyped integers of different sizes just doesn't matter to a beginner. However, I think it is helpful to get them started thinking about typing quite early.</p>\n\n<p>I completely agree that being able to run a few lines of VB code is very valuable. Among other places you may be able to run it from, I want to run from within the IDE to do quick things.</p>\n\n<p>Kathleen</p>\n\n"
+ },
+ {
+  "id": 30,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-03-21T03:02:58Z",
+  "html": "<p>Paul:  Thanks for the support.  Microsoft is doing an otherwise great job with .NET, and though I don't have to concern myself with all the they do hence I may not understand all the issues, but I hope they will agree with my arguments and consider offering something (sooner than later) that makes .NET easier for the newbie.  The ironic thing is, they have already done the really hard part with .NET itself.  Maybe if others agree and we all continue to blog about it the dev team at Microsoft will see it as relevent and provide us a solution.</p>\n\n"
+ },
+ {
+  "id": 31,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-03-21T03:15:57Z",
+  "html": "<p>&gt;&gt; I do think beginners need fewer types - 6 - string, date, integer, fractional, boolean, and I don't care.</p>\n\n<p>ABSOLUTELY!</p>\n\n<p>&gt;&gt; I think it is helpful to get them started thinking about typing quite early.</p>\n\n<p>I agree, though force it raises the bar, and I'm suggesting the lower the bar as much as possible.  Writing these essays it has occurred to me that VB.NET doesn't offer any tools that I'm aware of to help a someone gain skills move their untyped, undeclared, and uncast code to typed and declared and cast code (other than compiler errors.)  Would be nice to have a process something that would go thru such code, update with a best guess, and put a &quot;TODO&quot; comment next to each location updated.  I think that would help people transition upwards, but if there is a large app (that started as a small app) that uses untyped, undeclared, and uncast code, it is hard to actually convert up.</p>\n\n<p>&gt;&gt; I completely agree that being able to run a few lines of VB code is very valuable.</p>\n\n<p>I haven't tried this yet, but Jeff Key's snippet compiler looks interesting: http://www.sliver.com/dotnet/SnippetCompiler/<br>\nIgnoring the language simplifications I suggested, from what I see on his web page this might be going the right direction, albeit with the need for a command line version, a good bit more functionality, and being offered by Microsoft so the demographic of interest would learn about it and be comfortable using it.</p>\n\n"
+ }
+]

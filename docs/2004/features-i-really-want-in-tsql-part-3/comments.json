@@ -1,0 +1,43 @@
+[
+ {
+  "id": 144,
+  "author": "Phil Weber",
+  "url": "http://www.philweber.com",
+  "date": "2004-06-12T17:24:02Z",
+  "html": "<p>Hi, Mike: You may already be aware of this, but you can accomplish your &quot;alias&quot; feature today using Views. For example, if you create a View named Item and define it as SELECT * FROM Inventory, then you can SELECT * FROM Item and UPDATE Item SET Price = Price * 1.01, just as you suggest.</p>\n\n<p>I would, however, like intelligent renaming to be built into SQL Server. If I rename Item to something else, I'd still have to go through and change the name in my stored procs and code manually (or with a third-party tool).</p>\n\n"
+ },
+ {
+  "id": 146,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-06-12T21:30:25Z",
+  "html": "<p>Phil Weber&gt;&gt; but you can accomplish your &quot;alias&quot; feature today using Views</p>\n\n<p>Thanks for the comment Phil, but actually you can only accomplish with a view a fraction of what I envision my &quot;aliases&quot; would allow.  Views only provide &quot;read-only&quot; aliases.  I'm looking for &quot;writable&quot; aliases.  A view can't provide an alias for a stored procedure nor for a function nor for another other object besides a table or other view.  Further, a view won't provide an alias for a field name that would allow it to be updated (unless I totally misunderstand.)</p>\n\n<p>Also, views don't allow the logging which is the other critical feature.  If I don't know if a name is still be used, how can I ever get rid of it?</p>\n\n"
+ },
+ {
+  "id": 148,
+  "author": "Phil Weber",
+  "url": "http://www.philweber.com",
+  "date": "2004-06-13T06:00:26Z",
+  "html": "<p>&quot;Views only provide 'read-only' aliases. I'm looking for 'writable' aliases...A view won't provide an alias for a field name that would allow it to be updated...&quot;</p>\n\n<p>Au contraire, mon ami. Try this: Create a view in Northwind named &quot;Slaves&quot;:</p>\n\n<p>CREATE VIEW dbo.Slaves<br>\nAS<br>\nSELECT EmployeeID AS ID, LastName, FirstName, TitleOfCourtesy AS Salutation <br>\nFROM dbo.Employees</p>\n\n<p>Now go into Query Analyzer and execute the following:</p>\n\n<p>UPDATE Slaves SET Salutation = 'Mrs.' WHERE ID = 1</p>\n\n<p>Well, look at that! :-) The underlying column (TitleOfCourtesy) of the underlying table (Employees) was updated based on the value of the underlying key field (EmployeeID), even though all three were aliased.</p>\n\n<p>&quot;A view can't provide an alias for a stored procedure nor for a function nor for another other object besides a table or other view.&quot;</p>\n\n<p>Actually, a view can alias tables, functions and other views, but you're right, I know of no way to alias a stored procedure. But can't a function or a view do anything a stored proc can?</p>\n\n"
+ },
+ {
+  "id": 150,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-06-13T13:11:48Z",
+  "html": "<p>You got me, I didn't know an aliased field in a view could be updated.</p>\n\n<p>Still, a view doesn't give me 100% of what I'm trying to achieve.  Let's assume a table called &quot;Product.&quot;  It has a field called &quot;Description&quot;, but for consistency with names in other tables I want to change it to &quot;Name.&quot;  Now I *could* rename &quot;Product&quot; to &quot;Product2&quot; and then create a view called &quot;Product&quot; on Products2, and in that view alias &quot;Description&quot; with &quot;Name&quot;, but then that's a hack.  Why do I need to create another object &quot;Product2&quot;; that just polutes the namespace and creates further maintenance artifacts.  The aliases I proposed could handle it elegantly.  And a view still doesn't offer the logging capability I proposed so I can verify when it is used and when it is not.</p>\n\n<p>As for view being able to do anything a stored proc can?  No, it can't alias an existing stored proc, which is exactly what I need it to do.  I proposed this for refactoring, and in refactoring you can't assume a given set of conventions were used (like no stored procs); after all, isn't that the point of refactoring, to clean up old code?</p>\n\n<p>As for views aliasing functions, unless I miss my guess, they can't alias scalar functions and behave the same.  For example, assume Foo():</p>\n\n<p>USE tempdb<br>\n   CREATE FUNCTION Foo()<br>\n   RETURNS int<br>\n   BEGIN<br>\n      RETURN 1<br>\n   END</p>\n\n<p>Here is a stupid example showing it in use:</p>\n\n<p>SELECT GETDATE() WHERE Tempdb.dbo.Foo()=1</p>\n\n<p>Yes you can alias it:</p>\n\n<p>CREATE VIEW TmpFoo AS SELECT Tempdb.dbo.Foo() AS x</p>\n\n<p>But now how are you going to use TmpFoo() in the same context that you used Foo()?  None of these work:</p>\n\n<p>SELECT GETDATE() WHERE Tempdb.dbo.TmpFoo()=1<br>\n   SELECT GETDATE() WHERE dbo.TmpFoo()=1<br>\n   SELECT GETDATE() WHERE Tempdb..TmpFoo()=1</p>\n\n<p>And a view can't duplicate Users or Roles or Rules or Defaults, or User Defined Data Types (I thought about explicitly mentioning them, but then I thought &quot;Nah, everyone will assume those too.&quot;  I guess not. :)</p>\n\n<p>So in summary, my reason for proposing aliases was so a DBA/developer could make a name change without breaking any code, and then monitor the access logs to see if the old name was still used.  Yes a view can do some of the things my proposed aliases can do, but a view does not do everything I need, and in the cases it does it is not elegent which would lead to more maintenance problems, not less.</p>\n\n<p>When all you have is a hammer, every problem looks like a nail.  But I'm not satisfied with just a hammer; I want a screwdriver and a wrench too! :)</p>\n\n"
+ },
+ {
+  "id": 17401,
+  "author": "Greg",
+  "date": "2009-02-25T17:05:00Z",
+  "html": "<p>silly, silly, silly boy...<br>\nyou should use stored procedures to access your db objects.  you can have your \"aliases\" there as variables and it's easy to identify what you have to update after a rename using sp_depend stored proc.  also, if you need to log access to your tables, you can easily do it by creating a table you have so bravely designed and a little store procedure that writes all the details there for you.  this stored proc would be called from all stored procs that access your tables.</p>\n\n"
+ },
+ {
+  "id": 17403,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-02-25T17:36:10Z",
+  "html": "<p>@Greg: silly, silly, silly boy… you should use stored procedures to access your db objects.</p>\n\n<p>Ah, just what I need.  A zealot who doesn't realize that there are often more than one applications that update a table.</p>\n\n<p>But isn't that a good definition of a zealot; someone who doesn't and usually isn't willing the recognize the valid concerns of others? ;-)</p>\n\n"
+ }
+]

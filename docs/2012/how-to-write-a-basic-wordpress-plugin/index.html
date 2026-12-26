@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Write a Basic WordPress Plugin | Mike Schinkel</title>
+<meta name="description" content="Plugins for WordPress can be very elaborate and require significant programming expertise to develop. But learning to develop a WordPress plugin doesn’t have to be difficult; you …">
+<link rel="canonical" href="https://mikeschinkel.com/2012/how-to-write-a-basic-wordpress-plugin/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="How to Write a Basic WordPress Plugin">
+<meta property="og:description" content="Plugins for WordPress can be very elaborate and require significant programming expertise to develop. But learning to develop a WordPress plugin doesn’t have to be difficult; you …">
+<meta property="og:url" content="https://mikeschinkel.com/2012/how-to-write-a-basic-wordpress-plugin/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2012/how-to-write-a-basic-wordpress-plugin.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to Write a Basic WordPress Plugin">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2012-12-23T02:54:51-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Dec 23, 2012">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2012</span>
+    <h1>How to Write a Basic WordPress Plugin</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2012-12-23" data-pagefind-meta="iso[datetime]">December 23, 2012</time>
+      <span data-pagefind-meta="read">5 min read</span>
+      <span data-pagefind-meta="origin">Originally on hardcorewp.com</span>
+      <span data-pagefind-meta="topic"><a href="/archive/topics/wordpress/">WordPress</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2012 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p>Plugins for WordPress can be very elaborate and require significant programming expertise to develop.  But learning to develop a WordPress plugin doesn&rsquo;t have to be difficult; you can start small and grow your skills over time. Let&rsquo;s start with a very simple WordPress plugin that you might build for yourself or a client.</p>
+<h2 id="name-the-plugin-file-and-subdirectory">Name the Plugin File and Subdirectory</h2>
+<p><span class="figure align-right"><a href="/images/2012/12/wordpress-plugin-filename-and-directory-structure.png"><img src="/images/2012/12/wordpress-plugin-filename-and-directory-structure.png" alt="Filename and Directory Structure for &#34;Thanks for Reading&#34; WordPress Plugin" title="Filename and Directory Structure for &#34;Thanks for Reading&#34; WordPress Plugin" width="248" height="459" loading="lazy"></a><span class="figcaption">Filename and Directory Structure for <em>"Thanks for Reading"</em> WordPress Plugin</span></span></p>
+<p>Start by naming your plugin. We&rsquo;ll call this one <em>&ldquo;Thanks for Reading.&quot;</em> You&rsquo;ll name your PHP file <code>thanks-for-reading.php</code> and by convention put in a <code>/thanks-for-reading/</code> subfolder of the WordPress <code>/wp-content/plugins/</code> directory.</p>
+<h3 id="name-using-lowercase-and-underscores">Name using Lowercase and Underscores</h3>
+<p><em>TIP:</em> When you name your files and directories we recommend you always use lowercase and dashes, never proper case nor underscores. <em>&ldquo;When in Rome&rdquo;</em> as they say. So please don&rsquo;t name your plugin files <code>ThanksForReading.php</code>, or worse <code>Thanks_for_Reading.php.</code></p>
+<h3 id="check-name-in-the-wordpress-plugin-repository">Check Name in the WordPress Plugin Repository</h3>
+<p>But make sure there isn&rsquo;t a same-named plugin in the WordPress plugin repository by testing your desired plugin directory name on the end of the URL for plugins at <code>wordpress.org</code> to minimize potential future conflict with an existing plugin or if you ever want to publish yours:</p>
+<blockquote>
+<p><a href="http://wordpress.org/extend/plugins/thanks-for-reading" title="Checking the WordPress Plugin Repository for Same-Named Plugin"><code>http://wordpress.org/extend/plugins/thanks-for-reading</code></a></p>
+</blockquote>
+<p>At the time of these writing there was no <code>thanks-for-reading</code> plugin in the WordPress plug repository. So far so good.</p>
+<figure class="align-none"><a href="/images/2012/12/plugin-not-found.png"><img src="/images/2012/12/plugin-not-found.png" alt="Plugin Not Found on WordPress.org" width="480" height="301" loading="lazy"></a><figcaption>This is what we want to see.</figcaption></figure>
+<h2 id="add-a-plugin-header">Add a Plugin Header</h2>
+<p>Next add a plugin header to <code>thanks-for-reading.php</code> so WordPress can recognize your plugin. A plugin header is a simple PHP comment at the top of the file that minimally only needs the text <code>Plugin Name:</code> followed by the name of your plugin that you want end users to see:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: Thanks for Reading
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span></span></span></code></pre></div>
+</figure><figure class="align-center"><a href="/images/2012/12/simple-plugin-appears-in-plugins-admin-page.png"><img src="/images/2012/12/simple-plugin-appears-in-plugins-admin-page.png" alt="Where your plugin appears in the WordPress Admin" title="Where your plugin appears in the WordPress Admin" width="630" height="526" loading="lazy"></a><figcaption>How the "Thanks for Reading" plugin appears in the WordPress plugin admin section</figcaption></figure>
+<h2 id="using-hooks-to-modify-a-wordpress-sites-behavior">Using <em>&ldquo;Hooks&rdquo;</em> to Modify a WordPress Site&rsquo;s Behavior</h2>
+<p>WordPress provides a system of <em>&quot;<a href="http://codex.wordpress.org/Plugin_API#Hooks.2C_Actions_and_Filters" title="About WordPress&#39; Action and Filter Hooks">hooks</a>&rdquo;</em> that allow plugins at selected points to generate output or modify variable state via <em>&ldquo;actions&rdquo;</em> and/or to modify data used by WordPress via <em>&ldquo;filters.&rdquo;</em> Learning which hooks are available and how you use each one can take years but again you can learn plugin development in baby steps, one hook at a time.</p>
+<h3 id="write-your-filtering-function">Write your Filtering Function</h3>
+<p>The actual work of the plugin is contained in your function. Here&rsquo;s our proposed function:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">the_content</span><span class="p">(</span> <span class="nv">$content</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nv">$content</span> <span class="o">.</span> <span class="s1">&#39;&lt;p&gt;Thanks for Reading!&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>The function above receives the HTML for the post body in the parameter <code>$content</code> to which it add the HTML snippet <code>'&lt;p&gt;Thanks for Reading!&lt;/p&gt;'</code> before returning the new value back to WordPress. And that&rsquo;s all the function needs to do. Except&hellip;</p>
+<h3 id="add-a-hopefully-unique-prefix">Add a Hopefully-Unique Prefix</h3>
+<p>Unfortunately the function name <code>the_content()</code> conflicts with an existing function in WordPress so the above doesn&rsquo;t work. To address these conflicts be sure to <a href="http://nacin.com/2010/05/11/in-wordpress-prefix-everything/" title="Andrew Nacin on the importance of prefixing function and other names in plugins and themes written for WordPress.">prefix your function names</a>. You&rsquo;ll want something hopefully unique and not likely to conflict with function names other plugins or themes might use. We&rsquo;ll use <strong><code>tfr</code></strong> which is an initialism for <em>&ldquo;Thanks for Reading&rdquo;:</em></p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">tfr_the_content</span><span class="p">(</span> <span class="nv">$content</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nv">$content</span> <span class="o">.</span> <span class="s1">&#39;&lt;p&gt;Thanks for Reading!&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><h3 id="add-the-filter-hook">Add the Filter Hook</h3>
+<p>Now that we have our function we can add a call to the WordPress <code>add_filter()</code> function where the first value passed is the hook name <code>'the_content'</code> and the second value passed <code>'tfr_the_content'</code> is the function name:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="nx">add_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="s1">&#39;tfr_the_content&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">tfr_the_content</span><span class="p">(</span> <span class="nv">$content</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nv">$content</span> <span class="o">.</span> <span class="s1">&#39;&lt;p&gt;Thanks for Reading!&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>And that&rsquo;s all there is to it.</p>
+<h2 id="the-complete-plugin">The Complete Plugin</h2>
+<p>Here&rsquo;s the big picture, albeit admittedly quite small in this case:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: Thanks for Reading
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="nx">add_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="s1">&#39;tfr_the_content&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">tfr_the_content</span><span class="p">(</span> <span class="nv">$content</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nv">$content</span> <span class="o">.</span> <span class="s1">&#39;&lt;p&gt;Thanks for Reading!&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>See what this post looks like with the <em>Thanks for Reading</em> plugin activated:</p>
+<figure class="align-none"><a href="/images/2012/12/thanks-for-reading-output.png"><img src="/images/2012/12/thanks-for-reading-output.png" alt="Output generated by our plugin." width="575" height="434" loading="lazy"></a><figcaption>Here's the output generated by our basic "Thanks for Reading" plugin.</figcaption></figure>
+<h2 id="related-links">Related Links</h2>
+<p>There are other tutorials on the web about writing WordPress plugins which cover ground that this post does not:</p>
+<ul>
+<li><a href="http://codex.wordpress.org/Writing_a_Plugin" title="Writing a Plugin at the WordPress Codex">Writing a Plugin</a> at the WordPress Codex</li>
+<li><a href="http://wp.smashingmagazine.com/2011/09/30/how-to-create-a-wordpress-plugin/" title="WordPress Essentials: How To Create A WordPress Plugin on Smashing Magazine&#39;s WordPress Section">WordPress Essentials: How To Create A WordPress Plugin</a> at Smashing Magazine&rsquo;s WordPress Section <em>(2011)</em></li>
+<li><a href="https://web.archive.org/web/20121214024405/http://pippinsplugins.com/series/writing-your-first-wordpress-plugins-basic-to-advanced/" title="Writing Your First WordPress Plugins, Basic to Advanced on Pippin&#39;s Plugins">Writing Your First WordPress Plugins, Basic to Advanced</a> at Pippin&rsquo;s Plugins <em>(2011)</em></li>
+<li><a href="http://net.tutsplus.com/tutorials/wordpress/creating-a-custom-wordpress-plugin-from-scratch/" title="Create a Custom WordPress Plugin From Scratch at nettuts&#43;">Create a Custom WordPress Plugin From Scratch at nettuts+</a> at nettuts+ <em>(2009)</em></li>
+<li><a href="http://net.tutsplus.com/articles/news/a-crash-course-in-wordpress-plugin-development/" title="A Crash-Course in WordPress Plugin Development from nettuts&#43;">A Crash-Course in WordPress Plugin Development</a> from nettuts+ <em>(2009)</em></li>
+<li><a href="http://unmatchedstyle.com/news/how-to-build-a-wordpress-plugin.php" title="How to Build a WordPress Plugin at unmatchedstyle">How to Build a WordPress Plugin</a> at unmatchedstyle <em>(2009)</em></li>
+<li><a href="http://corpocrat.com/2009/12/27/tutorial-how-to-write-a-wordpress-plugin/" title="Tutorial: How to write a WordPress Plugin? from CORPOCRAT">Tutorial: How to write a WordPress Plugin?</a> at CORPOCRAT <em>(2009)</em></li>
+<li><a href="https://web.archive.org/web/20121204075802/http://www.devlounge.net/extras/how-to-write-a-wordpress-plugin" title="How to Write a WordPress Plugin on Devlounge">How to Write a WordPress Plugin</a> at Devlounge <em>(2007)</em></li>
+</ul>
+<p>We&rsquo;re not necessarily endorsing all the techniques in those tutorials since we&rsquo;ve not read each of them in-depth, we&rsquo;re just telling you they exist. Caveat emptor.</p>
+<h2 id="summary">Summary</h2>
+<p>As you can see writing a WordPress plugin can be really simple. This example was deliberately trivial and ignored many aspects of WordPress plugin development but you&rsquo;ve got to start somewhere. We have future plans to write in detail about all the aspects of WordPress plugin development that this post ignored</p>
+<h2 id="follow-up-posts">Follow up Posts</h2>
+<p>If you&rsquo;d like to learn more about writing WordPress plugins you you might want to read this post too:</p>
+<ul>
+<li><a href="/2012/using-classes-as-code-wrappers-for-wordpress-plugins/" title="Using Classes as Code Wrappers for WordPress Plugins">Using Classes as Code Wrappers for WordPress Plugins</a></li>
+<li><a href="/2012/enabling-action-and-filter-hook-removal-from-class-based-wordpress-plugins/" title="Enabling Action and Filter Hook Removal from Class-based WordPress Plugins">Enabling Action and Filter Hook Removal from Class-based WordPress Plugins</a></li>
+<li><a href="/2013/using-singleton-classes-for-wordpress-plugins/" title="Using Singleton Classes for WordPress Plugins">Using Singleton Classes for WordPress Plugins</a></li>
+</ul>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/action-hooks/">Action Hooks</a><a href="/archive/tags/directories/">Directories</a><a href="/archive/tags/filter-hooks/">Filter Hooks</a><a href="/archive/tags/naming-conventions/">Naming Conventions</a><a href="/archive/tags/plugin-repository/">Plugin Repository</a><a href="/archive/tags/how-to/">How To</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(31)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-202">
+  <div class="who"><a href="http://www.mattearly.com" rel="nofollow ugc">Matt Early</a><time datetime="2013-01-04T11:23:25Z">Jan 4, 2013</time></div>
+  <p>Thanks for the simple tutorial, I have been looking for a mailing list style plugin for a very long time, and this has enabled me to write my own :)</p>
+
+<p>Thanks again</p>
+
+<p>Matt</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-208">
+  <div class="who"><a href="http://protechig.com" rel="nofollow ugc">Zachary Russell</a><time datetime="2013-01-04T14:14:15Z">Jan 4, 2013</time></div>
+  <p>This is a great tutorial to show the beginnigns of WordPress plugin development, and a good intro to hooks and filters. Thanks, looking forward to more great tutorials like this one.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-210">
+  <div class="who">mikeschinkel<time datetime="2013-01-04T14:41:11Z">Jan 4, 2013</time></div>
+  <p>Hey Matt & Zachary,</p>
+
+<p>Thanks for the positive comments. Glad I could help!  Please do check out the other posts because this post was just the starting point for how to code a plugin.  Plan to post a lot more all about plugin development over the coming year as well.</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-532">
+  <div class="who"><a href="http://pippinsplugins.com/plugin-development-101-an-intro-to-filters/" rel="nofollow ugc">Plugin Development 101 - An Intro to Filters | Pippins Plugins</a><span class="kind">pingback</span><time datetime="2013-01-23T17:33:08Z">Jan 23, 2013</time></div>
+  <p>[...] How to Write a Basic WordPress Plugin [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-564">
+  <div class="who"><a href="http://odai.me" rel="nofollow ugc">Odai</a><time datetime="2013-01-24T16:00:07Z">Jan 24, 2013</time></div>
+  <p>Quick question - looking at the code for The Complete Plugin, do you need to have a closing <code>?&gt;</code> for the opening <code>&lt;?php</code>? Or is it okay to just end with a <code>}</code>?</p>
+
+<p>Thanks for the tutorial! Plugin development is something I&#039;ve been trying to learn, but this is the first tutorial I read that didn&#039;t assume I know things like the distinction between &quot;actions&quot; and &quot;filters&quot;. It helped.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-576">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-25T01:10:10Z">Jan 25, 2013</time></div>
+  <p>Hey @Odai,</p>
+
+<p>Great question. Such a great question that I wrote up this post in reply: <em>"<a href="/2013/always-omit-closing-php-tags-in-wordpress-plugins/" rel="nofollow ugc"><em>Always Omit Closing PHP Tags in WordPress Plugins</em></a>."</em>  Enjoy!</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-1072">
+  <div class="who"><a href="http://www.wpkube.com/wordpress-community-links/" rel="nofollow ugc">WordPress Community links: Pretty Pictures &amp; Plugin Development Business</a><span class="kind">pingback</span><time datetime="2013-02-10T06:18:23Z">Feb 10, 2013</time></div>
+  <p>[...] Schinkel published a tutorial showing How to write a basic WordPress [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-3812">
+  <div class="who"><a href="http://www.hiddenbrains.com/" rel="nofollow ugc">Anna Harris</a><time datetime="2013-03-07T11:12:28Z">Mar 7, 2013</time></div>
+  <p>Nice to read your blog. As a beginner, I will try to write "plugin code" after reading your blog.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-3856">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-03-07T17:24:59Z">Mar 7, 2013</time></div>
+  <p>Hi @Anna,</p>
+
+<p>Thanks for stopping by.  Good luck, and be sure to read the follow up posts here as your skills improve because this post is just the tip of the iceberg.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-4278">
+  <div class="who"><a href="http://www.korwil.com" rel="nofollow ugc">Corey Will</a><time datetime="2013-03-11T14:34:48Z">Mar 11, 2013</time></div>
+  <p>Thanks for the great tutorial!  Very simple and easy to follow so I can finally code my first Wordpress plugin.  I always thought it would be more complicated than this, thanks for putting the time into this easy-to-follow article.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-4288">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-03-11T15:27:34Z">Mar 11, 2013</time></div>
+  <p>Hi @Corey,</p>
+
+<p>Thanks for the comment.  Yes, it really can be that easy.  But after you get comfortable with that be sure to read the follow up posts in <a href="/archive/topics/programming/" rel="nofollow ugc">coding techniques</a> that can evolve your plugins from simple to robust, and each post we write is designed to cover just one technique so they come in bite-size pieces.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-4508">
+  <div class="who">Ranjeet<time datetime="2013-03-13T05:07:50Z">Mar 13, 2013</time></div>
+  <p>Thanks I Created same plugins with the help of this tutorial<br>
+Great work!!!</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-5063">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-03-16T18:09:52Z">Mar 16, 2013</time></div>
+  <p>Hi @Ranjeet,</p>
+
+<p>Glad it helped and thanks for the comment!</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-4750">
+  <div class="who">Dilip<time datetime="2013-03-14T17:36:28Z">Mar 14, 2013</time></div>
+  <p>Thank you for the post; great article, very useful.  I need something more for plugin development...</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-5336">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-03-19T06:20:23Z">Mar 19, 2013</time></div>
+  <p>Hey @Dilip,</p>
+
+<p>Thanks for the comment and kudos. Glad it helped.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-5243">
+  <div class="who"><a href="http://wpthemetutorial.com/2013/01/17/wordpress-3-5-easy-taxonomy-admin-columns/" rel="nofollow ugc">Easy Taxonomy Admin Columns with WordPress 3.5</a><span class="kind">pingback</span><time datetime="2013-03-18T15:35:27Z">Mar 18, 2013</time></div>
+  <p>[...] How to Write a Basic WordPress Plugin [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-7826">
+  <div class="who"><a href="http://jusarg.com" rel="nofollow ugc">Web Dev</a><time datetime="2013-03-31T22:39:50Z">Mar 31, 2013</time></div>
+  <p>Thanks for taking the time to write a great 'dive in' style WP Plugin development tutorial.  Most 'intro style' WP Plugin tutorials are so darn wordy and lack the important part (the code). <br>
+So thanks for a short and sweet intro into WP Plugin creation &lt;3</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-7828">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-03-31T22:45:51Z">Mar 31, 2013</time></div>
+  <p>Hi @Web Dev,</p>
+
+<p>Thanks for the kind comment, and for noticing the style we have chosen for this site.  Paraphrasing the old saying we think <em>"A block of code with worth a 1000 words."</em> :)</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-11547">
+  <div class="who">sankar<time datetime="2013-05-10T09:15:01Z">May 10, 2013</time></div>
+  <p>Simple and Really Good. Thanks...</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-11549">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-05-14T23:49:44Z">May 14, 2013</time></div>
+  <p>Hi @sankar - Thanks for stopping by.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-11602">
+  <div class="who"><a href="http://www.offertalk.in" rel="nofollow ugc">Pratik Chourdia</a><time datetime="2013-06-18T05:28:41Z">Jun 18, 2013</time></div>
+  <p>Hello Sir,<br>
+Nice and simple tutor, even very useful for professional php developers too.. but can you guide something more that how can we get or put values from database ?</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-11603">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-06-18T11:20:28Z">Jun 18, 2013</time></div>
+  <p>Hi @Pratik,</p>
+
+<p>Thanks for the comment and the compliment.</p>
+
+<p>You bring up an broad yet interesting question: how to get values from or put value to the database. Actually it's a very broad question but gives me a good idea for a series of posts: one about the WordPress database structure in WordPress and several about how to access and update different parts of the WordPress database.  However, I might not be able to write that for a while so I'll ask instead; can you be most specific about your needs and maybe I can get you some advice sooner than that?</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-11610">
+  <div class="who">KC<time datetime="2013-06-19T21:58:25Z">Jun 19, 2013</time></div>
+  <p>When I do this tutorial, I get extra characters on the screen output (end of the PHP code rendered on-screen).  Like this:</p>
+
+<p>Thanks for Reading!</p>
+
+<p>'; }</p>
+
+<p>Any idea why that happens?</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-11611">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-06-20T01:11:24Z">Jun 20, 2013</time></div>
+  <p>Hi @KC,</p>
+
+<p>Thanks for commenting.</p>
+
+<p>Best I can tell is you've somehow copied wrong?  Get the raw code <a href="https://gist.github.com/mikeschinkel/5819521/raw/8693a90f7f25b5a3a8955fc5505a858a849a4bf0/simple-wp-plugin.php" rel="nofollow ugc">here</a> and make sure that your file is exactly identical.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-11630">
+  <div class="who">Harjinder Singh<time datetime="2013-07-08T10:23:04Z">Jul 8, 2013</time></div>
+  <p>Thanks for this i was really confused before read this .</p>
+
+<p>actually i was don't know .... thanks lottt</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-11631">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-07-08T13:44:08Z">Jul 8, 2013</time></div>
+  <p>Hi @Hajinder,</p>
+
+<p>Glad it helped. Thanks for the comment.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-11655">
+  <div class="who"><a href="http://wpthemetutorial.com/2013/01/24/making-a-functional-plugin-classy/" rel="nofollow ugc">Making a Functional Plugin Classy - WP Theme Tutorial</a><span class="kind">pingback</span><time datetime="2013-07-24T02:45:23Z">Jul 24, 2013</time></div>
+  <p>[...] How to Write a Basic Plugin [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-11664">
+  <div class="who">Rahul<time datetime="2013-07-31T05:47:52Z">Jul 31, 2013</time></div>
+  <p>very nice tutorial ....Thanks sir</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-11665">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-07-31T14:08:58Z">Jul 31, 2013</time></div>
+  <p>Hi @Rahul - Thanks for the comment and glad it helped!</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-11667">
+  <div class="who"><a href="http://www.technologybell.com/wordpress-plugins-tutorials/" rel="nofollow ugc">10 Best Wordpress Plugin Tutorials | Technology Bell</a><span class="kind">pingback</span><time datetime="2013-08-03T13:59:51Z">Aug 3, 2013</time></div>
+  <p>[...] View Tutorial [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-159354">
+  <div class="who"><a href="http://www.morgandesign.us/november-10-12-chat/" rel="nofollow ugc">November 10 &amp; 12 Chat :: Morgan Design</a><span class="kind">pingback</span><time datetime="2013-11-13T01:26:56Z">Nov 13, 2013</time></div>
+  <p>[...] article shows a step by step way to make a plugin that says a phrase on your site.  I like it because it [...]</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2012/how-to-write-a-basic-wordpress-plugin/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

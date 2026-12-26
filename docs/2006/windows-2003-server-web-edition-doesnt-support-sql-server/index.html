@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 2003 Server Web Edition doesn&#39;t support SQL Server?!? | Mike Schinkel</title>
+<meta name="description" content="I am setting up a new computer running VMware GSX Server (because the new free VMware Server is still in beta) for which I plan to use one of the virtual machines to run a few …">
+<link rel="canonical" href="https://mikeschinkel.com/2006/windows-2003-server-web-edition-doesnt-support-sql-server/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Windows 2003 Server Web Edition doesn&#39;t support SQL Server?!?">
+<meta property="og:description" content="I am setting up a new computer running VMware GSX Server (because the new free VMware Server is still in beta) for which I plan to use one of the virtual machines to run a few …">
+<meta property="og:url" content="https://mikeschinkel.com/2006/windows-2003-server-web-edition-doesnt-support-sql-server/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2006/windows-2003-server-web-edition-doesnt-support-sql-server.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Windows 2003 Server Web Edition doesn&#39;t support SQL Server?!?">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2006-03-04T17:44:25-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Mar 4, 2006">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2006</span>
+    <h1>Windows 2003 Server Web Edition doesn&#39;t support SQL Server?!?</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2006-03-04" data-pagefind-meta="iso[datetime]">March 4, 2006</time>
+      <span data-pagefind-meta="read">2 min read</span>
+      
+      <span data-pagefind-meta="topic"><a href="/archive/topics/software-tools/">Software &amp; Tools</a> · <a href="/archive/topics/criticism/">Criticism</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2006 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p>I am setting up a new computer running VMware GSX Server (because the new <a href="/2006/an-excellent-strategy-vmware-server/">free VMware Server</a> is still in beta) for which I plan to use one of the virtual machines to run a few websites including a DotNetNuke website that stores its content in SQL Server. So I decided to install <a href="https://web.archive.org/web/20060910052703/http://www.xtras.net/products/windows2003server/">Windows 2003 Server</a> Web Edition and then ran into a problem when trying to install <a href="https://web.archive.org/web/20060408215527/http://www.xtras.net/products/sqlserver/">SQL Server 2000</a> (I&rsquo;m using 2000 for compatibility with some older sites I am planning to move to this VM; I&rsquo;ll installed <a href="https://web.archive.org/web/20060408215527/http://www.xtras.net/products/sqlserver/">SQL Server 2005</a> for new sites in a different VM.) </p>
+<p>When I ran the SQL2K install app (written in Demoshield) and I clicked on &ldquo;<em>Install Database</em>&rdquo;, nothing happened.  Then when I tried to run the install app directly [setupsql.exe], I got the following error message:</p>
+<blockquote>
+<p><em>Windows cannot open this program since it has been disabled.</em></p>
+</blockquote>
+<p>Of course I immediately assumed it was a VMware problems (not unreasonable since I&rsquo;ve had one problem after another trying to get VMware to work, mostly because of incompatible hardware, but still), but then their tech support provided me the answer on our forum.  <a href="https://web.archive.org/web/20060212071257/http://support.microsoft.com/default.aspx/kb/819258">Microsoft decided not to allow SQL Server 2000 to run on Windows 2003 Server Web Edition?!?!?!</a>   Worse, their error message was so cryptic I spent hours trying to track down the problem!!!!!!! (Googling didn&rsquo;t help.)</p>
+<p><strong>HELLO MICROSOFT</strong>, don&rsquo;t you understand that most serious websites use a database?!?!?  I&rsquo;d say this is especially true for smaller sites that can&rsquo;t afford seperate servers.  And why must you persist in causing developers and IT people to have to track down the meaning of cryptic errors?!?!?!</p>
+<p>I just love it when the marketing department of a company cripples a product for it&rsquo;s intended use in order to ensure they &ldquo;maximize profit,&rdquo; and when the implementation people don&rsquo;t provide reasonable error messages for problem areas.  Sheesh!  The former makes me want to consider using <a href="http://en.wikipedia.org/wiki/LAMP_%28software_bundle%29">LAMP</a>.</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/microsoft/">Microsoft</a><a href="/archive/tags/sql-server/">SQL Server</a><a href="/archive/tags/virtualization/">Virtualization</a><a href="/archive/tags/web-architecture/">Web Architecture</a><a href="/archive/tags/web-based-apps/">Web-based Apps</a><a href="/archive/tags/windows-server/">Windows Server</a><a href="/archive/tags/web-edition/">Web Edition</a><a href="/archive/tags/opinion/">Opinion</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(10)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-369">
+  <div class="who"><a href="http://der-albert.com" rel="nofollow ugc">Albert Weinert</a><time datetime="2006-03-05T19:48:37Z">Mar 5, 2006</time></div>
+  <p>SqlServer 2005 Express and MSDE 2000 run well on Server 2003 Web Edition.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-370">
+  <div class="who"><a href="http://kudos2u2.blogspot.com/" rel="nofollow ugc">Kudos</a><time datetime="2006-03-07T04:36:00Z">Mar 7, 2006</time></div>
+  <p>I forked out the money for web edition too for my servers and ran into the same thing but never got the error message. I have to agree that this is terrible. I also could not even find an upgrade option and ended up having to buy the standard edition.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-371">
+  <div class="who"><a href="http://www.ovalsquare.com" rel="nofollow ugc">Ted Jardine</a><time datetime="2006-10-18T19:36:50Z">Oct 18, 2006</time></div>
+  <p>Not advocating the price gouge, but that's the whole point of having the Web edition: so that you get it cheaper because of the limitations. If you need SQL Server, then you run it on a dedicated db server.</p>
+
+<p>Ted</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-372">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2006-10-19T09:07:42Z">Oct 19, 2006</time></div>
+  <p>Ted:</p>
+
+<p>I appreciate the comment, but sorry, I don't buy that argument. And BTW, II'm not a Microsoft basher. I've been a Microsoft supporter for years; less in the past six months, but definitely when I wrote that post I was a strong MS supporter.</p>
+
+<p>The reason I don't buy it is I equate the lack of being able to run their flagship database on their Web Server Edition as being akin to Toyota selling it's lowest end car and then saying &quot;You got it cheaper because we didn't include brakes. If you feel you need brakes, well then you need to buy one of our more expensive cars.&quot;</p>
+
+<p>Like brakes on a car, a database is an essential component for a serious web server. It is disingenuous for them to call it &quot;Web Server Edition&quot; yet not support a database.</p>
+
+<p>Certainly they could remove many services that are available in the other Windows 2003 Server Editions such as Clustering, Distributed File System, and Active Directory is realistic. It's appropriate to disallow Application Center, Data Protection Manager, Exchange Server, Identity Integration Server, ISA Server, Live Communications Server, Project Server, Speech Server, Systems Management Server, Windows Small Business Server, and Windows Storage Server.</p>
+
+<p>But disallowing SQL Server on Windows 2003 Web Server Edition is JUST PLAIN WRONG!!! It's not like someone wouldn't also have to pay for a license to SQL Server! Jeesh!</p>
+
+<p>Well, it's Microsoft that's ultimately going to loose out on this one. Look at the marketshare of LAMP servers on the Internet vs. Windows/IIS server. This long term significance of that for Microsoft given the number of developers now developing for the LAMP/RoR platforms and not the .NET platform cannot be overstated.</p>
+
+<p>They reap what they sew!</p>
+
+<p>P.S. I am now working with LAMP now in addition to my Windows/SQL sites hosted at ServerIntellect.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-373">
+  <div class="who">Matt Morgan<time datetime="2006-11-22T16:58:44Z">Nov 22, 2006</time></div>
+  <p>The worst thing about this is that otherwise 2003 Web edition would make a really good development platform.  Especially since the SharePoint extensions for VS 2005 only run if you have VS 2005 installed on the server.  I don't want to run a full version of SQL on the box.  I just need the tools, but no such luck.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-374">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2006-11-22T18:48:06Z">Nov 22, 2006</time></div>
+  <p>Matt:  Thanks for the comments. And Microsoft wonders why LAMP is making such inroads...</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-375">
+  <div class="who">TIm<time datetime="2007-07-11T03:52:34Z">Jul 11, 2007</time></div>
+  <p>Microsoft are pushing for developers not to have web applications and database running on the same server. Since ADO.NET, web developers have been encouraged handle more complex CPU intentsive processes on their Web Server, and try to limit the stress on the database as much as possible.</p>
+
+<p>So for example, you'd call a method that brings up the top 50 employees from your database and store them in a DataSet, then cache that DataSet. Now the next time to a user comes along and wants to know which Employees from the top 50 are located in Florida, you can bring up that DataSet from the cache, and query that DataTable (rather than the Database) speeding up your web application.</p>
+
+<p>I'm not a network administrator or anything, from what I'm reading, it seems that it's cheaper &amp; easier for companines to integrate another Web Server into a Web Farm, then it is to integrate another database server and configure a database cluster, to handle increase network traffic and asp calls.</p>
+
+<p>Now remember, that doesn't mean you store huge amount of data in your cache, and query that using ADO.NET disconnected data access. Instead, if you implemented very small caching of frequently redunant calls, you'd see the performance increase of your web application overall.</p>
+
+<p>But that's just my understanding of it, i could be wrong.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-539">
+  <div class="who">Devon<time datetime="2008-06-16T17:00:10Z">Jun 16, 2008</time></div>
+  <p>This is why you should run a dedicated server with a large hosting company. Let them eat the cost of Windows and SQL. I Know right now with Server Intellect you can get a Dedicated server with Windows Web Edition plus access to shared SQL server which includes support too. No need to install SQL on the server and run your own DB server.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-542">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2008-06-17T07:25:07Z">Jun 17, 2008</time></div>
+  <p>Tim & Devon: Thanks for the comments.</p>
+
+<p>My thoughts are that if Microsoft made that decision to push people away from hosting both SQL & IIS on the same box they are making an "idealist" vs. a "pragmatist" decision (see http://www.joelonsoftware.com/items/2008/03/17.html)  Yes, ideally maybe they are right but for most websites (which statistically speaking are not high traffic) it is just highly unnecessary and counterproductive to separate the two.</p>
+
+<p>However, since I wrote this post I have moved to the W/LAMP world for hosted websites and after a little culture shock while I (metaphorically) learned to walk and talk again I became amazed at just how much easier the pragmatists have made Apache, PHP, & MySQL vs. IIS, ASP(.NET), & SQL Server.</p>
+
+<p>Ironically I'm answering this right after Devon commented about ServerIntellect where I still happen to have a $129/month VPS and still have a few websites hosted on (I just this past weekend finally moved off dasBlog and IIS to WordPress and Apache, and I'm never looking back!)  but am rushing to get everything moved over to my $20/month LAMP hosting because the next ServerIntellect invoice comes due.</p>
+
+<p>ServerIntellect hosts my SQL Server on a different server than my VPS and only lets me have 5 databases which means I can't architect the software like I would like without paying more per month.  Also, I recently tried backing up one of my SQL databases at ServerIntellect and their server stored the backup locally to the machine that hosts that SQL Server, which I don't have access rights to!  And when I connect to that SQL Server using a SQL Server Management Studio I have to scan thru literally hundreds of databases that are not mine nor to which I have rights to (but for which I *can* see their names, not so secure by design) because it is on a shared SQL Server and Microsoft didn't really consider that in their architecture.</p>
+
+<p>OTOH, one my shared hosted LAMP server I can have as many databases as I want and it costs me nothing more, I can only see the databases that are mine, and if I Want to backup a database I can get the backup in text form as SQL code; why the hell can't SQL Server do that?!?  It makes this soooo much easier. (OTOH, maybe it can in the latest version, but I didn't hang around to find out.)</p>
+
+<p>Anyway, I'm faaaaar from an anti-Microsoft zealot; hell I was labeled Microsoft kool-aid drinker and Microsoft apologist for years. And while I still see reasons to frequently defend Microsoft against the zealots regarding some issues, their lack of pragmatism in their product design is probably one of the main things that's ultimate going kill them, or at least greatly diminish their stature in the market which to Balmer I'm sure will be worse than death.</p>
+
+<p>BTW, don't get me wrong about ServerIntellect; I love their service, think they are an incredible ISP, and would highly recommend them to anyone who is still married to Windows web hosting platform.. But fortunately for me, I am not longer that.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-218465">
+  <div class="who">Dax Bane<time datetime="2013-10-07T06:59:20Z">Oct 7, 2013</time></div>
+  <p>I just spoke to microsoft directly about this one - seems they'd either prefer to drop bucketloads of cash onto their more recent products (not to mention the hardware capable of running it) or pirate the hell out of their legacy products than actually try to help the end-user.</p>
+
+<p>Oh well, their loss...</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2006/windows-2003-server-web-edition-doesnt-support-sql-server/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

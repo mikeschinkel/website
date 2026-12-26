@@ -1,0 +1,30 @@
+[
+ {
+  "id": 346,
+  "author": "Janek",
+  "date": "2013-01-12T04:14:36Z",
+  "html": "<p>These tutorials are getting better and better.</p>\n\n"
+ },
+ {
+  "id": 374,
+  "author": "Taras Mankovski",
+  "url": "http://taras.cc",
+  "date": "2013-01-14T06:06:12Z",
+  "html": "<p>Excellent ending to singleton for classes. I've been using this pattern in all of my plugins since you first introduced it. Its making designing plugins a lot easier.</p>\n\n"
+ },
+ {
+  "id": 7551,
+  "author": "Chris Howard",
+  "url": "http://pizazzwp.com",
+  "date": "2013-03-30T04:13:46Z",
+  "html": "<p>Just to clarify, Mike, does the singleton method still allow multiple unique instances of your plugin on a page?</p>\n\n"
+ },
+ {
+  "id": 7694,
+  "parent": 7551,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-03-30T18:35:51Z",
+  "html": "<p>Hi @Chris,</p>\n\n<p>Thanks for commenting.  Can you elaborate on what you mean by <em>\"multiple unique instances of your plugin on a page?\"</em>  Are you referring to widgets, or something else?</p>\n\n"
+ }
+]

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Classes as Code Wrappers for WordPress Plugins | Mike Schinkel</title>
+<meta name="description" content="Many tutorials that explain how to write a WordPress plugin (including ours) show the use of global functions for implementing action and filter hooks. In our case we used global …">
+<link rel="canonical" href="https://mikeschinkel.com/2012/using-classes-as-code-wrappers-for-wordpress-plugins/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Using Classes as Code Wrappers for WordPress Plugins">
+<meta property="og:description" content="Many tutorials that explain how to write a WordPress plugin (including ours) show the use of global functions for implementing action and filter hooks. In our case we used global …">
+<meta property="og:url" content="https://mikeschinkel.com/2012/using-classes-as-code-wrappers-for-wordpress-plugins/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2012/using-classes-as-code-wrappers-for-wordpress-plugins.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Using Classes as Code Wrappers for WordPress Plugins">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2012-12-24T21:11:33-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Dec 24, 2012">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2012</span>
+    <h1>Using Classes as Code Wrappers for WordPress Plugins</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2012-12-24" data-pagefind-meta="iso[datetime]">December 24, 2012</time>
+      <span data-pagefind-meta="read">5 min read</span>
+      <span data-pagefind-meta="origin">Originally on hardcorewp.com</span>
+      <span data-pagefind-meta="topic"><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/wordpress/">WordPress</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2012 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p>Many tutorials that explain <a href="/2012/how-to-write-a-basic-wordpress-plugin/" title="How to Write a Basic WordPress Plugin">how to write a WordPress plugin (including ours</a>) show the use of <a href="http://php.net/manual/en/functions.user-defined.php" title="Functions on PHP.net; All functions have global scope (except method functions)">global functions</a> for implementing action and filter hooks. In our case we used global functions so we had less to explain. But now that we&rsquo;ve gotten past that first tutorial we think once you understand using classes you&rsquo;ll find <em><strong>no reason to use global functions for filter and action hooks ever again</strong></em>.</p>
+<h2 id="converting-from-global-functions-to-classes">Converting from Global Functions to Classes</h2>
+<p>Revisiting our <a href="/2012/how-to-write-a-basic-wordpress-plugin/" title="How to Write a Basic WordPress Plugin">Basic WordPress Plugin</a> example we have:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: Thanks for Reading
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="nx">add_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="s1">&#39;tfr_the_content&#39;</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> <span class="nf">tfr_the_content</span><span class="p">(</span> <span class="nv">$content</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="nv">$content</span> <span class="o">.</span> <span class="s1">&#39;&lt;p&gt;Thanks for Reading!&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>We can easily modify that plugin so it instead uses a class as a code wrapper:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl"><span class="cm">/*
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * Plugin Name: Thanks for Reading
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Thanks_For_Reading_Plugin</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">add_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span> <span class="nv">$this</span><span class="p">,</span> <span class="s1">&#39;the_content&#39;</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="k">function</span> <span class="nf">the_content</span><span class="p">(</span> <span class="nv">$content</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nv">$content</span> <span class="o">.</span> <span class="s1">&#39;&lt;p&gt;Thanks for Reading!&lt;/p&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">new</span> <span class="nx">Thanks_For_Reading_Plugin</span><span class="p">();</span></span></span></code></pre></div>
+</figure><h2 id="naming-conventions">Naming Conventions</h2>
+<p>Note we changed the name of the function back to the simpler named <code>the_content()</code> because now we can. And we named our class <code>Thanks_For_Reading_Plugin</code> because it&rsquo;s concise, it clearly identifies the plugin, and its highly unlikely to conflict with any other plugin. And we can&rsquo;t say the same for our <code>'tfr_'</code> prefixed function.</p>
+<p>Note that for <strong>classes</strong> using in WordPress plugins and themes we recommend following the <a href="http://codex.wordpress.org/WordPress_Coding_Standards#Naming_Conventions" title="Naming Conventions for the WordPress Coding Standards">WordPress Coding Standards</a>; <code>Capitalized_Words_Separated_By_Underscores</code>.</p>
+<h2 id="leveraging-features-of-php-classes">Leveraging Features of PHP Classes</h2>
+<p>The other aspects to discuss are:</p>
+<ol>
+<li>So what&rsquo;s a <em>&ldquo;method?!?&rdquo;</em></li>
+<li>The PHP object constructor named <code>__construct()</code>,</li>
+<li>The singleton object instantiation using the PHP <code>new</code> operator,</li>
+<li>The <code>array()</code> wrapper around the method name with <code>$this</code> as first element, and</li>
+</ol>
+<h3 id="what-is-a-method">What is a <em>&ldquo;Method?&rdquo;</em></h3>
+<p><em>&ldquo;Methods&rdquo;</em> are functions that are specific to classes. Many programming languages implemented <em>object</em> orientation before PHP and collectively they established the <em>&ldquo;method&rdquo;</em> terminology. When PHP implemented classes they chose to use the syntax <code>function</code> instead likely because PHP developers were already familiar with the term <code>function</code>.</p>
+<p>So it&rsquo;s quite simple really: Methods are functions that are specific to an object or class. If it&rsquo;s a <code>function</code> defined <em><strong>within</strong></em> a <code>class</code> it&rsquo;s called a <em>&ldquo;method.&rdquo;</em> If it&rsquo;s defined <em><strong>outside of</strong></em> a <code>class</code> it&rsquo;s called a <em>&ldquo;function.&rdquo;</em></p>
+<p>Did you need to know this? Not really, but it might help you clear up confusion now or in the future.</p>
+<h3 id="use-new-to-trigger-the-php-object-constructor">Use <code>new</code> to Trigger the PHP Object Constructor</h3>
+<p>The function named <code>__construct()</code> is a special function in PHP designed to automatically run whenever a <code>new</code> object of a class is created. The following code creates a new object and our main purpose for creating the instance is so that the <code>__construct()</code> will be called:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">new</span> <span class="nx">Thanks_For_Reading_Plugin</span><span class="p">();</span></span></span></code></pre></div>
+</figure><p>You don&rsquo;t need to assign the newly created instance to a variable as the code in the constructor that called <code>add_filter()</code> will do that indirectly.</p>
+<p>Inside that <code>__construct()</code> method we only need to add a filter hook for <code>'the_content'</code>:</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">add_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span> <span class="nv">$this</span><span class="p">,</span> <span class="s1">&#39;the_content&#39;</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><h3 id="using-this-with-add_filter">Using <code>$this</code> with <code>add_filter()</code></h3>
+<p>In our basic plugin example we just passed the function name <code>'tfr_the_content'</code> to our <code>add_filter()</code> call but now that we are using a class we need to specify which object instance will provide the context for our classes&rsquo; function a.k.a. it&rsquo;s method. The special variable <code>$this</code> acts as the current instance of the class for any code within the class. And when PHP needs a <em>&ldquo;callable&rdquo;</em> it can accept a two-element array with the class instance in the first element and the name of the hook in the second element.</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="nx">add_filter</span><span class="p">(</span> <span class="s1">&#39;the_content&#39;</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span> <span class="nv">$this</span><span class="p">,</span> <span class="s1">&#39;the_content&#39;</span> <span class="p">)</span> <span class="p">);</span></span></span></code></pre></div>
+</figure><p>And that&rsquo;s really all there is to it.</p>
+<h2 id="summary">Summary</h2>
+<p>Switching between function syntax and and class as code-wrapper syntax is effectively trivial yet it allows cleaner code and the ability to protect the names of your functions from conflicting with those of written by another plugin or theme developer. And even if you don&rsquo;t follow understand it all yet, just copy and paste the example and before you know it you&rsquo;ll be surprise that it every seemed confusing.</p>
+<p>So now you know, and there&rsquo;s no turning back. :)</p>
+<h2 id="follow-up-posts">Follow up Posts</h2>
+<p>If you&rsquo;d like to learn more about writing class-based WordPress plugins you might be interested in this post too:</p>
+<ul>
+<li><a href="/2012/enabling-action-and-filter-hook-removal-from-class-based-wordpress-plugins/" title="Enabling Action and Filter Hook Removal from Class-based WordPress Plugins">Enabling Action and Filter Hook Removal from Class-based WordPress Plugins</a></li>
+<li><a href="/2013/using-singleton-classes-for-wordpress-plugins/" title="Using Singleton Classes for WordPress Plugins">Using Singleton Classes for WordPress Plugins</a></li>
+</ul>
+<p><a id="updates"></a></p>
+<h2 id="update">Update</h2>
+<p>Since I published this post it turns out <a href="http://twitter.com/ericmann" title="Eric Mann on Twitter.com">Eric Mann</a> had been thinking along similar lines and published <a href="https://web.archive.org/web/20130110074846/http://jumping-duck.com/tutorial/wordpress-plugin-structure/" title="Eric Mann on WordPress Plugin Structure">WordPress Plugin Structure</a>. Eric then followed up both our posts with <a href="https://web.archive.org/web/20130116023104/http://eamann.com/tech/the-case-for-singletons/" title="Eric Mann advocating Singletons for use with WordPress">The Case for Singletons</a> for which he got some IMO <a href="http://news.ycombinator.com/item?id=4978365" title="Hacker News thread about Eric Mann&#39;s Singleton post">unreasonable heat from posters on Hacker News</a>.</p>
+<p>I&rsquo;ll start by saying I think of Eric as a good friend and I always have great respect for his work. In general I agree with almost everything he wrote although I don&rsquo;t prefer his exact syntax approach to singletons. He uses a <em>&ldquo;lazy initialization&rdquo;</em> approach and I advocate for a <em>&ldquo;eager initialization&rdquo;</em> approach as the terms are <a href="http://en.wikipedia.org/wiki/Singleton_pattern#Example" title="Examples on Wikipedia of Lazy and Eager Initiations when using the Singleton Pattern">defined on Wikipedia</a>, at least for WordPress plugins. I&rsquo;ll be writing more about Singletons here at <a href="/">HardcoreWP</a> in the near future.</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/plugin-classes/">Plugin Classes</a><a href="/archive/tags/coding-techniques/">Coding Techniques</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(28)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-5">
+  <div class="who">Castle<time datetime="2012-12-26T06:01:08Z">Dec 26, 2012</time></div>
+  <p>Great stuff!</p>
+
+<p>I was reading http://nacin.com/2010/05/11/in-wordpress-prefix-everything/ and Nanci said that he prefer to use classes too. Since I don't know OOP, all this things about classes, methods and so no.. is a bit confuse. I would love to see more tutorials like this one with more examples.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-8">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2012-12-26T11:31:22Z">Dec 26, 2012</time></div>
+  <p>Hi @Castle,</p>
+
+<p>Thanks for the comment.  Here's the thing, using classes for WordPress plugin code-wrappers doesn't really have anything to do with OOP. Don't let a fear of OOP concepts scare you aware from classes, they work great without you knowing the first thing about OOP.</p>
+
+<p>In this post we are only using classes to control the <em>namespace</em> for the methods in our class. <em>Note I use the term "namespace" here  conveniently; I'm not referring to <a href="http://php.net/manual/en/language.namespaces.rationale.php" rel="nofollow ugc">built-in namespaces in PHP 5.3</a> that few people building WordPress plugins use since WordPress still supports users on PHP 5.2.4.</em> By putting functions in classes instead of putting them in the global namespace with global functions you can use shorter and simpler function/method names. Instead of having to call your filter function for the <code>'the_content'</code> hook <code>my_plugin_name_the_content()</code> you can name your plugin <code>My Plugin Name</code> and then name your method just <code>the_content()</code>.  See how simple that is?</p>
+
+<p>Funny thing I've already written an editorial about why using classes for code-wrappers is not OOP but I decided not to publish it yet because I want to focus on publishing some really great tutorials and code techniques before I start getting opinionated on this blog, cause those who know me know I do have strong opinions! :)</p>
+
+<p>And yes, we plan a lot more of these kind of tutorials although we plan to ramp up to advanced topics pretty soon. I say <em>"we"</em> because we plan to have others from <a href="http://newclarity.net" rel="nofollow ugc">NewClarity team</a> blog here soon too.</p>
+
+<p>-Mike</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-9">
+  <div class="who">Castle<time datetime="2012-12-26T12:01:15Z">Dec 26, 2012</time></div>
+  <p>Hi Mike.</p>
+
+<p>Yeah.. you spot on! The fear of OOP theory sent me away from classes. <br>
+I hope to see your 'unpublished' article very soon :-)</p>
+
+<p>Cheers!</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-21">
+  <div class="who">Castle<time datetime="2012-12-27T06:09:36Z">Dec 27, 2012</time></div>
+  <p>Hi Mike,</p>
+
+<p>Sorry to bother you again, but I read the article over and over and so far I couldn't figure out why you need to use the __construct () function. All the __construct part is not clear. Can you just add <code> add_filter( 'the_content', array( $this, 'the_content' ) ); </code> right after you declare the class name?</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-43">
+  <div class="who"><a href="http://eamann.com" rel="nofollow ugc">Eric Mann</a><time datetime="2012-12-27T17:37:48Z">Dec 27, 2012</time></div>
+  <p>Castle, the <code>__construct()</code> function in a class is automatically called when you create an instance of the class by calling <code>new Thanks_For_Reading_Plugin()</code>.  Since it's going to be called anyway, putting your hooks and filters there works well.</p>
+
+<p>Also, you only have access to <code>$this</code> from inside the class - it's the way the class can reference itself.  So any code that references <code>$this</code> (like adding a filter) needs to be inside the class.  And the code that adds filters and actions has to be inside a function in the class - so the constructor is the perfect place for it.</p>
+
+
+</div>
+
+<div class="cmt" id="comment-48">
+  <div class="who">mikeschinkel<time datetime="2012-12-27T22:11:18Z">Dec 27, 2012</time></div>
+  <p>Hi @Castle,</p>
+
+<p>What @Eric Mann said.  :)  Thanks Eric!</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-52">
+  <div class="who">Castle<time datetime="2012-12-28T02:58:14Z">Dec 28, 2012</time></div>
+  <p>Great. Thanks guys!</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-87">
+  <div class="who"><a href="http://bueltge.de" rel="nofollow ugc">Frank</a><time datetime="2012-12-28T22:06:07Z">Dec 28, 2012</time></div>
+  <p>Hi Mike,<br>
+at first, nice that I can read now posts from you on your blog!</p>
+
+<p>I think it is not a fine way to inlcude a class in wp with new CLASS_NAME; not realy under control from WP. WP have hooks for include, like <code>plugins_loaded</code> for plugins. Maybe see this example, mirror from your class on this post, but changed in include via hook and add filter for output content.</p>
+
+<p><code></p>
+
+<pre>
+<?php
+/*
+ * Plugin Name: Thanks for Reading
+ */
+
+<p>add_action( 'plugins_loaded', array( 'Thanks_For_Reading_Plugin', 'get_instance' ) );</p>
+
+<p>class Thanks_For_Reading_Plugin {<br>
+  protected static $instance = NULL;</p>
+
+<p>/**<br>
+   * Handler for the action 'init'. Instantiates this class.<br>
+   *<br>
+   * @since   0.0.1<br>
+   * @access  public<br>
+   * @return  $classobj<br>
+   */<br>
+  public static function get_instance() {<br>
+    NULL === self::$instance and self::$instance = new self();<br>
+    return self::$instance;<br>
+  }</p>
+
+<p>public function __construct() {   <br>
+    add_filter( 'the_content', array( $this, 'the_content' ) );<br>
+  }</p>
+
+<p>public function the_content( $content ) {    <br>
+    return $content . apply_filters( 'the_content', 'Thanks for Reading!' );<br>
+  }</p>
+
+<p>}<br>
+</pre></p>
+
+<p><code></p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-126">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2012-12-31T07:25:00Z">Dec 31, 2012</time></div>
+  <p>Hi @Frank,</p>
+
+<p>Thanks much for commenting.</p>
+
+<p>I see that your approach is similar to <a href="http://jumping-duck.com/tutorial/wordpress-plugin-structure/" rel="nofollow ugc">the approach Eric Mann advocates</a> and I saw your comment other there too. You are suggesting <a href="http://en.wikipedia.org/wiki/Singleton_pattern#Example" rel="nofollow ugc">lazy Initialization</a> as was Eric, but I'm not sure I see it as more than a coding style preference.</p>
+
+<p>Are you advocating this approach so another plugin could stop the loading of the class or priority to run it's own code prior to loading the class? I guess I can see that as a benefit although I've never actually needed that in real-world usage. Have you come across an example use-case to explain where you needed this?  Or is there another reason why you'd got to the extra effort of using the <code>'plugins_loaded'</code> hook?</p>
+
+<p>Also, I really don't like using <code>Class::get_instance()</code> to initialize a plugin class. I'd much prefer <a href="http://en.wikipedia.org/wiki/Singleton_pattern#Example target=" rel="nofollow ugc">eager Initialization</a> using <code>new Class_Name</code> as this post shows.</p>
+
+<p>So I'd like to hear your justifications on why your approach should be preferred.</p>
+
+<p>One thing I definitely don't like about the approach you are advocating is it looks complicated and that initimates people like @Castle above who are not advanced coders like you and me. My plans for this blog are to advocate for simpler techniques to make plugin development more approachable. And yes, some of what I've shown so far is complicated but I plan to wrap that complication within easier-to-use helper functions and helper classes.</p>
+
+<p>For example, what I'd much prefer that could accomplish the same thing your code accomplishes would be a <code>register_plugin( $class_name )</code> function. The problem is how can we be sure that the code that declares <code>register_plugin()</code> actually loads first?  That's an example of the type of coding issue I plan to cover in future posts here on HardcoreWP.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-134">
+  <div class="who"><a href="http://bueltge.de" rel="nofollow ugc">Frank</a><time datetime="2012-12-31T14:19:44Z">Dec 31, 2012</time></div>
+  <p>I think is more as coding style, is to prevent to set global vars; there is not usefull und necessary.</p>
+
+<p>I think also, that the hook <code>plugins_loaded</code> the right item to hook custom plugins in the core. This is also the benefit for other developers, that you can filter this hook. You are also shure, that your code include in WordPress not to early, only if WP is ready and will loaded plugins.</p>
+
+<p>But I think also how you for the posts. The code is easier to understand, but the readers understand the start of loadeing a plugin always on this hook, without understanding of the helper method get_instance - im sure. The register_plugin is a nice idea, but current hte plugins_loaded hook is the onliest way to control the include about a hook or function, same in theme with hook <code>after_setup_theme</code>; like <a href="http://bueltge.de/wordpress-entwicklung/" rel="nofollow ugc">my slides</a>; but current only in german :( maybe later a english version.</p>
+
+<p>At least: best wishes, happy new year!</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-141">
+  <div class="who">mikeschinkel<time datetime="2013-01-01T03:48:56Z">Jan 1, 2013</time></div>
+  <p>Hi @Frank,</p>
+
+<p>Thanks for the follow up.</p>
+
+<p>Note the <code>register_plugin()</code> I proposed would call the <code>'plugins_loaded'</code> hook so it's mostly syntactic sugar, not an alternative to using <code>'plugins_loaded'</code>.</p>
+
+<p>However as I think about it the techniques we are currently using for client projects actually use <code>'after_setup_theme'</code> indirectly and these are techniques I plan to ultimately blog about here. It's not identical to your approach but allows the same flexibility and since I plan to build on prior topics here so that I can ultimately reposition the posts as a series I don't think it doesn't make sense to advocate people do things one way and then have them throw away those approaches and replace with something different. Or if it does make sense it would still require me to write a lot more and thus take longer before I can fully present the architecture I plan to blog about.</p>
+
+<p>To better understand what I just explained here is what the main file of one of our plugins looks like:</p>
+
+<pre><code><?php
+/*
+ * Plugin Name: Whatever...
+ * Other Info: ...
+ */
+
+<p>require( dirname( __FILE__ ) . '/libraries/imperative/imperative.php');</p>
+
+<p>require_library( 'restian', '0.1.0', __FILE__, 'libraries/restian/restian.php' );<br>
+require_library( 'sidecar', '0.1.1', __FILE__, 'libraries/sidecar/sidecar.php' );</p>
+
+<p>register_loader( __FILE__, 'revostock-gallery-loader.php' );</code></pre></p>
+
+<p>You can find the three (3) libraries above at <a href="https://github.com/newclarity" rel="nofollow ugc">NewClarity's GitHub account</a>. The idea is to allow shared libraries and to have plugins that have conflicting libraries to be disallowed at plugin activation time. Then we use <code>'after_setup_theme'</code> to load the plugin's classes. We have to use <code>'after_setup_theme'</code> instead of <code>'plugins_loaded'</code> to ensure all libraries are considered even ones from themes althoughs using libraries in themes is not implemented yet.</p>
+
+<p>This concept of libraries is actually something I'd very much like to see added to core vs. dependent plugins because I think the use-cases for libraries are not a good match for dependent plugin, and <a href="https://managewp.com/wordpress-settings-wordpress-helpers/comment-page-1#comment-98853" rel="nofollow ugc">some users really don't like dependent plugins</a> either. I think libraries as a first-class concept could allow for an explosion of innovation for WordPress. They would empower us to collaborate via GitHub on what I would consider to be shared APIs. APIs never become popular as plugins but we all need much of the same functionality so it's crazy for us to be reinventing the wheel all the time. One of the reasons for starting this blog was so I could have a platform beyond Trac to start advocating for additions to core.</p>
+
+<p>BTW, your comments caused me to review my code and assumptions for <a href="https://github.com/newclarity/imperative/" rel="nofollow ugc">our library loader</a> so I updated it quite a bit just now. I hope my explanation makes sense as to why I'd prefer not to promote using <code>'plugins_loaded'</code> vs. just recommending <code>new Plugin_Class</code> for now.</p>
+
+<p>And yes, Happy New Year to you as well! I'm looking forward to a lot more discussions like this.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-149">
+  <div class="who"><a href="http://bueltge.de/" rel="nofollow ugc">Frank</a><time datetime="2013-01-02T09:10:51Z">Jan 2, 2013</time></div>
+  <p>Hi Mike,</p>
+
+<p>I think that I understand you points. For me is the difference from plugins and themes also important. For code is it also usefull that you hook about <code>after_setup_theme</code>, but not for style and codex. I understand your meaning for requirements. Often we recreate classes and more, but other plugins have this also inside and it was usefull, that we can reuse this libraries. For me was a solution, that we have functions to register library, like register script and styles and use this via the key, the ID.</p>
+
+<p>Im afraid for the next posts on this blog, nice topics!</p>
+
+
+</div>
+
+<div class="cmt" id="comment-209">
+  <div class="who">mikeschinkel<time datetime="2013-01-04T14:38:55Z">Jan 4, 2013</time></div>
+  <p>Hi @Frank,</p>
+
+<p>Thanks for your comments.  Yes, I'm anxious to write more, but have to finish a client project first!</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-5082">
+  <div class="who"><a href="http://www.benbarden.com/blog/thinking/differences-between-wordpress-and-web-frameworks/" rel="nofollow ugc">Differences Between WordPress and Web Frameworks</a><span class="kind">pingback</span><time datetime="2013-03-16T23:38:59Z">Mar 16, 2013</time></div>
+  <p>[...] and no classes. To be fair, a quick search brought up a nice tutorial for using classes in WordPress plugins. I&#8217;m just not that keen on functions named things like [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-5175">
+  <div class="who"><a href="http://www.wpmayor.com" rel="nofollow ugc">Jean</a><time datetime="2013-03-18T04:51:01Z">Mar 18, 2013</time></div>
+  <p>This is hands down the best tutorial on implementing classes within WordPress plugins. It's the first one I managed to read through without quitting half way through. I won't go into the merits of which approach is better, but had I seen the code Frank mentioned, I would have probably stopped reading, simply because it's too much to understand at one go.</p>
+
+<p>Really looking forward to seeing more great articles like this.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-5335">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-03-19T05:33:58Z">Mar 19, 2013</time></div>
+  <p>Hi @Jean,</p>
+
+<p>Thanks much! Coming from you it's especially an honor.</p>
+
+<p>Yes, based on Frank's comment I have another post planned too.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-5169">
+  <div class="who"><a href="http://www.wpmayor.com/resources/tutorials-resources-object-oriented-wordpress-plugin-development/" rel="nofollow ugc">Tutorials and Resources for Object Oriented WordPress Plugin Development : WPMayor</a><span class="kind">pingback</span><time datetime="2013-03-18T05:02:07Z">Mar 18, 2013</time></div>
+  <p>[...] Mike Schinkel&#8217;s Using Classes as code wrappers for WordPress plugins (part of a series &#8211; excellent stuff) [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-6186">
+  <div class="who"><a href="http://topdownview.com/2013/02/adding-ajax-to-your-wordpress-plugins-part-2/" rel="nofollow ugc">Adding AJAX to your WordPress Plugins – Part 2 | Top Down View</a><span class="kind">pingback</span><time datetime="2013-03-23T09:04:25Z">Mar 23, 2013</time></div>
+  <p>[...] instance (in this case us), the second element is the method name. Further info on this subject here * this code is adding actions that will get triggered when the client sends us a call with the [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-11635">
+  <div class="who"><a href="http://www.raymonschouwenaar.nl" rel="nofollow ugc">Raymon Schouwenaar</a><time datetime="2013-07-14T15:49:35Z">Jul 14, 2013</time></div>
+  <p>Nice tutorial! As an beginner on WP Plugin development, i like the simplicity of how you explain OOP for WP plugin development! Nice work!</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-11636">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-07-14T17:03:19Z">Jul 14, 2013</time></div>
+  <p>Thanks for the kind comments Raymon. Glad my posts are helpful for you.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-11656">
+  <div class="who"><a href="http://wpthemetutorial.com/2013/01/17/wordpress-3-5-easy-taxonomy-admin-columns/" rel="nofollow ugc">Easy Taxonomy Admin Columns with WordPress 3.5</a><span class="kind">pingback</span><time datetime="2013-07-24T02:46:24Z">Jul 24, 2013</time></div>
+  <p>[...] Using Classes as Code Wrappers for WordPress Plugins [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-11767">
+  <div class="who"><a href="http://www.peterrknight.com" rel="nofollow ugc">Peter Knight (@peterrknight)</a><time datetime="2013-09-04T16:48:29Z">Sep 4, 2013</time></div>
+  <p>Mike thank you for upgrading my knowledge about classes. I've been refactoring my plugin to a class oriented structure now and was wondering how to best make things accessible to other users/devs. Particularly, I was wondering if it is an okay practice to pass $this as a parameter to functions such as apply_filters. Example<br>
+<code><br>
+// from within a class <br>
+function render_title(){<br>
+  echo apply_filters('my_plugin_block_title', 'Latest comments', $this );<br>
+}<br>
+// a user using filter function outside class<br>
+function my_custom_block_title( $title = '', $obj {<br>
+  return $title . ' about ' . $this-&gt;celebrity_name;<br>
+}<br>
+add_filter( 'my_plugin_block_title', 'my_custom_block_title' );<br>
+</code><br>
+I know it works and it's so powerful it made me skeptical. I'm not extremely familiar with the potential pitfalls, concerns &amp; drawbacks. Would you consider it a bad practice?</p>
+
+<p>BTW wish you'd post more, been a long time!</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-11769">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-09-05T04:30:09Z">Sep 5, 2013</time></div>
+  <p>Hi Peter,</p>
+
+<p>Absolutely, passing <code>$this</code> is often what core WordPress does and it's a great way to give your users lots of power.</p>
+
+<p>OTOH, much power comes with much responsibility; if you publish a plugin with hooks that give direct access to your class instance then you really need to make sure that you class does not change in any backward incompatible manner. And that's a tall order when the plugin is not really mature.</p>
+
+<p>So best to balance your options.  One rule of thumb I'd consider is to not add many hooks but offer to add them whenever someone comes up with a reasonable need for one; then you have a validated use-case. But be sure to let them know you'll add hooks for them because they might otherwise not think to ask.</p>
+
+<p>Or host on GitHub and let them fork it and then they can add the hooks themselves and send you a pull request to see if you approve.</p>
+
+<p>Anyway, thanks for the kind comments. I've been on a great project the past 3 months and I've developed lots that I could write about; we'll see where things head in the near future to see if I have the time. I would like to publish some more of the techniques, that's for sure.</p>
+
+<p>-Mike</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-11772">
+  <div class="who"><a href="http://www.peterrknight.com" rel="nofollow ugc">Peter Knight (@peterrknight)</a><time datetime="2013-09-05T11:32:00Z">Sep 5, 2013</time></div>
+  <p>Thank you Mike, very much appreciate your thoughtfulness. I'm carefully considering how exactly I'm going to implement these hooks in my plugin, especially with an eye on keeping them to a minimum as well as user friendly. I found Tim Nowell's post '<a href="http://www.tomjn.com/398/add_action-considered-harmful/" rel="nofollow ugc">add_action considered harmful</a>' an interesting (and controversial) read. Must admit, it sparked me to apply more discretion when providing hooks in my projects. Maybe that's an interesting topic for a future post too.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-11773">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-09-05T15:17:21Z">Sep 5, 2013</time></div>
+  <p>Glad my comment helped.  I had not seem Tom's post but it was quite the interesting read; thanks for sharing.</p>
+
+<p>After reading his post I realize I could probably spent a day writing a rebuttal where I agree with him in concept but not in practice for <em>selected</em> use-cases. The primary use-case is for extensibility, and to date no one I'm aware of has presented a better <em>"proper"</em> way to handle extensibility, at least not in PHP 5.3.</p>
+
+<p>Probably a simpler way so rebut his post is to say <em>"Moderation in all things, especially in programming."</em></p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-28793">
+  <div class="who"><a href="http://bookmarkie.waterstreetgm.org/p/1617/using-classes-as-code-wrappers-for-wordpress-plugins-hardcorewp/" rel="nofollow ugc">Using Classes as Code Wrappers for WordPress Plugins « HardcoreWP | Captain Bookmarks</a><span class="kind">pingback</span><time datetime="2013-10-15T17:50:52Z">Oct 15, 2013</time></div>
+  <p>[...] Using Classes as Code Wrappers for WordPress Plugins « HardcoreWP.      October 15, 2013  Folded neatly in: PHP OOP           Another project from Waterstreetgm. Happily powered by WordPress     Template file:/home/waterstr/public_html/bookmarkie/wp-content/themes/treasureisland/index.php [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-290800">
+  <div class="who">Andreas Kviby<time datetime="2016-12-23T13:33:59Z">Dec 23, 2016</time></div>
+  <p>Hey<br>
+I need to hook to the_content and search for specific div classes sorrounding the content and remove content between thoose divs and then output the content.</p>
+
+<p>For security reasons I cannot just put display:none so I have to really make sure the content goes through my filter and then out to the reader.</p>
+
+<p>I found your article really good and wonder if my thoughts are doable?</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-290801">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">Mike Schinkel</a><time datetime="2016-12-23T20:33:12Z">Dec 23, 2016</time></div>
+  <p>Hi Andreas,</p>
+
+<p>Thanks for the compliment.</p>
+
+<p>Yes your idea is almost certainly 100% doable, just a specific use-case for my more general example I used to show how to architect a basic plugin using a class.</p>
+
+<p>Question: How would you intend to identify your <code>&lt;div></code>s?  Would they have specific <code>id</code>s or specific <code>class</code>es?  Or something else?</p>
+
+
+</div>
+
+  </div>
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2012/using-classes-as-code-wrappers-for-wordpress-plugins/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

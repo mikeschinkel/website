@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding a Banner Image to your WordPress Plugin Page | Mike Schinkel</title>
+<meta name="description" content="As of December 2011 every plugin hosted on WordPress.org has the option to display a visually pleasing banner image at the top of its plugin page.
+If you are publishing a quick …">
+<link rel="canonical" href="https://mikeschinkel.com/2013/adding-a-banner-image-to-your-wordpress-plugin-page/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Adding a Banner Image to your WordPress Plugin Page">
+<meta property="og:description" content="As of December 2011 every plugin hosted on WordPress.org has the option to display a visually pleasing banner image at the top of its plugin page.
+If you are publishing a quick …">
+<meta property="og:url" content="https://mikeschinkel.com/2013/adding-a-banner-image-to-your-wordpress-plugin-page/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2013/adding-a-banner-image-to-your-wordpress-plugin-page.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Adding a Banner Image to your WordPress Plugin Page">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2013-01-23T04:06:30-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Jan 23, 2013">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2013</span>
+    <h1>Adding a Banner Image to your WordPress Plugin Page</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2013-01-23" data-pagefind-meta="iso[datetime]">January 23, 2013</time>
+      <span data-pagefind-meta="read">9 min read</span>
+      <span data-pagefind-meta="origin">Originally on hardcorewp.com</span>
+      <span data-pagefind-meta="topic"><a href="/archive/topics/wordpress/">WordPress</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2013 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p><a href="http://make.wordpress.org/core/2011/12/21/been-giving-a-lot-of-thought-to-how/">As of December 2011</a> every plugin hosted on WordPress.org has the option to display a visually pleasing banner image at the top of its plugin page.</p>
+<p>If you are publishing a quick ad-hoc plugin you might not want to go to the effort, but for everyone else, especially plugins that represent a brand we consider a good banner to be <em>a must</em>. Not creating a banner leaves your plugin looking distinctly unprofessional. Besides, it need not be elaborate; a simple colored gradient is better than nothing at all.</p>
+<h2 id="banner-dimensions-and-font">Banner Dimensions and Font</h2>
+<p>The basic plugin banner is 772x250 pixels wide-by-tall and it will be overlaid with the plugin&rsquo;s name in 30px Helvetica Neue font. The rounded black box containing the plugin name will be aligned 30px from the banner&rsquo;s left margin and 24px from it&rsquo;s bottom margin. You can see this in the following annotated white banner image:</p>
+<figure class="align-none"><a href="/images/2013/01/annotated-plugin-banner.png"><img src="/images/2013/01/annotated-plugin-banner.png" alt="Annotated WordPress Plugin Banner with Dimensions and Font Size and Family" width="599" height="328" loading="lazy"></a><figcaption>Annotated WordPress Plugin Banner with Dimensions and Font Size and Family</figcaption></figure>
+<h2 id="design-with-plugin-name-in-mind">Design with Plugin Name in Mind</h2>
+<p>Be aware that WordPress.org will overlay your plugin name on top of your banner. This mean you <em>should not</em> add your plugin&rsquo;s name to your banner images but you <em>should</em> design the banner to accommodate the name being overlaid.</p>
+<p>Note the dimensions and font in the annotated banner image above. You get a left margin of 30px and a bottom margin of 24px and then the length of your plugin name at 30px using Helvetica Neue determines how much space you need to reserve for your plugin name.</p>
+<h3 id="use-chromes-inspect-element-to-preview">Use Chrome&rsquo;s &ldquo;Inspect Element&rdquo; to Preview</h3>
+<p>Given that the plugin name overlays your image it can be a real pain to get your banner design <em>&ldquo;just right&rdquo;</em> so we came up with a way to use Chrome&rsquo;s <em>&ldquo;Inspect Element&rdquo;</em> to see what it will look like. Using Chrome navigate to any plugin page that has a banner on WordPress.org and right-click on the banner; you&rsquo;ll get a menu option to select the element inspector:</p>
+<figure class="align-none"><a href="/images/2013/01/chrome-inspect-element.png"><img src="/images/2013/01/chrome-inspect-element.png" alt="Screenshot showing Chrome&#39;s &#34;Inspect Element&#34; Developer Tool" width="600" height="449" loading="lazy"></a><figcaption>Screenshot showing Chrome's "Inspect Element" Developer Tool</figcaption></figure>
+<p>Then upload your banner to a live site somewhere on the web via FTP or other method <em>(note our screenshot below shows using a local <code>file:///</code> reference, which does not work.)</em></p>
+<p>Next add a CSS select for the <code>#plugin-title</code> element and add a CSS <code>background-image</code> property to reference a local copy of your banner:</p>
+
+<figure class="code" data-lang="text">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">#plugin-title {
+</span></span><span class="line"><span class="cl">  background-image: url(http://example.com/path/to/where/banner/can/be/found/your-banner-772x250.png);
+</span></span><span class="line"><span class="cl">}</span></span></code></pre></div>
+</figure><figure class="align-none"><a href="/images/2013/01/swapping-out-the-banner.png"><img src="/images/2013/01/swapping-out-the-banner.png" alt="Swapping Out the Banner for your Own on a WordPress.org Plugin Page" width="600" height="449" loading="lazy"></a><figcaption>Swapping Out the Banner for your Own on a WordPress.org Plugin Page</figcaption></figure>
+<p>The last step is to right-click on the exiting plugin name to have Chrome select its HTML element in the HTML viewer and then you can double click on the inner text of the <code>&lt;h2&gt;</code> element change the plugin&rsquo;s name so you can preview your own plugin&rsquo;s name:</p>
+<figure class="align-none"><a href="/images/2013/01/previewing-plugin-name-on-banner.png"><img src="/images/2013/01/previewing-plugin-name-on-banner.png" alt="Previewing your Plugin&#39;s Banner and Name as it will Appear" width="600" height="449" loading="lazy"></a><figcaption>Previewing your Plugin's Banner and Name as it will Appear</figcaption></figure>
+<p>There is supposedly a method that allows you to <a href="http://wordpress.org/extend/plugins/about/faq/">add <code>?banner_url=&lt;url-to-your-banner&gt;</code> to the end of your own plugin&rsquo;s URL</a> but I was never able to get it to work. Besides, the browser approach is more flexible so why not just use it?</p>
+<h2 id="optionally-add-high-dpiretina-images">Optionally Add High DPI/<a href="http://www.kylejlarson.com/blog/2012/creating-retina-images-for-your-website/">Retina Images</a></h2>
+<p><a href="http://make.wordpress.org/core/2012/07/04/fun-with-high-dpi-displays/">In July 2012</a> WordPress.org also added <em>optional</em> support for high DPI <em>(a.k.a. &ldquo;<a href="http://www.kylejlarson.com/blog/2012/creating-retina-images-for-your-website/">Retina</a>&rdquo;)</em> images at a dimension of 1544x500 pixels. If you provide a high DPI image WordPress.org will serve it instead when it senses that the device viewing is a high DPI device such as an <a href="https://web.archive.org/web/20130201104614/http://www.apple.com/macbook-pro/features-retina/">Apple MacBook Pro with Retina Display</a>.</p>
+<figure class="align-none"><a href="/images/2013/01/non-retina-banner.png"><img src="/images/2013/01/non-retina-banner-1024x415.png" alt="Banner Image for in Normal DPI a.k.a. Non-Retina Format" width="770" height="312" loading="lazy"></a><figcaption>Banner image for <a href="http://wordpress.org/extend/plugins/wordpress-23-related-posts-plugin/" title="WordPress Related Posts Plugin" target="_blank">WordPress Related Posts plugin</a> in normal DPI a.k.a. non-Retina 722&#120;250px format</figcaption></figure>
+<figure class="align-none"><a href="/images/2013/01/retina-banner.png"><img src="/images/2013/01/retina-banner-1024x407.png" alt="Plugin Banner in High-DPI a.k.a. Retina Format" width="770" height="306" loading="lazy"></a><figcaption>Banner image for <a href="http://wordpress.org/extend/plugins/wordpress-23-related-posts-plugin/" title="WordPress Related Posts Plugin" target="_blank">WordPress Related Posts plugin</a> in high-DPI a.k.a. Retina 1544&#120;500px format<br /></figcaption></figure>
+<p>If you are going to provide a High DPI image it&rsquo;s probably best to design at the larger size and then also save the image to the smaller size. However, since we are a plugin coding blog and not a design techniques blog we might not be giving you the best advice here; consult your favorite web designer for best practices instead.</p>
+<h2 id="save-in-either-png-or-jpg-format">Save in Either .PNG or .JPG Format</h2>
+<p>Choose one of these two (2) image formats for your banner. Again we are not a design techniques blog but I think the rule of thumb is to use .JPG for photos and for everything else use .PNG. But again, consult your favorite web designer:</p>
+<figure class="align-none"><a href="/images/2013/01/jpg-vs-png.png"><img src="/images/2013/01/jpg-vs-png.png" alt="PNG vs. JPEG by Louis Brandy" width="420" height="450" loading="lazy"></a><figcaption>PNG vs. JPEG: The <a href="http://lbrandy.com/blog/2008/10/my-first-and-last-webcomic/">First and Last Webcomic</a> by <a href="https://twitter.com/lbrandy">Louis Brandy</a></figcaption></figure>
+<h2 id="keep-the-design-simple">Keep the Design Simple</h2>
+<p>There is <a href="http://english.stackexchange.com/questions/38837/where-does-this-translation-of-saint-exuperys-quote-on-design-come-from">a well-known aphorism</a> that goes something like this:</p>
+<blockquote>
+<p><em>&ldquo;Perfection is finally attained not when there is no longer anything to add but when there is no longer anything to take away.&rdquo;</em></p>
+</blockquote>
+<p>We believe the same is true for plugin banner design; the more you add the worse your results will be. Most visitors will only spend a split-second of their attention to decide it they want to learn more about a plugin so we sure not to overwhelm them with complexity in your graphic.</p>
+<p>So plugin banners should only attempt to capture the most important aspect of the plugin in an easy-to-comprehend visual and not be used as a menu of features. If the banner can capture the visitor&rsquo;s attention then they are more likely to actually read about the features and benefits in the description below.</p>
+<p>We think the <a href="http://wordpress.org/extend/plugins/tumblr-importer/">Tumbler Importer</a> is <strong>a good example of this done right</strong> <em>(except they could have done a better job of reserving &ldquo;white space&rdquo; around the plugin name):</em></p>
+<figure class="align-none"><a href="/images/2013/01/tumbler-importer-banner.png"><img src="/images/2013/01/tumbler-importer-banner.png" alt="Banner Image for the Tumbler Importer WordPress Plugin" width="599" height="317" loading="lazy"></a><figcaption>Banner Image for the <a href="http://wordpress.org/extend/plugins/tumblr-importer/" title="Banner Image for the Tumbler Importer WordPress Plugin" target="_blank">Tumbler Importer WordPress Plugin</a></figcaption></figure>
+<h2 id="three-example-banners">Three Example Banners</h2>
+<p>No such post would be complete without three examples so we selected several plugins we developed for clients to showcase. Note that in all cases our clients had their own designers design the banners, we just built the plugins for them:</p>
+<figure class="align-none"><a href="/images/2013/01/pardot-banner.png"><img src="/images/2013/01/pardot-banner.png" alt="Banner Image for Pardot&#39;s Plugin Page on WordPress.org" width="600" height="331" loading="lazy"></a><figcaption>Banner Image for <a href="http://wordpress.org/extend/plugins/pardot/" title="Banner Image for Pardot's Plugin Page on WordPress.org" target="_blank">Pardot's Plugin Page on WordPress.org</a></figcaption></figure>
+<figure class="align-none"><a href="/images/2013/01/content.ad-banner.png"><img src="/images/2013/01/content.ad-banner.png" alt="Banner Image for Content.ad&#39;s Plugin Page on WordPress.org" width="600" height="317" loading="lazy"></a><figcaption>Banner Image for <a href="http://wordpress.org/extend/plugins/contentad/" title="Banner Image for Content.ad's Plugin Page on WordPress.org" target="_blank">Content.ad's Plugin Page on WordPress.org</a></figcaption></figure>
+<figure class="align-none"><a href="/images/2013/01/revostock-gallery-banner.png"><img src="/images/2013/01/revostock-gallery-banner.png" alt="Banner Image for Revostock&#39;s Media Gallery Plugin Page on WordPress.org" width="599" height="315" loading="lazy"></a><figcaption>Banner Image for <a href="http://wordpress.org/extend/plugins/revostock-gallery/" title="Banner Image for Revostock's Media Gallery Plugin Page on WordPress.org" target="_blank">Revostock's Media Gallery Plugin Page on WordPress.org</a></figcaption></figure>
+<p><a href=""><a id="update"></a></a></p>
+<h2 id="update">Update</h2>
+<p>So <a href="https://twitter.com/scottreilly">Scott Reilly</a> (<a href="https://twitter.com/coffee2code/">@coffee2code</a>) <a href="https://twitter.com/coffee2code/status/294135521633005569">tweeted</a> that he was <em>&ldquo;surprised we didn&rsquo;t include the few basic nuts&amp;bolts, i.e. banners go in assets/ and image filename syntax.&rdquo;</em> Fair point.</p>
+<p>The reason we didn&rsquo;t include those things because we plan to write other posts where we drill down into the technical aspects of actually publishing plugins via Subversion <em>(SVN)</em> so we didn&rsquo;t do it here. <em>And honestly it was late, I&rsquo;d spent all day writing the post, still had other work to do and so I just wanted to click &ldquo;Publish&rdquo; and be done with it. :)</em></p>
+<p>Still, after thinking about it this post does feel incomplete without that information so I decided to go ahead and update it since I don&rsquo;t know how long it will be before we can write the follow up post. Also <a href="http://ottopress.com/">Otto</a> came along and <a href="/2013/adding-a-banner-image-to-your-wordpress-plugin-page/#comment-541">mentioned</a> as few things I thought it would be good to add in the body of the post.</p>
+<h3 id="banner-file-naming">Banner File Naming</h3>
+<p>Banner image files need to be saved with specific names, respectively:</p>
+<ul>
+<li><code>banner-772x250.png</code> or <code>banner-772x250.jpg</code>, and</li>
+<li><code>banner-1544x500.png</code> or <code>banner-1544x500.jpg</code></li>
+</ul>
+<p><a href=""><a id="file-location"></a></a></p>
+<h3 id="where-to-store-banner-files">Where to Store Banner Files</h3>
+<p>If you don&rsquo;t already know how to publish a plugin using Subversion then you can wait your our tutorial or better yet look for another tutorial on the web to explain using SVN to publish your plugin, like <a href="http://wp.tutsplus.com/tutorials/plugins/the-definitive-check-list-for-publishing-your-wordpress-plugin/">this one</a> by <a href="https://twitter.com/jalaine">@jalaine</a>.</p>
+<p>If you do know how you use Subversion for your plugin but don&rsquo;t yet know how to get the banner to work then here&rsquo;s how. In the root directory for your plugin you&rsquo;ll have these three directories:</p>
+<ul>
+<li><code>branches</code></li>
+<li><code>tags</code></li>
+<li><code>trunk</code></li>
+</ul>
+<p>Add a 4th directory called <code>assets</code> and that&rsquo;s where you commit your banner files from up to the plugin repository&rsquo;s SVN server. This is also where screenshots go now, btw.</p>
+<p><strong>Important note:</strong> It&rsquo;s really easy to get confused and think you need to create an <code>assets</code> directory in the root of your plugin, especially if you are using GitHub to maintain your plugin&rsquo;s development history. By nature you won&rsquo;t have an assets directory above your plugin directory in a Git repository unless you proactively structure it that way which wouldn&rsquo;t make sense for people who might want to use your plugin directly from GitHub.</p>
+<p>So, be sure to put your assets directory as a top level directory for SVN:</p>
+<ul>
+<li><strong><code>assets</code></strong></li>
+<li><code>branches</code></li>
+<li><code>tags</code></li>
+<li><code>trunk</code></li>
+</ul>
+<h3 id="keep-banner-file-sizes-small">Keep Banner File Sizes Small</h3>
+<p>As <a href="http://ottopress.com/">Otto</a> mentioned, keep your images small. WordPress.org offers free plugin hosting so don&rsquo;t look a gift horse in the mouth, and you want your own plugin page to load fast anyway. And if you are using .PNG files be sure to shrink them with something like <a href="http://punypng.com">PunyPNG</a> <em>(thanks <a href="http://make.wordpress.org/core/2011/12/21/been-giving-a-lot-of-thought-to-how/#comment-5552">@photomatt</a>.)</em></p>
+<h3 id="and-beware-the-multiplication-sign">And Beware the Multiplication Sign</h3>
+<p>As Scott Reilly <a href="/2013/adding-a-banner-image-to-your-wordpress-plugin-page/#comment-550" title="Scott Reilly explains the issue with the multiplication sign">commented below</a>, be careful not to cut-and-paste banner file names from WordPress blogs that contain the multiplication sign <em>(<code>×</code>)</em> instead of what you really want which is is the lowercase &lsquo;X&rsquo; <em>(<code>x</code>)</em>. Anytime WordPress sees two numbers separated by an <code>x</code> — i.e. <code>772x250</code> — it does you the &ldquo;favor&rdquo; of converting to a multiplication sign — i.e. <code>772×250</code> — and that doesn&rsquo;t work for a banner image file name.</p>
+<p>But thanks to Scott we&rsquo;ve made sure our post has banner file names that are safe to copy-and-paste.</p>
+<h2 id="summary">Summary</h2>
+<p>So in summary:</p>
+<ul>
+<li>
+<p>Design a Banner Image</p>
+<ul>
+<li>Design as 1544x500 pixels for High DPI/Retina</li>
+<li>Also save as 772x250 pixels</li>
+</ul>
+</li>
+<li>
+<p>Accommodate the Plugin Name</p>
+<ul>
+<li>Uses 30px Helvetica Neue</li>
+<li>With a 30px left margin and 24px bottom margin</li>
+<li>Use Google&rsquo;s Chrome to Preview</li>
+</ul>
+</li>
+<li>
+<p>Save in One of:</p>
+<ul>
+<li>.JPG for Photos</li>
+<li>.PNG for Anything Else</li>
+</ul>
+</li>
+<li>
+<p>Keep the Design Simple</p>
+<ul>
+<li>Focus Visuals on One Key Aspect</li>
+</ul>
+</li>
+<li>
+<p>About Banner Files</p>
+<ul>
+<li>Name the Files Correctly</li>
+<li>Store the Files in the Right Place</li>
+<li>Keep the Files Small</li>
+<li>And use a real lowercase <code>x</code></li>
+</ul>
+</li>
+</ul>
+<p><a href=""><a id="related-links"></a></a></p>
+<h2 id="related-links-and-posts">Related Links and Posts</h2>
+<p>We just went in-depth about the banner but didn&rsquo;t cover how to get your banner actually published. We didn&rsquo;t cover that because we plan a future post to cover all the technical aspects of published plugins. But until we do you might have questions we didn&rsquo;t answer so we thought it would be nice to give you some other links that might answer them for you:</p>
+<ol>
+<li><a href="http://make.wordpress.org/plugins/2012/09/13/last-december-we-added-header-images-to-the/">Last December, we added header images to the top of plugin screens. Since then, we’ve made more changes to the plugin directory and started supporting HiDPI images for those plugin headers as well.</a> by <a href="http://ottopress.com">Otto</a> (<a href="http://twitter.com/otto42">@Otto42</a>) on Make WordPress Plugins (2012)</li>
+<li><a href="https://web.archive.org/web/20130110102506/http://catn.com/wordpress/add-banner-to-your-wordpress-org-plugin-page/">Add Banner to your WordPress.org Plugin Page</a> by <a href="http://www.linkedin.com/in/neilsweeney">Neil Sweeney</a> (<a href="https://twitter.com/WolfieZero/">@WolfieZero</a>) (2012)</li>
+<li><a href="https://web.archive.org/web/20130208124642/http://wpcandy.com/reports/plugin-authors-can-now-add-custom-header-images-on-dot-org/">Plugin authors can now add custom header images to their WordPress.org listings</a> by Ryan Imel (<a href="http://twitter.com/ryanimel">@ryanimel</a>) on <a href="https://web.archive.org/web/20130201093507/http://wpcandy.com">WPCandy</a> (2011)</li>
+<li><a href="https://web.archive.org/web/20130110203501/http://www.velvetblues.com/web-development-blog/add-custom-banner-image-wordpress-plugin-page/">How to Add a Custom Banner Image to your WordPress.org Plugin Page</a> on <a href="https://web.archive.org/web/20130207074040/http://www.velvetblues.com">velvet blues</a> (<a href="http://twitter.com/velvetblues">@velvetblues</a>) (2011)</li>
+<li><a href="https://web.archive.org/web/20130112015537/http://www.gravitationalfx.com/how-to-add-a-header-image-to-your-wordpress-org-plugins/">How to Add a Header Image to your WordPress.org Plugins</a> on <a href="https://web.archive.org/web/20130201034658/http://gravitationalfx.com">gravitationalfx.com</a> (<a href="http://twitter.com/gravitationalfx">@gravitationalfx</a>) (2011)</li>
+<li><a href="http://make.wordpress.org/core/2011/12/21/been-giving-a-lot-of-thought-to-how/">Been giving a lot of thought to how to give plugin authors more control over their plugin pages. In WordPress custom headers have been hugely beneficial in people’s ability to make a theme their own without having to be a designer. (And designers can make them really sing.)</a> by <a href="http://ma.tt">Matt Mullenweg</a> (<a href="http://twitter.com/photomatt">@photomatt</a>) on Make WordPress Plugins (2011)</li>
+</ol>
+<h2 id="did-we-miss-anything">Did We Miss Anything?</h2>
+<p>Got any suggestions? Things we should have mentioned? Let us know in the comments.</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/banner-images/">Banner Images</a><a href="/archive/tags/plugins/">Plugins</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(19)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-528">
+  <div class="who"><a href="http://www.carriedils.com" rel="nofollow ugc">Carrie Dils</a><time datetime="2013-01-23T16:34:29Z">Jan 23, 2013</time></div>
+  <p>Great tut! I just created my first banner image for a plugin a couple of weeks ago (http://wordpress.org/extend/plugins/click-to-copy-grab-box/). I had the dimensions, but was guessing at the rest. I like your method of previewing the plugin title.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-536">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-23T21:11:09Z">Jan 23, 2013</time></div>
+  <p>Hi @Carrie,</p>
+
+<p>Thanks for your comment. I really like what you've done with the banner, especially the image; I think that works really well.</p>
+
+<p>However I do have a few suggestions about the wording which gave me the idea to do a <em>"Banner Content Makeover"</em>. If you wouldn't mind I'd like to do a quick post showing how we would change it, but I don't want to put you on the spot and showcase your work if you'd rather we not.</p>
+
+<p>-Mike</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-537">
+  <div class="who"><a href="http://www.carriedils.com" rel="nofollow ugc">Carrie Dils</a><time datetime="2013-01-23T21:13:52Z">Jan 23, 2013</time></div>
+  <p>Hey Mike, <br>
+I'd be glad for your feedback! The plugin was created by David Wang (<a href="http://twitter.com/blogjunkie" rel="nofollow ugc">@blogjunkie</a>), so I'd feel better if we had his permission. I'd certainly be interested in your comments.</p>
+
+<p>Cheers,<br>
+Carrie<br>
+p.s. I'll shoot David a message so he can chime in.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-538">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-23T21:16:40Z">Jan 23, 2013</time></div>
+  <p>Hi @Carrie,</p>
+
+<p>Good deal. I'm thinking 3 specific things to tighten up the wording and make it easier for people to recognize it's value at a glance.  Looking forward to <em>"meeting"</em> David.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-529">
+  <div class="who"><a href="http://unserkaiser.com" rel="nofollow ugc">Kaiser</a><time datetime="2013-01-23T16:53:32Z">Jan 23, 2013</time></div>
+  <p>Great article, but yes, one thing is missing: How do we get this into our SVN repo? And how would we do that from within our local git repo (as we develop on GitHub mainly - the official repo isn't for development, according to Otto/official sources).</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-542">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-24T00:41:43Z">Jan 24, 2013</time></div>
+  <p>Hi @Kaiser,</p>
+
+<p>Thanks for visiting and for your comments. Yes, I didn't cover SVN or Git because I was planning to cover those details in a future post. Since I've returned to blogging less than a month ago I'm realizing just how hard it is to decided on the scope of a post and also how to handle the inevitable comments from people who rightly mention that I didn't cover something when they don't know I'm planning to cover it in the near future.</p>
+
+<p>Anyway, I added some related links to this post and might even post a quick update that at least mentions the file structure.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-546">
+  <div class="who"><a href="http://unserkaiser.com" rel="nofollow ugc">Kaiser</a><time datetime="2013-01-24T01:15:30Z">Jan 24, 2013</time></div>
+  <p>Hey @Mike,</p>
+
+<p>didn't know that and just responded to "Things we should have mentioned?". We just published a plugin to the repo but couldn't get SVN integrated to Git seamlessly and therefore have no banner at the moment. Thought it might be a good opportunity to ask for further <em>Clarity<em>fication.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-547">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-24T01:27:43Z">Jan 24, 2013</time></div>
+  <p>@Kaiser,</p>
+
+<p>LOL, good point!  As for Git we've been using Mercurial for our private repositories so I'm going to have to do research to be able to write about GitHub. On the other hand I'm started to put a lot of code up on GitHub at our <a href="http://github.com/newclarity" rel="nofollow ugc">NewClarity GitHub account</a> so I'm becoming much better acquainted with Git. On the other hand, I still like Mercurial much better.</p>
+
+
+</div>
+
+<div class="cmt" id="comment-548">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-24T02:47:47Z">Jan 24, 2013</time></div>
+  <p>@Kaiser - Check out the <strong>"Important note:"</strong> in the <a>update about file locations</a>, it might be the answer you are looking for.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-559">
+  <div class="who"><a href="http://ottopress.com/" rel="nofollow ugc">Otto</a><time datetime="2013-01-24T12:03:55Z">Jan 24, 2013</time></div>
+  <p>Note: For new plugins created now, the plugin system will auto-create the assets directory for you. Older plugins won't have this directory, but when I put the new screenshots handling code in, I changed it to create this directory on new plugins by default.</p>
+
+
+</div>
+
+<div class="cmt" id="comment-561">
+  <div class="who"><a href="http://unserkaiser.com" rel="nofollow ugc">Kaiser</a><time datetime="2013-01-24T12:39:41Z">Jan 24, 2013</time></div>
+  <p>@Otto Any hint or guidance from you on how to integrate the assets with an (already in use) Git repo? Currently we only got it inside an `~/assets` subdir, but no idea how to "map" that to the official repo / seamlessily integrate that via git-svn.</p>
+
+
+</div>
+
+<div class="cmt" id="comment-578">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-25T03:11:30Z">Jan 25, 2013</time></div>
+  <p>@Kaiser - We're developing a command line tool to do that work for us. It's a lot more complicated than it sounds though, hence why we are still developing it vs. having already finished it. :)</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-541">
+  <div class="who"><a href="http://ottopress.com" rel="nofollow ugc">Otto</a><time datetime="2013-01-24T00:41:14Z">Jan 24, 2013</time></div>
+  <p>I would also suggest trying to keep the file size as small as possible. While we do use a cdn for serving those images, every bit helps.</p>
+
+<p>Also, the banner URL trick only works for the logged in owner of the plugin.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-544">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-24T00:58:24Z">Jan 24, 2013</time></div>
+  <p>Hi @Otto,</p>
+
+<p>Great points, thanks. I'm working on an update to this post so I'll be sure to add to the main content.</p>
+
+<p>BTW, I tried to get the banner trick to work on plugins of mine when I was logged in and still couldn’t get it to work. Are you sure there’s not a bug? Does the plugin need to already have a banner for it to work?</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-558">
+  <div class="who"><a href="http://ottopress.com/" rel="nofollow ugc">Otto</a><time datetime="2013-01-24T11:57:10Z">Jan 24, 2013</time></div>
+  <p>The plugin does not need to have an existing banner, but you do need to be a "contributor" of the plugin in order to use it. That is, your username must be in the list of contributors in the readme.txt file. Case matters.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-550">
+  <div class="who"><a href="http://coffee2code.com" rel="nofollow ugc">Scott Reilly</a><time datetime="2013-01-24T05:54:41Z">Jan 24, 2013</time></div>
+  <p>Nice write-up. One additional tip that warrants mentioning is that the banner filenames should have an 'x' (lowecase 'X') between the height and width dimensions, not a '&#215;' (multiplication sign).</p>
+
+<p>This becomes especially worthy of mention in tutorials (and *for* the tutorials themselves) because WP will typically convert an 'x' joining two numbers into the multiplication sign (e.g. 300x200). Some people copy-and-paste what they find in tutorials like the above when naming their images, which will leave them wondering why the banner doesn't appear after they've otherwise followed all the directions. It can be difficult to spot.</p>
+
+<p>When specifying the filename, you may want to use <code>&amp;#120;</code> instead of <code>&#215;</code> <em>(e.g. 300&#120;200)</em>.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-552">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-01-24T05:59:33Z">Jan 24, 2013</time></div>
+  <p>Hi @Scott,</p>
+
+<p>Thanks for stopping by and for the comment.  That's a really great point about the multiplication sign and one I did not know. I'll update the post to make sure all my references are real 'x' characters and also add a section to the update.</p>
+
+<p>Thanks again.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-2595">
+  <div class="who">Felix<time datetime="2013-02-24T18:13:34Z">Feb 24, 2013</time></div>
+  <p>One more online tool for compressing PNG images<br>
+http://compresspng.com</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-2606">
+  <div class="who"><a href="http://about.me/mikeschinkel" rel="nofollow ugc">mikeschinkel</a><time datetime="2013-02-25T01:47:53Z">Feb 25, 2013</time></div>
+  <p>Hi @Felix,</p>
+
+<p>Thanks for the suggestion!</p>
+
+
+</div>
+
+  </div>
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2013/adding-a-banner-image-to-your-wordpress-plugin-page/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

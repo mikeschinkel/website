@@ -1,0 +1,50 @@
+[
+ {
+  "id": 114,
+  "author": "Eric G. Harrison",
+  "url": "http://www.ericgharrison.com/blog",
+  "date": "2004-05-15T17:14:23Z",
+  "html": "<p>These certainly sound good!  I would get a lot of value out of just the ones you listed above.  You might also want to consider a 'source code available' icon of some sort.</p>\n\n<p>- Eric.</p>\n\n"
+ },
+ {
+  "id": 117,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-16T02:47:48Z",
+  "html": "<p>Excellent, thanks Eric.  Anyone else?</p>\n\n"
+ },
+ {
+  "id": 122,
+  "author": "Chris Kinsman",
+  "date": "2004-05-17T21:06:14Z",
+  "html": "<p>Source available is one.<br>\nSite license is another.<br>\nServer licensing vs. developer licensing would be another.  This kind of falls into royalties but not quite.</p>\n\n<p>We have decided against a component more than once based on painful licensing terms</p>\n\n"
+ },
+ {
+  "id": 125,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-18T03:31:21Z",
+  "html": "<p>We'd planned to include the licensing on a per SKU/item basis, but hadn't thought about incorporating into an icon/attribute about the product itself. Cool, thanks!</p>\n\n"
+ },
+ {
+  "id": 128,
+  "author": "Dorai Thodla",
+  "url": "http://www.imorph.com",
+  "date": "2004-05-18T16:11:12Z",
+  "html": "<p>How about providing an RSS feed of your component catalog? This way we can integrate it into some corporate portals and provide upto date information on the latest components and their versions.</p>\n\n<p>-- Dorai</p>\n\n"
+ },
+ {
+  "id": 130,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-18T21:48:30Z",
+  "html": "<p>&gt;&gt; RSS Feed</p>\n\n<p>Actually, we are planning an RSS feed for &quot;what's new&quot; and &quot;special offers&quot; very soon. We have 95% done, we just need to finish it.</p>\n\n<p>As for the entire catalog, if you can email me and we can discuss more specifics on what you'd like to see, it is a high possibility we can do that.</p>\n\n<p>BTW, didn't we meet at VSLive several years back?</p>\n\n"
+ },
+ {
+  "id": 132,
+  "author": "Dorai",
+  "url": "http://www.imorph.com",
+  "date": "2004-05-23T03:15:15Z",
+  "html": "<p>The entire catalog need not be published as an RSS stream. Let us say I am developer of VB apps. And I am looking for a certain type of components. It will be cool if I can come to your online catalog, perform a couple of queries and save them. You can generate an RSS stream from these queries and I will be able to syndicate it. Now whenever a new component gets added that satisfies my query (network components or some such thing), I will receive a notification.</p>\n\n<p>It is kind of publish/subscribe model. Even if you do it for certain categories, that may be ok. Must be easy to do.</p>\n\n<p>-- Dorai</p>\n\n"
+ }
+]

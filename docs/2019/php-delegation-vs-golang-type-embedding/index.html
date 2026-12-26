@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP delegation vs. GoLang type embedding | Mike Schinkel</title>
+<meta name="description" content="PHP implements composition (vs. inheritance) of object class properties and methods to other classes using delegation. Go on the other hand implements composition with type embedding. Read this post to learn about the differences and to appreciate the benefits of Go&#39;s approach compared to that of PHP.">
+<link rel="canonical" href="https://mikeschinkel.com/2019/php-delegation-vs-golang-type-embedding/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="PHP delegation vs. GoLang type embedding">
+<meta property="og:description" content="PHP implements composition (vs. inheritance) of object class properties and methods to other classes using delegation. Go on the other hand implements composition with type embedding. Read this post to learn about the differences and to appreciate the benefits of Go&#39;s approach compared to that of PHP.">
+<meta property="og:url" content="https://mikeschinkel.com/2019/php-delegation-vs-golang-type-embedding/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/2019/01/martin-reisch-272883-unsplash-e1549113255230.jpg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2019-01-05T21:58:46Z"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Jan 5, 2019">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2019</span>
+    <h1>PHP delegation vs. GoLang type embedding</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2019-01-05" data-pagefind-meta="iso[datetime]">January 5, 2019</time>
+      <span data-pagefind-meta="read">4 min read</span>
+      <span data-pagefind-meta="origin">Originally on mikeschinkel.org</span>
+      <span data-pagefind-meta="topic"><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2019 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  <img class="feat" src="/images/2019/01/martin-reisch-272883-unsplash-e1549113255230.jpg" alt="" decoding="async">
+  <p>Photo by <a href="https://unsplash.com/photos/6DivtP_WRYs">Martin Reisch</a> on <a href="https://unsplash.com/collections/1314212/delegation">Unsplash</a></p>
+<p>One of the things I like the most about the Go programming language that I really wish PHP had is its <a href="https://travix.io/type-embedding-in-go-ba40dd4264df">type</a> <a href="http://www.hydrogen18.com/blog/golang-embedding.html">embedding</a>.</p>
+<p>And while legitimate <a href="https://blog.golang.org/gopher">Gophers</a> know that Go <a href="https://golang.org/doc/faq#Is_Go_an_object-oriented_language">is not exactly an object-oriented language</a>, it has many features that allow leveraging OOP development experience so please permit me to discuss type embedding from an OOP perspective so it will be easier to understand by OOP developers.</p>
+<h2 id="php-composition-using-delegation">PHP composition using delegation</h2>
+<p>In OOP languages like PHP, we have <em>&ldquo;inheritance&rdquo;</em> which allows classes to use the functionality of a more abstract class without having to implement it.</p>
+<p>Consider a <code>Block</code> class for a desktop app with <code>content</code> properties and a <code>render()</code> method. With inheritance a developer can declare a <code>AdvertBlock</code> class which can inherit from the <code>Block</code> class and will automatically gain the Block&rsquo;s <code>content</code> property.</p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Block</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span> <span class="nv">$content</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="nf">render</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">echo</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">content</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">AdvertBlock</span> <span class="k">extends</span> <span class="nx">Block</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span><span class="nv">$advert</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">content</span> <span class="o">=</span> <span class="nv">$advert</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$avb</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AdvertBlock</span><span class="p">(</span><span class="s2">&#34;&lt;div class=&#34;</span><span class="nx">ad</span><span class="s2">&#34;&gt;&lt;/div&gt;&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$avb</span><span class="o">-&gt;</span><span class="na">render</span><span class="p">();</span></span></span></code></pre></div>
+</figure><p>But in recent years, <em>&ldquo;thought leaders&rdquo;</em> in the development world have decided that <a href="https://en.wikipedia.org/wiki/Composition_over_inheritance">Inheritance is bad</a> and can no longer be discussed in polite company. The new king is <a href="https://en.wikipedia.org/wiki/Object_composition">Composition</a>, and it is what everyone should be doing.</p>
+<p>The problem is, if you use composition instead of inheritance in most OOP languages –– like PHP –– you end up <a href="https://en.wikipedia.org/wiki/Composition_over_inheritance#Drawbacks">having to write lots of methods</a> that do nothing other than delegate from the contained class <em>(e.g.</em> <code>Block</code><em>)</em> to the classes contain it <em>(e.g.</em> <code>AdvertBlock</code><em>)</em>, <em><strong>and</strong></em> you have to somehow provide an instance of the contained class when you instantiate it <em>(as you see here in</em> <code>__construct()</code><em>):</em></p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">AdvertBlock</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> <span class="nv">$_block</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span><span class="nv">$block</span><span class="p">,</span><span class="nv">$advert</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">_block</span> <span class="o">=</span> <span class="nv">$block</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">content</span> <span class="o">=</span> <span class="nv">$advert</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="nf">render</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">_block</span><span class="o">-&gt;</span><span class="na">render</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$avb</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AdvertBlock</span><span class="p">(</span><span class="k">new</span> <span class="nx">Block</span><span class="p">(),</span> <span class="s2">&#34;&lt;div class=&#34;</span><span class="nx">ad</span><span class="s2">&#34;&gt;&lt;/div&gt;&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$avb</span><span class="o">-&gt;</span><span class="na">render</span><span class="p">();</span></span></span></code></pre></div>
+</figure><p>Now the above might not look so bad, but consider when you are dealing with tens of classes and and tens of methods for each class where you need to implement this delegation. That is a lot of boilerplate code to write <em>(that, frankly, the language should handle for you.)</em></p>
+<p>Worse consider when you add a method to one of your contained classes? Now you have to go back to each containing class and add a delegate method as well. Ugh.</p>
+<p>Of course in PHP you can actually delegate automatically with the <code>__call()</code>magic method, but that is tedious to implement in all your classes, it has significant performance penalties to consider, and you still have to add a PHPDoc comment if you want your IDE to provide autocomplete and to stop flagging as an error. <em>(And I did not even mention delegating properties via</em> <code>__get()</code> <em>and</em> <code>__set()</code> <em>methods!):</em></p>
+
+<figure class="code" data-lang="php">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">php</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="sd">/**
+</span></span></span><span class="line"><span class="cl"><span class="sd"> * @method render() void
+</span></span></span><span class="line"><span class="cl"><span class="sd"> */</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">AdvertBlock</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> <span class="nv">$_block</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span><span class="nv">$block</span><span class="p">,</span><span class="nv">$advert</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">_block</span> <span class="o">=</span> <span class="nv">$block</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">content</span> <span class="o">=</span> <span class="nv">$advert</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">function</span> <span class="fm">__call</span><span class="p">(</span><span class="nv">$method</span><span class="p">,</span> <span class="nv">$args</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nv">$value</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">foreach</span><span class="p">(</span> <span class="nx">get_object_vars</span><span class="p">(</span><span class="nv">$this</span><span class="p">)</span> <span class="k">as</span> <span class="nv">$name</span> <span class="o">=&gt;</span> <span class="nv">$value</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="p">(</span> <span class="nx">method_exists</span><span class="p">(</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nv">$name</span><span class="p">,</span> <span class="nv">$method</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="nv">$value</span> <span class="o">=</span> <span class="nx">call_user_func_array</span><span class="p">([</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="nv">$name</span><span class="p">,</span><span class="nv">$method</span><span class="p">],</span><span class="nv">$args</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">                <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="nv">$value</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>Still, even with all these downsides I still use this approach in all of my PHP projects because it is mostly better than not.) Ironically, one of the best ways to handle including this type of <code>__call()</code>method in all your PHP classes is to use some sort of <code>BaseObject()</code> class that you have all your other classes <code>extend</code> from. <em>But I digress&hellip;</em></p>
+<h2 id="go-composition-using-type-embedding">Go composition using type embedding</h2>
+<p>Once again, Go is not really an object-oriented language; one of the main things it does not support is <strong>inheritance</strong>. It also does not have <code>class</code>es, although it has <code>struct</code>s which are a reasonable facsimile for those coming to Go from other OOP languages.</p>
+<p>Since Go does not provide inheritance you <em>must</em> use composition for any sharing of functionality across <code>struct</code>s. But here is where Go shines with its type embedding. Go provides <em>automatic</em> delegation when you embed at type; you do not have to maintain it like you do with PHP.</p>
+<p>Let us revisit our simple <code>Block</code> and <code>AdvertBlock</code> example, this time using Go:</p>
+
+<figure class="code" data-lang="go">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang">go</span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">type</span><span class="w"> </span><span class="nx">Block</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">Content</span><span class="w"> </span><span class="kt">string</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">b</span><span class="w"> </span><span class="nx">Block</span><span class="p">)</span><span class="w"> </span><span class="nf">render</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nb">print</span><span class="p">(</span><span class="nx">b</span><span class="p">.</span><span class="nx">Content</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">type</span><span class="w"> </span><span class="nx">AdvertBlock</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">Block</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">NewAdvertBlock</span><span class="p">(</span><span class="nx">a</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="nx">AdvertBlock</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">AdvertBlock</span><span class="p">{</span><span class="nx">Block</span><span class="p">{</span><span class="nx">Content</span><span class="p">:</span><span class="nx">a</span><span class="p">}}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">avb</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">NewAdvertBlock</span><span class="p">(</span><span class="s">&#34;&lt;div class=\&#34;ad\&#34;&gt;&lt;/div&gt;&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">avb</span><span class="p">.</span><span class="nf">render</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+</figure><p>Easy, peasy!</p>
+<p>Even better, you can <a href="https://play.golang.org/p/xfl1Ew10vEB">run it</a> in the Go Playground and/or iyou can tweak the code to see how it behaves given different code choices. Try changing the <code>Block</code> declaration embedded in <code>AdvertBlock</code> to <code>*Block</code> and see what happens <em>(</em><code>*Block</code> <em>means &ldquo;a pointer to a</em> <code>Block</code><em>.)</em></p>
+
+<figure class="code" data-lang="text">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"></code></pre></div>
+</figure>
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/golang/">GoLang</a><a href="/archive/tags/how-to/">How To</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2019/php-delegation-vs-golang-type-embedding/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

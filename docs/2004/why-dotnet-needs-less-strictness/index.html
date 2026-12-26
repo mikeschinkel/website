@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why .NET needs the (option of) less strictness | Mike Schinkel</title>
+<meta name="description" content="First, I’m honored Paul Vick was willing to read my long-winded essay, and second I’m honored he would blog about it.
+In this blog post Paul wrote:
+…Mike also raises the question …">
+<link rel="canonical" href="https://mikeschinkel.com/2004/why-dotnet-needs-less-strictness/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Why .NET needs the (option of) less strictness">
+<meta property="og:description" content="First, I’m honored Paul Vick was willing to read my long-winded essay, and second I’m honored he would blog about it.
+In this blog post Paul wrote:
+…Mike also raises the question …">
+<meta property="og:url" content="https://mikeschinkel.com/2004/why-dotnet-needs-less-strictness/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2004/why-dotnet-needs-less-strictness.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why .NET needs the (option of) less strictness">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2004-03-19T22:46:27-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Mar 19, 2004">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2004</span>
+    <h1>Why .NET needs the (option of) less strictness</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2004-03-19" data-pagefind-meta="iso[datetime]">March 19, 2004</time>
+      <span data-pagefind-meta="read">6 min read</span>
+      
+      <span data-pagefind-meta="topic"><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2004 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p>First, I&rsquo;m honored <a href="http://www.panopticoncentral.net/">Paul Vick</a> was willing to read my long-winded essay, and second I&rsquo;m honored he would <a href="http://www.panopticoncentral.net/PermaLink.aspx/7524191e-843c-422b-ac5f-fc24a50e7576">blog about it</a>.</p>
+<p>In this blog post Paul wrote:</p>
+<blockquote>
+<p><em>&hellip;Mike also raises the question of strictness. He makes the argument (echoed by Don Box and others) that many programmers would do better with a world that&rsquo;s more typeless and less strict than the one they get on .NET. As someone who lives day to day in a strongly-typed world (so to speak), this seems somewhat counter-intuitive: less typing usually equals less performance and less compile-time checking, leaving problems to be discovered at runtime. In fact, one of the major features of this release, generics, is specifically about making it easier to have *more</em> type safety and better performance at runtime. So the persistent voices in favor of scripting appear to be swimming against the tide. The question is: are they right?*</p>
+</blockquote>
+<h3 id="is-strictness-bad">Is Strictness Bad?</h3>
+<p>Let me clarify my point about less strictness. I for one absolutely <em>love</em> strictness; I think it makes far more robust applications possible. .NET is fabulous; I still program some in ASP/VBScript and I see so many things about .NET that I wish I could use.</p>
+<p>So the cry for less strictness (at least from me) is <em>not</em> a belief it does not have value but instead about the minimum skill requirements for someone to become minimally productive. Every additional bit of required strictness adds one more thing for the person with few or no skills to learn before they can get started. &ldquo;<em>Occupational</em>&rdquo;/&quot;<em>Hobbiest</em>&quot; programmers (Matts and Morts) have short attention spans (!) because they have to get a job done. If learning to IMPORT this or CTYPE() that takes more than a few minutes, they&rsquo;ll most likely give up and do without or go elsewhere (god forbid!) </p>
+<p>I don&rsquo;t <em>want</em> to let them become sloppy coders, I just want to see you lower the initial barrier that currently keeps them from getting started.</p>
+<h3 id="strictness-is-good-but-we-need-accessibility-and-transitionality">Strictness is Good, but we need Accessibility and Transitionality</h3>
+<p>No, it is not wanting less strictness, it is about wanting .NET to be <em>more initially accessible</em>. When your parents first taught you to ride a bicycle, didn&rsquo;t they give you training wheels? It would have been a lot harder (with a lot more skint knees) without! Do you use training wheels on your bike today? Of course not. Did you ski the black diamond on your first ski trip? (I hope not.) Did you get a learner&rsquo;s permit when learning to drive a car? Were you able to windsurf within the first minute you tried? Don&rsquo;t governments require hours and hours of practice with a skilled instructor onboard before they allow you to fly a plane solo?</p>
+<p>Life is full of things that require signficiant skill, but life has many ways to achieve those skills without requiring initial mastery. Programming in .NET requires a lot of knowledge and skill yet .NET offers no training wheels.</p>
+<p>So I am not arguing against strictness, I&rsquo;m arguing for the <em>option of less strictness</em> because that is what is needed to make .NET more accessible to hobbyists and occupational programmers.</p>
+<h3 id="but-dont-send-them-adrift-without-a-paddle">But don&rsquo;t Send them Adrift without a Paddle</h3>
+<p>However, I also believe the option for less strictness should go hand-in-hand with a strategy for providing <a href="/2004/developer-tools-need-transitionality/"><em>transitionality</em></a>. Many years ago a Microsoft Windows NT Server program manager whose name I cannot remember told me &ldquo;<em>scalability</em> doesn&rsquo;t just mean scaling up.&rdquo; Similarly <em>transitionality</em> isn&rsquo;t just about making it easy for the beginner. Transitionality is also about making it easy for the beginner to become an expert.</p>
+<p>A transitionality strategy from Microsoft should incorporate messaging and education. It should not only promote how easy .NET is for building small solutions with lax strictness, but it should also promote how important it is for people to learn strictness and incorporate into their apps, especially if those apps will grow in scale. I think this education is important to pre-empt those not classically educated in computer science from developing ignorant biases against strictness.</p>
+<p>A transitionality strategy should also incorporate methods of helping the beginner learn by example. In my <a href="/2004/amodestproposalvbscriptnetakahelpingmortusenet/">VBScript.NET essay</a>, I talked about an IDE and/or script-processing EXE that would show VBScript.NET code after it was converted to fully decorated VB.NET code complete with all strictness options so people can easily see how it could/should be done using their own code as the example. If you&rsquo;d like more examples, see any of my <a href="/archive/tags/transitionality/">other posts on transitionality</a> as they all cover this concept in one way or another.</p>
+<h3 id="and-dont-fragment-expertise">And don&rsquo;t Fragment Expertise</h3>
+<p>One last point I think it is important to make based on some of the response I&rsquo;ve seen to my VBScript.NET essay. It is critical that whatever Microsoft offers to make .NET more acccessible is also compatible with its core .NET programming languages, and minimally I think that means VB.NET.</p>
+<p>As I tried to get across in my essay, my concept for VBScript.NET was not a new language. It was not a proposal for a .NET version of VBScript. Instead I proposed a lexically simple dialect of VB.NET <em>layered on top of</em> VB.NET with tools that made it easy to use. Tools such as a simple IDE that would show VBScript.NET code converted to VB.NET and a &ldquo;script processing&rdquo; EXE that would minimally execute just one or line of code without requiring projects or namespaces or references or that big honkin VS.NET.</p>
+<p>Everything a .NET beginner learns should add to his .NET skill, especially in the library and language, though less so with the IDE and tools. That is where I believe VBScript, VBA, and VB6 went astray; expertise in one did not necessarily translate to expertise in the others.</p>
+<h3 id="the-bottom-line-goals">The Bottom Line Goals</h3>
+<p>I&rsquo;m not married to my idea for VBScript.NET. The same goals can be acheived numerous ways. I&rsquo;ll summarize the goals I see:</p>
+<ul>
+<li>Make .NET more accessible to beginners by relaxing strictness</li>
+<li>Provide transitionality to allow .NET beginners to become .NET experts</li>
+<li>Offer tools that simplify use and &ldquo;tutor&rdquo; .NET beginners toward .NET expertise &ldquo;by example&rdquo;</li>
+<li>Ensure beginner .NET offerings are upwards compatible with expert .NET offerings</li>
+<li>Ensure everything a .NET beginner learn adds to their .NET expertise</li>
+</ul>
+<p>So Paul, does this not shine a new light on what I have been proposing? BTW, I really do like your longer posts. They are much more interesting than the short &ldquo;look there!&rdquo; type of post by most bloggers.</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/dotnet/">DotNet</a><a href="/archive/tags/mort/">Mort</a><a href="/archive/tags/occupational-programmers/">Occupational Programmers</a><a href="/archive/tags/paul-vick/">Paul Vick</a><a href="/archive/tags/people/">People</a><a href="/archive/tags/transitionality/">Transitionality</a><a href="/archive/tags/vb-dotnet/">VB.net</a><a href="/archive/tags/vbscript-dotnet/">VBScript.net</a><a href="/archive/tags/opinion/">Opinion</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(4)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-28">
+  <div class="who">Paul Gibson<time datetime="2004-03-20T09:46:20Z">Mar 20, 2004</time></div>
+  <p>Man, you are right on about this topic.  Please keep championing this cause because you're absolutely right.  I'm a VB.Net developer but when I need a quick and dirty test program, or some ADSI code, or I just want to try out a few lines of code to drive some existing COM object I always fire up VB6 because its so much easier and faster.  Starting VS.Net is like getting in your monstrous Winnebago to run to the corner quicky mart for some milk.  Just give me a moped or something, no what I mean?</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-29">
+  <div class="who"><a href="http://www.gendotnet.com" rel="nofollow ugc">Kathleen Dollard</a><time datetime="2004-03-21T00:49:09Z">Mar 21, 2004</time></div>
+  <p>Mike,</p>
+
+<p>I agree with your overall comments. I'm not sure I agree with the idea of relaxing typing, which, unless I misunderstand you, you can do today. I do think beginners need fewer types - 6 - string, date, integer, fractional, boolean, and I don't care. The difference between single, double, and decimal, or typed and untyped integers of different sizes just doesn't matter to a beginner. However, I think it is helpful to get them started thinking about typing quite early.</p>
+
+<p>I completely agree that being able to run a few lines of VB code is very valuable. Among other places you may be able to run it from, I want to run from within the IDE to do quick things.</p>
+
+<p>Kathleen</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-30">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-03-21T03:02:58Z">Mar 21, 2004</time></div>
+  <p>Paul:  Thanks for the support.  Microsoft is doing an otherwise great job with .NET, and though I don't have to concern myself with all the they do hence I may not understand all the issues, but I hope they will agree with my arguments and consider offering something (sooner than later) that makes .NET easier for the newbie.  The ironic thing is, they have already done the really hard part with .NET itself.  Maybe if others agree and we all continue to blog about it the dev team at Microsoft will see it as relevent and provide us a solution.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-31">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-03-21T03:15:57Z">Mar 21, 2004</time></div>
+  <p>&gt;&gt; I do think beginners need fewer types - 6 - string, date, integer, fractional, boolean, and I don't care.</p>
+
+<p>ABSOLUTELY!</p>
+
+<p>&gt;&gt; I think it is helpful to get them started thinking about typing quite early.</p>
+
+<p>I agree, though force it raises the bar, and I'm suggesting the lower the bar as much as possible.  Writing these essays it has occurred to me that VB.NET doesn't offer any tools that I'm aware of to help a someone gain skills move their untyped, undeclared, and uncast code to typed and declared and cast code (other than compiler errors.)  Would be nice to have a process something that would go thru such code, update with a best guess, and put a &quot;TODO&quot; comment next to each location updated.  I think that would help people transition upwards, but if there is a large app (that started as a small app) that uses untyped, undeclared, and uncast code, it is hard to actually convert up.</p>
+
+<p>&gt;&gt; I completely agree that being able to run a few lines of VB code is very valuable.</p>
+
+<p>I haven't tried this yet, but Jeff Key's snippet compiler looks interesting: http://www.sliver.com/dotnet/SnippetCompiler/<br>
+Ignoring the language simplifications I suggested, from what I see on his web page this might be going the right direction, albeit with the need for a command line version, a good bit more functionality, and being offered by Microsoft so the demographic of interest would learn about it and be comfortable using it.</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2004/why-dotnet-needs-less-strictness/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

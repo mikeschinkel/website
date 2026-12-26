@@ -1,0 +1,148 @@
+[
+ {
+  "id": 528,
+  "author": "Carrie Dils",
+  "url": "http://www.carriedils.com",
+  "date": "2013-01-23T16:34:29Z",
+  "html": "<p>Great tut! I just created my first banner image for a plugin a couple of weeks ago (http://wordpress.org/extend/plugins/click-to-copy-grab-box/). I had the dimensions, but was guessing at the rest. I like your method of previewing the plugin title.</p>\n\n"
+ },
+ {
+  "id": 529,
+  "author": "Kaiser",
+  "url": "http://unserkaiser.com",
+  "date": "2013-01-23T16:53:32Z",
+  "html": "<p>Great article, but yes, one thing is missing: How do we get this into our SVN repo? And how would we do that from within our local git repo (as we develop on GitHub mainly - the official repo isn't for development, according to Otto/official sources).</p>\n\n"
+ },
+ {
+  "id": 536,
+  "parent": 528,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-23T21:11:09Z",
+  "html": "<p>Hi @Carrie,</p>\n\n<p>Thanks for your comment. I really like what you've done with the banner, especially the image; I think that works really well.</p>\n\n<p>However I do have a few suggestions about the wording which gave me the idea to do a <em>\"Banner Content Makeover\"</em>. If you wouldn't mind I'd like to do a quick post showing how we would change it, but I don't want to put you on the spot and showcase your work if you'd rather we not.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 537,
+  "parent": 536,
+  "author": "Carrie Dils",
+  "url": "http://www.carriedils.com",
+  "date": "2013-01-23T21:13:52Z",
+  "html": "<p>Hey Mike, <br>\nI'd be glad for your feedback! The plugin was created by David Wang (<a href=\"http://twitter.com/blogjunkie\" rel=\"nofollow ugc\">@blogjunkie</a>), so I'd feel better if we had his permission. I'd certainly be interested in your comments.</p>\n\n<p>Cheers,<br>\nCarrie<br>\np.s. I'll shoot David a message so he can chime in.</p>\n\n"
+ },
+ {
+  "id": 538,
+  "parent": 537,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-23T21:16:40Z",
+  "html": "<p>Hi @Carrie,</p>\n\n<p>Good deal. I'm thinking 3 specific things to tighten up the wording and make it easier for people to recognize it's value at a glance.  Looking forward to <em>\"meeting\"</em> David.</p>\n\n"
+ },
+ {
+  "id": 541,
+  "author": "Otto",
+  "url": "http://ottopress.com",
+  "date": "2013-01-24T00:41:14Z",
+  "html": "<p>I would also suggest trying to keep the file size as small as possible. While we do use a cdn for serving those images, every bit helps.</p>\n\n<p>Also, the banner URL trick only works for the logged in owner of the plugin.</p>\n\n"
+ },
+ {
+  "id": 542,
+  "parent": 529,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-24T00:41:43Z",
+  "html": "<p>Hi @Kaiser,</p>\n\n<p>Thanks for visiting and for your comments. Yes, I didn't cover SVN or Git because I was planning to cover those details in a future post. Since I've returned to blogging less than a month ago I'm realizing just how hard it is to decided on the scope of a post and also how to handle the inevitable comments from people who rightly mention that I didn't cover something when they don't know I'm planning to cover it in the near future.</p>\n\n<p>Anyway, I added some related links to this post and might even post a quick update that at least mentions the file structure.</p>\n\n"
+ },
+ {
+  "id": 544,
+  "parent": 541,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-24T00:58:24Z",
+  "html": "<p>Hi @Otto,</p>\n\n<p>Great points, thanks. I'm working on an update to this post so I'll be sure to add to the main content.</p>\n\n<p>BTW, I tried to get the banner trick to work on plugins of mine when I was logged in and still couldn’t get it to work. Are you sure there’s not a bug? Does the plugin need to already have a banner for it to work?</p>\n\n"
+ },
+ {
+  "id": 546,
+  "parent": 542,
+  "author": "Kaiser",
+  "url": "http://unserkaiser.com",
+  "date": "2013-01-24T01:15:30Z",
+  "html": "<p>Hey @Mike,</p>\n\n<p>didn't know that and just responded to \"Things we should have mentioned?\". We just published a plugin to the repo but couldn't get SVN integrated to Git seamlessly and therefore have no banner at the moment. Thought it might be a good opportunity to ask for further <em>Clarity<em>fication.</p>\n\n"
+ },
+ {
+  "id": 547,
+  "parent": 546,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-24T01:27:43Z",
+  "html": "<p>@Kaiser,</p>\n\n<p>LOL, good point!  As for Git we've been using Mercurial for our private repositories so I'm going to have to do research to be able to write about GitHub. On the other hand I'm started to put a lot of code up on GitHub at our <a href=\"http://github.com/newclarity\" rel=\"nofollow ugc\">NewClarity GitHub account</a> so I'm becoming much better acquainted with Git. On the other hand, I still like Mercurial much better.</p>\n\n"
+ },
+ {
+  "id": 548,
+  "parent": 546,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-24T02:47:47Z",
+  "html": "<p>@Kaiser - Check out the <strong>\"Important note:\"</strong> in the <a>update about file locations</a>, it might be the answer you are looking for.</p>\n\n"
+ },
+ {
+  "id": 550,
+  "author": "Scott Reilly",
+  "url": "http://coffee2code.com",
+  "date": "2013-01-24T05:54:41Z",
+  "html": "<p>Nice write-up. One additional tip that warrants mentioning is that the banner filenames should have an 'x' (lowecase 'X') between the height and width dimensions, not a '&#215;' (multiplication sign).</p>\n\n<p>This becomes especially worthy of mention in tutorials (and *for* the tutorials themselves) because WP will typically convert an 'x' joining two numbers into the multiplication sign (e.g. 300x200). Some people copy-and-paste what they find in tutorials like the above when naming their images, which will leave them wondering why the banner doesn't appear after they've otherwise followed all the directions. It can be difficult to spot.</p>\n\n<p>When specifying the filename, you may want to use <code>&amp;#120;</code> instead of <code>&#215;</code> <em>(e.g. 300&#120;200)</em>.</p>\n\n"
+ },
+ {
+  "id": 552,
+  "parent": 550,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-24T05:59:33Z",
+  "html": "<p>Hi @Scott,</p>\n\n<p>Thanks for stopping by and for the comment.  That's a really great point about the multiplication sign and one I did not know. I'll update the post to make sure all my references are real 'x' characters and also add a section to the update.</p>\n\n<p>Thanks again.</p>\n\n"
+ },
+ {
+  "id": 558,
+  "parent": 544,
+  "author": "Otto",
+  "url": "http://ottopress.com/",
+  "date": "2013-01-24T11:57:10Z",
+  "html": "<p>The plugin does not need to have an existing banner, but you do need to be a \"contributor\" of the plugin in order to use it. That is, your username must be in the list of contributors in the readme.txt file. Case matters.</p>\n\n"
+ },
+ {
+  "id": 559,
+  "parent": 548,
+  "author": "Otto",
+  "url": "http://ottopress.com/",
+  "date": "2013-01-24T12:03:55Z",
+  "html": "<p>Note: For new plugins created now, the plugin system will auto-create the assets directory for you. Older plugins won't have this directory, but when I put the new screenshots handling code in, I changed it to create this directory on new plugins by default.</p>\n\n"
+ },
+ {
+  "id": 561,
+  "parent": 548,
+  "author": "Kaiser",
+  "url": "http://unserkaiser.com",
+  "date": "2013-01-24T12:39:41Z",
+  "html": "<p>@Otto Any hint or guidance from you on how to integrate the assets with an (already in use) Git repo? Currently we only got it inside an `~/assets` subdir, but no idea how to \"map\" that to the official repo / seamlessily integrate that via git-svn.</p>\n\n"
+ },
+ {
+  "id": 578,
+  "parent": 548,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-25T03:11:30Z",
+  "html": "<p>@Kaiser - We're developing a command line tool to do that work for us. It's a lot more complicated than it sounds though, hence why we are still developing it vs. having already finished it. :)</p>\n\n"
+ },
+ {
+  "id": 2595,
+  "author": "Felix",
+  "date": "2013-02-24T18:13:34Z",
+  "html": "<p>One more online tool for compressing PNG images<br>\nhttp://compresspng.com</p>\n\n"
+ },
+ {
+  "id": 2606,
+  "parent": 2595,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-02-25T01:47:53Z",
+  "html": "<p>Hi @Felix,</p>\n\n<p>Thanks for the suggestion!</p>\n\n"
+ }
+]

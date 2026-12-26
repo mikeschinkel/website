@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 Page not found | Mike Schinkel</title>
+<meta name="description" content="Go and building software with AI. Writing in public since 2004.">
+<link rel="canonical" href="https://mikeschinkel.com/404.html">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="404 Page not found">
+<meta property="og:description" content="Go and building software with AI. Writing in public since 2004.">
+<meta property="og:url" content="https://mikeschinkel.com/404.html">
+<meta property="og:type" content="website"><meta property="og:image" content="https://mikeschinkel.com/images/mikeschinkel_hu_f8dec331814d9e3f.9f3ced22f93eae53355711c291aa994e6d36728563598f4959ee906eb11cd19b.jpeg">
+<meta name="twitter:card" content="summary">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+<main id="main" class="wrap">
+  <header class="page-h"><h1 id="nf-h">Looking for that page…</h1><p id="nf-p">This site moved from WordPress, and old links are being redirected.</p></header>
+  <div id="nf-more" hidden>
+    <p>Sorry, nothing lives at <code id="nf-path"></code>. Try the <a href="/blog/">blog</a>, the <a href="/archive/">archive</a> of every older post, or <a href="/topics/">topics</a>.</p>
+  </div>
+</main>
+<script>
+
+
+
+
+function nfBeacon(path) {
+  if (path.indexOf('/404/') !== 0) {
+    try { history.replaceState(null, '', '/404' + path + location.hash); } catch (_) {}
+  }
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: "5e63cbd959f34914aa7ab64b510f6ace" }));
+  document.head.appendChild(s);
+}
+</script>
+<script>
+(async()=>{const l=location,a=l.pathname,t=decodeURI(a).toLowerCase(),p=()=>{document.getElementById("nf-h").textContent="Page not found",document.getElementById("nf-p").hidden=!0,document.getElementById("nf-path").textContent=a,document.getElementById("nf-more").hidden=!1,document.title="Page not found",typeof nfBeacon=="function"&&nfBeacon(a)},e=e=>!!e&&(/^https?:\/\//.test(e)?(l.replace(e),!0):(e=e.replace(/\/{2,}/g,"/"),e!==a&&(l.replace(e+l.hash),!0)));let r,i;try{[r,i]=await Promise.all([fetch("/redirects.json").then(e=>e.json()),fetch("/posts.json").then(e=>e.json())])}catch{return p()}const f=new Set(i),d=e=>f.has(e)?e:f.has(e+"/")?e+"/":"",m=e=>e.endsWith("/")?e:e+"/";for(const n of[t,m(t),t.replace(/\/$/,"")])if(r.exact[n]&&e(r.exact[n]))return;if(/^\/author\//.test(t))return e("/about/");if(/^\/hooks(\/|$)/.test(t))return e("/archive/topics/wordpress/");if(/^\/comments\/feed/.test(t)||/^\/feed\/(atom|rss2?|rdf)\/?$/.test(t))return e("/index.xml");if(/^\/page\/\d+\/?$/.test(t))return e("/archive/");if(e(d(t)))return;const o=e=>e.replace(/[-_.]/g,""),u=e=>{const t=m(e).match(/^\/(\d{4})\/([^/]+)\/$/);if(!t)return"";const n=o(t[2]);return i.find(e=>e.startsWith("/"+t[1]+"/")&&o(e.split("/")[2]||"")===n)||""},c=t.replace(/\/(feed|rss2?|atom|rdf|amp|embed|trackback)(\/.*)?$/,"/").replace(/\/comment-page-\d+\/?(#.*)?$/,"/").replace(/\/page\/\d+\/?$/,"/").replace(/\/attachment\/[^/]+\/?$/,"/");if(c!==t){if(/\/(feed|rss2?|atom|rdf)\/?$/.test(t)&&c==="/")return e("/index.xml");if(e(d(c)||u(c)))return}const h=t.replace(/[^/]+\/?$/,"");if(/^\/\d{4}\/[^/]+\/$/.test(h)&&e(d(h)||u(h)))return;if(e(u(t)))return;for(const[s,o]of r.rules){let t;try{t=new RegExp("^"+s,"i")}catch{continue}const n=a.match(t);if(n&&e(o.replace(/\$(\d)/g,(e,t)=>n[+t]||"")))return}const s=t.split("/").filter(Boolean);if(s.length===1&&s[0].length>=4){const t=s[0],n=i.filter(e=>/^\/\d{4}\/[^/]+\/$/.test(e)&&(e.split("/")[2]===t||o(e.split("/")[2])===o(t)));if(n.length===1)return e(n[0]);const a=i.filter(e=>/^\/\d{4}\/[^/]+\/$/.test(e)&&e.split("/")[2].startsWith(t));if(a.length===1)return e(a[0])}if(s.length>=2){const t=e=>{const t=i.filter(t=>/^\/\d{4}\/[^/]+\/$/.test(t)&&(t.split("/")[2]===e||o(t.split("/")[2])===o(e)));return t.length===1?t[0]:""};if(e(t(s[s.length-1])||(/^\d{4}$/.test(s[0])?"":t(s[0]))))return}if(/^\/\d{4}(\/\d{2}){0,2}\/?$/.test(t))return e("/archive/");const n=t.replace(/^\/category\//,"/categories/").match(/^\/(archive\/)?(tags|categories|topics)\/(?:([^/]+)\/)?/);if(n&&n[2]==="categories")return e(r.exact["/categories/"+(n[3]||"")+"/"]||"/archive/topics/");if(n&&n[2]==="tags")return e("/archive/tags/");if(n)return e((n[1]?"/archive/":"/")+n[2]+"/");if(/^\/search\//.test(t))return e("/archive/");p()})()
+</script>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,437 @@
+[
+ {
+  "id": 238,
+  "author": "Arshad Tanveer",
+  "url": "http://blogspot.atanveer.com",
+  "date": "2005-08-25T08:41:23Z",
+  "html": "<p>Wow. What a wonderful article on something that we fuss about in the background but completely ignore. While I agree with everything written, I feel you were a tad too harsh on links triggering JavaScript. No No. I am not saying you are wrong as I myself have had this experience a zillion times but still there could be very valid situations when links must trigger code. That said, I have seen people use JavaScript 'just' to open the contents in a new window. Now, something like that is despicable.</p>\n\n"
+ },
+ {
+  "id": 239,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2005-08-26T16:38:14Z",
+  "html": "<p>Arshad:  Thanks for the nice comments.<br>\nAlso, see: http://www.mikeschinkel.com/blog/IsUsingJavaScriptToEmulateClickingAnHREFABadTechnique.aspx</p>\n\n"
+ },
+ {
+  "id": 240,
+  "author": "matt",
+  "date": "2006-02-27T12:47:10Z",
+  "html": "<p>Well designed URLs do not reveal more than they need to in order to make sense.  Can you say .aspx?  .php?</p>\n\n"
+ },
+ {
+  "id": 241,
+  "author": "Comment Url",
+  "date": "2006-02-27T14:22:47Z",
+  "html": "<p>http://www.mikeschinkel.com/blog/CommentView,guid,34d8ff59-526b-4613-9734-c2321073da14.aspx</p>\n\n"
+ },
+ {
+  "id": 242,
+  "author": "Jon",
+  "date": "2006-02-27T21:16:21Z",
+  "html": "<p>Well designed URLs don't end in '.aspx' or have huge, ugly series of numbers, 'GUIDs', etc.</p>\n\n<p>*cough*<br>\nhttp://www.mikeschinkel.com/blog/CommentView,guid,34d8ff59-526b-4613-9734-c2321073da14.aspx<br>\n*cough*</p>\n\n"
+ },
+ {
+  "id": 243,
+  "author": "Bill Brown",
+  "url": "http://www.bbrown.info/",
+  "date": "2006-02-28T13:31:24Z",
+  "html": "<p>I agree totally. If you believe what you've said, then dasBlog must be killing you.</p>\n\n<p>Look at my blog: all of the URLs are completely guessable. Once you've seen a couple feeds, you can try appending the feed URL to just about anything and you'll get a feed version of it. Moreover, on the visitor side of things, you'll never see an ID value in the query string.</p>\n\n"
+ },
+ {
+  "id": 244,
+  "author": "Andy",
+  "url": "http://www.anandsah.com/",
+  "date": "2006-08-23T21:14:51Z",
+  "html": "<p>Hi Mike,</p>\n\n<p>Yes it's true that well designed URLs are beautiful with the lots of best features which you have listed in this posting. The same task URL rewriting we did without using ISASPI_Rewrite in ASP.NET 1.1 , And it's working fine :)</p>\n\n<p>Generally we believe in our custom coding becuase we have the complete command over the applcation including the Search Engine Algorithm changes issues.</p>\n\n<p>But absolutely this component is nice for those who don't was to waste time for custom coding filter.</p>\n\n"
+ },
+ {
+  "id": 245,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-08-23T21:24:47Z",
+  "html": "<p>Hey, I had my blog email notifier misconfigured for a long time and I was dealing with a lot of other problems, so I haven't seen these comments.</p>\n\n<p>Matt: TOTALLY AGREE about .aspx &amp; .php<br>\nJon: TOTALLY AGREE about guids.<br>\nBill: YES, it is killing me.  But what blog tool is any better?</p>\n\n<p>Matt, Jon, &amp; Bill: want to help me take it up with the guys over at the dasblog forum? :) (http://www.dasblog.us/)</p>\n\n"
+ },
+ {
+  "id": 246,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-08-23T21:32:25Z",
+  "html": "<p>Andy,</p>\n\n<p>Are you saying that by using custom coding in ASP.NET 1.1 and above that URL Rewriting can be handled?  As far as I know, you are correct assuming:</p>\n\n<p>1.) You are in control of the source code of the application and you want to modify it (sometimes you just want to let the app be developed and debugged by someone else)</p>\n\n<p>2.) You are okay with having file extensions like .aspx, which I (and Matt above) prefer not to have because of how IIS is architected. I know that you can make IIS run everything through ASP.NET, but I know that when I tried that several years ago I ran into problems with that, I think it is that it eliminates the ability to have default documents in subdirectories, but I cannot remember for sure.  I would love it if someone could remind me of the limits on this.</p>\n\n<p>So, have I understood your comments correctly?</p>\n\n<p>Also, to anyone else, this is a timeless topic. Please continue to comment even though this post is older.</p>\n\n"
+ },
+ {
+  "id": 247,
+  "author": "Chris Mountford",
+  "date": "2006-10-18T08:09:02Z",
+  "html": "<p>I understand about URLs but what about i18n ? Can you expect to i18n all your urls so they can be beautiful in many languages?</p>\n\n"
+ },
+ {
+  "id": 248,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-10-18T08:20:37Z",
+  "html": "<p>I wasn't familiar with i18n until I just Googled it (http://www.debian.org/doc/manuals/intro-i18n/), but you used it as a verb so I'm not sure exactly what you mean. Can you clarify exactly what you are asking, please?</p>\n\n"
+ },
+ {
+  "id": 249,
+  "author": "Bill Brown",
+  "url": "http://www.bbrown.info/",
+  "date": "2006-10-18T13:26:45Z",
+  "html": "<p>What blog tool is any better? Is that a serious question because just about any non-ASP.NET-based blog engine has better URL capabilities? WordPress, for example, has some beautiful URLs. The blog engine I work on (Quick Blog) has great URLs (though they still require the .aspx extension because we aren't willing to run everything through ASP.NET).</p>\n\n"
+ },
+ {
+  "id": 250,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-10-19T08:47:30Z",
+  "html": "<p>Bill:</p>\n\n<p>Thanks for the comment.</p>\n\n<p>&gt;&gt; What blog tool is any better? Is that a serious question because just about any non-ASP.NET-based blog engine has better URL capabilities?</p>\n\n<p>Ya know, I'm not sure what I was thinking when I wrote that. I think maybe I had a point, but I remember I had just spent more than 8 hours cleaning up my blog, so maybe I was just loopy...!</p>\n\n<p>&gt;&gt; WordPress, for example, has some beautiful URLs.</p>\n\n<p>Funny you should mention that.  I'll soon be launching a new focused blog at http://blog.welldesignedurls.org/ and it's on WordPress. And clean URLs is one of the main reasons for choosing it.</p>\n\n<p>But I do hope to document how to use ISAPI Rewrite to clean up dasBlog once v1.9 stablizes so I won't be working on an earlier version here:</p>\n\n<p>http://wiki.welldesignedurls.org/DasBlog</p>\n\n<p>I also want to try and convince the dabBlog team to have an option to *generate* clean URLs as well as write the HTTPD.INI file for ISAPI Rewrite (http://www.isapirewrite.com). If it's not too much work, I might even do it for them.</p>\n\n<p>&gt;&gt; The blog engine I work on (Quick Blog) has great URLs (though they still require the .aspx extension because we aren't willing to run everything through ASP.NET).</p>\n\n<p>I've not heard of QuickBlog.  I googled for the term and found something that looked like QuickBlog as the name of something GoDaddy offers. I assume that's not it?</p>\n\n<p>Anyway, how about documenting it at http://wiki.welldesignedurls.org/?</p>\n\n<p>If you're is build on ASP.NET, maybe you could do the same thing with ISAPI Rewrite?</p>\n\n"
+ },
+ {
+  "id": 251,
+  "author": "Ramon Leon",
+  "url": "http://onsmalltalk.com",
+  "date": "2006-10-26T01:02:12Z",
+  "html": "<p>I can't believe you just wrote an entire article about REST style urls without actually saying REST.  Have you not heard the term?</p>\n\n"
+ },
+ {
+  "id": 252,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-10-26T08:14:38Z",
+  "html": "<p>Hey Ramon:</p>\n\n<p>Thanks for the comment. Actually, there are probably a few people on the REST-DISCUSS list that would debate your assertion. :)  I'm over there now and will soon be debating away.</p>\n\n<p>But honestly at the time I wrote this I was not thinking about REST nor had I studied it much. I was instead thinking about URLs from a end-user perspective.</p>\n\n<p>Recently however, I have been thinking a lot about REST and see a potential explosion of what I am calling &quot;Lightweight Web Services.&quot;</p>\n\n"
+ },
+ {
+  "id": 253,
+  "author": "thecodist",
+  "url": "http://codist.biit.com/fiche/thecodist/home",
+  "date": "2006-10-27T18:17:33Z",
+  "html": "<p>In my new framework I made sure the urls are as clean as possible. Plus I never allow filetypes, which are ugly (ie .html .do .jsp) but only clean words. REST is definitely the way to go.</p>\n\n"
+ },
+ {
+  "id": 254,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-10-27T18:59:56Z",
+  "html": "<p>thecodist: Cool. Tell me more about your framework...</p>\n\n<p>BTW, I've been thinking about extensions a lot. Here's my latest take:</p>\n\n<p>-- Pages that return (X)HTML are the default web page. They SHOULD NOT have extensions of any type (.htm(l) if you must, but preferably not any.)</p>\n\n<p>-- Pages that are not (X)HTML such as .GIF/.JPG/.PNG/.PDF/etc. which are files that the user is familiar with and with which the user might want to save to their local computer SHOULD have appropriate extensions.</p>\n\n<p>-- URLs SHOULD NEVER incorporate anything that would expose unimportant implementation details (i.e. never .asp(x), .php, .do, .jsp, etc. and no &quot;www2&quot; and &quot;www3&quot; subdomains for round robin DNS) URLs should provide be a conceptually organized VIRTUAL LAYER on top of the implementation.</p>\n\n<p>Anyway, check out my new blog specifically on this topic over at http://blog.welldesignedurls.org/</p>\n\n"
+ },
+ {
+  "id": 255,
+  "author": "Dave Hinton",
+  "url": "http://mooism.livejournal.com",
+  "date": "2006-11-01T11:11:49Z",
+  "html": "<p>In general I agree with this article.  But not everything is hierarchical.</p>\n\n<p>Consider tagging.</p>\n\n<p>http://example.org/tag/internet for links to items tagged internet.<br>\nhttp://example.org/tag/london for links to items tagged london.</p>\n\n<p>But what should be the url for links to items that are tagged both internet *and* london?  What about items tagged internet and *not* london?</p>\n\n<p>I do not think these things fit naturally into a url without using parameters.</p>\n\n"
+ },
+ {
+  "id": 256,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-11-01T12:06:22Z",
+  "html": "<p>Dave:</p>\n\n<p>Thanks for the comment.  ABSOLUTELY, one size does not fit all.  BTW, I will soon be blogging about the subject of URLs in-depth and ad nauseam at http://blog.welldesignedurls.org/  I plan to cover the issue you raise, and many, many others. I probably have a year's worth of ~weekly blog posts planned, if not more...</p>\n\n<p>Sign up for the blog's RSS feed (not this blog, but the one referenced in the previous paragraph) if you are interested. And definitely participate in the comments because in most of my planned posts on the subject my goal is to gather input on very specific aspects of Url design to determine best practice as opposed to just lecture from my soap box!</p>\n\n<p>Over time, I'll post the Best Practices on the wiki here: http://wiki.welldesignedurls.org/Principles</p>\n\n"
+ },
+ {
+  "id": 257,
+  "author": "sfb",
+  "url": "http://nothanks",
+  "date": "2006-11-02T21:31:12Z",
+  "html": "<p>&quot;&quot;&quot;I do not think these things fit naturally into a url without using parameters.&quot;&quot;&quot;</p>\n\n<p>They don't fit very naturally into a URL using parameters either...</p>\n\n<p>http://example.org/?tag=london&amp;and=internet&amp;not=hollywood</p>\n\n<p>so, considering the URL as a virtual layer, why not one or more of:</p>\n\n<p>http://example.org/tags/+london/+internet/-hollywood/<br>\nhttp://example.org/tags/+internet or london/-hollywood or florida/<br>\nhttp://example.org/tags/london and internet and not hollywood/</p>\n\n"
+ },
+ {
+  "id": 258,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-11-03T13:53:25Z",
+  "html": "<p>sfb:</p>\n\n<p>Nice thoughts, I like where you are headed.  However I wonder about the use of the plus (+) as I believe it is html-encoded in Urls to mean a space.</p>\n\n<p>What about the following where the slashes denote &quot;and&quot; and the &quot;-or-&quot; is obviously &quot;or?&quot;:</p>\n\n<p>http://example.org/tags/internet-or-london/hollywood-or-florida/</p>\n\n<p>I haven't thought through this issue yet to see what it could negatively affect, but I think it has promise...</p>\n\n"
+ },
+ {
+  "id": 259,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-11-28T06:19:09Z",
+  "html": "<p>Hey, to all of you who complained about the URLs on my blog, have you noticed I've been able to fix *most* of them to be clean -- but unfortunately, not the comments URL yet. :-(  I'll be posting a writeup (hopefully) soon.</p>\n\n"
+ },
+ {
+  "id": 260,
+  "author": "dimi@e-post.cjb.net",
+  "url": "http://www.bgpages.com",
+  "date": "2007-02-28T11:15:23Z",
+  "html": "<p>Well designed URLs are Beautiful... <br>\nof course the reasion is because they are human readable and the second and very important is SEO optimization.<br>\nThe best way is to use them with &quot;-&quot; split when you have several words.</p>\n\n<p>Regards from<br>\nDimi<br>\nhttp://www.bgpages.com</p>\n\n"
+ },
+ {
+  "id": 261,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2007-02-28T11:30:11Z",
+  "html": "<p>Dimi: Of course, I absolutely agree! :) Thanks for the comments.</p>\n\n"
+ },
+ {
+  "id": 262,
+  "author": "Ian Darke",
+  "url": "http://www.zog.com/",
+  "date": "2007-05-30T04:18:59Z",
+  "html": "<p>You might want to do a search and replace to fix the spelling of &quot;hierarchical&quot; throughout your article. The spelling errors detract from your excellent arguments.</p>\n\n"
+ },
+ {
+  "id": 263,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2007-05-30T04:53:04Z",
+  "html": "<p>Ian: Thanks for the kind words and constructive criticism. Fixed.</p>\n\n<p>BTW, can you tell that where I went to college we used to have a saying: &quot;I are an en-ga-neer?&quot; :-0</p>\n\n"
+ },
+ {
+  "id": 264,
+  "author": "Hans",
+  "url": "http://www.pecumedia.com",
+  "date": "2007-06-21T17:45:50Z",
+  "html": "<p>Hi there - well designed URLs give readers a chance.. they split long texts in mentally and psychologically accessible and remindable pieces of the cake... let me be a litte teasing: and not create an endless bandworm of words (however it&#180;s maybe a rhetorical technique in free speech...reading it tires (a little ;-)<br>\nNevertheless, you are right, in general.<br>\nRegards<br>\nHans</p>\n\n"
+ },
+ {
+  "id": 266,
+  "author": "Jeff",
+  "date": "2007-07-11T19:58:18Z",
+  "html": "<p>For mod_rewrite rules on IIS, I strongly recommend IIS Mod-Rewrite:</p>\n\n<p>http://www.micronovae.com/ModRewrite/ModRewrite.html</p>\n\n<p>AFAIK, it's the only tool that is fully compatible with Apache mod_rewrite.</p>\n\n"
+ },
+ {
+  "id": 267,
+  "author": "Bratt",
+  "url": "http://www.gordoniihoodiaplus.net",
+  "date": "2007-08-25T18:03:24Z",
+  "html": "<p>Nice article !</p>\n\n"
+ },
+ {
+  "id": 281,
+  "author": "JL Graham",
+  "url": "http://www.corecreativegroup.com",
+  "date": "2007-10-19T01:41:32Z",
+  "html": "<p>I agree wholeheartedly. The first basic to internet success is an attractive website.</p>\n\n"
+ },
+ {
+  "id": 282,
+  "author": "The Muse",
+  "url": "http://www.skatertech.com",
+  "date": "2007-10-19T01:43:23Z",
+  "html": "<p>Indeed. That is the basic beginning of all e-commerce activity, though some would disagree with me (and have.)</p>\n\n"
+ },
+ {
+  "id": 283,
+  "author": "Sylar",
+  "url": "http://infopreneur.blogdrive.com",
+  "date": "2007-10-19T01:45:39Z",
+  "html": "<p>I would be one of those to disagree. I think a handsome URL is great and helpful, but not necessary in the e-commerce community.</p>\n\n"
+ },
+ {
+  "id": 289,
+  "author": "Alex Bell.",
+  "url": "http://www.psfk.com/2006/05/whats_wrong_wit.html",
+  "date": "2007-10-26T06:50:22Z",
+  "html": "<p>I agree well designed Url attracts people and they the best way to communite in bussy world where people dont care to see and look what is happening around.<br>\nALex Bell.</p>\n\n"
+ },
+ {
+  "id": 295,
+  "author": "Sohbet",
+  "url": "http://www.sohbetparki.net",
+  "date": "2007-11-13T18:34:13Z",
+  "html": "<p>There isnt any harm result at my site. In 10 days ago i saved my site to a toplist. Then my site has some bug. But when i saw this, i cleaned that toplist from my site. But now my site seems harmful site in google result.</p>\n\n"
+ },
+ {
+  "id": 586,
+  "author": "Travesti",
+  "url": "http://www.xtravesti.com/",
+  "date": "2008-06-28T23:47:28Z",
+  "html": "<p>But what should be the url for links to items that are tagged both internet *and* london? What about items tagged internet and *not* london?</p>\n\n<p>Hmm why?</p>\n\n"
+ },
+ {
+  "id": 587,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2008-06-29T07:50:50Z",
+  "html": "<p>Travesti: Good questions</p>\n\n<p>The first one is easy:</p>\n\n<p>http://example.org/tags/internet/london/</p>\n\n<p>However, my answer implies a hierarchy where there isn't, but if you also enable the following then in fact you do have somewhat of a hierarchy via an implied query language:</p>\n\n<p>http://example.org/tags/london/internet/</p>\n\n<p>As for the second, possibly one of:</p>\n\n<p>http://example.org/tags/internet/not-london/</p>\n\n<p>Or better yet just simply (as sfb suggested):</p>\n\n<p>http://example.org/tags/internet/-london/<br>\nhttp://example.org/tags/internet/-london/</p>\n\n"
+ },
+ {
+  "id": 593,
+  "author": "Charles Miller",
+  "url": "http://fishbowl.pastiche.org/",
+  "date": "2008-07-01T04:09:42Z",
+  "html": "<p>Amusing anecdote of the day. Ages back, I saved this page as a bookmark, and today decided to visit it. Except the \".aspx\" extension that had been saved with the bookmark no longer worked.</p>\n\n<p>As a result, my \"Well designed URLs are Beautiful!\" bookmark led me to \"My 404 page is better than yours\".</p>\n\n"
+ },
+ {
+  "id": 600,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2008-07-01T19:50:10Z",
+  "html": "<p>Charles: LOL!   Thanks for the comment!</p>\n\n<p>I just recently converted this site to WordPress and put lots of effort into getting all the URLs moved over to work and it was far from a trivial task.  The URL you had was really old and I didn't have any examples of it being called recently in my server logs so I hadn't do anything in the .htaccess file to resolve it.  I will soon; it would help me if you could post the old URL, just in case, so I could make sure it works.</p>\n\n<p>I've already recently started researching plug-ins for WordPress that strive to improve the situation.  BTW, here's a post I wrote on another blog about the subject of booksmarks and changing URLs:</p>\n\n<p>http://blog.welldesignedurls.org/2007/01/25/bitten-by-the-uri-opacity-axiom/</p>\n\n<p>Lastly, as for the \"My 404 page is better than yours\" I think that came from either WordPress itself or the template I used. I didn't write those words, and I'll be changing them as soon as I can get to it.</p>\n\n"
+ },
+ {
+  "id": 805,
+  "author": "travesti",
+  "url": "http://www.supertravestiler.com/",
+  "date": "2008-07-24T10:41:48Z",
+  "html": "<p>As a result, my “Well designed URLs are Beautiful!” bookmark led me to “My 404 page is better than yours</p>\n\n"
+ },
+ {
+  "id": 898,
+  "author": "muhabbet",
+  "url": "http://www.duyguchat.net",
+  "date": "2008-07-31T00:40:49Z",
+  "html": "<p>In my new framework I made sure the urls are as clean as possible. Plus I never allow filetypes, which are ugly (ie .html .do .jsp) but only clean words. REST is definitely the way to go.</p>\n\n"
+ },
+ {
+  "id": 969,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2008-08-04T04:30:15Z",
+  "html": "<p>muhabbet:  Way to go!  BTW, I think filetypes in URLs *are* good when they mean something to the user (i.e. .jpg, .pdf, .doc, .xls, .zip, .xml, etc.)</p>\n\n<p>Also, be careful with associating REST too closely with URL design.  REST and URL design are related yet orthogonal concerns.  A web site/service can be perfectly RESTful with extremely ugly URLs, but good URL design makes it easier to design a good RESTful architecture and also makes it easier for devs to use (assuming they ignore the hypermedia constraint, which most do and IMO provides significant disincentives to adoptions for publicly published APIs.)</p>\n\n"
+ },
+ {
+  "id": 2823,
+  "author": "travesti",
+  "url": "http://www.travestipitonpakize.com",
+  "date": "2008-09-11T18:04:35Z",
+  "html": "<p>In my new framework I made sure the urls are as clean as possible. Plus I never allow filetypes, which are ugly (ie .html .do .jsp) but only clean words. REST is definitely the way to go.</p>\n\n"
+ },
+ {
+  "id": 2924,
+  "author": "ask siirleri",
+  "date": "2008-09-12T20:27:28Z",
+  "html": "<p>I would be one of those to disagree. I think a handsome URL is great and helpful, but not necessary in the e-commerce community.</p>\n\n"
+ },
+ {
+  "id": 2927,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2008-09-12T21:37:17Z",
+  "html": "<p>Hate to be so blunt @siirleri, but you are just shortsighted on this issue.</p>\n\n"
+ },
+ {
+  "id": 9101,
+  "author": "betsson",
+  "url": "http://www.bahiskuponlari.com",
+  "date": "2008-11-07T21:51:54Z",
+  "html": "<p>I would be one of those to disagree. I think a handsome URL is great and helpful, but not necessary in the e-commerce community.</p>\n\n"
+ },
+ {
+  "id": 10694,
+  "author": "Top 5 Things I Can't Compromise On In Web Development : Scott Muc",
+  "url": "http://scottmuc.com/blog/development/top-5-things-i-can-t-compromise-on-in-web-development/",
+  "date": "2008-11-28T01:45:59Z",
+  "kind": "pingback",
+  "html": "<p>[...] really don't need to say much about this because Mike Schinkel has already said it all. We've been contemplating the use of SWFAddress as a method of deep linking because the new Radio 3 [...]</p>\n\n"
+ },
+ {
+  "id": 12672,
+  "author": "travesti",
+  "url": "http://www.viptravesti.com",
+  "date": "2008-12-04T00:08:57Z",
+  "html": "<p><a href=\"http://www.viptravesti.com/\" rel=\"nofollow ugc\">travesti</a></p>\n\n"
+ },
+ {
+  "id": 14591,
+  "author": "Good practice with URLs « Infoneed - Meeting users’ information needs",
+  "url": "http://infoneed.wordpress.com/2009/01/06/good-practice-with-urls/",
+  "date": "2009-01-06T22:18:30Z",
+  "kind": "pingback",
+  "html": "<p>[...] Well Designed URLs are beautiful - Mike Shenkel [...]</p>\n\n"
+ },
+ {
+  "id": 16349,
+  "author": "Tims Blog » Blog Archive » One more",
+  "url": "http://caphrim.net/tim/?p=421",
+  "date": "2009-02-07T15:27:09Z",
+  "kind": "pingback",
+  "html": "<p>[...] well designed urls are beautiful [...]</p>\n\n"
+ },
+ {
+  "id": 33737,
+  "author": "Nevyn",
+  "date": "2009-10-13T10:18:27Z",
+  "html": "<p>Hmm, the first URL in this article is 404'ing?</p>\n\n"
+ },
+ {
+  "id": 33749,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-10-13T16:47:13Z",
+  "html": "<p>@Nevyn: Point taken!  Fixed.</p>\n\n"
+ },
+ {
+  "id": 35413,
+  "author": "Dan T.",
+  "url": "http://dan.tobias.name/",
+  "date": "2009-11-09T21:07:01Z",
+  "html": "<p>Ironically enough, several of the links here are now 404s, and one seems to go to a different article entirely in the blog being linked to.  It seems even the people you cite as having good ideas in this area didn't necessarily follow best practices in the subsequent development of their sites.</p>\n\n"
+ },
+ {
+  "id": 35420,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-11-09T22:50:06Z",
+  "html": "<p>@Dan T.: Too true. Longevity is one of the most difficult aspects of URL design.</p>\n\n"
+ },
+ {
+  "id": 40799,
+  "author": "Freaking Wildchild",
+  "url": "http://www.gowildchild.com",
+  "date": "2010-01-13T19:34:27Z",
+  "html": "<p>I've just been searching for some time for info about a well designed url; for a new system I'm creating (in Perl) which will be used to promote (aspirant) artists of any kind..</p>\n\n<p>I'm still not completely done with some issues like spaces, since I'm wondering how to change the dreadfull %20 into something nice without loosing too much of the original title/artist/album name where spaces get used.</p>\n\n<p>I could change spaces to dashes like \"this-could-be-a-cool-title\" but also to \"this+could+be+a+good+title+too\"; the expense would be with which character I want to loose to add spaces in a neat manner...</p>\n\n"
+ },
+ {
+  "id": 40827,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-01-14T00:22:52Z",
+  "html": "<p>Hey @Wildchild,  Definitely use dashes. Pluses are spaces encoded so if the URL is decoded and displaced somewhere it could \"break.\"  Dashes, definitely.</p>\n\n"
+ },
+ {
+  "id": 49939,
+  "author": "escort bayan",
+  "date": "2010-04-04T15:18:19Z",
+  "html": "<p>Ironically enough, several of the links here are now 404s, and one seems to go to a different article entirely in the blog being linked to. It seems even the people you cite as having good ideas in this area didn’t necessarily follow best practices in the subsequent development of their sites.</p>\n\n"
+ },
+ {
+  "id": 49987,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-04-05T20:32:44Z",
+  "html": "<p>@escort bayan:  Yes it's ironic, but it shows how hard longevity can be in URL design. It also shows how few software stacks place emphasis on URL design, though it is getting much better.</p>\n\n"
+ },
+ {
+  "id": 54961,
+  "author": "cam filmi",
+  "url": "http://www.camfilmi.biz",
+  "date": "2010-07-01T10:07:04Z",
+  "html": "<p>What is URL Design?</p>\n\n"
+ },
+ {
+  "id": 54991,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-07-01T19:21:23Z",
+  "html": "<p>Hi @cam:</p>\n\n<p>Thanks for asking. Simply put, URL Design is working to ensure that URLs are structured for human comprehension and consumption rather than URLs as a programmer's convenience and afterthought.</p>\n\n<p>Hope this helps.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 55574,
+  "author": "escdyyg",
+  "date": "2010-07-14T01:04:26Z",
+  "html": "<p>In my new framework I made sure the urls are as clean as possible. Plus I never allow filetypes, which are ugly (ie .html .do .jsp) but only clean words. REST is definitely the way to go.</p>\n\n"
+ },
+ {
+  "id": 70487,
+  "author": "Firma Rehberi",
+  "url": "http://www.firmalarturkiye.net",
+  "date": "2011-02-12T11:37:05Z",
+  "html": "<p>Ironically enough, several of the links here are now 404s, and one seems to go to a different article entirely in the blog being linked to. It seems even the people you cite as having good ideas in this area didn’t necessarily follow best practices in the subsequent development of their sites.</p>\n\n"
+ },
+ {
+  "id": 70509,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2011-02-12T17:36:22Z",
+  "html": "<p>@Firma Rehberi - Thanks for commenting.</p>\n\n<p>Yes, it is very sad that people and companies do not respect the ideal immutability of the URL.</p>\n\n<p>-Mike</p>\n\n<p>P.S. I left your SEO link, which I normally wouldn't, but you made an applicable comments so I did.</p>\n\n"
+ },
+ {
+  "id": 856175,
+  "author": "Onurkan idaci",
+  "url": "https://www.onurkanidaci.com",
+  "date": "2022-02-06T09:26:30Z",
+  "html": "<p>In my new framework I made sure the urls are as clean as possible. Plus I never allow filetypes, which are ugly (ie .html .do .jsp) but only clean words. REST is definitely the way to go.</p>\n\n"
+ }
+]

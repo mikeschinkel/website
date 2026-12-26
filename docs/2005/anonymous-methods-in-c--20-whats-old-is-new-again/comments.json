@@ -1,0 +1,14 @@
+[
+ {
+  "id": 15852,
+  "author": "Yoel",
+  "date": "2009-01-30T19:17:18Z",
+  "html": "<p>Hi Mike..<br>\nHahaha.. I was surprised in a good way when i found you got a blog...<br>\nI've been holding on to your book for the last 6 months or so because I got an assignment (the subject is named Programming language and paradigms) to write a report on Clipper programming language and its features and stuff... <br>\nSurprisingly enough your book is the only book on Clipper (programming langauge) that i can find in 4 libraries of major universities in Western Australia (well the web catalogs said so). But your book is a great reference... and got some stuff from your blog to... don't worry I do proper reference for them..</p>\n\n<p>Thanks so much man....</p>\n\n<p>Cheers.</p>\n\n"
+ },
+ {
+  "id": 576510,
+  "author": "Jeff Winchell",
+  "date": "2015-09-24T20:13:15Z",
+  "html": "<p>Reason 1 violates the Pragmatic (or eXtreme) Programmer that says to not write a function that is only used once and don't go the reuse route even when it is used twice (even though you might wince).</p>\n\n<p>Reason 3 falls apart once Reason 1 is discarded</p>\n\n<p>Reason 2 - I don't understand the tracking need. If methods are well-named (either initially or through refactoring), the methods are highly cohesive and have low coupling (and the point at the top is observed) ,then these need to track seems to disappear.</p>\n\n"
+ }
+]

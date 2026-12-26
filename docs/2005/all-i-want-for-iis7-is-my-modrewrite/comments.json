@@ -1,0 +1,22 @@
+[
+ {
+  "id": 331,
+  "author": "noreply",
+  "date": "2005-11-18T03:53:26Z",
+  "html": "<p>I had the privelge of meeting with Bill Staples the product manager of IIS 7 and he did mention that he would entertain this idea as one of the ship-to modules that come out with IIS 7. I mentioned specifically mod rewrite capability and he did mention it.</p>\n\n<p>The promising thing is that with IIS 7, I believe this type of functionality will be easy to incorporate since you will be able to &quot;compile&quot; modules (your .NET application) into IIS.</p>\n\n"
+ },
+ {
+  "id": 547,
+  "author": "Cheeso",
+  "url": "http://blogs.msdn.com/DotNetInterop",
+  "date": "2008-06-18T15:27:55Z",
+  "html": "<p>As of May 2008, this feature showed up in IIS7 !</p>\n\n<p>blog post:<br>\nhttp://blogs.iis.net/bills/archive/2008/05/31/urlrewrite-module-for-iis7.aspx</p>\n\n<p>feature overview:<br>\nhttp://learn.iis.net/page.aspx/460/using-url-rewrite-module/</p>\n\n"
+ },
+ {
+  "id": 549,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2008-06-18T21:48:33Z",
+  "html": "<p>Hey noreply: Thanks for the comments but sorry for no reply back then. Because of using dasBlog I never saw your comment until today when Cheeso commented.</p>\n\n<p>Hey Cheeso: Thanks for the comments and the links. But as of about May 2007, a year earlier, I gave up on the Microsoft development and web hosting platform and have not looked back.  Yes in a vacuum it looks great but you can see some of my rants that led up to this decision at http://mikeschinkel.com/blog/tags/microsoft/</p>\n\n<p>I'm now working with Apache, PHP, and MySQL and could not be happier.  So many of the things about the MS platform that I had to beg and weedle and then workaround because MS didn't feel it important enough for over 10+ years to address (or in many cases still haven't) are just there on the AMP platform because of all those who need something someone almost always raises their hands (metaphorically) and just does it.</p>\n\n<p>As an aside, while I'm not a pro open-source zealot I am finding that once open-source technologies reaches a certain level of market and technical maturity it is simply impossible for commercial solutions to effectively compare or compete.</p>\n\n"
+ }
+]

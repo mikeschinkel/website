@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean URLs in dasBlog | Mike Schinkel</title>
+<meta name="description" content="After many long years of being annoyed by the URLs for dasBlog, I finally decided to spend the several hours required to fix them. I am using ISAPI Rewrite which I’ve spoken about …">
+<link rel="canonical" href="https://mikeschinkel.com/2006/clean-urls-in-das-blog/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Clean URLs in dasBlog">
+<meta property="og:description" content="After many long years of being annoyed by the URLs for dasBlog, I finally decided to spend the several hours required to fix them. I am using ISAPI Rewrite which I’ve spoken about …">
+<meta property="og:url" content="https://mikeschinkel.com/2006/clean-urls-in-das-blog/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2006/clean-urls-in-das-blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Clean URLs in dasBlog">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2006-11-22T23:54:02-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Nov 22, 2006">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2006</span>
+    <h1>Clean URLs in dasBlog</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2006-11-22" data-pagefind-meta="iso[datetime]">November 22, 2006</time>
+      <span data-pagefind-meta="read">5 min read</span>
+      
+      <span data-pagefind-meta="topic"><a href="/archive/topics/web/">Web</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2006 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p>After many long years of being annoyed by the URLs for dasBlog, I finally decided to spend the several hours required to fix them. I am using <a href="https://web.archive.org/web/20070207042047/http://wiki.welldesignedurls.org/ISAPI_Rewrite">ISAPI Rewrite</a> which I&rsquo;ve spoken about in the past to allow me to clean up the URLs for my blog here that is running dasBlog.</p>
+<p>The solution is no where near perfect; I would need to dasBlog team&rsquo;s help to improve it, but here is the ISAPI Rewrite rule set I used complete with a bit if explanation:</p>
+<blockquote>
+
+<figure class="code" data-lang="text">
+<div class="ch" data-pagefind-ignore="all"><span class="fn"></span><span class="lang"></span><button class="copy" type="button" hidden>Copy</button></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">### www.mikeschinkel.com/blog/
+</span></span><span class="line"><span class="cl">[ISAPI_Rewrite]
+</span></span><span class="line"><span class="cl">#Leave these alone
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/(*.).(gif|jpg|png|css|js)$ [I,L] #dasBlog needs these to have .aspx extensions
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/Login.aspx$ [I,L]
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/Edit(.*).aspx$ [I,L] #Don&#39;t rewrite anything in the admin subdir so I don&#39;t have to test it.
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/admin/(*.)$ [I,L] #Fix searching to work within subdirectories (i.e. like categories)
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/(.+)/?SearchView.aspx?(.*)$ /blog/search/?$2 [I,RP]
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/search/?(.*) /blog/SearchView.aspx?$1 [I,L] #If it has a parameter, pass it thru
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/(.*).aspx?(.*)$ [I,L] #Specific rule for categories - THIS IS CASE SENSITIVE!
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/CategoryView,category,(.*).aspx$ /blog/category/$1/ [I,RP]
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/category/([^/]+)/?$ /blog/CategoryView.aspx?category=$1 [I,O,L] #Specific rule set for cleaning up the disclaimer page
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/FormatPage.aspx?path=siteConfig/disclaimer.format.html$ /blog/disclaimer/ [I,CL,RP]
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/disclaimer/?$ /blog/FormatPage.aspx?path=siteConfig/disclaimer.format.html [I,CL,L] #Specific rule set for cleaning up the /Default.apx home page
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/Default.aspx$ /blog/ [I,CL,RP] #General rule to removed ASPX and ASHX extensions from and files (CDF.ashx is a specific)
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/Permalink.aspx?title=(.*)$ /blog/$1/ [I,CL,RP]
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/(.*).(aspx|ashx)$ /blog/$1/ [I,CL,RP]
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/(cdf|microsummary)/ /blog/$1.ashx [I,CL,L]
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/([^/]+)(/?)$ /blog/$1.aspx [I,CL,L] #Somewhat general rule to clean the Rss and Atom URLs (&#34;R&#34;&amp;&#34;A&#34; in GetRss and GetAtom must be capitalized)
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/SyndicationService.asmx/Get(Rss|Atom)$ /$1/ [I,CL,RP]
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/rss/$ /blog/SyndicationService.asmx/GetRss [I,L]
+</span></span><span class="line"><span class="cl">RewriteRule ^/blog/atom/$ /blog/SyndicationService.asmx/GetAtom [I,L]</span></span></code></pre></div>
+</figure></blockquote>
+<p>The following are my comments explaining what I did and why:</p>
+<ul>
+<li>Any line that starts with a hash (&quot;#&quot;) is a comment.</li>
+<li>The caret (&quot;^&quot;) and the dollar sign (&quot;$&quot;) in each rewrite rule denotes the beginning and ending of the URL. This way it won&rsquo;t match just a portion of the URL. I used it to ensure it didn&rsquo;t match URLs I didn&rsquo;t expect it to match.</li>
+<li>The square-bracket enclosed characters at the end of each rewrite rule are directives.</li>
+</ul>
+<!--THE END-->
+<ul>
+<li><strong>I</strong> - Ignore case, i.e. match an incoming url with usser case &ldquo;.ASPX&rdquo; even if the rule referenced it as lowercase &ldquo;.aspx&rdquo;</li>
+<li><strong>RP</strong> - Permanent Redirect. This doesn&rsquo;t rewrite but instead redirects which allows ugly clicked links to be made pretty in the browser URL box, although it does slow page load because it takes two round trips to the server instead of one. This permanent redirect should tell Google and others that the old ugly URL has been replaced by the new clean URL. If the dasBlog developers would put in an options for &ldquo;Clean URLs with ISAPI Rewrite&rdquo; then they could generate these clean URLs and the lines with RP would not be needed.</li>
+<li><strong>CL</strong> - Convert to lower. URLs should ideally be in lowercase. I plan write a blog post at <a href="https://web.archive.org/web/20070121060133/http://blog.welldesignedurls.org/" title="The Well Designed Urls Initiative Blog">blog.welldesignedurls.org</a> in the future to explain why. <strong>NOTE</strong>: All rules with CL are paired with an RP as the only reason to convert to lowercase is because of a redirect.</li>
+<li><strong>L</strong> - Last rule; this stops the scanning of rules and makes this the last rule processed. These are the real rewrite rules. Without the &ldquo;L&rdquo; ISAPI Rewrite would loop indefinitely of the way I am first redirecting to a clean URL and then rewriting back to the ugly URL.</li>
+<li>The rule with (gif|jpg|png|css|js) just simply says &ldquo;Don&rsquo;t change anything for URLs ending in .GIF, .JPG, .PNG, .CSS, and .JS, and stop processing rules right now.&rdquo; The &ldquo;$&amp;&rdquo; just provides a copy of the URL.</li>
+<li>The next two do the same for Login.aspx and Edit(.*).aspx:</li>
+</ul>
+<!--THE END-->
+<ul>
+<li><strong>Login.aspx</strong> - I couldn&rsquo;t get Login.aspx to work correctly during rewriting and wasn&rsquo;t sure if it was dasBlog battling Firefox&rsquo;s caching or what, so rather than stress over it I just didn&rsquo;t worry about it.</li>
+<li><strong>Edit(.*).aspx</strong> - The are the admin URLs that I didn&rsquo;t really need to rewrite (although I would have liked to) but I ignored them so I didn&rsquo;t have to debug them.</li>
+<li><strong>/Admin/(.*)</strong> - This I also ignored so I wouldn&rsquo;t have to debut.</li>
+<li><strong>CategoryView</strong> - This is where it gets interesting. The dasBlog developers chose a novel strategy for rewriting the category URL (not sure why.) The category URLs take the form /blog/CategoryView,category,{category-name}.aspx where {category-name} is the name of the category you see in the category list on the side bar. But if you type in this URL it works too: /blog/CategoryView.aspx?category={category-name} but only if {category-name} is in the exact case as presented on the sidebar (i.e. &ldquo;dasBlog&rdquo; not &ldquo;Dasblog&rdquo; or &ldquo;dasblog&rdquo;). That means I can&rsquo;t use lowercase, which I&rsquo;d prefer, but at least I can get the Category URLs clean if not both lowercase by default and case-sensitive.</li>
+<li><strong>Disclaimer</strong> - The next is just cleaning up the disclaimer URL to be only /blog/disclaimer/</li>
+<li><strong>Default.aspx</strong> - This just gets rid of the Default.aspx which is linked form my blog title.</li>
+<li><strong>Parmeters (?)</strong> - Again, rather than do a lot of debugging, I decided to pass anything with a parameter. Later I might try to tackle cleaning these up like Search.aspx</li>
+<li><strong>Trailing Slashes</strong> - Note that I use the syntax &ldquo;/?&rdquo; for matching incoming URLs. The &ldquo;?&rdquo; matches zero or one occurances so this allows me to match both URLs like &ldquo;/blog/disclaimer/&rdquo; and &ldquo;/blog/disclaimer&rdquo;.</li>
+</ul>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/blogs/">Blogs</a><a href="/archive/tags/dasblog/">dasBlog</a><a href="/archive/tags/isapi-rewrite/">ISAPI Rewrite</a><a href="/archive/tags/url-design/">URL Design</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2006/clean-urls-in-das-blog/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

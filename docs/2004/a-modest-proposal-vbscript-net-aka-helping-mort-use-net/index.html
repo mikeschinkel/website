@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Modest Proposal: VBScript.NET, aka &#34;Helping Mort use .NET&#34; | Mike Schinkel</title>
+<meta name="description" content="As I alluded to in my recent essay on Transitionality, this is the essay which proved one of the main catalysts for me to start blogging. But first a bit about the alternate title. …">
+<link rel="canonical" href="https://mikeschinkel.com/2004/a-modest-proposal-vbscript-net-aka-helping-mort-use-net/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="A Modest Proposal: VBScript.NET, aka &#34;Helping Mort use .NET&#34;">
+<meta property="og:description" content="As I alluded to in my recent essay on Transitionality, this is the essay which proved one of the main catalysts for me to start blogging. But first a bit about the alternate title. …">
+<meta property="og:url" content="https://mikeschinkel.com/2004/a-modest-proposal-vbscript-net-aka-helping-mort-use-net/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2004/a-modest-proposal-vbscript-net-aka-helping-mort-use-net.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Modest Proposal: VBScript.NET, aka &#34;Helping Mort use .NET&#34;">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2004-03-11T04:59:33-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Mar 11, 2004">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2004</span>
+    <h1>A Modest Proposal: VBScript.NET, aka &#34;Helping Mort use .NET&#34;</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2004-03-11" data-pagefind-meta="iso[datetime]">March 11, 2004</time>
+      <span data-pagefind-meta="read">20 min read</span>
+      
+      <span data-pagefind-meta="topic"><a href="/archive/topics/programming/">Programming</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2004 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p>As I alluded to in my recent essay on <a href="/2004/developer-tools-need-transitionality/">Transitionality</a>, this is the essay which proved one of the main catalysts for me to start blogging. But first a bit about the alternate title.</p>
+<p><strong>So <a href="http://blogs.msdn.com/ericlippert/archive/2004/03/02/82840.aspx#Mort">Who is Mort</a>, you ask?</strong></p>
+<p>I referenced him w/o explaining in my prior essay, though I linked to his &ldquo;creator&rdquo; <a href="http://blogs.msdn.com/ericlippert/">Eric Lippert’s blog</a> for those who take matters into their own hands when presented with ambiguity. Mort, according to Eric, is &ldquo;<em>the professional line-of-business programmer who lacks a degree in computer science but has a great deal of familiarity with Office and VBA, and who typically writes productivity applications shared amongst his coworkers.</em>.</p>
+<p><strong>Should Mort be allowed in Club .NET?</strong></p>
+<p>This essay is about how .NET currently excludes Mort from Club .NET and I make a proposal to Microsoft, or whomever, for how we could easily let Mort in the club’s back door without spoiling the club and having all the cool people get disgusted and leave to crash another club, like Club Java. According to Eric the &ldquo;cool people (my term) are <a href="http://blogs.msdn.com/ericlippert/archive/2004/03/02/82840.aspx#Elvis">Elvis</a> (the professional application developer) and <a href="http://blogs.msdn.com/ericlippert/archive/2004/03/02/82840.aspx#Einstein">Einstein</a> (the expert on object-oriented architectures and/or low-level bit twiddling.)</p>
+<p><strong>And now what appears to be real brown nosing (but isn’t, honest!)</strong></p>
+<p>As an aside, I have to say that Eric’s blog is probably my current favorite blog. I particularly like his post on <a href="http://blogs.msdn.com/ericlippert/archive/2004/03/08/86177.aspx">The Fundamental Question of Biology</a> where he questions the wisdom of the world view that asks &ldquo;<em>If I put these two life forms in a jar, which one wins?</em>&rdquo; (maybe he’s been paying attention to the US political process as of late?) At one point he concludes &ldquo;<em>The two things in the jar don&rsquo;t have to eat each other, they can work together.</em> On decision making, he states &ldquo;<em>but please make your decisions based on a dispassionate evaluation of the pros and cons, not misinformation and myths.</em> If only the rest of the world could be so rational. Refreshing.</p>
+<p><strong>Let’s Focus Now…A Kindler, Gentler IDE</strong></p>
+<p>The first time these thoughts crossed my mind what when I read <a href="https://web.archive.org/web/20040215205648/http://sqljunkies.com/weblog/donkiely/">Don Kiely’s</a> article <a href="https://redmondmag.com/articles/2004/01/01/navigate-the-road-to-whidbey.aspx">Navigate the Road to Whidbey</a> on <a href="http://www.ftponline.com/">FTPOnline</a>. The article’s intro summary was:</p>
+<blockquote>
+<p><em>&ldquo;The next version of VS.NET includes a plethora of enterprise and RAD features, but the tool remains geared more toward higher-end than occupational programmers.&rdquo;</em></p>
+</blockquote>
+<p>In the article Don went on to say:</p>
+<blockquote>
+<p><em>&ldquo;On the downside, I suspect that Whidbey will benefit higher-end users and leave programming novices even further behind…There are a lot of new features that target less experienced developers, but you still must have a good understanding of the .NET Framework and the various related tools to be productive with Whidbey, even in VB.NET.&rdquo;</em></p>
+</blockquote>
+<p>I thought about Don’s words and it occurred to me that what was needed for the <em>occupational programmer</em> (somewhere between Mort and Elvis, in my opinion) was not VS.NET but instead a new and much simpler entry-level IDE. I shot Don an email detailing this idea, but never heard back. (I’m sure it got caught in his spam-filter; Don’s not the kind of guy to ignore an email. Well, are you Don? :) But, I didn’t follow up either; too many things to do, too little time.</p>
+<p><strong>VB6+ Maybe?</strong></p>
+<p>Then more recently <a href="https://web.archive.org/web/20040206144245/http://www.vbroadhouse.com/">Bill McCarthy</a> also on <a href="http://www.ftponline.com/">FTPOnline</a> wrote the guest opinion <a href="https://redmondmag.com/articles/2004/03/01/its-time-for-vb6.aspx"><em>It&rsquo;s Time for VB6+</em></a> which got me thinking again. In this article Bill opines that:</p>
+<blockquote>
+<p><em>&ldquo;Microsoft’s end (of) mainstream support for VB6 in March 2005 (will leave) VB6 developers having their applications stranded.&rdquo;</em></p>
+</blockquote>
+<p>Bill feels:</p>
+<blockquote>
+<p><em>&ldquo;Microsoft&rsquo;s loyal customers deserve better. They deserve another version of VB6. I&rsquo;d call it VB6Plus, VB6+ for short.&rdquo;</em></p>
+</blockquote>
+<p>He further:</p>
+<blockquote>
+<p><em>&ldquo;envisions VB6+ as an upgrade to VB6 that bridges the gap with VB.NET. You would create VB6+ projects in the Visual Studio .NET IDE, enabling you to work on both VB6 and VB.NET projects as part of a unified solution.&rdquo;</em></p>
+</blockquote>
+<p>He continues on in his article explaining his proposal in depth and making very good points.</p>
+<p>Like Don’s article, Bill’s got me thinking. However, my thoughts about Bill’s specific proposal were unfortunately:</p>
+<blockquote>
+<p>&ldquo;<em>Great idea! &hellip; Ain’t gonna happen.</em>&rdquo;</p>
+</blockquote>
+<p>As we all know, Microsoft abhors backtracking, and I think Microsoft would see VB6+ as backtracking. It certainly wouldn’t be built on their newer .NET architectures. So though I think it would be really great if Bill proposal were to see the light of day, I’m not holding my breath.</p>
+<p><strong>Call in the Cavalry Instead!</strong></p>
+<p>Rather than a full fledged VB6+ to solve the dilemma Bill’s editorial attempts to address, maybe Microsoft should deploy half its <a href="http://www.microsoft.com/services/microsoftservices/default.mspx">Microsoft Consulting Services</a> army in service of customers with major VB6 applications that need to move to .NET. They could do all the heavy lifting to determine what, in the real world, it takes to convert a VB6 app. And from those experiences they could create the <em>VB6 to VB.NET Conversion Kit</em> kind of like the old Windows NT 4.0 Option Pack.</p>
+<p>They could even recruit the services of 3rd party vendors to help. And the results might even deliver in part what Bill envisions for VB6+. But the kit wouldn’t be on the scale of releasing a backward stepping product, so it wouldn’t require the same polish (or resources), and it wouldn’t have any of the negative PR implications of a VB6+ (I can just hear Scott McNeely at the next JavaOne now &ldquo;<em>.NET sucked so bad they had to go back to VB6!</em> Better to avoid that one.)</p>
+<p>Anyway, back on topic, Bill’s editorial once again had me thinking about the need for a simpler entry into .NET. .NET is such a wonderful platform, but it just takes too damn long to become reasonably productive. But I didn’t email Bill as I’ve never met him personally, and, well, I was just too busy.</p>
+<p><strong>Better Late than Never</strong></p>
+<p>About the time Bill’s article came out, I started on the first full re-architecture of our websites in well over 5 years (I know, I know, I’m embarrassed; what can I say?) Part of the reason we waited so long was we wanted to move to .NET, but hadn’t been able to get over the hump. <em>(Remember, as I said,</em> <a href="https://de.wikipedia.org/wiki/Mort,_Elvis,_Einstein"><em>I am Mort</em></a> <em>&ndash; you may need to get your browser to translate this.)</em> Sure, we could have built a hacked together ASP.NET website, but I wanted an <em>architected</em> ASP.NET website, and I just couldn’t get it done part-time.</p>
+<p><strong>I just don’t like ASP.NET. There, I said it.</strong></p>
+<p>I alluded to it in my earlier essay but my collective experience with ASP.NET has me finally admitting to myself that I really don’t like ASP.NET. Don’t get me wrong; I <em>absolutely love</em> .NET in general. But a few small design decisions that permeate almost every aspect ASP.NET are, for me, the &ldquo;<em>too many cooks that spoil the broth.</em> That doesn’t mean I don’t think many aspects of ASP.NET are great, but its hard to enjoy the fabulous view when downwind of the chicken farm.</p>
+<p>So what exactly are the decisions with which I have issue? I’d really love to go into them now, but they deserve a full essay on their own, complete with at least one other essay as background. I’ll just have to leave that subject for another day. I hope from this admission my inbox doesn’t runneth over with nasty-grams; if I’ve angered anyone please let me first write my justifications because slamming me.</p>
+<p><strong>ASP with .NET Objects, what a combination!</strong></p>
+<p>Anyway, in building our new website infrastructure (which unfortunately is still not fully live yet) we decided to go with a .NET middle-tier and backend objects, and use ASP with VBScript objects for the front-end. Though it sounds quite bizarre, it has worked quite well, actually.</p>
+<p>This process has had me pushing VBScript quite hard, hence one reason I’ve been enjoying Eric Lippert’s blog so much. I’ve created a pretty nice class library in VBScript, and I’ll post many of the classes showing what I’ve learned if I get much call for it.</p>
+<p>But the one thing I haven’t been able to do well is ensure good error reporting when my class library is misused. There are several things that conspired against me; lack of &ldquo;proper error handling, inability to access the call stack programmatically, and no way to test for a match in the number of parameters between caller and called routine. In some cases I can&rsquo;t trap for errors which requires my class library user to delve deep into the guts of the library code and trace back to realize that it was just a simple parameter mismatch; what a waste of time! But I digress.</p>
+<p>The reason I went into so much depth about our new website architecture is to emphasize my recent in-depth exposure to <em>both</em> .NET objects and VBScript on the same project. This experience added to my thoughts about the need for an easier route to .NET and what that route ideally might be.</p>
+<p><strong>Too much of a good thing?</strong></p>
+<p>Though I absolutely love the robustness features of .NET; the type safety, the namespace hierarchy, attributes, versioning, and so on, I also really like programming in VBScript because when I’m tired and just want to get something done so I can move on to that next urgent item that just hit my desk, VBScript doesn’t take that much effort.</p>
+<p>But whenever possible (i.e. on any non-legacy code) I do use Option Explicit for VBScript, and would declare variable types if given the option. But sometimes it’s nice that I don’t have to. Sometimes it’s nice not to have to understand the type conversions. Sometimes it’s nice not to have to figure out how to get files into streams, or streams into text, or which collection to use. Especially if you are Mort and you just want to get something done.</p>
+<p>But even though I am Mort, I’d like to do it the best way. In some cases I just don’t know how to yet. If I have to spend too much time learning before I can be productive, I’ll never do it the best way, let alone do it at all!</p>
+<p><strong>Is .Net Deficient?</strong></p>
+<p>Then <a href="https://web.archive.org/web/20040402081130/http://weblog.infoworld.com/udell/">Jon Udell</a> of <a href="http://www.infoworld.com/">InfoWorld</a>, one for whom I’ve grown to have much respect of late, wrote an article entitled <a href="https://www.infoworld.com/article/2665243/application-development/does--net-have-a-dynamic-language-deficiency-.html"><em>Does .Net have a dynamic-language deficiency?</em></a> which added to my thought on how to empower Mort to use .NET.</p>
+<p>In his article Jon states:</p>
+<blockquote>
+<p><em>&ldquo;Often labeled &ldquo;&hellip;scripting languages and regarded as useful mainly for data mining and automated system administration, their well-kept secret is that these highly-productive languages power more mission-critical services than enterprises like to admit. The .Net world lacks a(n) &hellip; equivalent.</em>&rdquo;</p>
+</blockquote>
+<p>He goes on to further state:</p>
+<blockquote>
+<p><em>&ldquo;Despite lots of second-guessing, there’s no consensus that the CLR is inherently unfriendly to dynamic languages &hellip; Such projects always seem to spring from an inspired individual or small team. In fact, Microsoft has such a team. It created JScript .Net, the most dynamic of Microsoft’s .Net languages. But JScript .Net is the unloved stepsister of C# and VB .Net. Dynamic languages are rooted in a culture that is simply not indigenous to Redmond. That may change, but for the time being, the future of dynamic languages in .Net lies with non-Microsoft innovators.&rdquo;</em></p>
+</blockquote>
+<p>That reminded me of talks I’d had with Paul Lamoreux and Jonathan Hooten of <a href="">Sapien</a>, publisher of <a href="">PrimalScript</a> and <a href="">PrimalCode</a>. The former is a text editor for scripters (VBScript, Jscript, etc.) and the latter is a lightweight alternative to Visual Studio.NET. They confided in me that, whereas the latter hadn’t met their sales expectations, the former sells like hotcakes. Their primary market for PrimalScript? Networks administrations writing stuff like ADSI code.</p>
+<p>Let’s ask ourselves: are network administrators going to buy VS.NET and learn to program ADSI in .NET? Heck no! A net admin is a Mort too. What else is clear: they aren’t buying PrimalCode to switch to .NET either. PrimalCode is lighweight compared to VS.NET, but it&rsquo;s still the same languages: C# and VB.NET. And it is still hard. Network admin scripters have been disenfranchised by .NET. All Morts have been disenfranchised by .NET.</p>
+<p>Anyway, reading Jon’s article and comparing to my conversations with Sapien and my earlier thoughts on Don’s and Bill’s article it hit me clear as day: <em>What .NET needs is a VBScript.NET!</em> I shot off an email to Jon with the idea, and a mentioned I&rsquo;d possibly post &ldquo;<em>on a future blog</em> and he replied: &ldquo;<em>Great, post it and I&rsquo;ll link to it!</em> (Jon, its here now; where&rsquo;s that link? :) (There you have it; the foot-in-mouth that actually got me started down this blog-of-no-return! Well, anyway…</p>
+<p>A few days later I was talking to <a href="https://web.archive.org/web/20040325202845/http://scoble.weblogs.com/2004/03/07.html">Robert Scoble</a> with the goal of telling him VBScript.NET idea, and besides suggesting a few Softies to ping on the subject (Eric Lippert being one), he shamed me into starting the blog! So here I am.</p>
+<p><strong>What is VBScript.NET?</strong></p>
+<p>Finally to the meat. I can envision you probably have a preconceived notion about what would be VBScript.NET. That’s not what I’m envisioning! Seriously though, I’m not exactly envisioning VBScript ported to.NET. Instead I’m thinking of a dialect of VB.NET. This dialect would be designed to be as easy as possible yet would still ultimately be 100% .NET compatible.</p>
+<p>When I emailed Eric Lippert, he answered with a long and detailed reply telling me how my email &ldquo;<em>brings back many fond memories</em> and how a group of Softies had considered VBScript.NET at length but buried it for numerous reasons prior to asking anyone in management to champion the idea. He even went on to say he</p>
+<blockquote>
+<p><em>&ldquo;Actually spent a weekend writing a parser (in C#) that takes any currently legal VBScript program and translates it into a VB.NET program!&rdquo;</em></p>
+</blockquote>
+<p>We discussed for a few more emails, but in final he said</p>
+<blockquote>
+<p>&ldquo;<em>I don&rsquo;t think you&rsquo;re likely to find anyone who&rsquo;d be willing to champion this cause to management.&rdquo;</em></p>
+</blockquote>
+<p>Bummer.</p>
+<p><strong>But wait!</strong></p>
+<p>What Eric and his team pursued was porting VBScript to .NET. That is <em>explicitly</em> <strong>not</strong> what I’m proposing. Instead what I’m proposing is a <strong>new</strong> dialect of VB.NET that has only the flavor of old VBScript but borrows the name because VBScript&rsquo;s lineage as-it-exists-today is essentially neutered, using the name has a nice orthoginality to it, and finally using the name lets VBScript live on, albeit in a new form.</p>
+<p>I’m proposing a VBScript.NET that is not designed to be compatible, but designed to provide &ldquo;<em>transitionality</em> (see <a href="/2004/developer-tools-need-transitionality/">previous essay</a>) from beginning scripter to expert VB.NET developer. Backward compatibility be damned.</p>
+<p><strong>What is VBScript.NET? Revisited.</strong></p>
+<p>I envision VBScript.NET to be a simplified dialect of VB.NET that is fully upward compatible with VB.NET (i.e. VBScript.NET would run any valid VB.NET code, but not vice versa.)</p>
+<p>VBScript.NET would <strong>not</strong> be implemented as a <em>pre-preprocessor</em>. Instead, VBScript.NET would have a full lexical parser that would read VBScript.NET code, perform analysis, and then decorate the parse tree with that required to generate valid VB.NET code. VBScript.NET would make well defined assumptions anywhere it allowed the programmer to be ambiguous, something VB.NET only does sparingly.</p>
+<p>VBScript.NET would take most of the difficultly out of learning .NET, and a current VBScript programmer could learn it in an afternoon. What do I think makes programming in.NET difficult when compared to using a scripting language like current VBScript? The following:</p>
+<ul>
+<li><strong>The Common Language Runtime</strong> - The CLR is a very rich object-oriented library that is beautifully designed with an incredible level of power. But it is <em>overwhelming</em> for Mort to learn when all Mort wants to do is just accomplish one little task, like reading from a text file.</li>
+<li><strong>IMPORTS statements</strong> - The Namespace hierarchy is a beautifully elegant implementation that helps manage the tremendous complexity of the CLR combined with third party components, and developer’s own components, but it is <em>overwhelming</em> for the novice to understand what is where in what namespace and in what DLL.</li>
+<li><strong>Data-type declaration and CType() conversions</strong> - The rich collection of data types and the type safety in .NET is brilliantly implemented and ensures the vast majority of code has been verified correct at compile time which is essential for hugely complex enterprise level applications. But for the net admin trying to write some ADSI code to create 100 new AD user accounts, it is <em>overwhelming</em>.</li>
+<li><strong>Project Files and Entity Declarations</strong> - The project structure in VS.NET and the requirement for entity declarations (class, sub, function, etc.) really helps manage code on large projects, but is <em>overwhelming</em> when all someone wants to do is execute five lines of code.</li>
+</ul>
+<p>Did you happen to notice the repetition of the word &ldquo;<em>overwhelming</em>?&rdquo; I thought so.</p>
+<p>How would we eliminate the things that make diving into .NET difficult for Mort? In the following manner:</p>
+<ul>
+<li>
+<p>VBScript.NET would have a <strong>Namespace called Microsoft.VBScript</strong> which would be automatically IMPORTed and would contain essentially all the same functionality that VBScript contains by default. Developers could use the IMPORT statement for other namespaces, but if they are using VBScript.NET in the same manner people use VBScript today, they would almost never have to.</p>
+</li>
+<li>
+<p>VBScript.NET would also provide a <strong>Simplified Type System</strong> to provide a half step between no typing and full typing:</p>
+<ul>
+<li>
+<ul>
+<li><strong>VBScript.String</strong> (same as System.String),</li>
+<li><strong>VBScript.TrueFalse</strong> (maps to System. .Boolean; could also be called VBScript.Boolean),</li>
+<li><strong>VBScript.DateTime</strong> (same as System.DateTime),</li>
+<li><strong>VBScript.Number</strong> (morphs between VBScript.Integer and VBScript.Real based on need),</li>
+<li><strong>VBScript.Integer</strong> (same as System.Int32),</li>
+<li><strong>VBScript.Real</strong> (same as System.Double),</li>
+<li><strong>VBScript.Money</strong> (compatible to System.Decimal)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>VBScript.NET <strong>would not require project files or even entity declarations</strong>. VBScript.NET would execute lines of code without the need for Sub or Function, or Class declarations. An option to generate the VB.NET output showing how VBScript.NET wrapped the code in declarations would give transitionality to help Mort increase his .NET skills.</p>
+</li>
+<li>
+<p>Like VB.NET without Option Explicit, VBScript.NET <strong>would not require variable declarations</strong>. However, when the lexical analyzer found undeclared variables, it would automatically declare in the resultant VB.NET form in the most local scope. An option to generate the VB.NET output with the undeclared variable shown to be declared as it was assumed declared would aid transitionality helping the beginner become better.</p>
+</li>
+<li>
+<p>Like VB.NET without Option Strict, VBScript.NET <strong>would not require data-type declarations</strong>. However, when the lexical analyzer found un-typed variables or non-explicit type conversions, it would respectively declare in the resultant VB.NET form as object unless if could determine the exact data type, or it would implement the assumed type conversion. An option to generate the VB.NET output with un-typed variables and type conversions shown as assumed would provide transitionality to aid in helping the newbie learn..</p>
+</li>
+</ul>
+<p><strong>Surely <em>something</em> will be difficult?</strong></p>
+<p>Probably the most difficult implementation detail would be simulating the Execute(), ExecuteGlobal(), and Eval() functionality. Assuming 100% compatibility is not an issue, I believe the essense of the functionality Execute(), ExecuteGlobal(), and Eval() could be addressed by reflection and delegates, possibly by providing both VBScript and VB.NET some simplified syntax for in-line delegates (i.e. essentially anonymous functions.)</p>
+<p><strong>How would VBScript.NET be delivered?</strong></p>
+<p>Minimally, VBScript.NET script would simply be implemented in a pair of console apps called cscriptnet.exe or wscriptnet.exe in the same manner as VBScript. By default they would simply execute any .VBSX file given, but would have command line switches to allow compilation to DLL and generation of the VB.NET code it created behind-the-scenes. Assuming certain rules were followed, VBScript.NET DLLs could be used by any .NET language. If not, they could only be used by another VBScript.NET script. They could even be implemented such they would throw an error with a detailed error message if an unsafe call was attempted.</p>
+<p><strong>What about an IDE?</strong></p>
+<p>Eric Lippert told me about the Visual Studio .NET IDE: &ldquo;<em>I&rsquo;m a professional developer ON THE VS TEAM and I don&rsquo;t know what half of that stuff is for. It&rsquo;s like an airplane cockpit.</em> when he described what he thought the team could do to improve it. I completely agree; VS.NET is just too damn hard for Mort. Ideally, Microsoft would position VS.NET as the &ldquo;<em>Professional Developer’s IDE</em> and create a new IDE for VBScript.NET that is super simple to use without most of the bells and whistles of Visual Studio.NET. This IDE would also ideally be free like WebMatrix (maybe it would even be WebMatrix?)</p>
+<p>While I’m envisioning, I’d like this IDE to let me highlight lines of code in a script and just run them with a keystroke just like one can do using SQL Query Analyzer. This IDE would behind-the-scenes wrap that highlighted code in a &ldquo;Sub Main&rdquo;, call the codedom to compile it, then load the IL to execute it. This IDE, unlike SQL Query Analyzer, would also follow the file open/save/close metaphor like any other text editor.</p>
+<p>Further the IDE could generate the behind-the-scenes VB.NET by having the user simply highlight the code and press a hot key. Options would be copy-to-clipboard, replace highlighted VBScript.NET code with VB.NET code, or create in another window. This would be an enormously helpful transitionality feature for teaching Mort how to become a better .NET programmer.</p>
+<p><strong>But isn’t 100% Compatibility with VBScript a Must?</strong></p>
+<p>Clearly to provide 100% compatibility with VBScript would be a huge effort in development but even more so in testing. But contrary to Eric Lippert’s assertion, I don’t think that level of compatibility is needed. After all, the smaller the project, the easier it is to port and/or rewrite, and by its very definition most VBScript apps are pretty small. Sure there are some pretty large VBScript code bases for ASP websites, but most of that code is going to be very straightforward VBScript. The remained shouldn’t be hard to isolate. This differs from VB6-to-VB.NET where practically everything changed; the Ruby forms model disappeared and in its place appeared WinForms. Big difference.</p>
+<p>If you consider the goals I’m setting forth for VBScript.NET -– providing an easy entry into .NET for the occupational programmer, and a transitional path to allow them to grow their skills over time -– ensuring compatibility with VBScript.NET is not really a requirement, is it?</p>
+<p>There would be those who complain. There always are. But what programmer has <em>never</em> refactored code and not broken code on which a prior version depended? You can rarely significant improve old code without breaking something. Breaking old VBScript is a small price to pay, especially given the birth of VBScript.NET wouldn&rsquo;t require old VBScript to go away. Heck, VBScript.NET could be configured to be an Active Scripting Host so it could call VBScript in the rare case compatibility with some language features was absolutely required.</p>
+<p>Compared to the number of VB6 apps in current use, the difficulty to port them to .NET, and their collective value to their owners, I would assert there would be orders of magnitude less problem with having a VBScript.NET that is not compatible with past versions of VBScript then there was with VB.NET.</p>
+<p><strong>What’s the likelihood?</strong></p>
+<p>Now that I’ve provided my visions for VBScript.NET you may ask: What’s the chance? Well, Eric already prepped me that there are few Softies likely to champion the idea. But I’m hoping that’s because they viewed it as moving VBScript to .NET and not as a VIP pass to Club .NET for our old friend Mort. Maybe this essay will change their mind?</p>
+<p>But probably not. (That is unless of course this essay becomes overwhelming the most popular essay among Microsoft developers in blogspace, and a groundswell of support arises to demand that Bill Gates himself bless VBScript.NET. But then I doubt that too.)</p>
+<p>Or maybe Sapien will grab the bait and update PrimalCode to offer VBScript.NET support?</p>
+<p>Or maybe some other vendor will grab this ball and run with it? Hmm. I dunno.</p>
+<p>Eric did say:</p>
+<blockquote>
+<p>&ldquo;<em>I still have the source code for the VBScript .NET lexer/parser around. Maybe some day I&rsquo;ll see if I can give that thing away in case anyone is interested. It would make an interesting series of blog entries.&rdquo;</em></p>
+</blockquote>
+<p>That’s probably the best chance. Anyone want get Eric&rsquo;s source, to band together, and start an open source project at <a href="https://web.archive.org/web/20031001185337/http://www.gotdotnet.com/community/workspaces/">GotDotNet</a> called VBScript.NET? Whose with me&hellip;?</p>
+<p><strong>In a Nutshell. Or am I just Nuts?</strong></p>
+<p>So that’s it, in a nutshell. Well, a really big nutshell. Don’t know what anyone else thinks about this proposal, or if there is any chance it or even any of the features I mention will ever see the light of day, but if nothing else, I’ve enjoyed the brain dump. If you’ve got comments, please post or email as I would love to hear them.</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/dotnet/">DotNet</a><a href="/archive/tags/microsoft/">Microsoft</a><a href="/archive/tags/tools/">Tools</a><a href="/archive/tags/transitionality/">Transitionality</a><a href="/archive/tags/vb-dotnet/">VB.net</a><a href="/archive/tags/vbscript-dotnet/">VBScript.net</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(10)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-2">
+  <div class="who">Sean Malloy<time datetime="2004-03-12T00:36:25Z">Mar 12, 2004</time></div>
+  <p>Mike,</p>
+
+<p>I agree with the ASP.NET comments. I don't like it either. I use it, but I'm always left with the &quot;There has to be somehting better&quot;. So I've started working on another web framework for .NET...</p>
+
+<p>I really like the ideas about VBScript.NET... We have a few apps running on NT4 boxes, which would not be upgraded to 2k, so we couldn't run asp.net on them.. So we started writing .NET Assembluies and generating type libs for them, and using the COM Interfaces within ASP code, and it was ABSOLUTELY GREAT, all the power of .NET and the framework, and none of the ASP.NET stress of wondering when your events are firing and what not!</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-3">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-03-12T05:22:25Z">Mar 12, 2004</time></div>
+  <p>Thanks Sean.  I'm seriously thinking about creating an alternate webframework for .NET.  My name: AAlt (Asp.net ALTernative).  Of course, I don't mind that it would index at that top of any list...</p>
+
+<p>But seriously, if I find enough people interested, maybe we can start a project at GotDotNet?</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-4">
+  <div class="who">Joku<time datetime="2004-03-14T02:43:40Z">Mar 14, 2004</time></div>
+  <p>Sounds good, but the syntax should not be too hardcoded, it should be able to use c# like brackets // etc, there are some minority of people who do not like Python/Delphi/VB for some syntax and visual appeal related reasons. I like script languages with power, say Perl/PHP/some minority languages. If i was calling the shots, i'd take C#, have the best things of VB.NET in it, and make the compiler bit more smarter, like if (!somevar) instead of if (somevar == null) etc small things.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-6">
+  <div class="who"><a href="http://www.gendotnet.com" rel="nofollow ugc">Kathleen Dollard</a><time datetime="2004-03-14T16:24:42Z">Mar 14, 2004</time></div>
+  <p>Mike,</p>
+
+<p>You missed the most valuable reason to do this. I actually hate the very idea of script, well, except where it can benefit me a lot.</p>
+
+<p>The Immediate (command) window of Visual Studio .NET in both designtime and break mode.</p>
+
+<p>Kathleen</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-7">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-03-14T20:38:06Z">Mar 14, 2004</time></div>
+  <p>Not sure I understand the point Kathleen.  The most valuable reason to create VBScript.NET is the Immediate window of VS.NET?  Please clarify.</p>
+
+<p>Also, why do you hate the idea of script?  I guess I'm trying to learn your definition of &quot;script&quot; as I need that to understand that to respond.  BTW, my bias is that I'd much prefer to use VBScript.NET than VBScript because the former would be based on VB.NET, and the later is a non-compatible dialect of VB6.  My bias would be to see any expertise in &quot;script&quot; be upwards compatible with a full .NET language (anyone for C#Script?)  See my earlier post on &quot;Transitionality.&quot;</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-8">
+  <div class="who">Miguel<time datetime="2004-03-26T01:26:52Z">Mar 26, 2004</time></div>
+  <p>I agree that we need some equivalent of VBScript.NET (I would question some of your specific suggestions/examples but that's just detail). It is maybe something that could be implemented outside of Microsoft? - there is an interesting example on the Code Project website(http://www.codeproject.com/useritems/DotNetScript.asp) that, although it doesn't provide much of the fucntionality that a VBScript.NET host should have, is a possible starting point for a simple VBScript.NET compiler/host.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-9">
+  <div class="who"><a href="/blog/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2004-05-12T02:45:00Z">May 12, 2004</time></div>
+  <p>&gt;&gt; It is maybe something that could be implemented outside of Microsoft?</p>
+
+<p>Quite possibly it could. Of course it wouldn't get the traction nor the universal attention if done by someone outside of Microsoft, which is why I think MS needs to do it.  Maybe it could be done as an open source project on GotDotNet.com and get enough traction that MS would start promoting it and/or take it over (assuming MS had the blessing of the creators to take it over.)</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-10">
+  <div class="who"><a href="http://none" rel="nofollow ugc">Jay Adams</a><time datetime="2005-12-02T02:16:18Z">Dec 2, 2005</time></div>
+  <p>I just came across this article while doing my ritual &quot;vbscript.net&quot; Google search. It's nice to see people having the same desire to move forward with .NET, but not sacrifice the simplicity and power of VBScript. Things like Monad sound cool, but would have been better suited for vbscript.net in my opinion. Then again, I'm still mad about the lack of support for vbscript in other browsers.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-11">
+  <div class="who">Michael Pyles<time datetime="2007-01-20T20:28:46Z">Jan 20, 2007</time></div>
+  <p>There is a need for a &quot;bridge&quot; between classic ASP and ASP.NET web applications.  In the corporate world, where web applications can number in the hundreds of thousands of lines of code, moving to ASP.NET is a daunting task.  At the same time, customers and management want products running on .NET.  VBScript.NET would provide a &quot;bridge&quot; to allow a rapid port of an existing classic ASP application to ASP.NET.  Thereafter, the strategy would be to dismantle the ported application and gradually convert it into a top to bottom true ASP.NET + ATLAS application.  The advantages would be:<br>
+1. that classic ASP apps could be ported quickly to satisfy the demands of customers and management that that app runs on the .NET framework<br>
+2. staff could get their feet wet in .NET over time, thus mitigating risk of mistakes that could be made when rearchitecting a product from scratch.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-33684">
+  <div class="who"><a href="http://aspclassiccompiler.codeplex.com/" rel="nofollow ugc">Li Chen</a><time datetime="2009-10-11T17:03:41Z">Oct 11, 2009</time></div>
+  <p>Mike, I encountered this very interesting blog post while I am working on a VBScript.net compiler and ASP Classic Compiler. As this post is over 5 years old, I wonder how many people would still be interested in VBScript.net or VB6+. Please take a look of our project site at http://aspclassiccompiler.codeplex.com/ and provide us your feedback (insight). Thanks.</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2004/a-modest-proposal-vbscript-net-aka-helping-mort-use-net/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

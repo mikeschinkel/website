@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP&#39;s Composer is the worst tool, but it is the best we&#39;ve got | Mike Schinkel</title>
+<meta name="description" content=" “Democracy is the worst form of government except for all those other forms that have been tried.”
+Winston Churchill, plagiarized
+Composer for PHP is much like democracy, except …">
+<link rel="canonical" href="https://mikeschinkel.com/2019/php-composer-is-worst-tool-but-best-we-got/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="PHP&#39;s Composer is the worst tool, but it is the best we&#39;ve got">
+<meta property="og:description" content=" “Democracy is the worst form of government except for all those other forms that have been tried.”
+Winston Churchill, plagiarized
+Composer for PHP is much like democracy, except …">
+<meta property="og:url" content="https://mikeschinkel.com/2019/php-composer-is-worst-tool-but-best-we-got/">
+<meta property="og:type" content="article"><meta property="og:image" content="https://mikeschinkel.com/images/2019/05/gabriel-barletta-566-unsplash-e1558952358587.jpg">
+<meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2019-05-27T10:31:19Z"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:May 27, 2019">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2019</span>
+    <h1>PHP&#39;s Composer is the worst tool, but it is the best we&#39;ve got</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2019-05-27" data-pagefind-meta="iso[datetime]">May 27, 2019</time>
+      <span data-pagefind-meta="read">9 min read</span>
+      <span data-pagefind-meta="origin">Originally on mikeschinkel.org</span>
+      <span data-pagefind-meta="topic"><a href="/archive/topics/programming/">Programming</a> · <a href="/archive/topics/wordpress/">WordPress</a> · <a href="/archive/topics/criticism/">Criticism</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2019 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  <img class="feat" src="/images/2019/05/gabriel-barletta-566-unsplash-e1558952358587.jpg" alt="" decoding="async">
+  <blockquote>
+<p>&ldquo;Democracy is the worst form of government except for all those other forms that have been tried.&rdquo;</p>
+<p><a href="https://www.nytimes.com/2017/02/14/opinion/dont-quote-them-on-it.html"><em>Winston Churchill, plagiarized</em></a></p>
+</blockquote>
+<p><a href="https://getcomposer.org/">Composer for PHP</a> is much like democracy, except for there are no others.</p>
+<p>So I have always hated Composer, for many reasons. And my views on Composer <a href="https://www.smashingmagazine.com/2019/03/composer-wordpress/">are admittedly</a> in <a href="https://web.archive.org/web/20190718214755/https://www.pmg.com/blog/composer-and-wordpress/">stark contrast</a> with <a href="https://medium.com/@halles/wordpress-composer-git-1ccf29a9827a">many others</a> who <a href="https://composer.rarst.net/">absolutely love</a> it <a href="https://web.archive.org/web/20190512224302/http://selfteach.me/install-wordpress-plugins-composer/">in the</a> WordPress <a href="https://tommcfarlin.com/setting-php-and-composer-in-mamp/">developer community.</a> And <a href="https://roots.io/using-composer-with-wordpress/%EF%BF%BD">there</a> currently <a href="https://github.com/wodby/wordpress-composer%EF%BF%BD">exist</a> many <a href="https://deliciousbrains.com/using-composer-manage-wordpress-themes-plugins/%EF%BF%BD">articles</a> on <a href="https://salferrarello.com/install-wordpress-with-composer/%EF%BF%BD">how to</a> use <a href="https://easyengine.io/tutorials/composer-wordpress/getting-started%EF%BF%BD">Composer</a> for <a href="http://selfteach.me/install-wordpress-plugins-composer/%EF%BF%BD">WordPress</a> developers.</p>
+<p>My views, however, are not completely uncommon; there are at least a few others with whom I am <a href="https://wptavern.com/i-love-composer-i-love-wordpress-but-i-object-to-a-marriage">aligned on opinions</a> related to <a href="https://web.archive.org/web/20200923142857/https://wppusher.com/blog/a-warning-about-using-composer-with-wordpress/">using Composer with WordPress</a>.</p>
+<p>Still, I use it for Composer with practically every WordPress project I have worked on in recent years simply because nothing better exists, and it is better than nothing.</p>
+<p>And I have even <a href="https://github.com/wplib/wp-composer-dependencies">created</a> several <a href="https://github.com/wplib/wp-composer-installers">open-source</a> projects to <a href="https://github.com/wplib/packagist-requestor">support</a> working with Composer, albeit mostly to address its many downsides.</p>
+<p>So why do I dislike Composer for use with WordPress so much? Let me count the ways:</p>
+<h2 id="1-ill-suited-architecture-assumptions">1. Ill-suited architecture assumptions</h2>
+<p>While Composer is good for projects using PHP frameworks like Laravel (<em>(though it is still not great)</em> , it sucks for WordPress as it is far too opinionated and <em><strong>its opinions don&rsquo;t align well with WordPress&rsquo;</strong></em> architecture and use-cases.</p>
+<h2 id="2-ignores-wordpress-target-users">2. Ignores WordPress&rsquo; target users</h2>
+<p>Composer is designed to be used by <em><strong>developers and/or devops</strong></em> to build all the dependencies for a PHP project into a complete solution <em>prior to deployment</em> to a web server (in a website context, of course, <em>which is what compares to WordPress.</em>) This is in stark contrasts with how WordPress was designed to be used as WordPress allows <em><strong>end-user administrators</strong></em> to download, install, activate, deactivate and uninstall and delete plugins and themes throughout the hosted life of the site.</p>
+<h2 id="3-requires-non-standard-directories">3. Requires non-standard directories</h2>
+<p>For Composer to <strong>compose WordPress core</strong>, you cannot use WordPress&rsquo; standard directory layout with WordPress files and directories like <code>wp-load.php</code>, <code>wp-admin</code>, <code>wp-includes</code> and <code>wp-content</code> all in the webroot. Instead you must <strong>move WordPress to its own subdirectory</strong>, except for <code>wp-content</code> which cannot be in the same subdirectory as the rest of WordPress.</p>
+<p>Here is <a href="https://markjaquith.wordpress.com/2012/05/26/wordpress-skeleton/">one example layout</a>, and is the layout I have used in client projects for years.</p>
+<p>To be fair, this is a WordPress problem not really a Composer problem, but when used together it becomes a problem of using Composer with WordPress.</p>
+<h3 id="managed-wordpress-hosts-frequently-dislike-non-standard-layouts">Managed WordPress hosts frequently <em>&ldquo;dislike&rdquo;</em> non-standard layouts</h3>
+<p>The upshot is many managed WordPress host assume the standard directory structure, and which in most places you can change them doing so is <a href="https://github.com/pantheon-systems/WordPress">swimming upstream</a>, if not <a href="https://wpengine.com/">impossible</a>. Which means you need to have a build solution which can transform your layout for deployment, and it means your production site will be running a subtly different layout from your local development <em>(you do develop locally, right?)</em></p>
+<h3 id="more-plugins-and-themes-have-bugs-with-non-standard-wordpress">More plugins and themes have bugs with <em>&ldquo;non-standard&rdquo;</em> WordPress</h3>
+<p>Further — and to be fair I have not seen this as often — but plugins which were not tested with a non-standard layout can occasional exhibit subtle or even overt bugs which running in a non-standard environment.</p>
+<p>Chalk this to up mostly annoyance, much like the annoyance produced by developers who write plugins and themes with <code>WP_DEBUG</code> set to <code>false</code>. But I digress&hellip;</p>
+<h2 id="4-psr-1--psr-4-no-good-for-wordpress">4. PSR-1 / PSR-4 no good for WordPress</h2>
+<p>Further, Composer assumes use of a <a href="https://www.php-fig.org/psr/psr-1/">PSR-1</a> or <a href="https://www.php-fig.org/psr/psr-4/">PSR-4</a> autoloader, which is not aligned with WordPress&rsquo; architecture, an architecture that expects plugins and themes to be self-contained entities. Composer on the other hand <strong>wants to install all PHP classes in a</strong> <code>/vendors</code> <strong>directory</strong>, which what <a href="https://www.php-fig.org/psr/psr-1/">PSR-1</a> and <a href="https://www.php-fig.org/psr/psr-4/">PSR-4</a> expect and thus what Composer supports.</p>
+<p>This unfortunately means that none of the classes in WordPress core, the theme, or any of the plugins can be autoloaded via the <code>autoloader.php</code> file Composer generates.</p>
+<h2 id="5-plugins-and-themes-duplicate-autoloader">5. Plugins and themes duplicate autoloader</h2>
+<p>Compounding the issue is when a plugin and/or theme developer chooses to use use <a href="https://www.php-fig.org/psr/psr-1/">PSR-1</a> or <a href="https://www.php-fig.org/psr/psr-4/">PSR-4</a> to autoload the classes in their projects, they are contributing to a convoluted and <a href="https://web.archive.org/web/20190531164009/http://mouf-php.com/optimizing-composer-autoloader-performance"><strong>inefficient class autoloading scheme</strong></a> for any sites that use their plugin or theme.</p>
+<p>The autoloader.php that Composer generates can easily run 10 or 20 or more lines of code for each and every class it attempts to autoload. If your website has 25 plugins each of which that use a Composer autoloader then every time a new class need to be loaded your site might run upwards of 250 lines of code or more — and with <a href="https://bytes.com/topic/php/answers/10394-file_exists-expensive-performance-terms#post43836">lots of time consuming</a> <code>file_exists()</code> <a href="https://bytes.com/topic/php/answers/10394-file_exists-expensive-performance-terms#post43836">checks</a> — every time it needs to load a new class. <em>On each page load.</em></p>
+<p>Not to speak of the <a href="https://www.urbandictionary.com/define.php?term=pita">PITA</a> it can be to try and use <a href="https://www.youtube.com/watch?v=iSSjeelN5NU">XDEBUG</a> to work on a site that has so many PSR-1 / PSR-4 autoloaders.</p>
+<p>This, IMO, is madness.</p>
+<h2 id="6-unfortunate-composerjson-prerequisite">6. Unfortunate <code>composer.json</code> prerequisite</h2>
+<p>Besides the runtime issues with Composer, there are many issues with just using it. One of the worst things about using Composer is that <strong>every dependency is required to have its own</strong> <code>composer.json</code> <strong>file</strong> that defines the dependency, instead of just assuming a logical set of defaults for dependencies where the file is not included.</p>
+<h3 id="you-cant-compose-without-a-composerjson">You can&rsquo;t compose without a <code>composer.json</code></h3>
+<p>The upshot is you cannot use Composer to <em>&ldquo;compose&rdquo;</em> any dependency which was not explicitly prepared to be used with Composer.</p>
+<h3 id="you-cant-compose-from-wordpressorg">You can&rsquo;t compose from <a href="http://wordpress.org">wordpress.org</a></h3>
+<p>And perfect examples are every plugin and theme available for download via <a href="http://wordpress.org">wordpress.org;</a> they cannot be composed from their repo URLs with Composer because very few have <code>composer.json</code> files included.</p>
+<h3 id="you-cant-compose-most-repos-from-githuborg">You can&rsquo;t compose most repos from <a href="http://wordpress.org">github.org</a></h3>
+<p>Another example are WordPress plugins and themes hosted on Github. From what I have witnessed at best about only one (1) in five (5) of these plugins and themes are packaged with a <code>composer.json</code> file.</p>
+<p>At the time of this writing, googling for &ldquo;<code>site:github.com wordPress plugin</code>&rdquo; resulted in <a href="https://github.com/Mailtrain-org/mailtrain-wordpress-plugin">seven</a> (7) <a href="https://github.com/mailgun/wordpress-plugin">links</a> to <a href="https://github.com/fastly/WordPress-Plugin">actual</a> WordPress <a href="https://github.com/sailthru/sailthru-wordpress-plugin">plugins</a> of which <a href="https://github.com/poetapp/wordpress-plugin">only</a> <a href="https://github.com/manton/jsonfeed-wp">two</a> had <code>composer.json</code> files. <em>(And given that so many WordPress developers call using Composer a &ldquo;best practice&rdquo; I would has assumed better adherence for the plugins listed on Google&rsquo;s first <a href="https://moz.com/learn/seo/serp-features">SERP</a>.)</em></p>
+<p>Worse, in my experience getting most any of those developers to acknowledge a simply pull request to add a <code>composer.json</code> file let allow accept it is an exercise in futility most of the time.</p>
+<h3 id="yes-wpackagist-exists-for-wordpressorg-plugins">Yes WPackagist exists for <a href="http://wordpress.org">wordpress.org</a> plugins&hellip;</h3>
+<p>Fortunately for those using Composer with WordPress there is the intermediary <a href="https://wpackagist.org/">WPackagist.org</a> which adds the necessary <code>composer.json</code> file to WordPress.org&rsquo;s plugins and themes.</p>
+<p>WPackagist was set up by <a href="https://outlandish.com/">Outlandish</a> and from what I have witnessed most WordPress developers who use Composer have projects that depend upon WPackagist.</p>
+<h3 id="though-not-for-github-plugins-or-themes">&hellip;though not for GitHub plugins or themes&hellip;</h3>
+<p>Unfortunately though, WPackagist does not help for any of those plugins on GitHub without a <code>composer.json</code>.</p>
+<h3 id="and-what-happens-if-wpackagist-goes-away">&hellip;and what happens if WPackagist goes away?</h3>
+<p>Which brings up a very interesting concern. What happens to all those project using Composer that has their dependencies pointing to WPackagist when Outlandish gets tired of funding the free WPackagist service?</p>
+<p>Or what happens it Outlandish gets acquired, and its new owners do not see the value in continuing to fund this endeavor?</p>
+<p><a href="https://www.phrases.org.uk/bulletin_board/58/messages/1344.html">Inquiring minds want to know</a>&hellip;</p>
+<h2 id="7-configuring-composerjson-a-nightmare">7. Configuring <code>composer.json</code> a nightmare</h2>
+<p>Configuring a working <code>composer.json</code> is not for the faint of heart. When I originally tried to use Composer — probably around seven (7) years ago — I continued revisiting it for <strong>months before I was finally able to get a</strong> <code>composer.json</code> <strong>file that worked</strong> for one of my project.</p>
+<h3 id="you-must-fight-composer-to-write-dependencies-where-they-need-to-be">You must fight Composer to write dependencies where they need to be</h3>
+<p>The first issue was trying to get Composer to work with the directory structure needed by WordPress, specially trying to get plugins and themes to be placed in their respective directories. Because the defaults Composer assumes, you must duplicate dependency info with a non-obvious syntax in order to achieve a working <code>composer.json</code> file to place plugins and themes correctly, and especially for placing plugins in the <code>/mu-plugins/</code> directory.</p>
+<h3 id="duplication-thy-name-is-composer">Duplication, thy name is Composer</h3>
+<p>The next issue is that Composer <strong>loves</strong> to force you to duplicate information, as I alluded to above.</p>
+<p>In a <code>composer.json</code> file if you have a dependencies hosted in a Git repository you need to specify not only the dependency in a <code>&quot;require&quot;</code> section but also list the Git URL in a <code>&quot;repositories&quot;</code> section, and for WordPress must-use plugins you also have to reference in a <code>&quot;extra&quot;</code> section.</p>
+<p>Not only is this tedious and annoying, it is also error problem, and difficult to figure out if you do not have a lot of experience with Composer.</p>
+<h3 id="version-constraints-giveth-and-they-taketh-away">Version constraints giveth, and they taketh away</h3>
+<p>The final issue here is that Composer supports what they call <em>&ldquo;version constraints&rdquo;</em> which are implemented using <a href="https://getcomposer.org/doc/articles/versions.md">a very terse and impossible to memorize syntax</a>, at least for me. And it is not like I have not tried.</p>
+<p>The problem with version constraints, especially when you are trying to set up a working <code>composer.json</code> file the first time for a project is that you can easily create one that Composer won&rsquo;t work with, and the <a href="https://stackoverflow.com/questions/42926574/composer-cant-install">error</a> <a href="https://stackoverflow.com/questions/29526344/cannot-update-project-with-composer">messages</a> are so <a href="https://stackoverflow.com/questions/32365889/i-upload-a-package-to-packagist-org-and-why-i-cant-require-it">cryptic</a> as to be <a href="https://stackoverflow.com/questions/33915523/packagist-laravel-package-composer-could-not-find-package">peak</a> the <a href="https://stackoverflow.com/questions/43915153/error-when-installing-uberproxy-phpclient-using-composer">blood</a> <a href="https://stackoverflow.com/questions/47050781/composer-require-could-not-find-package">pressure</a> of even the <a href="https://stackoverflow.com/questions/52144063/composer-require-could-not-find-package-could-not-find-package-did-you-mean-t">calmest</a> of <a href="https://stackoverflow.com/questions/52579633/cannot-install-jacquestvanzuydam-laravel-firebird-via-composer">individuals</a>.</p>
+<h3 id="yes-you-can-figure-it-out-but-should-it-be-this-hard">Yes you can figure it out, but should it be this hard?</h3>
+<p>Sure, after you spend an inordinate amount of time learning how Composer works these become less problematic. But then consider if you add someone to your team who has not already spent that time to learn Composer your organization will likely have to pay for them to generate enough experience for them to get past these kind of issues with Composer, too.</p>
+<h2 id="the-emperor-has-no-clothes">The Emperor has no clothes</h2>
+<p><em>(As I wrap up this post I feel I have forgotten to include at least one addition significant point, but at the moment I can&rsquo;t think of it. If I do think of something else, I will probably amend this point to include it later.)</em></p>
+<p>Anway, based on all the above — in my opinion — there is simply too large of an <a href="https://devblogs.microsoft.com/oldnewthing/20180123-00/?p=97865">impedance mismatch</a> for Composer to be considered a great tool for working with WordPress.</p>
+<p>But what else can are we as WordPress developers to do? Time will tell I guess&hellip;</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/composer/">Composer</a><a href="/archive/tags/php/">PHP</a><a href="/archive/tags/wordpress/">WordPress</a><a href="/archive/tags/essay/">Essay</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(6)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-799">
+  <div class="who"><a href="https://davemackey.net/" rel="nofollow ugc">Dave Mackey</a><time datetime="2020-01-15T16:02:44Z">Jan 15, 2020</time></div>
+  <p>Thanks for your article. I'm currently working with an existing WordPress plugin project that uses Composer and have been feeling quite moronic over my struggles to get the plugin capable of running unit tests.</p>
+
+<p>I've done it a million different ways, posted questions on SO, overcome one obstacle only to immediately run into another...and it isn't done yet...but now at least, I know I'm not just being obtuse (right? :)).</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-981">
+  <div class="who"><a href="/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2020-03-02T00:43:58Z">Mar 2, 2020</time></div>
+  <p>@Dave Mackey,</p>
+
+<p>Absolutely. IMO it is Composer that is obtuse, not you!</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-926">
+  <div class="who"><a href="http://www.supremesearch.net" rel="nofollow ugc">Sheron Dienhart</a><time datetime="2020-02-17T01:32:05Z">Feb 17, 2020</time></div>
+  <p>Incredible points. Sound arguments. Keep up the great work.</p>
+
+
+  <div class="replies">
+<div class="cmt" id="comment-982">
+  <div class="who"><a href="/" rel="nofollow ugc">Mike Schinkel</a><time datetime="2020-03-02T00:45:44Z">Mar 2, 2020</time></div>
+  <p>@Sheron Dienhart — thanks.</p>
+
+
+</div>
+
+  </div>
+</div>
+
+      
+<div class="cmt" id="comment-1731">
+  <div class="who">Tanya Myoko<time datetime="2020-08-27T22:24:41Z">Aug 27, 2020</time></div>
+  <p>I hate composer. I hate that so much relies on it. And I hate that it wants to load everything all at once. I only need to load HTML2PDF at very specific times, it doesn't need loading everytime a page opens</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-2055">
+  <div class="who">composer is the worst<time datetime="2020-10-22T22:25:41Z">Oct 22, 2020</time></div>
+  <p>You are so right. The worst part it's a huge memory hog and will frequently not work due to running out of memory.</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2019/php-composer-is-worst-tool-but-best-we-got/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

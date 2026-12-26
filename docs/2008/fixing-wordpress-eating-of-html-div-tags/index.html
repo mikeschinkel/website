@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixing WordPress&#39; Eating of HTML div Tags | Mike Schinkel</title>
+<meta name="description" content="
+I should have known that not all would be rosy in my move to WordPress. It seems that core WordPress’ default implementation of TinyMCE consumes &lt;div&gt; tags in hand-coded HTML …">
+<link rel="canonical" href="https://mikeschinkel.com/2008/fixing-wordpress-eating-of-html-div-tags/">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.min.97af6235c6e2b3137cef56e42756d6dfb6ba525eacf8a4298ae726d792ef96b6.css" integrity="sha256-l69iNcbisxN871bkJ1bW37a6Ul6s&#43;KQpiucm15LvlrY=">
+<link rel="preload" href="/fonts/source-code-pro-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Mike Schinkel" href="https://mikeschinkel.com/index.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="webmention" href="https://webmention.io/mikeschinkel.com/webmention">
+<link rel="me" href="https://about.me/mikeschinkel">
+<link rel="me" href="https://bsky.app/profile/mikeschinkel.com">
+<link rel="me" href="https://www.facebook.com/mikeschinkel/">
+<link rel="me" href="https://github.com/mikeschinkel">
+<link rel="me" href="https://www.linkedin.com/in/mikeschinkel">
+<link rel="me" href="https://x.com/mikeschinkel">
+<meta property="og:site_name" content="Mike Schinkel">
+<meta property="og:title" content="Fixing WordPress&#39; Eating of HTML div Tags">
+<meta property="og:description" content="
+I should have known that not all would be rosy in my move to WordPress. It seems that core WordPress’ default implementation of TinyMCE consumes &lt;div&gt; tags in hand-coded HTML …">
+<meta property="og:url" content="https://mikeschinkel.com/2008/fixing-wordpress-eating-of-html-div-tags/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mikeschinkel.com/cards/2008/fixing-wordpress-eating-of-html-div-tags.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fixing WordPress&#39; Eating of HTML div Tags">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2008-06-14T14:09:01-05:00"><meta name="robots" content="index,follow">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h">
+  <div class="wrap">
+    <a class="brand" href="/">Mike Schinkel</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/blog/">Blog</a>
+      <a href="/how-to/">How-Tos</a>
+      <a href="/about/">About</a>
+      <a href="https://hire.mikeschinkel.com/">Resume</a>
+      <a class="icon-btn" id="searchBtn" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8L21.5 21.5"/></svg></a>
+      <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<main id="main">
+<article class="post is-archived" data-pagefind-body data-pagefind-filter="status:Archived" data-pagefind-meta="date:Jun 14, 2008">
+  <header>
+    <span class="kicker" data-pagefind-ignore>Archived · 2008</span>
+    <h1>Fixing WordPress&#39; Eating of HTML div Tags</h1>
+    <div class="meta" data-pagefind-ignore>
+      <time datetime="2008-06-14" data-pagefind-meta="iso[datetime]">June 14, 2008</time>
+      <span data-pagefind-meta="read">2 min read</span>
+      
+      <span data-pagefind-meta="topic"><a href="/archive/topics/web/">Web</a> · <a href="/archive/topics/wordpress/">WordPress</a></span>
+    </div>
+  </header>
+  
+  <aside class="post-note loud" data-pagefind-ignore="all"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5"/><path d="M5 9v11h14V9M10 13h4"/></svg>
+    <div><strong>From my post archive.</strong> Kept for posterity; it reflects 2008 and is not where my focus is today. <a href="/blog/">See current posts</a>.</div></aside>
+  
+  
+  
+  <p><a href="http://www.fckeditor.net/" title="FCKEditor - Web-based Javascript WYSIWYG textarea editor"><img src="/images/logos/fckeditor.logo.png" alt="FCK Editor Logo" width="226" height="57" class="align-none" loading="lazy"></a></p>
+<p><a href="https://web.archive.org/web/20080605034119/http://tinymce.moxiecode.com/"><img src="/images/logos/tinymce.logo.jpg" alt="TinyMCE Logo" width="97" height="59" class="align-none" loading="lazy"></a></p>
+<p>I should have known that not all would be rosy in my move to WordPress. It seems that core WordPress&rsquo; default implementation of <a href="https://web.archive.org/web/20080605034119/http://tinymce.moxiecode.com/">TinyMCE</a> consumes <code>&lt;div&gt;</code> tags in hand-coded HTML posts for breakfast, lunch, and dinner. That behavior has caused me no end of headache as I&rsquo;ve tried porting the HTML pages from my old completely hand-coded website as WordPress has mangling those finely-coded masterpieces <em>&lt;sic&gt;</em> beyond all normal recognition.</p>
+<p>A little googling and I uncovered <a href="https://web.archive.org/web/20080723214206/http://entirelysafeandfun.com/wp/2007/02/11/feature-request-trust/" title="(WordPress) Feature request: trust">lots</a> <a href="http://wordpress.org/support/topic/102799?replies=6" title="WP 2.1 - Posting Problem (from WordPress Forums)">of</a> <a href="https://web.archive.org/web/20080913230625/http://wordpress.org/extend/ideas/topic.php?id=437" title="Idea: Trust me when I edit HTML">discontent</a> on the topic along with a <a href="http://wordpress.org/support/topic/102799?replies=6#post-506773" title="Hacking WordPress&#39; tiny_mce_config.php and formatting.php">few</a> <a href="https://web.archive.org/web/20080527135510/http://wordpress.org/extend/ideas/topic.php?id=11&amp;page=3" title="(WordPress) Idea: Let us force a line break">hacks</a> and a <a href="http://blog.lioux.com/index.php/2007/11/19/trustworthy-xhtml-plugin/" title="Trustworthy XHTML Plugin for WordPress">hackish plugin</a>, none of which I really want to implement in given WordPress constant upgrade cycle. The suggestions to fix this in core were so well received that <a href="">I was surprised</a> that the topic does not appear to have been addressed by the core WordPress team.</p>
+<p>However, I was finally able to <a href="http://wordpress.org/support/topic/102799/page/2?replies=6#post-667929" title="Mention of Dean&#39;s FCKEditor for WordPress plugin">stumble upon</a> a plug-in called <a href="http://wordpress.org/extend/plugins/fckeditor-for-wordpress-plugin/" title="Dean&#39;s FCKEditor For Wordpress (Plugin)">Dean&rsquo;s FCKEditor For Wordpress</a> that appears like may solve the problem by simply replacing TinyMCE with <a href="http://www.fckeditor.net/" title="Javascript WYSIWYG Editor for Web Pages">FCKEditor</a>.  Don&rsquo;t know if this is going to be my panacea or not, but after installing it the first thing I notice is how FCKEditor&rsquo;s normal fonts are too small for my tastes (I guess I&rsquo;m going to have to dive in and figure out how to change that.)</p>
+<p>If Dean&rsquo;s plugin does <em>not</em> ultimate solve that problem I ran across two other plugins worth considering. The heavyweight <a href="http://dev.wp-plugins.org/wiki/TextControl" title="TextControl plugin for WordPress">TextControl Plugin</a> and the lightweight <a href="http://urbangiraffe.com/plugins/disable-wpautop/" title="Disable wpautop Plugin for WordPress">Disable wpautop Plugin</a>. I&rsquo;ll revisit this issue and those plugins in the future if the topic becomes obviously worth revisiting.</p>
+
+  
+  <nav class="tags post-tags" aria-label="Tags" data-pagefind-ignore="all"><a href="/archive/tags/blogging/">Blogging</a><a href="/archive/tags/fckeditor/">FCK Editor</a><a href="/archive/tags/html/">HTML</a><a href="/archive/tags/plugins/">Plugins</a><a href="/archive/tags/text-control/">Text Control</a><a href="/archive/tags/tinymce/">TinyMCE</a><a href="/archive/tags/wordpress/">WordPress</a><a href="/archive/tags/wpautop/">wpautop</a></nav>
+  
+<section class="comments" aria-label="Comments" data-pagefind-ignore="all">
+  <h2>Comments</h2>
+  <details class="legacy">
+    <summary>Legacy comments <span>(9)</span></summary>
+    <div class="cmts">
+      
+<div class="cmt" id="comment-692">
+  <div class="who">Ray<time datetime="2008-07-17T09:00:01Z">Jul 17, 2008</time></div>
+  <p>I've been tearing out what little hair I have left trying to get Wordpress to honour html code, particularly line breaks and paragraphs.<br>
+FCKEditor does the job and is a worthy replacement for the included TinyMCE.<br>
+I'm pleased I found this post, thanks.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-695">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2008-07-17T13:56:39Z">Jul 17, 2008</time></div>
+  <p>Heh. Yeah, you know I'm still having occasional trouble, and when I upgrade to 2.6 (very soon now) I fear that this won't work. Ah well, ain't being on bleeding edge grand?</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-720">
+  <div class="who"><a href="http://joebanks.com/" rel="nofollow ugc">Joe Banks</a><time datetime="2008-07-18T17:33:37Z">Jul 18, 2008</time></div>
+  <p>We've gone through a similar switch, from TinyMCE Advanced (which causes us additional issues with caching, esp. when we upgrade, being behind a slow-to-update proxy) to FCKEditor, due to the removal of P and BR tags and stripping/rewriting of code.</p>
+
+<p>Additionally, we now also use the Disable WPAUTOP by _default_.</p>
+
+<p>We love the button on the FCKEditor toolbar to "ShowBlocks," which we now turn "on" by default by editing the . Try it! It's the other toolbar button with a magnifying glass over a document (has a "" on the document). When selected, it shows you all your blocks: divs, pees, blockquotes.</p>
+
+<p>What we edited in Dean's FCK Editor plugin:</p>
+
+<p>1. fckeditor_for_wordpress/custom_config_js.php</p>
+
+<p>// Added these lines at bottom</p>
+
+<p>FCKConfig.FontFormats	= 'p;h3;h4;h5;h6;pre;address;div' ; // JHB3. Removes h1 and h2 from Formats. We don't use h1 and h2 in content; reserved for template layout only.</p>
+
+<p>FCKConfig.StartupShowBlocks = true ; // JHB3. This is great for visual editing!</p>
+
+<p>And then we customized our toolbar, removing references to font and sizes (not needed, with predetermined CSS).</p>
+
+<p>2. Then we edited the <br>
+fckeditor_for_wordpress/fckeditor/fckstyles.xml to replace those peskily annoying default styles with ones that make sense in our websites.</p>
+
+<p>The next thing we want to implement is how to easily import appropriate classes as styles in the toolbar. THAT is a useful feature of TinyMCE Advanced.</p>
+
+<p>However, we do see that the new version of TinyMCE Advanced, for WP 2.5 (so we'll use FCKEditor until we upgrade) only, allows you to disable WPAUTOP and keep your paragraphs. So we'll try it out, when we upgrade WP to 2.5.</p>
+
+<p>Please feel free to keep in touch for further questions.</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-727">
+  <div class="who"><a href="/2008/fckeditors-showblocks-feature-rocks/" rel="nofollow ugc">FCKEditor’s ShowBlocks Feature ROCKS! | MikeSchinkel.com</a><span class="kind">pingback</span><time datetime="2008-07-19T01:15:16Z">Jul 19, 2008</time></div>
+  <p>[...] WordPress&#8217; default TinyMCE editor eating my hand-coded HTML tags.&nbsp; Well Joe Banks left a great and detailed comment giving several tips including one about the ShowBlocks button. Unfortunately the default comment [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-728">
+  <div class="who"><a href="/" rel="nofollow ugc">MikeSchinkel</a><time datetime="2008-07-19T01:30:22Z">Jul 19, 2008</time></div>
+  <p>Joe: Many thanks for the comment; I definitely learned something as my follow-up post can attest! Agreed on the move to 2.5; if TinyMCE won't cause problems I'll stick with it because I like to work with what's standard as much as possible.</p>
+
+<p>Also, for other readers who were also curious of what the ShowBlocks button looks like, check it out here:</p>
+
+<p>http://mikeschinkel.com/blog/fckeditors-showblocks-feature-rocks/</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-3218">
+  <div class="who"><a href="http://empathik.com" rel="nofollow ugc">Joe Banks</a><time datetime="2008-09-16T18:08:59Z">Sep 16, 2008</time></div>
+  <p>Hi Mike,</p>
+
+<p>Funny thing. I came back here via Google, now that I've set-up some client sites with WP 2.6.x, and installing the preferred text editor plugin TinyMCEAdvanced. And doing a search for how to remove H1 and H2 from the Paragraph dropdown, so client doesn't accidentally use them in their page (Theme already uses them). And here I am, back again to this site! (Still looking for an answer to the "H1 H2" question)</p>
+
+<p>True: TinyMCEAdvanced is my favorite again, if a client needs to be able to insert a Cforms form or have access to other similar plugin buttons that automatically get added to the Visual Editor.</p>
+
+<p>But: if the client is behind some big proxy, look out! Changes in TinyMCE Advanced settings may take as much as a day to show up, and sometimes, the visual editor doesn't show up at all for days! I think I found the answer to that via the TinyMCEAdvanced Plugin site comments: "Can you try to disable caching and compression in tiny_mce_config.php (change them to false)"</p>
+
+<p>The ShowBlocks feature of FCKEditor still rocks, though!</p>
+
+<p>[Plug: Yes, last time I left out my website URL on purpose. With this comment, I'll put in my "professional" site URL, officially due out end of this year... ]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-3220">
+  <div class="who"><a href="http://empathik.com" rel="nofollow ugc">Joe Banks</a><time datetime="2008-09-16T18:21:14Z">Sep 16, 2008</time></div>
+  <p>“Can try to disable caching and compression in tiny_mce_config.php (change them to false)”</p>
+
+<p>Sorry: This file is NOT in the TinyMCEAdvanced plugins directory, it's here in the WP core includes folder (so change it with every WP upgrade! LOL):</p>
+
+<p>/wp-includes/js/tinymce/tiny_mce_config.php</p>
+
+<p>'disk_cache' =&gt; false,<br>
+	'compress' =&gt; false,</p>
+
+<p>I've tried this in one site, testing on others. May be back again soon. Will have to wait until I install WP 2.6 on pesky proxy server to fully test this setting</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-18850">
+  <div class="who"><a href="http://website-in-a-weekend.net/uncategorized/when-things-go-really-wrong-fixing-layouts-trashed-with-improper-div-tags/" rel="nofollow ugc">When Things Go Really Wrong: Fixing layouts trashed with improper div tags | Website In A Weekend</a><span class="kind">pingback</span><time datetime="2009-03-18T16:16:29Z">Mar 18, 2009</time></div>
+  <p>[...] Mike Schinkel&#8217;s take on the matter. [...]</p>
+
+
+</div>
+
+      
+<div class="cmt" id="comment-22194">
+  <div class="who"><a href="http://eltruco.lared.cc/2009/04/estilos-personalizados-en-wordpress-fckeditor-plugin/" rel="nofollow ugc">Estilos personalizados en wordpress fckeditor plugin « El Truco</a><span class="kind">pingback</span><time datetime="2009-04-19T10:06:15Z">Apr 19, 2009</time></div>
+  <p>[...] M&aacute;s info en http://mikeschinkel.com/blog/fixing-wordpress-eating-of-html-div-tags/ [...]</p>
+
+
+</div>
+
+    </div>
+  </details>
+  <div class="giscus-wrap"><div class="giscus"></div></div>
+  <script>
+  (function(){var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+  var d={repo:"mikeschinkel/website",repoId:"R_kgDOWT6E_A",category:"Comments",categoryId:"DIC_kwDOWT6E_M4DNiIx",mapping:'pathname',strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'bottom',lang:'en',loading:'lazy'};
+  for(var k in d)s.setAttribute('data-'+k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()}),d[k]);
+  var m=document.documentElement.getAttribute('data-ms');
+  s.setAttribute('data-theme',(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark_high_contrast':'light_high_contrast');
+  document.querySelector('.giscus-wrap').appendChild(s)})();
+  </script>
+  <div class="wm" data-target="https://mikeschinkel.com/2008/fixing-wordpress-eating-of-html-div-tags/" hidden></div>
+  <script>
+  (function(){var el=document.currentScript.previousElementSibling,t=el.dataset.target;
+  fetch('https://webmention.io/api/mentions.jf2?per-page=100&target='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+    var c=(d.children||[]).filter(function(m){return m.url});if(!c.length)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+    el.innerHTML='Mentioned '+c.length+' time'+(c.length>1?'s':'')+' via webmentions.<ul>'+c.slice(0,30).map(function(m){
+      return '<li><a href="'+esc(m.url)+'" rel="nofollow ugc">'+esc((m.author&&m.author.name)||new URL(m.url).hostname)+'</a> '+esc(m['wm-property']==='like-of'?'liked':m['wm-property']==='repost-of'?'reposted':'mentioned')+'</li>'}).join('')+'</ul>';
+    el.hidden=false}).catch(function(){})})();
+  </script>
+</section>
+
+</article>
+</main>
+
+<footer class="site-f">
+  <div class="wrap">
+    <div class="f-cols">
+      <div class="f-about"><strong>Mike Schinkel</strong><p>Go and building software with AI. Writing in public since 2004.</p></div>
+      <nav aria-label="Writing"><h2>Writing</h2><ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/how-to/">How-Tos</a></li>
+        <li><a href="/archive/">Archived posts</a></li>
+        <li><a href="/topics/">Topics</a></li>
+        <li><a href="/tags/">Tags</a></li>
+        <li><a href="/index.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2a12 12 0 0 1 12 12h-2.2A9.8 9.8 0 0 0 2 4.2zm0 4.4a7.6 7.6 0 0 1 7.6 7.6H7.4A5.4 5.4 0 0 0 2 8.6zM3.6 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>RSS feed</a></li>
+      </ul></nav>
+      <nav aria-label="About me"><h2>Me</h2><ul>
+        <li><a href="/about/">About</a></li><li><a href="https://hire.mikeschinkel.com/">Resume</a></li><li><a href="https://about.me/mikeschinkel">about.me</a></li>
+      </ul></nav>
+      <nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/mikeschinkel">GitHub</a></li><li><a href="https://www.linkedin.com/in/mikeschinkel">LinkedIn</a></li><li><a href="https://bsky.app/profile/mikeschinkel.com">Bluesky</a></li><li><a href="https://x.com/mikeschinkel">X (Twitter)</a></li><li><a href="https://www.facebook.com/mikeschinkel/">Facebook</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bot"><span>© 2004–2026 Mike Schinkel</span><span>Built with <a href="https://gohugo.io/">Hugo</a> · Hosted on GitHub Pages</span></div>
+  </div>
+</footer>
+
+<script src="/js/site.min.7a5f8b32055d25db6c66de95fe62f045b071e73ed186ed887bd1240aee8c0600.js" integrity="sha256-el&#43;LMgVdJdtsZt6V/mLwRbBx5z7Rhu2Ie9EkCu6MBgA=" defer></script>
+<script src="/js/search.min.c95eab804865057c04d7895bec04a3131684cd5ffb3619b5094e45005f3b4a8c.js" integrity="sha256-yV6rgEhlBXwE14lb7ASjExaEzV/7Nhm1CU5FAF87Sow=" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"5e63cbd959f34914aa7ab64b510f6ace"}'></script>
+</body>
+</html>

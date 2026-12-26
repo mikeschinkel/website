@@ -1,0 +1,48 @@
+[
+ {
+  "id": 194,
+  "author": "Julian Gall",
+  "date": "2004-07-14T15:43:49Z",
+  "html": "<p>You're right!</p>\n\n<p>It seems to me that XSLT should not be hand-coded any more than HTML should ;)</p>\n\n<p>It beats me why people want to code XML, XSLT or even CSS. We don't write our own RTF or PostScript (well, not many of us).</p>\n\n<p>XML and its flavours were designed as a machine-readable portable representation language. Perhaps XSLT itself does not need to change but computers should do the hard work of creating it, not us.</p>\n\n"
+ },
+ {
+  "id": 195,
+  "author": "Kathleen Dollard",
+  "url": "http://www.gendotnet.com%20",
+  "date": "2004-07-15T00:05:10Z",
+  "html": "<p>True.</p>\n\n<p>I wanted to add that the particular problem you're looking at could also be solved with a .NET callback, assuming you're only evaluating this through .NET. Then you've got your function syntax.</p>\n\n<p>I could add that the reason for the ugly calling syntax is to keep XSLT as fully legal XML that could be validated, but the syntax for calling templates still sucks.</p>\n\n"
+ },
+ {
+  "id": 196,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-07-15T05:29:38Z",
+  "html": "<p>&gt;&gt; It beats me why people want to code XML, XSLT or even CSS. We don't write our own RTF or PostScript (well, not many of us).</p>\n\n<p>Someone here implemented our newsletter system to use XSLT. He then handed it off to another employee who wrote XSLT files like they were HTML files, hand coding every one.  It drove me mad, but until he left it wasn't my area.  Now I'm creating generic XSLT templates that are driven by XML files so we can change the data each week instead of using XCOPY inheritance and hand coding the changes!</p>\n\n<p>One thing though: I think XSLT was probably the best choice for our newsletters giving the requirements, but I don't know how I could create an XSLT file of the complexity I'm using w/o hand-coding it.  To have a WYSIWYG XSLT editor that would take an XML file and generate HTML as I edit it would be a pretty advanced tool, wouldn't it?</p>\n\n"
+ },
+ {
+  "id": 197,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-07-15T05:35:45Z",
+  "html": "<p>&gt;&gt; I wanted to add that the particular problem you're looking at could also be solved with a .NET callback, assuming you're only evaluating this through .NET. Then you've got your function syntax.</p>\n\n<p>1.) I'm not sure what you mean (i.e. which particular problem to which I am referring, and how a callback would work), but more importantly,</p>\n\n<p>2.) I have an existing working deployed and debugged system.  It was written in .NET, but w/o going back through a .NET development, test, and deployment phase I have XSLT to work with. It would be an order of magnitude more expensive in time and cost to redo the .NET code.  XSLT is basically the extensibility mechanism for our system.  So having the solution be diving down into .NET code is not a realistic option.  Yes we *could* do it that way, but imagine if this was a system that we purchased, not one we built?</p>\n\n<p>&gt;&gt; I could add that the reason for the ugly calling syntax is to keep XSLT as fully legal XML that could be validated, but the syntax for calling templates still sucks.</p>\n\n<p>Yeah, Michael Kay told me *all* about it! :)  But I stil think they could have make it legal XML and not nearly as nasty.</p>\n\n<p>I could add that the reason for the ugly calling syntax is to keep XSLT as fully legal XML that could be validated, but the syntax for calling templates still sucks.</p>\n\n"
+ },
+ {
+  "id": 198,
+  "author": "AmbroseChapel",
+  "date": "2006-11-09T04:26:26Z",
+  "html": "<p>I just found this page as the first link for a google search for &quot;date suffix xslt template st rd th&quot;.</p>\n\n<p>It's a pity your suffix template doesn't work!</p>\n\n<p>Did you test it ever on the 11st, 12nd or 13rd?</p>\n\n"
+ },
+ {
+  "id": 199,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-11-09T04:35:03Z",
+  "html": "<p>Dude, it was an example. Not meant to be used.  But if you find one that you want me to add a link to or include as an update for future googlers of &quot;date suffix xslt template st rd th&quot;, I'd be more than obliged. ;-)</p>\n\n"
+ },
+ {
+  "id": 200,
+  "author": "Here's a fix",
+  "date": "2007-11-06T13:46:30Z",
+  "html": "<p>&lt;xsl:template name=&quot;suffix-day&quot;&gt;<br>\n\t   &lt;xsl:param name=&quot;day&quot; /&gt;<br>\n\t   &lt;xsl:variable name=&quot;last-digit&quot;&gt;<br>\n\t\t  &lt;xsl:value-of select=&quot;$day mod 10&quot; /&gt;<br>\n\t   &lt;/xsl:variable&gt;<br>\n\t   &lt;xsl:value-of select=&quot;$day&quot; /&gt;<br>\n\t   &lt;xsl:choose&gt;<br>\n\t   \t  &lt;xsl:when test=&quot;$day=11&quot;&gt;th&lt;/xsl:when&gt;<br>\n\t\t  &lt;xsl:when test=&quot;$day=12&quot;&gt;th&lt;/xsl:when&gt;<br>\n\t\t  &lt;xsl:when test=&quot;$day=13&quot;&gt;th&lt;/xsl:when&gt;<br>\n\t\t  &lt;xsl:when test=&quot;$last-digit=1&quot;&gt;st&lt;/xsl:when&gt;<br>\n\t\t  &lt;xsl:when test=&quot;$last-digit=2&quot;&gt;nd&lt;/xsl:when&gt;<br>\n\t\t  &lt;xsl:when test=&quot;$last-digit=3&quot;&gt;rd&lt;/xsl:when&gt;<br>\n\t\t  &lt;xsl:otherwise&gt;th&lt;/xsl:otherwise&gt;<br>\n\t   &lt;/xsl:choose&gt;<br>\n\t&lt;/xsl:template&gt;</p>\n\n"
+ }
+]

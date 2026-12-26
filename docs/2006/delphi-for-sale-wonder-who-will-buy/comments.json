@@ -1,0 +1,15 @@
+[
+ {
+  "id": 367,
+  "author": "Jon Robertson",
+  "date": "2006-02-10T20:24:12Z",
+  "html": "<p>&quot;Novell: With Borland's IDEs Novell could go toe to toe with Microsoft Visual Studio but instead optimize for Mono.&quot;</p>\n\n<p>I'm not a source of knowledge on the subject.  Yet I've heard comments from Borlanders that there are contract agreements between Borland and Microsoft that prevent Delphi .NET from officially supporting Mono.  In theory, any such agreements would transition with the Delphi product.</p>\n\n"
+ },
+ {
+  "id": 368,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-02-11T06:33:47Z",
+  "html": "<p>Jon: Interesting. That is something to which I'm clearly not privy.  Thanks for the comment.</p>\n\n"
+ }
+]

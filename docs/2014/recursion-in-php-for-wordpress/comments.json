@@ -1,0 +1,25 @@
+[
+ {
+  "id": 290762,
+  "author": "Embrace the Circularity! Recursion in PHP for WordPress | The WordPress C(h)ronicle",
+  "url": "http://wp-cron.com/2014/05/07/embrace-the-circularity-recursion-in-php-for-wordpress/",
+  "date": "2014-05-07T23:31:03Z",
+  "kind": "pingback",
+  "html": "<p>[&#8230;] visit Hardcorewp [&#8230;]</p>\n\n"
+ },
+ {
+  "id": 290764,
+  "author": "Josh Levinson",
+  "url": "http://joshlevinson.me/",
+  "date": "2014-08-28T09:18:09Z",
+  "html": "<p>I've used a similar pattern of recursion for some plugins I've built. I honestly felt a little bit...<em>dirty</em> using it for some reason. I'm glad to see someone else using it; now I can feel OK with it in my own code (provided it's justified). :-)</p>\n\n"
+ },
+ {
+  "id": 290765,
+  "parent": 290764,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-09-10T19:53:19Z",
+  "html": "<p>Hi @Josh,</p>\n\n<p>Thanks for the comment.</p>\n\n<p>Not dirty at all. I was taught recursion back in my computer science courses in the 80's.  It was mind bending for me back then when I was new to recursion so I can see how some people might struggle with it.</p>\n\n<p>But for many problem there is not better algorithm than recursion; use it and be proud!</p>\n\n<p>-Mike</p>\n\n"
+ }
+]
