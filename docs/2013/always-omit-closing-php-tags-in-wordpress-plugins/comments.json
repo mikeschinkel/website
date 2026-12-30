@@ -1,0 +1,212 @@
+[
+ {
+  "id": 584,
+  "author": "Frank",
+  "url": "http://bueltge.de/",
+  "date": "2013-01-25T12:59:21Z",
+  "html": "<p>Great post about a evidently small thing.</p>\n\n"
+ },
+ {
+  "id": 590,
+  "author": "Odai",
+  "url": "http://odai.me",
+  "date": "2013-01-25T15:58:37Z",
+  "html": "<p>WOW! Thank you, Mike, thank you! :D</p>\n\n<p>I'm actually working on a plugin that ends with a closing tag. It's a widget, so if I understand, the closing tag isn't causing problems because it hooks in after the header info is sent? Either way, I'm going to remove it if it's not needed.</p>\n\n"
+ },
+ {
+  "id": 591,
+  "author": "Taras Mankovski",
+  "url": "http://taras.cc",
+  "date": "2013-01-25T16:15:20Z",
+  "html": "<p>@mike nice post, never knew why. pretty cool!</p>\n\n"
+ },
+ {
+  "id": 595,
+  "parent": 590,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-25T20:40:38Z",
+  "html": "<p>@Odai - You are welcome. Your questions made for a good post, and lots of retweets; had no idea it would resonate so much more than my other posts have.</p>\n\n<p>Also, it doesn't matter if the plugin is a widget or not, it is still loaded early by WordPress so the problems would appear just the same. So it's good that you are removing them.</p>\n\n"
+ },
+ {
+  "id": 596,
+  "parent": 584,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-25T20:41:57Z",
+  "html": "<p>@Frank - Thanks. Yes, it is a tiny thing, but it was very frustrating before I new what was going wrong. Hopefully by posting it we can help others avoid the same pain.</p>\n\n"
+ },
+ {
+  "id": 597,
+  "parent": 591,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-25T20:42:24Z",
+  "html": "<p>@Taras - Thanks.</p>\n\n"
+ },
+ {
+  "id": 647,
+  "parent": 596,
+  "author": "Frank",
+  "url": "http://bueltge.de/",
+  "date": "2013-01-28T09:11:24Z",
+  "html": "<p>Yes, I see this also. Very often a big topic for a tiny thing. I will linked to your post; current the best and completely post about the small thinks in the php development ;)</p>\n\n"
+ },
+ {
+  "id": 657,
+  "parent": 647,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-28T20:40:32Z",
+  "html": "<p>@Frank - Thanks, appreciate it.</p>\n\n"
+ },
+ {
+  "id": 719,
+  "author": "David McDonald",
+  "url": "http://www.linkedin.com/in/davidmcdonald",
+  "date": "2013-01-30T23:58:38Z",
+  "html": "<p>Thanks Mike, a great explanation as always.</p>\n\n<p>I'm curious, is there any advantage that HTTPScoop has over the Network Tab in Chrome Dev Tools, which also shows header information? Only one I can think of is that HTTPScoop isn't browser dependant.</p>\n\n<p>Also, whenever I read your praise of PHPStorm I am tempted to swap to it from my current editor, which is BBEdit, as it just doesn't have similar advanced debugging tools for PHP. Maybe a demonstration of hardcore PHPStorm with WordPress could be an idea for a post here?</p>\n\n"
+ },
+ {
+  "id": 723,
+  "author": "Why you shouldn't use closing PHP tags in WordPress plugins : Post Status",
+  "url": "http://poststat.us/why-you-shouldnt-use-closing-php-tags-in-wordpress-plugins/",
+  "date": "2013-01-31T05:40:22Z",
+  "kind": "pingback",
+  "html": "<p>[...] Why you shouldn&#8217;t use closing PHP tags in WordPress plugins&nbsp;&raquo; [...]</p>\n\n"
+ },
+ {
+  "id": 728,
+  "parent": 719,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-31T08:09:38Z",
+  "html": "<p>Hi @David,</p>\n\n<p>Thanks for your comment.</p>\n\n<p>Ah yes, Chrome Dev Tools will work too, if that's all you got.  And some people may even prefer it, maybe you will too.  But with <a href=\"http://www.tuffcode.com/download.html\" rel=\"nofollow ugc\">a 14-day free trial</a> might as well try HTTPScoop yourself <em>(note: no affiliate link there, I'm just a user that thinks it's a useful tool.)</em></p>\n\n<p>Why is HTTPScoop better than Chrome Dev Tools for me?  Because with Browser-based tools you have too much going on in the same program and can easily often loose track of what you were debugging.  I'd rather have a standalone app off to the side that is recording my HTTP traffic and not have to worry about changing windows in the browser and loosing track of my recent traces.  But don't get me wrong, HTTPScoop has a lot it could do to improve, it's just the best I have found so far for Mac.  It's much like why I prefer Navicat for MySQL over phpMyAdmin.</p>\n\n<p>And yes PhpStorm is amazing, however it's not a perfect fit for everyone though. Some people just really like other editors such as Sublime. And I've heard users of those programs say that they don't need debuggers. More power to them if true. OTOH I've also heard a lot of them ask questions on forums that I can find the answer to myself in 5 minutes when I use PhpStorm + Zend debugger.</p>\n\n<p>But even for those who buy into PhpStorm it does require a lot of effort to configure; getting the debugger to work can be very frustrating. And then getting the keys mapped in a way that doesn't drive you crazy takes a while too. But once you get it configured it's, as I said, amazing.</p>\n\n<p>As for a demonstration of PhpStorm; yes, I plan a whole series of posts about tools.  But I have to do some research as I want to make sure I cover the important points and because I want to include screencasts so I need to research the best tools for that.  So hopefully within 12 months but I doubt I'll get to it for at least the next 3; too much other stuff to do and to write about.</p>\n\n"
+ },
+ {
+  "id": 738,
+  "author": "ReTox",
+  "date": "2013-01-31T16:37:50Z",
+  "html": "<p>This is, simply put, why php \"programming\" is crap and Wordpress is a pile of shit.</p>\n\n"
+ },
+ {
+  "id": 742,
+  "parent": 738,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-31T21:55:41Z",
+  "html": "<p>Hi @ReTox,</p>\n\n<p>Each of us is entitled to our own opinions.</p>\n\n"
+ },
+ {
+  "id": 839,
+  "author": "David McDonald",
+  "url": "http://www.linkedin.com/in/davidmcdonald",
+  "date": "2013-02-05T07:05:30Z",
+  "html": "<p>I notice in the TwentyTwelve theme that the functions.php file doesn't have a closing PHP tag.</p>\n\n<p>Does this article apply to a theme's <code>functions.php</code> file as well, in that it shouldn't have a closing PHP tag either?</p>\n\n"
+ },
+ {
+  "id": 859,
+  "author": "Tran Ngoc Tuan Anh",
+  "url": "http://www.deluxeblogtips.com",
+  "date": "2013-02-05T18:04:56Z",
+  "html": "<p>It's not only true for WordPress but for all PHP apps. The header issue is really hard to debug and the closing tag is a very usual problem. AFAIK, this is also recommended in PSR - PHP Standard Recommendations.</p>\n\n"
+ },
+ {
+  "id": 865,
+  "parent": 839,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-02-05T20:53:50Z",
+  "html": "<p>Hi @David,</p>\n\n<p>Great question. If you trace through how the code loads using a debugger like PhpStorm + Zend Debugger you'll see that <code>functions.php</code> is loaded shortly after plugins are loaded and both are loaded by the <code>wp-settings.php</code> file. So yes, <code>functions.php</code> in a theme follows the same rules as plugins for the omit tag.</p>\n\n<p>One way to think about it is that plugins are for theme <em>independent</em> extension code <em>(PHP/JS/CSS)</em> and <code>functions.php</code> is for theme <em>dependent</em> extension code as most everything you can do in a plugin you can do in <code>functions.php</code> and vice-versa.</p>\n\n"
+ },
+ {
+  "id": 866,
+  "parent": 859,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-02-05T21:16:49Z",
+  "html": "<p>Hi @Tran,</p>\n\n<p>Absolutely, it's true for PHP too and it is a very annoying problem and is a frustrating one that can waste so much time to debug.</p>\n\n<p>And you are right about the PSR, it's <a href=\"https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md\" rel=\"nofollow ugc\">PSR-2 Coding Standards</a> <a href=\"https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md#22-files\" rel=\"nofollow ugc\">section 2.2 General/Files</a>.</p>\n\n<p>A note about this blog though, we're focusing on WordPress-specific issues so we don't planning to elaborate in our posts about how the topics relate to things on a broader scale than WordPress. Even more, we plan at least one post where we try to make the point that general PHP best practices are not necessarily best practices for PHP in WordPress.</p>\n\n<p>As just one example, I don't think following the <a href=\"https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-0.md\" rel=\"nofollow ugc\">PSR-0 directory structures</a> is a good idea when working with WordPress. Another is that <a href=\"https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md\" rel=\"nofollow ugc\">PSR-2</a> requires a style of <a href=\"https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md#41-extends-and-implements\" rel=\"nofollow ugc\">opening brace on a new line</a> for classes and functions and <a href=\"http://codex.wordpress.org/WordPress_Coding_Standards\" rel=\"nofollow ugc\">WordPress standards</a> imply they should <a href=\"http://codex.wordpress.org/WordPress_Coding_Standards#Self-Explanatory_Flag_Values_for_Function_Arguments\" rel=\"nofollow ugc\">start on the same line</a> so lots of WordPress plugin code follows that latter convention</a>.</p>\n\n<p>BTW, long time no talk.  Hope you are doing well!</p>\n\n"
+ },
+ {
+  "id": 874,
+  "author": "Dumitru Brinzan",
+  "url": "http://www.brinzan.com",
+  "date": "2013-02-06T08:07:31Z",
+  "html": "<p>Because of some trailing lines I once wasted about 2 hours trying to troubleshoot the problem. When I realized what was wrong, I wanted to punch something... <br>\nNow I know how to avoid this :)</p>\n\n"
+ },
+ {
+  "id": 875,
+  "parent": 874,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-02-06T08:18:54Z",
+  "html": "<p>Hi @Dumitru,</p>\n\n<p>Thanks for taking time to comment.  Sorry I couldn't help you avoid bruised knuckles but hopefully this will help others. :)</p>\n\n"
+ },
+ {
+  "id": 927,
+  "parent": 866,
+  "author": "Tran Ngoc Tuan Anh",
+  "url": "http://www.deluxeblogtips.com",
+  "date": "2013-02-07T16:14:05Z",
+  "html": "<p>Thanks Mike for pointing the differences between PSR &amp; WordPress Coding Standards. Actually, I said that because it has a good reason for why people should do that. I prefer WordPress Coding Standards, but still look at PSR to know why it's like that. Listening to other opinions is also good, though.</p>\n\n"
+ },
+ {
+  "id": 977,
+  "parent": 927,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-02-08T10:23:37Z",
+  "html": "<p>Hi @Tran,</p>\n\n<p>Yes, of course. I definitely know you've got the knowledge and experience to differentiate between the two. I was replying to your comment for future visitors who might not know that WordPress standards and PSRs can conflict.</p>\n\n<p>Again, thanks for visiting and hope to see you back again as I publish more.</p>\n\n"
+ },
+ {
+  "id": 1017,
+  "author": "John Saddington",
+  "url": "http://john.do",
+  "date": "2013-02-08T19:18:04Z",
+  "html": "<p>I messed this up on tons of plugins before I found a stackxchange post about it years ago. Bruised knuckles? +1 for me too.</p>\n\n"
+ },
+ {
+  "id": 1023,
+  "parent": 1017,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-02-08T20:09:52Z",
+  "html": "<p>Hey @John,</p>\n\n<p>Thanks for the comment!</p>\n\n<p>You know we should get together sometime given we are both in Atlanta. Maybe I could come see that wonderful new office of your sometime and we could do lunch?</p>\n\n"
+ },
+ {
+  "id": 4285,
+  "author": "Always Omit Closing PHP Tags in WordPress Plugins | Chris Wallace",
+  "url": "http://chris-wallace.com/2013/01/25/always-omit-closing-php-tags-in-wordpress-plugins/",
+  "date": "2013-03-11T15:14:10Z",
+  "kind": "pingback",
+  "html": "<p>[...] Always Omit Closing PHP Tags in WordPress Plugins → [...]</p>\n\n"
+ },
+ {
+  "id": 4932,
+  "author": "Seth Packham",
+  "date": "2013-03-15T20:42:40Z",
+  "html": "<p>This is good to know, and I would have never thought this construct was true! At the very least it is not evident. Thanks for the tip.</p>\n\n"
+ },
+ {
+  "id": 5064,
+  "parent": 4932,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-03-16T18:10:51Z",
+  "html": "<p>Hi @Seth,</p>\n\n<p>Thanks for the comment and yes it's lack of self-evidence is what bit me in the past and triggered me to write about it.</p>\n\n"
+ },
+ {
+  "id": 95403,
+  "author": "Ben",
+  "date": "2013-11-02T02:48:41Z",
+  "html": "<p>Nothing worse, then spending a few hours trying to find a problem, only to find that its a silly extra line behind the closing tag. Especially frustrating with Ajax calls.</p>\n\n"
+ },
+ {
+  "id": 99304,
+  "parent": 95403,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-11-02T18:37:41Z",
+  "html": "<p>Hi @Ben,</p>\n\n<p>Thanks for the comment.  And yep. :)</p>\n\n<p>-Mike</p>\n\n"
+ }
+]

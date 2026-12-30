@@ -1,0 +1,16 @@
+[
+ {
+  "id": 364,
+  "author": "Mike Sax",
+  "url": "http://www.Sax.net/live",
+  "date": "2006-02-06T23:25:21Z",
+  "html": "<p>Mike, I don't understand why you want your infrastructure and middleware to be free... craigslist.com runs almost fully on open source, expect for their load balancing software.</p>\n\n"
+ },
+ {
+  "id": 365,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2006-02-08T16:21:02Z",
+  "html": "<p>Hi Mike,</p>\n\n<p>I don't understand how your comment about craigslist.com relates to your initial comment, but let me answer the question it implies although I doubt I will do it justice here as it is a manifesto level concept, IMO.</p>\n\n<p>In a word, defacto-standardization.  If not free, oit won't be used by the majority or even a large minority. Yes, there is non-free software that is commonly used, but there are many times more needs that could benefit from standardization for which there is no clear #1.  Have you seen Ruby On Rails and it's groundswell?  I think is it a nice concept, with a bit too many flaws, but it would be nowhere today in terms of adoption if its creator had decided to charge $995.</p>\n\n<p>This standardization benefits the industry because developers and systems implementors often don't have to think about which infrastructure and middleware to use, they just use the one that's most widely used (or a #2 in some cases.)</p>\n\n<p>Where this really helps is that is allows new infrastructure and middleware or even applications to be developed that layer on top of the existing free software.  This allows rapid evolution of applicable solutions; just look at the Linux world.</p>\n\n<p>Certainly there are many arguments you can make against infrastructure and middleware being free, but I'd say what is relevent is there is room for both free and non-free, and both have their purposes in the world.  Commodity infrastructure and middleware should be free to allow the broadest use, and commercial infrastructure and middleware is needed to give companies incentive to push the envelope.</p>\n\n<p>I hope one day to write a book on this subject so I can do a much better job, but at the moment I've got my handsfull with other things. :)</p>\n\n"
+ }
+]

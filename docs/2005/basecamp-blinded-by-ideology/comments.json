@@ -1,0 +1,937 @@
+[
+ {
+  "id": 338,
+  "author": "Jason Fried",
+  "url": "http://www.37signals.com",
+  "date": "2005-10-28T19:28:52Z",
+  "html": "<p>We all have ideologies. Yours includes an absolute necessity for Gantt charts. Ours doesn't. We just have different opinions of what is required for good project management.</p>\n\n"
+ },
+ {
+  "id": 339,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2005-10-28T21:32:58Z",
+  "html": "<p>Jason:</p>\n\n<p>(Please read to the end because I included a proposal)</p>\n\n<p>I've been desperately trying to find a way to manage the production of our of How-To-Select Guides without missing deadlines.  I've felt overwhelmed by the process, but communications among the team hasn't been an issue because most of what we do is work in parallel, i.e. ad sales doesn't need much interaction with editorial, we just need to all meet the same deadlines.  It wasn't until I put everything in MS-Project and was able to print out a GANTT chart that I was able to finally &quot;see&quot; it all and reduce my anxiety.  I may not be particularly bright, but I have learned different people process information differently, and most are visual. I need something visual to comphrend the timeline. If that is ideology then so be it.</p>\n\n<p>BTW, I agree with you that Microsoft has bloatware and MS-Project, even with Project Server, doesn't meet our needs for a geographically-dispersed collaborative team which is why I've been looking for alternatives.</p>\n\n<p>What would I have expected instead and not called it ideology?  If you had replied with the following I wouldn’t have viewed it as an ideology: &quot;We don't really think it is important, but we respect that you need that capability. We are planning a web service API and will consider input from you and/or a third party about what our API needs to provide you so that you will be able to use BaseCamp and still have your other needs met.&quot;</p>\n\n<p>Not only were you not willing to listen to my needs and see if there was some way to meet them, you told me what I said I needed didn't make sense (both implicitly and later explicitly.) You made sure it wasn't even possible by saying you'd never support it and by closing the door on discussions to have a third party offer the feature.</p>\n\n<p>I definitely understand your reasons for wanting to keep things simple and not trying to do too much.  But take a look at SalesForce.com; they give the ability to add on 3rd party features via their API and that allows them to keep what they have to maintain simple plus it gives their customers the ability to meet unique needs without being told &quot;Sorry: not only no, but never.&quot;</p>\n\n<p>I'll make a bet with you.  Send a survey to your customers asking if they would like a GANTT chart view, but let me review and suggest changes to the survey before it goes out. We can even send out using our survey tool. If only 1/3 or less of your customers would like a GANTT chart view, I'll write a public retraction on my blog saying I was in the wrong, and I'll update the currently blog entry with a link to the new post.  If more than 1/3 of your customer would like a GANTT chart view, then you'll work with DBI Technologies Schedule control to provide a GANTT view of a project and I'll become a customer.  Deal?</p>\n\n<p>P.S. BTW, the main reason I need the view is to be able to see what is due today, tomorrow, this week, this month, and every time after. You could even provide a timeline view.  But without such a view of my prorities, I just keep missing deadlines.</p>\n\n"
+ },
+ {
+  "id": 340,
+  "author": "Jason Fried",
+  "url": "http://www.37signals.com",
+  "date": "2005-10-28T23:35:58Z",
+  "html": "<p>Mike, we are listening to you. I traded nearly 10 emails with you today discussing this. We just see things differently, that's all. We will not be building Gantt charts into Basecamp.</p>\n\n"
+ },
+ {
+  "id": 341,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2005-10-29T02:29:23Z",
+  "html": "<p>Thanks again for the reply Jason. You have every right not to include it, but it doesn't stop me from being frustrated that you won't.  You are definitely a new breed of business person; one that may well be the future according to many of your blog posts, but one that I have difficult understanding.  Numerous of your BaseCamp customers are pleading for GANTT charting (http://www.basecamphq.com/forum/viewtopic.php?id=49 and http://www.basecamphq.com/forum/viewtopic.php?id=652) yet you don't give any reasons for not including it, just that you don't want to.  My mantra has always been to delight my customers. Forgive me, but I just don't understand the &quot;No, sorry; never gonna happen&quot; mentality.  FWIW.</p>\n\n"
+ },
+ {
+  "id": 342,
+  "author": "PaulS",
+  "date": "2005-11-15T17:51:14Z",
+  "html": "<p>I would have to agree with Mike here. If you can't satisfy your customers, someone with a web based simple project management solution that contains a GANTT chart will.</p>\n\n"
+ },
+ {
+  "id": 343,
+  "author": "ingus",
+  "url": "http://studentiem.lv",
+  "date": "2006-03-28T21:39:21Z",
+  "html": "<p>I also feel that there should be some visual features added. Also Laotse once said: &quot;Tell me and I will forget it, Show me and I will remember it, Let me do it and I will understand it!&quot; That's all.. just a possibility to remember better and to keep focus on very important deadlines.</p>\n\n"
+ },
+ {
+  "id": 344,
+  "author": "Why Basecamp Sux",
+  "url": "http://www.WhyBasecampSux.org",
+  "date": "2006-06-23T21:40:59Z",
+  "html": "<p>See http://www.WhyBasecampSux.org</p>\n\n"
+ },
+ {
+  "id": 345,
+  "author": "Andrew",
+  "url": "http://www.playtxt.net",
+  "date": "2007-02-15T14:41:08Z",
+  "html": "<p>We're switching to http://www.goplan.org/  as soon as it arrives :-)</p>\n\n"
+ },
+ {
+  "id": 346,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2007-02-15T18:35:10Z",
+  "html": "<p>Andrew: Cool!</p>\n\n"
+ },
+ {
+  "id": 347,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2007-02-15T18:35:47Z",
+  "html": "<p>Andrew: What caused you to choose GoPlan?</p>\n\n"
+ },
+ {
+  "id": 348,
+  "author": "Brad Fults",
+  "url": "http://h3h.net/",
+  "date": "2007-03-28T02:53:05Z",
+  "html": "<p>Though Jason is notoriously polarized and polarizing, his position makes more sense in this situation. Basecamp is a 37signals product built by 37signals with 37signals' values. The core problem is that your &quot;one necessary feature&quot; is different for everyone and it's in direct conflict with a stated company goal.</p>\n\n<p>It doesn't matter if 33% or 60% or 99% of Basecamp users want Gantt charts if 37signals doesn't want to take the product in that direction. Surely many Toyota drivers would vote for a flying car feature if given the chance; similarly many Starbucks customers would enjoy fruit smoothies; as would many Old Navy customers enjoy buying cheap computers at those stores, but none of these customer wants are within the stated scope of the respective companies' goals.</p>\n\n<p>37signals provides the customer with its idea of an adequate project management tool and a complete API to go along with it. This way, the core product solves 90% of users' needs most of the time and developers can try filling in the last 10% (always a different 10%, mind you) with applications built on top of the API.</p>\n\n<p>If this were Microsoft instead of 37signals and Bill Gates were refusing to add a feature to a product that enjoyed user lock-in and market dominance without an open API, the answer would be entirely different.</p>\n\n<p>My suggestion is to take Basecamp at face value and build upon it if it makes sense or choose another product if not. Plenty of us get by fantastically with just the core of Basecamp.</p>\n\n"
+ },
+ {
+  "id": 349,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2007-03-28T03:40:05Z",
+  "html": "<p>Brad:  Thanks for the comment.</p>\n\n<p>&quot;It doesn't matter if 33% or 60% or 99% of Basecamp users want Gantt charts if 37signals doesn't want to take the product in that direction. Surely many Toyota drivers would vote for a flying car feature if given the chance; similarly many Starbucks customers would enjoy fruit smoothies; as would many Old Navy customers enjoy buying cheap computers at those stores, but none of these customer wants are within the stated scope of the respective companies' goals. &quot;</p>\n\n<p>You are comparing apples and oranges.  People buying Toyotas know the cars don't fly before they buy them. Starbucks customers can go to Smoothie King and for that smoothie but still get their coffee at Starbucks. Old Navy customers can still wear their clothes while using computers from CompUSA.</p>\n\n<p>OTOH, Basecamp markets their product as meeting all project management needs when in reality it only meets a small subset of project management needs (i.e. the needs of a web development shop building client's websites) because of their ideology. So when customers sign up, they don't know any better and then they become locked in which can cause projects to fail (I speak from experience) and possibly even companies to fail. Something I feel strongly about, which I'm sure is controversial, is I believe companies have a moral obligation to their customers, and I think 37 Signals is failing in that regard. For products where the attributes are obvious (cars) or where there is no switching cost (beverages and clothing) this is not an issue. But look at people's response to Microsoft and their lock-in. If people could switch w/o pain few would hate Microsoft.</p>\n\n<p>The problem with Basecamp and 37 Signals' ideology is that they present themselves as customer-friendly, gain customer's confidence, and then betray a large segment of those customers by not addressing their legitimate needs. It's my belief that companies have the right to choose their direction, but they are acting immorally if they negatively affect a significant portion of their customer base when it is in their power to do otherwise.</p>\n\n<p>&quot;37signals provides the customer with its idea of an adequate project management tool and a complete API to go along with it. This way, the core product solves 90% of users' needs most of the time and developers can try filling in the last 10% (always a different 10%, mind you) with applications built on top of the API.&quot;</p>\n\n<p>For at least six months after I wrote this post there was no API, and for at least another six months the API could not add a project. Instead of addressing Basecamp customer's needs with an API in a timely fashion, they launched other products. Oh, and by the way, it's not acceptable to require customers to implement core functionality needed by a majority of customers.</p>\n\n<p>&quot;If this were Microsoft instead of 37signals and Bill Gates were refusing to add a feature to a product that enjoyed user lock-in and market dominance without an open API, the answer would be entirely different.&quot;</p>\n\n<p>Why is it acceptable for a company to have an attitude that they aren't going to address &quot;existing&quot; customer needs? Being smaller shouldn't give a company a pass for leaving their customer's high and dry.</p>\n\n<p>&quot;My suggestion is to take Basecamp at face value and build upon it if it makes sense or choose another product if not. Plenty of us get by fantastically with just the core of Basecamp.&quot;</p>\n\n<p>I am; their face is that of a company that views its own whims as being more important than customer needs. I post this so that, hopefully, others who might choose Basecamp and then be negatively affected by their attitude are given an opposing viewpoint before they get locked in, not after.</p>\n\n"
+ },
+ {
+  "id": 350,
+  "author": "Pete",
+  "url": "http://www.letsprove.com",
+  "date": "2007-06-03T07:59:48Z",
+  "html": "<p>Please take a look at http://www.letsprove.com another alternative to basecamp for project management software</p>\n\n"
+ },
+ {
+  "id": 351,
+  "author": "KJ",
+  "date": "2007-07-03T21:16:34Z",
+  "html": "<p>Or try &lt;a href=&quot;http://www.chmuraecon.com/OnStage/&quot;&gt;OnStage&lt;/a&gt;... decent pm/project portal software.</p>\n\n"
+ },
+ {
+  "id": 352,
+  "author": "Adrian",
+  "date": "2007-07-05T07:26:42Z",
+  "html": "<p>Can anyone help please and pretty please. I have been comparing all the various different softwares for the last week for my company (15 users). Basically the ideal software for us would basecamp + Gantt - but due to Basecamp's reluctance to get a Gantt chart in there...I need an alternative. It simple, I m looking for an application that is:<br>\n- user friendly (and looks nice)<br>\n- gantt chart (ideally interactive) with task dependancy<br>\n- ideally somewhere where i can store project templates (as we have a lot of recurring processes)<br>\n- an application where on the front page/dashboard i can put our company latest news<br>\n- web-based application<br>\n- with a forum/discussion board that I can use as a knowledge management tool<br>\n- (document sharing ideally).</p>\n\n<p>Now if I could get this I would be super-duper happy!! If I could get the above with a PERT feature I would be extatic!! But I m not dreaming.</p>\n\n<p>After reviewing over a hundred software here is where I am at:<br>\n- Hyperoffice is not bad but a shame i find to split personal/group features and no interactive Gantt chart<br>\n- Project 360 is not bad but am not sure they have got Gantt chart<br>\n- Tasland has all the features but is not userfriendly and very slick<br>\n- SimplyPM is probably the best but it would require some changes on our server that I am not keen on<br>\n- Letsprove VO - am finding out if they have Gantt and if I can customise front page to have news section - if they do this could be the best<br>\n- Worksmart seems also good but am not sure if I can have a latest news on the front page...</p>\n\n<p>Can anyone help to recommend what would work...this woudl really really be appreciated because I am really at lost here!!!</p>\n\n<p>THANKS A MILLION!!</p>\n\n"
+ },
+ {
+  "id": 353,
+  "author": "damormino",
+  "url": "http://www.microvu.com",
+  "date": "2007-07-13T05:21:34Z",
+  "html": "<p>&lt;i&gt;I am; their face is that of a company that views its own whims as being more important than customer needs. I post this so that, hopefully, others who might choose Basecamp and then be negatively affected by their attitude are given an opposing viewpoint before they get locked in, not after.&lt;/i&gt;</p>\n\n<p>Does Basecamp really lock users in.  It looks like they allow an export in XML:<br>\n&lt;i&gt;You can export your messages, comments, to-do lists, milestones, and time tracking data in XML format. We also offer an API that allows you to access your data from other tools that you use or create.&lt;/i&gt;</p>\n\n<p>Am I missing something here?</p>\n\n"
+ },
+ {
+  "id": 354,
+  "author": "Julia",
+  "date": "2007-08-14T13:16:08Z",
+  "html": "<p>Basecamp does give you an XML export. I believe there are also 3rd party tools that use the basecamp API to do the export. It is just a pain transferring that into any other system.  When I'd finally had enough with basecamp and 37s, that is one of the I went with OnStage Project Portal - http://www.OnStagePortal.com. I emailed their customer service and they were able to import the basecamp XML for me.</p>\n\n"
+ },
+ {
+  "id": 1195,
+  "author": "Andrew",
+  "date": "2008-08-18T18:08:11Z",
+  "html": "<p>Jason seems to be missing one simple point:  user choice.  The more choices the product gives to users, the bigger the chance the product will have to gain acceptance.  Not providing gantt charts, or at least task dependencies and project time estimations based on those dependencies, hurts their product.  I'm not sure why they wouldn't provide it.  Even if they themselves don't like them, doesn't mean there aren't others that do.  And the mindset that he has:  \"Use us for 90%, or go someplace else and only get 10%\" smacks of arrogance seen only in the likes of Microsoft.</p>\n\n<p>Too bad.  I did like Basecamp's initial features, but the lack of gantt charts, time estimation, critical path, etc, makes Basecamp nothing more than a glorified to-do list, which is NOT project management.  I'll look elsewhere....</p>\n\n"
+ },
+ {
+  "id": 1275,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2008-08-21T00:02:16Z",
+  "html": "<p>@Andrew:  Great comment.  Of course, I clearly agree... :)</p>\n\n"
+ },
+ {
+  "id": 13741,
+  "author": "Ron Fletcher",
+  "url": "http://www.planningforce.com/",
+  "date": "2008-12-24T11:57:28Z",
+  "html": "<p>Hi all, <br>\nCheck out PlanningForce at http://www.planningforce.com/ . Hope it offers what you are looking for with Gantt charts and lots of other stuff for PMs...</p>\n\n"
+ },
+ {
+  "id": 17043,
+  "author": "Bryan Welfel",
+  "date": "2009-02-19T04:08:27Z",
+  "html": "<p>This debate does not appear to be over a matter of ideology - it seems to be over the fact that Basecamp is not project “planning” software when some of us wish that it was. I was in the process of comparing project management solutions and realized that I, similar to Mike, was also looking to have project planning functionality. From what I have gathered through my searches, Basecamp can not produce useful Gannt charts because it lacks the concept of constraints/predecessors. It is simply not feasible to generate a critical path analysis, or a useful Gantt chart without this functionality.</p>\n\n<p>Basecamp has obviously been accepted in the project “management” community, but now we, part of this community, are requesting more. It becomes a matter of will 37 signals supply our demand, or will we have to look elsewhere?</p>\n\n<p>Until there is a company that offers a web-based project management and planning software solution, I will use Basecamp (because it is so pretty! and good for communication and time tracking) along side Microsoft Project. However, when a solution that offers project management in as simple interface as Basecamp but also offers me the capability to enable project planning (hidden to project stakeholders that do not wish to be bothered with planning), I will migrate to that solution. 37 solutions… or competition, opportunity is knocking!</p>\n\n"
+ },
+ {
+  "id": 17536,
+  "author": "Mitu",
+  "date": "2009-02-27T16:05:15Z",
+  "html": "<p>My opinion is that basecamp position is incorrect.<br>\nOff course, they don't like gantt or even anything that visually simplifies the understanding of a big project, but, why don't offer it althought you don't like it?</p>\n\n<p>I mean, offer gantt and let the people decide to use it or not.<br>\nAs much functionalities it has, more people will use it, it's easy.</p>\n\n"
+ },
+ {
+  "id": 17891,
+  "author": "Experienced CIO & IT Manager",
+  "date": "2009-03-04T18:09:07Z",
+  "html": "<p>Two things:</p>\n\n<p>1) Reading about the attitude of 37s triggers rings several warning signals. I would not choose them as a supplier, despite the fact that otherwise they might have a quite cool product portfolio. When I work with a supplier I want to see cooperation because it is an insurance towards a dynamic world. When the envinronment changes the software has evolve and the supplier must be willing to improve the product. If they start by saying that the product will NOT EVOLVE, how can we manage the future?<br>\nIt is better to choose another supplier right away.</p>\n\n<p>2) The kernel of these tools is to integrate project MANAGEMENT and project PARTICIPATION. Different people have too look at the same data in different ways, thus the same tasks or activities can be edited and presented either as lists, Calendars, Gantt, PERT charts etc. Undeniably there is a prioritization of features in every product, and 37 have made their choices. But they should be more flexible and sensible on their communication with customers. Gantt charts are very useful!</p>\n\n"
+ },
+ {
+  "id": 18098,
+  "author": "Brad Beattie",
+  "date": "2009-03-07T08:54:17Z",
+  "html": "<p>Not sure if it suits your needs, but Redmine has gantt charts and, more importantly, is open source. I found over the past week that it didn't have certain graphing that I wanted, so I build a plugin and that was that. :)</p>\n\n"
+ },
+ {
+  "id": 18982,
+  "author": "Jebac",
+  "date": "2009-03-20T03:52:03Z",
+  "html": "<p>Basecamp clearly sucks in this matter. It is a showstopper for our organization.</p>\n\n<p>@Mike: What doy currently use for PM?</p>\n\n"
+ },
+ {
+  "id": 19519,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-03-25T20:21:33Z",
+  "html": "<p>@Jebac - Not currently using anything (I'm no longer in my prior role that needed it.) I have been using Unfuddle in my current role, but only because of its SVN support.</p>\n\n"
+ },
+ {
+  "id": 19846,
+  "author": "Nirav Mehta",
+  "url": "http://plannerx.appsmagnet.com/",
+  "date": "2009-03-28T14:14:35Z",
+  "html": "<p>Basecamp, and a lot of other web based systems are more project collaboration systems rather than project management systems. And when you think of it, one's expectations of what a project management system should do are based on what one has seen earlier / elsewhere.</p>\n\n<p>I believe a project's success is more determined by the communication levels in the team, than any tools.</p>\n\n<p>At the same time, I agree we need reporting and planning tools!</p>\n\n<p>And that is the need we feel! We build planning and reporting tools for activeCollab and Basecamp. <a href=\"http://plannerx.appsmagnet.com/\" rel=\"nofollow ugc\">PlannerX - our flagship product for Basecamp allows planning projects 5 times faster</a> with a new outliner view, and YES, it even has a Gantt chart view of your project plan!</p>\n\n<p>Invite you to give it a try!</p>\n\n<p>Our ideology is to keep things simple, but give customers what they need!</p>\n\n"
+ },
+ {
+  "id": 20994,
+  "author": "Beth",
+  "date": "2009-04-07T06:54:50Z",
+  "html": "<p>I've been intrigued by the ongoing conversations here and elsewhere related to Basecamp and the 37Signals philosophy.  I find I am torn. On the one hand, Basecamp is insanely simple to use for my teams in and outside of my IT group. I don't have to do any training and adoption happens more organically then with other apps.  So, for collaboration and communication, I give them a thumbs up.</p>\n\n<p>For actual project management, however, they remain weak. While I appreciate the idea that there are too many bloated apps out there, there are certain core elements to project management that should be in any project *management* app as baseline: such as tasks that can be tracked by duration or dates (which are NOT milestones), task dependencies and some sort of visual representation or reporting element.  And dare I suggest some sort of export to a basic file format like .txt or .csv for use with other apps?</p>\n\n<p>What would be nice for me is if 37Signals took their simplicity in design approach to create an actual project management app that includes features that are commonly shared in the project management community. I'm sure there are many that would willingly support such an endeavor.  Still keep it simple, keep out the clutter that shows up in the more feature bloated PM apps, but provide a solution to the project managers who truly appreciate the benefits of 37Signals' philosophy.  I'm sure the best of both worlds if possible.</p>\n\n<p>That being said, knowing 37Signals philosopy, I won't hold my breath.  Instead, I find I am looking for integrated apps that will provide these features so I can retain the collaboration piece. But let's be clear, a project collaboration tool is not the same as a project management tool.</p>\n\n"
+ },
+ {
+  "id": 26648,
+  "author": "Cal",
+  "date": "2009-06-08T17:08:40Z",
+  "html": "<p>I could not agree more with Mike.  Whether it is the lack of Gantt charts or export of data to excel or reporting - BaseCamp needs to grow up, and not just the product.</p>\n\n<p>We have a lot of time in training and setting up BaseCamp and now find that missing basic tools like getting my data out of the database in a useful format - is not possible, even with the available add-ons.</p>\n\n<p>I can not send my clients a project overview, completed task report, or any data related reporting.  Add-on's to BaseCamp do not help either.</p>\n\n<p>I hired a programmer that thought the same way as Jason.  Some kind of 20's immature self-important line of thinking that is prevalent in the US.  Now in India you have a group that can not afford to act cool and trendy, and actually do a job: www.deskaway.com.  Not bad product, cheap, not exactly what I need though.</p>\n\n<p>So Mike, what are you using now?</p>\n\n"
+ },
+ {
+  "id": 26657,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-06-08T18:49:16Z",
+  "html": "<p>@Cal Thanks for the comments. Of course I definitely agree with you! :-)</p>\n\n<p>Your timing is also impeccable. I recently decided to launch a website called PM-Sherpa to showcase all the different options to Basecamp (as well as giving Basecamp equal time itself, just to be fair.)  You can see the full list of Basecamp Alternatives in addition to DeskAway here at:</p>\n\n<p>http://pm-sherpa.com/features/basecamp-alternatives/</p>\n\n<p>As for what I use, well the irony is I haven't been running a project where I was in the position to specify such a tool since my fateful days with Basecamp.  BTW, I recently used Basecamp while working on a client's project, it was still a pain to use, and it really hasn't changed much in all this time.</p>\n\n"
+ },
+ {
+  "id": 26660,
+  "author": "Cal",
+  "date": "2009-06-08T19:15:12Z",
+  "html": "<p>Thanks for the website!</p>\n\n"
+ },
+ {
+  "id": 28554,
+  "author": "John Barker",
+  "url": "http://www.inspiredmind.net/",
+  "date": "2009-07-07T18:52:22Z",
+  "html": "<p>Basecamp provides an API, write your own. :)</p>\n\n"
+ },
+ {
+  "id": 28555,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-07-07T19:02:23Z",
+  "html": "<p>So basically, according to @John_Barker, if I go to McDonalds and want a hamburger I should have to cook it myself? Doesn't make sense to me for things that most people need. APIs are great for integrations, shouldn't be the excuse for lack of critical features.</p>\n\n<p>BTW, at the time I wrote this (and probably still) their API couldn't do what was needed anyway because I considered doing it.</p>\n\n"
+ },
+ {
+  "id": 34789,
+  "author": "Chris Strom",
+  "url": "http://www.cstrom.com",
+  "date": "2009-10-30T15:32:18Z",
+  "html": "<p>Hey Mike, I've been using Basecamp recently and I definitely agree with your sentiments.  I'm not looking for something that just lists out milestones, I'm looking for something that visually shows my workload/how many projects I'm juggling on any given day -- basically Gantt chart functionality.  I'm currently trying out the beta version of a project management tool called Stacks and it's looking promising: http://usestacks.com.  Maybe it would work for you?</p>\n\n"
+ },
+ {
+  "id": 34790,
+  "author": "Chris Strom",
+  "url": "http://www.cstrom.com",
+  "date": "2009-10-30T15:33:25Z",
+  "html": "<p>URL's not working with the sentence period.  Let's try again...</p>\n\n<p>http://usestacks.com</p>\n\n"
+ },
+ {
+  "id": 34898,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-10-31T17:53:14Z",
+  "html": "<p>@ChrisStrom: Thanks for the comments.  I'll check out Stacks, but more importantly I'll add to my list of related tools on a site that I have since built because of my frustrations with Basecamp called <a href=\"http://pm-sherpa.com/\" rel=\"nofollow ugc\">PM-Sherpa</a> that lists many a <a href=\"http://pm-sherpa.com/features/basecamp-alternatives/\" rel=\"nofollow ugc\">Basecamp alternative</a>.</p>\n\n"
+ },
+ {
+  "id": 35102,
+  "author": "George Morris",
+  "url": "http://usestacks.com",
+  "date": "2009-11-03T22:07:50Z",
+  "html": "<p>Hello Mike<br>\nEmail me directly and I'll get you signed up as a user in our private beta. Stacks and Basecamp are very different tools. I think Basecamp has it's place for client communication but Stacks is more oriented around internal team collaboration. Thanks for putting us on the alternative list and I look forward to signing you up as a beta tester.</p>\n\n<p>Thanks<br>\nGeorge</p>\n\n"
+ },
+ {
+  "id": 36207,
+  "author": "Chris Strom",
+  "url": "http://www.html-assets.com",
+  "date": "2009-11-20T05:54:36Z",
+  "html": "<p>Cool -- I'll have to check out that website.</p>\n\n"
+ },
+ {
+  "id": 37554,
+  "author": "Extensioner",
+  "date": "2009-12-10T18:08:21Z",
+  "html": "<p>Problem is, the basecamp alternatives I tried via pmsherpa were lousy - clunky, ugly, slow, and several demos crashed as I was using them - the quality is just not there.  If you're staking your company's reputation (or your own professional reputation) on your PM tool, BC is the best bet.  Plus, it's a great value and allows unlimited users.</p>\n\n<p>And relax, Mike Schinkel!  :)</p>\n\n"
+ },
+ {
+  "id": 37559,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-12-10T18:54:19Z",
+  "html": "<p>@Extensioner - Care to name those specific Basecamp alternatives you tried?  Given that I have advertisers on that site I don't want to call out specific ones but  I'm thinking you might just be a troll, maybe even a 37 Signals employee? I get numerous emails from people who thank me for the site and tell me how much better some of these other tools are.</p>\n\n<p>So please name names of the sites that you don't like and for which you think Basecamp is better.</p>\n\n"
+ },
+ {
+  "id": 37583,
+  "author": "Extensioner",
+  "date": "2009-12-11T00:51:56Z",
+  "html": "<p>Nope, just one man's opinion.  I'm not going to trash any struggling companies either, but I use BC and really like it.  Remember, most of these PM tools are designed for companies without full-time project managers.  If you need a gantt chart, create one.</p>\n\n<p>To clarify: is your only problem with Basecamp the lack of Gantt charting?  Doesn't seem a big enough deal to spend this much time and energy trashing them.</p>\n\n"
+ },
+ {
+  "id": 37591,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-12-11T03:46:50Z",
+  "html": "<p>@Extensioner:  Sigh.</p>\n\n<p>It's not the lack of GANTT tool that had me complain, it was their attitude that they knew better what I needed than I.  I documented the MANY issues on a site which I have since redirect to PM-Sherpa.com (I decided to stop running a bitch site and wanted to be positive instead.)</p>\n\n<p>You either have not run into need that they don't support or you like being treated as if you were ignorant by your vendors (you are a web design shop, right?  That's what Basecamp is good for but not much else.)</p>\n\n<p>When I wrote this post I was trying to manage 20+ projects all with the same tasks but different subjects and there was no API for us to \"build it ourselves.\"  37 Signals was dismissive of our need (and well as the need of *many* others) and that is what incensed me.</p>\n\n"
+ },
+ {
+  "id": 43249,
+  "author": "Von A. Franklin",
+  "url": "http://www.davenport.edu",
+  "date": "2010-02-13T22:22:19Z",
+  "html": "<p>we are considering using the drupal basecamp clone bringing it internal and building some of our own functionality onto it because of missing functionality that we suspect will never be added... just a thought.</p>\n\n"
+ },
+ {
+  "id": 43989,
+  "author": "ReaderX",
+  "date": "2010-02-19T01:26:42Z",
+  "html": "<p>Mike,</p>\n\n<p>I share your sentiment. Afterall these years, 37 Signals still communicates like a spoilt brat whose position is: take it or leave it. Not exactly the kind of people I want to have a relationship with. Or depend upon for managing my business.</p>\n\n<p>Gantt charts were so obvious, it's still laughable when we look back at the arrogance of Basecamp developers' refusal to acknowledge what everyone and their mother has been shouting for all this time.</p>\n\n<p>It seems 37 Signals was eventually strong-armed into providing some kind of API. Now, the ad hoc strategy seems to be cultivating an ecosystem of 3rd party Basecamp add-on developers which relieves 37 Signals of any direct involvement, even if the customer pays through the nose for it. An interesting approach which is best understood once you're no longer giving money to 37 Signals (and thus free of personal frustration).</p>\n\n<p>If I were you, and I'm not, I'd disable comments for this post and let it rest in perpetual memory without further necromancy discussion. It's great as a historical piece, though. Let the scabs heal over.</p>\n\n"
+ },
+ {
+  "id": 46107,
+  "author": "Jim",
+  "date": "2010-03-04T08:06:08Z",
+  "html": "<p>I just really began using Basecamp for a health IT program I am managing after signing up about a month ago.</p>\n\n<p>I assumed it had the capability of critical path, or at least a to-do list that had the ability to list items whose completion were dependent upon the completion of another item. I've never been more incorrect.</p>\n\n<p>There needs to be a Mint.com of project management. Basecamp is not that product. If I wanted a To-Do list, I'd just use Google Apps since their groupware is more powerful than this BS being pushed by 37Signals.</p>\n\n"
+ },
+ {
+  "id": 49320,
+  "author": "Erica",
+  "date": "2010-03-27T13:52:17Z",
+  "html": "<p>Basecamp is a dinosaur. Why?</p>\n\n<p>It was easy to get popular when they were innovative (simple web based project management) - credits to their idea. But now there are so many alternatives (ProWorkFlow AtTask, 5pm, to name a few) and Basecamp simply fails to grow. Example: it took them 5 years to add deadlines to to-do's. They just finally had to accept the fact that people badly needed it. Kind of like cut-and-paste after three years on iPhone. How stupid is that?</p>\n\n<p>The simplicity by cutting down features is nothing to brag about. Try to build a product with the same simple list of features Basecamp has - nobody is going to buy it. They just fly on their brand right now.</p>\n\n<p>The real achievement is to make complex things look simple. Like a sports car - there is a lot going under the hood. Basecamp is a bicycle on another side.</p>\n\n<p>As about Gantt chat. It makes absolutely no sense to say that it adds complexity. Why? Because it's an ALTERNATIVE view of your data. You know, like do you want to see the list of your files or you want to see the thumbnails. You don't have to use it if you don't need to and it does not get in a way if added.</p>\n\n<p>One smart man said \"never say never\". Jason should be a little bit more open to new ideas. Because times and technology do change, and products, as people, do evolve.</p>\n\n"
+ },
+ {
+  "id": 50023,
+  "author": "Chris",
+  "url": "http://www.plandone.com",
+  "date": "2010-04-06T19:02:54Z",
+  "html": "<p>A lot of good comments here. If you guys could also check out PlanDone, <a href=\"http://www.plandone.com\" rel=\"nofollow ugc\">www.plandone.com</a></p>\n\n<p>I would love to get your feedback on this application. There is a free trial to the demo site.</p>\n\n"
+ },
+ {
+  "id": 50225,
+  "author": "Me",
+  "date": "2010-04-12T15:42:10Z",
+  "html": "<p>I guess this is a long thread and my opinion will be on the bottom.</p>\n\n<p>I guess Jason will not answear the question for a very \"simple\" reason. Sometimes when you give people a reason why you don't do something, you end up \"naming\" the thing in question. \"Naming\" things is very important.<br>\nNot giving a reason just leaves you people wandering around and talking and talking and talking...</p>\n\n<p>So, why you will never get that feature?! The reason is simple, the reasonning behind it not.</p>\n\n<p>The reason is: GANNT charts give you the impression you are \"on top of things\". It gives birth to someone everyone HATES... the Project Manager. He is the only person not directly linked with the project that gets to push people and dates around just because he has \"a top down view\". Everyone is working, yet he gets to see the Gannt chart.</p>\n\n<p>Getting things done is a matter of trust, you give people a date and time and they have to deliver. That's it! The more you put in you start to do more damage than good.</p>\n\n<p>This type of chart actually removes the trust needed between people working on the project, by giving one person a top down view, that person being usually the \"commander\" Project Manager.</p>\n\n<p>Trust is the main fuel that drives collaboration, not the Project Manager. <br>\nBasecamp is not a Project Management Solution, it's a Project Management System. It makes people work with each other, and does not replace trust or social interaction with Gannt charts and a Project Manager.</p>\n\n<p>People get things done with Basecamp. They used to do that before Basecamp, now they are doing it again, only faster and easier.</p>\n\n<p>I hope someone understands this...</p>\n\n"
+ },
+ {
+  "id": 50227,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-04-12T16:29:49Z",
+  "html": "<p>@Me: I hear your point. Unfortunately, not all scenarios are equal. In my case (when I wrote this post) my need for GANTT charts was not to give me the impression of \"being on top of things\" it was to help me understand the timeline. I'm a very visual learner and without it I felt lost.</p>\n\n<p>Further, my project was production of a \"guide\" where I had numerous volunteers participating in various steps. In our case there really wasn't the \"trust\" issue you mention since the volunteers weren't being paid and this wasn't their full time job, they frequently didn't follow thru so it was up to me and one other to make sure we were \"on top of things.\"</p>\n\n<p>You may have an issue with overbearing project managers in your life but your issue doesn't apply to all needs for a GANTT chart.</p>\n\n"
+ },
+ {
+  "id": 50579,
+  "author": "Erica",
+  "url": "http://www.web.com",
+  "date": "2010-04-22T18:52:39Z",
+  "html": "<p>Long story short - I've used BaseCamp successfully at previous positions where there was no preconceived notions about what PM should be.</p>\n\n<p>I've recently joined a new team and was asked if I knew of any alternatives to MS Project since it was too costly to implement in the same situation I mentioned above.  Long and short - my new supervisor - a MS expert was VERY excited when I showed her BaseCamp ...</p>\n\n<p>Until she went looking for Gantts.  I agree - really they're redundant - the time to complete a project is within the space between milestones .. But my senior level manager who's personal work flow depends on it - doesn't - it's not what she's accustomed to - nor will it ever be.</p>\n\n<p>And we'll be taking our business elsewhere.  Sad really - the problem could be solved by including a start date on the milestones and displaying them in a Gantt like manner .. Really bad business call on Jason's part.  In fact it's changed my opinion of 37 Signals as a whole and they will be the last place I look for solutions in the future.  They're obviously not the innovative, forward-thinking company I thought they were.</p>\n\n"
+ },
+ {
+  "id": 50793,
+  "author": "Adam",
+  "date": "2010-04-28T14:48:53Z",
+  "html": "<p>Analyst: Can I get FastTrack on my machine?<br>\nMe: What do you need it for?<br>\nAnalyst: Tracking this project.<br>\nMe: Well, I'd like to move us away from FastTrack. It's too expensive to give to everyone, and it lives on the desktop and not in the cloud. Check this out instead: it's called Basecamp. It's web-based. It's affordable. It's easy to use. I think you'll like it.<br>\nAnalyst: I like it, but I couldn't find a way to see the project as a whole. We often print those out to show to clients. Can Basecamp give me that bird's-eye view?<br>\nMe: You mean, like a Gantt chart?<br>\nAnalyst: Yeah, that's it.<br>\nMe: Um... no.<br>\nAnalyst: Oh.<br>\nMe: Hello, AEC Software? Here's my vein. Tap it.</p>\n\n"
+ },
+ {
+  "id": 52241,
+  "author": "AJ",
+  "date": "2010-06-01T18:29:34Z",
+  "html": "<p>The consumers shall decide your fate, BaseCamp...</p>\n\n<p>...wahhahahaaaa!</p>\n\n"
+ },
+ {
+  "id": 52462,
+  "author": "David Ferrell",
+  "date": "2010-06-03T06:39:49Z",
+  "html": "<p>We've moved off of base camp... because of lack of support for GANTT chants. I used to recommend basecamp, and felt privileged to be an early adopter. But other basecamp-like services have given their customers what they want, and GANTT charting is a requirement of strategic planning. I no longer recommend BC.</p>\n\n"
+ },
+ {
+  "id": 52470,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-06-03T07:47:43Z",
+  "html": "<p>@David: thanks for the comment. As you know from reading there's no need for me to repeat my agreement with you.</p>\n\n<p>I wonder if 37 Signals will ever admit they don't know everything and backtrack on this? IOW I wonder if they actually ever will provide GANTT charts?</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 52772,
+  "author": "Eric G",
+  "url": "http://www.cre8media.com",
+  "date": "2010-06-05T18:27:06Z",
+  "html": "<p>this is classic @MikeSchinkel 3/25/09 \"Not currently using anything (I’m no longer in my prior role that needed it.) \"</p>\n\n<p>I bet 37 is glad they didn't roll out GANTT just for you. I mean come on guys, 37 didn't leave you 'high and dry', unless you can't read, they don't mention anything on their site about GANTT functionality. If you went ahead and got a paid plan and loaded it up with data waiting for the GANTT fairy to come, that's kind of your own fault.</p>\n\n<p>They're a business as much anyone else and they can choose to put what features they want and don't want in them. I bet there at least 100 other companies you can harass because their products REALLY suck, why not bother them for awhile.</p>\n\n<p>And, if you're at all familiar with the 37s guys story, you could always go out and build your own app?</p>\n\n"
+ },
+ {
+  "id": 52785,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-06-05T20:19:54Z",
+  "html": "<p>@Eric G: On 3/25/09 I wrote that I wasn't using a PM solution, almost 4 years after writing this post. I guess you think we should all continue doing the same work forever? It's correct I wasn't using PM software at the time but I've run a highly rated meetup group (always >4.5 stars of 5.0) for web entrepreneurs & marketers with almost 2000 members for 3+ years and, well, I have a little influence with what local people buy and use.</p>\n\n<p>One of the key reasons that I was not using PM software is that the project I was working on was not well mated to Basecamp which I would have learned has Basecamp not been marketed as the be-all-end-all. I also heard from so many fanboys that it was great and I needed to make a decision quickly and went with it. We were not using if to manage web development for a handful of clients like you do. We were managing a series of product selection publications with numerous authors and the entire project failed and we lost all our investment in large part due to our inability to manage the project because we couldn't get what we needed from Basecamp.</p>\n\n<p>Yes, that was our fault. We picked the wrong solution and it would have ended with that. But that was not the point of the complain here. GANTT charts were only the tip of the iceberg in terms of issues I had with Basecamp/37 Signals. They took the position, not only with me but with many people on their forums that they knew better what their customers needed than their customers did. Yes, a good company needs to learn to filter requests and create a cohesive solution that meets all customer's needs, but that's not what 37 Signals does; they just ignore things they don't wont to hear even when there are valid use-cases.</p>\n\n<p>37 Signals arrogantly derides customers and makes it clear that what is important is not the customer but what they themselves as \"industry sages\" believe to be important. Rather than solve real customer problems they give simple ideological solutions that benefit 37 Signals far more than it benefits a large segment of customers who have chosen to use their solution. There is evidently a class of people who like to be led by people who they feel are above them (the \"We're not worthy\" syndrome) and clearly it appeals to them much like the long lines at the trendiest nightclubs where patrons are treated as if they don't deserve to be admitted.  That's 37 Signals' schtick.</p>\n\n<p>Clearly it works for them, they have a loyal segment of fans (which it appears you are one?) but I find that approach to running a business as one of the most distasteful I've ever across. Ever.</p>\n\n<p>Yes there are 100 other companies whose products suck more but I can honestly say I've never come across a mainstream company who publicly talks down to its customers in the way that 37 Signals does. I want to warn others and based on most of the comments here I either did my job or am not alone. And that's why as you say, I am \"harassing\" them (with my 3.5 year old post.)</p>\n\n<p>Had 37 Signals positioned Basecamp as task management for web developers who need to interact with their clients I would never have use it and wouldn't have written this post. Had they treated my requests/suggestions *respectfully*, we wouldn't be discussing this here.  But they didn't and here we are.</p>\n\n<p>BTW, because they pissed me off so badly I launched this website and it's the top Google result for \"Basecamp Alternatives\": http://pm-sherpa.com I now get enough traffic to that site mostly from that search keyword that 6+ advertisers want to pay $100+/month to be listed there. And before you think this was all a disingenuous ploy to make ad money, the site was originally \"whybasecampsux.org\" and it had no aspirations other than to tell the world why Basecamp & 37 Signals were an awful company to be a customer for (believe me, I don't make a habit of this, but mine and others experience as their customer was so horrid that I had to let others know.)</p>\n\n<p>I only started featuring alternative products on whybasecampsux.org because I was hounded at least weekly by some vendor of a Basecamp alternative to do so. So I did. And then, about a year later, at least once a month a vendor would ask me to highlight their solution at the top of the page, which I never did. After many months of that I decided I'd let the market decide and started offering ads.  Then, ironically given your comments, I decided to be positive instead of negative and changed the name to PM-Sherpa.com and run a real site. No more \"harassing\" 37 Signals (as you call it.) And you know what, I get at least an  email a month thanking me for it.</p>\n\n<p>P.S. Classic @MikeSchinkel? Whatever.  Write my own?  Why? There are now over 100 good alternatives to Basecamp (just check out PM-Sherpa.com. ;-). And I like to think it is in some small part because I had the nerve to speak out about my horrid experiences with 37 Signals. At least I hope I was able to have some influence on those who built there alternatives.</p>\n\n"
+ },
+ {
+  "id": 52903,
+  "author": "sean",
+  "date": "2010-06-06T15:03:00Z",
+  "html": "<p>I've been using Basecamp successfully for years, and precisely for the reasons they state right up front in the product intro: they strip out all the useless charts that give the illusion of control, and focus on communication and keeping the agreed-upon tasking and dates front and center. Gantt charts are often enormously counterproductive for small organizations - ponderous to create, with lots of toxic artificial precision.</p>\n\n<p>Obviously one size doesn't fit all, and I doubt NASA would find Basecamp a suitable solution for their purposes. If your org really needs Gantt charts you don't want Basecamp. But trashing Basecamp for failure to provide Gantt charts, if you got even two sentences into the product description before signing up, is like buying a sports car, expressing surprise it doesn't ride like a bloated luxury ride, and then expressing shock! shock! that the manufacturer is unresponsive to customer input.</p>\n\n<p>Sorry, Basecamp with Gantt charts would be like a big cushy sports car. An oxymoron.</p>\n\n"
+ },
+ {
+  "id": 52916,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-06-06T16:38:41Z",
+  "html": "<p>@sean: Thanks for the comment.</p>\n\n<p>The big reason I \"trashed\" Basecamp, as I've repeated in the comments ad-nausem, was primarily their attitude towards customers, which is arrogant and condescending, and secondarily because they market the product as the be-all-end-all instead of positioning it for its sweet spot, smaller web agencies managing web development projects for clients.</p>\n\n<p>If lack of GANTT charts were it's primary flaw, you wouldn't be reading this on my blog nor would you be posting a comment here. I judge companies much more for their attitude and much less for what they deliver. 37 Signals fails miserably in the former department.</p>\n\n<p>BTW, has my position on this evolved? Yes it has; time provides perspective to those who pay attention along the way.</p>\n\n<p>(P.S. GANTT charts don't have to be time consuming to create; they can be generated from existing milestone data. FYI.)</p>\n\n"
+ },
+ {
+  "id": 55077,
+  "author": "Juniper",
+  "date": "2010-07-03T19:07:30Z",
+  "html": "<p>I recently came on as a PM at a web development company. The company that many here state basecamp was built for. They used basecamp but were in dire need of changes. I was the first PM they've had, so clearly basecamp wasn't doing what they needed or they wouldn't have hired me.</p>\n\n<p>I, like you, am a visual person. I don't rely on Gantt charts to run the company, but I use them for a quick overview and to straighten out my head when I have 10 clients calling me about 20 projects and 100 deadlines.</p>\n\n<p>My team loves me and I love them. I've always had great teams and never have I been the evil PM that points at things and tells people to do them as I sit back and drool at my Gantt chart.</p>\n\n<p>The lack of Gantt chart was one reason I set out looking for new tools (and wandered upon this post. Normally, I ignore any google result this old, but I was intrigued). The other reason, the main reason, was the attitude of basecamp. I work in a firm that tries to keep on top of technology. We never make the website we want. We make the site (or tool, or SaaS, or whatever) that our client wants. So, I was SHOCKED by basecamps obvious disregard for their clients. I noticed it long before I came here. Their forum posts, their responses to email, other postings in other locations. They think they are as powerful and unstoppable as Apple is right now.</p>\n\n<p>But, my company, for one, is canceling their account. I am disgusted by their attitude and unwillingness to work with clients. I won't work with a company that isn't an extension of our core beliefs, one of which is that we work for the customer. If they want white text on a white background, we will work to educate them but ultimately they will get their white on white. And, when they decide it is ugly and come back angry, we'll discuss the matter with them, fix it, and 10 out of 10 times, they are happy and send their associates our way.</p>\n\n<p>THAT is how you run a business.</p>\n\n"
+ },
+ {
+  "id": 55082,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-07-03T20:01:34Z",
+  "html": "<p>@Juniper: GREAT comment. I couldn't have said it better myself. Thanks!</p>\n\n"
+ },
+ {
+  "id": 55378,
+  "author": "Call Me J",
+  "date": "2010-07-09T21:50:26Z",
+  "html": "<p>Interesting post. I work for a fairly large/growing interactive company. One of my biggest complaints about basecamp first and foremost is their customer service. I have read their responses to other customers and I myself have received some pretty terrible responses. Either they all but tell you that you’re stupid or they just tell you that it could never do that in the first place (when for the past couple years it did). That very LARGE problem aside…now they’ve just become unreliable.</p>\n\n<p>All in all it’s just been one pain after another working with Basecamp. The many problems we’ve encountered are just too long to list. I’m at the point now, after several years of being a customer, that I’m going to terminate the account. I just have to find an alternative first, so this article and some of the responses are helpful because I hardly have the time to research another tool. I just wish that the service we currently use was reliable. It's interesting to know that I'm not the only one that has had issues with their customer service, perhaps they should consider trying to make the customer happy.</p>\n\n"
+ },
+ {
+  "id": 55418,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-07-10T18:32:24Z",
+  "html": "<p>@Call Me J: Sadly, based on your comment and others, I guess I'm not the only one who is put off by the attitude of the people at 37 Signals. Thanks for commenting.</p>\n\n"
+ },
+ {
+  "id": 55878,
+  "author": "Kevin",
+  "date": "2010-07-20T22:15:17Z",
+  "html": "<p>Mike,<br>\nWhat easy-to-use online PM software would you personally recommend as an alternative to BC? And one that has Gantt charting please.<br>\nThanks</p>\n\n"
+ },
+ {
+  "id": 55894,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-07-21T06:22:13Z",
+  "html": "<p>@Kevin: I really wish I had a good suggestion. There as so many and I've not really *needed* a GANTT chart since the failed series of projects that prompted this blog post almost 5 years ago.</p>\n\n<p>That said, and I hate to do this since it will sound like I'm promoting my advertisers but let me suggest you look at these, especially the advertisers:</p>\n\n<p>http://pm-sherpa.com/solutions/by-alpha/</p>\n\n<p>Note: That is my site and I make money from those ads, but it is currently the only way I know of to give you some segmentation of the market (i.e the advertisers are the ones spending money in the market so they probably have revenue from customers to be able to spend advertising dollars.)</p>\n\n<p>I do plan to spend some time on that site in the next 6 months in hopes to add a lot more information to help people better select solutions that meet their needs. Currently, however, I have client who need me to finish their projects... :-)</p>\n\n<p>Good luck!</p>\n\n<p>-Mike<br>\nP.S. (I'm using Unfuddle with my current clients as Unfuddle has tasks and Subversion which is what I need at the moment.)</p>\n\n"
+ },
+ {
+  "id": 56231,
+  "author": "Patrick - Rule.fm",
+  "url": "http://rule.fm",
+  "date": "2010-07-29T22:44:06Z",
+  "html": "<p>Mike -</p>\n\n<p>Boy this is an old discussion, but better late than never. We completely agree with being able to combine leaning styles in a formative, functional project management software. We use Baecamp for all client projects until it just couldn't meet our needs anymore. We'd love to see what you think of our productivity tool RULE.fm being released August 3, 2010. We will launch with everything 37signals basecamp has and more in a much more enjoyable user experience. We will also continue to build on the platform and provide our users with interactive gantt charts, accounting, deal flow, mail and more at no extra cost within 3 months of launch. Let us know what you think: http://rule.fm</p>\n\n<p>Cheers,</p>\n\n<p>Patrick</p>\n\n"
+ },
+ {
+  "id": 56232,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-07-29T23:00:06Z",
+  "html": "<p>@Patrick:  Thanks for the comment.  No bandwidth right now to look at it right now, but maybe in the not too distant future.  Good luck!</p>\n\n"
+ },
+ {
+  "id": 56525,
+  "author": "Troy Hipolito",
+  "url": "http://www.isointeractive.com",
+  "date": "2010-08-05T20:17:34Z",
+  "html": "<p>Hi Guys</p>\n\n<p>Did not read through all the messages but Basecamp does have an API. So why not create an application for mac and pc that just displays the charts for to-do lists and milestones? 5 PM (http://www.5pmweb.com) has really nice charts but lots of things on it is not what i need.</p>\n\n<p>Actually I used many different PM softwares in the past and I love Basecamp. The main issue I see is i do need an overall view of the entire project in a time line format. Because I could have hundreds of To-do items. Just hard to keep track of everything.</p>\n\n<p>there only seems to have an end date but no start date on anything. So I always thought that was strange.</p>\n\n"
+ },
+ {
+  "id": 56526,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-08-05T20:31:16Z",
+  "html": "<p>@Troy: Thanks for commenting. Note this post was written almost 5 years ago and they most definitely didn't have an API back then.  But the crux of the matter was not the API or lack of, it was their attitude. I made it a principle simply not to do business with companies that treat their customer as dismissively as 37 Signals does.</p>\n\n"
+ },
+ {
+  "id": 56896,
+  "author": "Alan",
+  "date": "2010-08-13T19:31:37Z",
+  "html": "<p>We are evaluating BaseCamp but lack of Gantt charts may be a show stopper because we need in many cases to deliver data in this form to clients.  Sounds like the 37Signals CEO is hearing his customers, but not listening to hist customers.</p>\n\n"
+ },
+ {
+  "id": 56940,
+  "author": "Jason O'Brien",
+  "url": "http://www.twitter.com/zenworm",
+  "date": "2010-08-14T19:58:14Z",
+  "html": "<p>Wow, can't believe these comments have been going on for so long.</p>\n\n<p>For fun, I thought I would throw my comments in. Mike, I think you have a very short-sighted view in your dislike for how 37 Signals runs their business.</p>\n\n<p>There's no doubt that 37 Signals does LISTEN to their customers. They're very good at that. They've made many changes and added new features over the years as a DIRECT RESPONSE to customer feedback. But they have a grand vision for THEIR product (that's right, it's their product, not anyone else's) and certain things don't fit into that vision.</p>\n\n<p>You had a tantrum over charts, but other people throw tantrums over other things they believe should be integrated into Basecamp. 37 Signals rightfully doesn't want to change the direction of their products every time someone screams about a feature they want. If they did that, their products would quickly become bloated, complex, confusing, and lose the simplicity that allows them to be so flexible (there are many varying ways to use a product like Basecamp, none of them right or wrong).</p>\n\n<p>Call me a jerk if you wish, but I just don't see the validity in anyone trashing 37 Signals or refusing to use their products (as someone recently commented) over the fact that they won't implement a feature that you just HAVE TO HAVE.</p>\n\n"
+ },
+ {
+  "id": 56947,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-08-14T23:48:01Z",
+  "html": "<p>@Jason O'Brien: Thanks for stopping by and taking the time to comment. That said, let me reply by saying that based on your comments you completely missed the point of the post and all my follow up comments. And I mean that with complete respect; it's very easy to miss a key point in a blog post because there is just go much else to read on the web, i.e.:</p>\n\n<p>http://www.useit.com/alertbox/9710a.html</p>\n\n<p>My real gripe about 37 Signals and about Jason is NOT that they don't have GANTT charts; that was just the symptom not the disease. My gripe was/is they talk down to their customers and are completely disrespectful. Instead of having a polite discussion about my needs and an appropriate response of \"Thanks for your input. We'll consider it as we continue to monitor all user requests\" they tell me and others that we actually don't know what we need and that they know better. Discussing my needs as a customer with 37 Signals is about like trying to have a nuanced debate over the pros and cons of immigration policy with a right-wing talk show host!</p>\n\n<p>By comparison I've been very critical of Meetup.com's lack of certain features I need on their forums but they've already treated me with full respect and as such I've been a huge proponent of Meetup having run a group for 3+ years that grew to 1900 members and writing guides like this:</p>\n\n<p>http://mikeschinkel.com/blog/25-best-practices-for-meetup-organizers/</p>\n\n<p>The different between Meetup.com and 37 Signals? Their respective attitudes toward their customers.</p>\n\n<p>Yes since first posting this I've learned it's part of 37 Signal's shtick to be \"too cool\" to follow the golden rule, it's their thing to make money telling others not to listen to customers. And there are those who follow 37 Signals like lemmings; sad to be them. So if I find the way 37 Signals treats its customers as so distasteful I choose to blog about it in hopes to warn others who would find it distasteful too not to get intertwined with them as a SaaS provider then that's my right to do so.</p>\n\n<p>In a nutshell, if a company's approach to business is to condescend its  customers then they and their other customers should expect harsh criticism like this blog post and its follow up comments. Frankly I think 37 Signals actually revels in the criticism; it fits the approach of culting their brand that they have chosen (consciously or unconsciously.)</p>\n\n<p>P.S. And no, I didn't call you a jerk. :) Thanks again for the comment and the opportunity to continue to clarify my position on this post.</p>\n\n"
+ },
+ {
+  "id": 56949,
+  "author": "Jason O'Brien",
+  "url": "http://www.twitter.com/zenworm",
+  "date": "2010-08-15T00:06:37Z",
+  "html": "<p>I see nothing in his responses to you that would qualify Jason Fried as being \"disrespectful\" or \"talking down to you.\" Quite the contrary... I see the CEO of a very successful company taking time out of his day to DIRECTLY CONVERSE with you over many emails and even take the time to comment on your blog. He could have just ignored you altogether.</p>\n\n<p>What this boils down to, whether you see it or not, is you raised hell over something you wanted, were told directly by the CEO of the company that they wouldn't do it, and then started a Whine Rampage because said CEO wouldn't acquiesce. You got your feelings hurt over the direct tone of delivery. If Jason Fried had just said \"thanks, we'll look into it\" you would have felt warm and fuzzy, but they still wouldn't have acted upon it. They did you a favor by not lying to your face.</p>\n\n<p>If you look at it objectively—a real close look—you might realize that you were the one being disrespectful of the many years a certain company has put into making their products, disrespectful of their right to determine what they wish to do with their software.</p>\n\n<p>All that being said, I'm glad you started the list of Basecamp alternatives. That's what the web is all about... information and freedom of choice, so more power to you. I just wish you hadn't decided to take that course in such a childish way.</p>\n\n"
+ },
+ {
+  "id": 56950,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-08-15T00:41:47Z",
+  "html": "<p>@Jason O'Brien: You might see nothing in Jason's response here but his responses here because you falsely assume this was my only interaction with him. This are by no means the entirety of my interaction with him. I had ongoing interaction with him on his customer forum for at least 3 months, and his interactions with many others customers where he was condescending on an ongoing basis.  Even better here's a showcase of their condescension on their very own blog:</p>\n\n<p>http://37signals.com/svn/archives2/useless_absurd_must_need_appalled_just_infuriating_essential_etc.php</p>\n\n<p>And as for me being disrespectful, sorry but I feel there's a higher bar placed on a company CEO for being respectful than there is for a customer. Especially when they spew the false prophecy in books like \"Getting Real\" and \"REWORK\" that infects far too many startup mindsets and cause them to think they can pull off the same crap as 37 Signals pulls and get away with it. Take Jason Cohen from \"Smart Bear Software\" who I respect FAR more:</p>\n\n<p>http://onstartups.com/tabid/3339/bid/8354/Why-Your-Startup-Shouldn-t-Copy-37signals-or-Fog-Creek.aspx</p>\n\n<p>(Jason and his ilk are brilliant marketers, I'll give them that especially related to forming a cult following.)</p>\n\n<p>Think it's only me?  Here are some links I found a few years back about others who had issue with them (don't know which links are still good or not and frankly don't want to spend any more time on this so I'm not checking them):</p>\n\n<ol>\n\n<li>From <em>SLEEPYHEAD</em>: <a href=\"http://sleepyhead81.blogspot.com/2006/04/useless-absurd-must-need-appalled-just.html\" rel=\"nofollow ugc\">Useless, absurd, must, need, appalled, just, infuriating, essential, etc.</a></li>\n\n<li>From <em>Social Memory Complex</em>: <a href=\"http://blog.6thdensity.net/?p=432\" rel=\"nofollow ugc\">Web Dev Taboos, Part 1 of 1: Dont Insult Your Users</a></li>\n\n<li>From <em>The Marketing Technology Blog</em>: <a href=\"http://www.douglaskarr.com/2007/04/07/i-canceled-my-basecamp-account-today/\" rel=\"nofollow ugc\">I Canceled My Basecamp Account Today</a></li>\n\n<li>From <em>Web Worker Daily</em>: <a href=\"http://webworkerdaily.com/2007/04/07/alternatives-to-basecamp-for-project-management/\" rel=\"nofollow ugc\">Alternatives to Basecamp for Project Management</a></li>\n\n<li>From <em>The Social Customer Manifesto</em>: <a href=\"http://www.socialcustomer.com/2006/04/signal_vs_noise.html\" rel=\"nofollow ugc\">Signal vs. Noise vs. Customers</a></li>\n\n<li>From <em>mattwalters.net</em>: <a href=\"http://mattwalters.net/2006/04/13/good-customer-service-where-did-it-go/\" rel=\"nofollow ugc\">Good Customer Service  Where did it go?</a></li>\n\n<li>From <em>Zoli's Blog</em>: <a href=\"http://www.zoliblog.com/blog/_archives/2006/4/12/1881841.html\" rel=\"nofollow ugc\">37Signals Lost the Signal (for a Moment)</a></li>\n\n<li>From <em>My · (Head) · Space</em>: <a href=\"http://jasonkolb.livejournal.com/617.html\" rel=\"nofollow ugc\">Big Egos at 37signals.com</a></li>\n\n<li>From <em>Mike-O-Matic</em>: <a href=\"http://mikeomatic.net/?p=126\" rel=\"nofollow ugc\">Simplicity, Apple, and 37Signals</a></li>\n\n<li>From <em>Needmore Notes</em>: <a href=\"http://web.archive.org/web/20060507134800/http://needmoredesigns.com/notes/327/a-little-respect-please\" rel=\"nofollow ugc\">A Little Respect, Please</a></li>\n\n<li>From <em>All this ChittahChattah</em>: <a href=\"http://www.portigal.com/blog/appalled-indeed/\" rel=\"nofollow ugc\">appalled, indeed</a></li>\n\n</ol>\n\n<p>In summary it doesn't simply boil down to what you say because you are only seeing a tiny bit of the story. OTOH I'm beginning to think you only want to see that tiny bit.</p>\n\n<p>P.S. Admit it, you are a fan of 37 Signals and you own copies of both their books mentioned above, right?</p>\n\n"
+ },
+ {
+  "id": 56951,
+  "author": "Jason O'Brien",
+  "url": "http://www.twitter.com/zenworm",
+  "date": "2010-08-15T00:57:57Z",
+  "html": "<p>\"P.S. Admit it, you are a fan of 37 Signals and you own copies of both their books mentioned above, right?\"</p>\n\n<p>Yes. Which obviously makes me wrong and you right.</p>\n\n"
+ },
+ {
+  "id": 56961,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-08-15T02:50:54Z",
+  "html": "<p>@Jason O'Brien: No, it doesn't necessarily indicate you are \"wrong,\" but it does indicate a strong bias in their favor and are quite possible exhibiting \"confirmation bias\"[1,2] and a \"choice-supportive bias\"[3]</p>\n\n<p>That's not to say you are \"wrong\" just that there's a high probability your previous positive opinion and support of 37 Signals clouds your judgement on this issue; IOW you are not \"unbiased.\" And we all have biases; I certainly do. One of mine is I violently dislike \"cult\" leaders and react negatively when I see them cultivating a cult. Some of my dislike for 37 Signals is because of that.</p>\n\n<p>I also don't see this as a \"Right vs Wrong\" thing but instead a \"Being able to appreciate and respect the other's perspective even if we disagree with it.\" I guess the proof is in the pudding; can we simply agree to disagree or do you still feel the need to challenge my opinion?</p>\n\n<p>If the latter then I will just chalk it up to your need to \"prove me wrong\" in order to reduce your own cognitive dissonance[4] related to your prior high opinion and support of 37 Signals. Remember, it was you who came here to comment 3 times today, I didn't come to your blog to criticize you.</p>\n\n<p>If the former, I can respect you back.</p>\n\n<p>You decide.</p>\n\n<p>[1] http://youarenotsosmart.com/2010/06/23/confirmation-bias/<br>\n[2] http://en.wikipedia.org/wiki/Confirmation_bias<br>\n[3] http://en.wikipedia.org/wiki/Choice-supportive_bias<br>\n[4] http://en.wikipedia.org/wiki/Cognitive_dissonance</p>\n\n"
+ },
+ {
+  "id": 57086,
+  "author": "Alan",
+  "date": "2010-08-17T15:01:17Z",
+  "html": "<p>We are now looking at Quickbase from Intuit.  Does anyone have any other suggestions for a good web-based solution?  I'd be happy w/ BaseCamp if it just had a calendar and a Gantt-like visualization of the schedule that we can give to clients.</p>\n\n<p>Basecamp is clean so that's a plus, but I'd really like 37Signals to ask new and prospective customers if they want a Gantt chart.  I don't need to edit it..I just want a few view-only visualization options.  Quickbase seems to do this well.</p>\n\n"
+ },
+ {
+  "id": 57183,
+  "author": "Alan",
+  "date": "2010-08-19T17:40:45Z",
+  "html": "<p>I think we are going to go with Gantter on GoogleApps.</p>\n\n"
+ },
+ {
+  "id": 58211,
+  "author": "Kyle",
+  "url": "http://www.KyleRowlandMusic.com",
+  "date": "2010-09-08T21:49:11Z",
+  "html": "<p>Mike - I share your frustration.  I've been trying to get another product, Fogbugz to fit my needs.  They seem to share 37signals ideology with regards to Gantt charts.</p>\n\n<p>I'm a developer, primarily - but on the occasion that I'm asked to guide a project through to completion, Gantt charts are a huge advantage to me for visualizing and understanding the state of the project.</p>\n\n<p>My opinion, currently, is that this ideology stems from a bottom-up perspective on software.  That is - thinking that the actual activity of writing-code drives everything.  I view it as a kind of back-lash to the opposite kind of thinking that has been prevalent in the past: that business needs and timelines drive everything.  Both are wrong and small-minded.  There is a balance between the two that needs to be struck in every environment.</p>\n\n<p>I imagine that things will level out in a couple of years, that the folks that push these ideologies will start to realize that managing a project is more than simply watching the implementation tasks unfold.  That the zeal will be tempered...</p>\n\n<p>Until then, there's always the option of using a couple of different tools to do the tasks that are needed...</p>\n\n"
+ },
+ {
+  "id": 58212,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-09-08T22:22:49Z",
+  "html": "<p>@Kyle - Great comment and thanks for sharing your insights. Agree all.</p>\n\n<p>BTW, didn't realize Foxbugz was that way. I'm working indirectly with one of their founders as I've become a moderator on <a href=\"http://wordpress.stackexchange.com/\" rel=\"nofollow ugc\">WordPress Answers</a> which is part of StackExchange, one of the company's Joel Spolsky is involved in.  Hmm.</p>\n\n"
+ },
+ {
+  "id": 58250,
+  "author": "Ed Parry",
+  "date": "2010-09-09T16:15:23Z",
+  "html": "<p>Hi all</p>\n\n<p>Very interesting reading. Yes that old ideology thang</p>\n\n<p>Our frustration at the slavish obedience to ideologies like GTD that you see in so many project management tools led us to create our own.</p>\n\n<p>We’d love you to check it out <a href=\"http://dooster.net/\" rel=\"nofollow ugc\">dooster.net</a></p>\n\n<p>(Sorry no Gantt charts. That’s about the only thing we agree on with Jason ;-))</p>\n\n<p>ed</p>\n\n"
+ },
+ {
+  "id": 58262,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-09-09T23:04:02Z",
+  "html": "<p>Hi @Ed Parry:</p>\n\n<p>Thanks for commenting and the link to your site. Good luck with it.  But I'd be remiss if I didn't say, No GANTT charts?  Sounds a bit like ideology there too...  :-)</p>\n\n<p><em>(Somehow though my guess is you treat your customers with at least a reasonable bit of respect, no?)</em></p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 58328,
+  "author": "julien",
+  "url": "http://julienbayle.net",
+  "date": "2010-09-11T16:26:08Z",
+  "html": "<p>hesitating a lot ...<br>\nI'd need a VERY integrated/centralized tool.<br>\nfor examples, I don't know if backpack's tasks are connected to anything in basecamphq.</p>\n\n<p>it seems 37signals.com SSO is only a feature to have a little menu at the top.</p>\n\n<p>my kind of project are :<br>\n- programming project<br>\n- application to festival (I'm a musician &amp; technologist)<br>\n- new course (I teach, and I need to share, manage files/contact for each course, at least at the preparation step)<br>\n...<br>\nI mean: very different project</p>\n\n<p>I need templating, centralizing etc.</p>\n\n<p>I like gantt from deskaway, but I guess it isn't enough for me.</p>\n\n<p>any ideas?</p>\n\n"
+ },
+ {
+  "id": 58347,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-09-12T01:05:14Z",
+  "html": "<p>@julien: Thanks for the comments. One day I may well do an exhaustive review of all available solutions so I can answer that question. In the mean time, client projects call...</p>\n\n<p>Good luck with your search.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 58513,
+  "author": "37 Signals strict attitude about features | Smash Company",
+  "url": "http://www.smashcompany.com/business/37-signals-strict-attitude-about-features",
+  "date": "2010-09-15T00:13:36Z",
+  "kind": "pingback",
+  "html": "<p>[...] Interesting debate in the comments here about 37 Signals unwillingness to add certain features to Ba... Source [...]</p>\n\n"
+ },
+ {
+  "id": 58545,
+  "author": "Ed  Parry",
+  "date": "2010-09-15T11:57:12Z",
+  "html": "<p>Thank you Mike</p>\n\n<p>We didn't go for gantt charts only because people - in our admittedly limited survey group - didn't say they wanted them.<br>\nAlso we read various criticisms of them... but to each his own.</p>\n\n<p>What we are doing - which might be of interest for a kinda related visual point of view - is mindmaps that give a visual overview of all the tasks in a project. Coming soon !</p>\n\n<p>Julien I would like to think Dooster is suitable for all your projects. Admittedly - re programming projects -  it's not a numbered ticketing system. But it works well for us managing testing and development  etc.</p>\n\n<p>It's certainly good for more \"real world\" stuff like festivals and teaching etc</p>\n\n<p>best wishes</p>\n\n<p>Ed</p>\n\n<p>(hey Is this the oldest, still active thread on the net?)</p>\n\n"
+ },
+ {
+  "id": 58657,
+  "author": "Tony Mobily",
+  "url": "http://www.apollohq.com",
+  "date": "2010-09-17T14:37:49Z",
+  "html": "<p>Hi,</p>\n\n<p>We developed Apollo ( http://www.apollohq.com) , and even in our case, we didn't develop Gantt charts.  Why we never say \"no\" by principle, I must say that it's unlikely that we'll develop them. But, you never know... One thing we don't do around here, is say \"no\" by principle! (We are quite happy to be proven wrong...)</p>\n\n<p>Bye,</p>\n\n<p>Merc.</p>\n\n"
+ },
+ {
+  "id": 58663,
+  "author": "Ed  Parry",
+  "date": "2010-09-17T16:15:49Z",
+  "html": "<p>Julien: If you need a ticketing / building tool for your programming projects then we used lighthouse. I didnt think it was amazing But many developers seem to use it and say there aren't many aletrnatives. At least it is simple.</p>\n\n<p>mopre compelx ones try fogbugz</p>\n\n<p>i was amazed - being a non programmer - how bad some of the ticket tracking type tools were</p>\n\n"
+ },
+ {
+  "id": 59167,
+  "author": "Julio",
+  "date": "2010-09-24T21:58:33Z",
+  "html": "<p>im not using it just for gantt-less</p>\n\n"
+ },
+ {
+  "id": 60397,
+  "author": "Matt",
+  "date": "2010-10-19T14:01:30Z",
+  "html": "<p>I'll preface this by saying that I use basecamp every day and I love it for many reasons but it also drives me bonkers for a lot of reasons and gantt charts is one of them. The thing that basecamp does extremely well is simplicity which is key in creative environments. They really do get an A+ in that respect.</p>\n\n<p>That being said there are so many things that are basic project management concepts that basecamp simply doesn't understand and it makes anything other than simple task management impossible. No duration for tasks, no multiple assignees, the list goes on. The whole goal of a Gantt chart is to easily display a projects timeline and it can also allow for easy time shifts. If i want to shift a project in basecamp I have to manually click through every to-do and adjust it which is maddening to say the least. To say that gantt chart are unnecessary to project management is pretty ludicrous.</p>\n\n<p>The key for me is that there are just too many things missing from basecamp to be called a Project Management Tool and it should be called a task manager instead. That works really well for some companies and you really can't fault 37signals for sticking to their guns, you just need to understand what basecamp is and what basecamp isn't.</p>\n\n"
+ },
+ {
+  "id": 60416,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-10-19T19:44:45Z",
+  "html": "<p>Hi @Matt - Thanks for the comment.</p>\n\n<p>Just curious, wondering about the comment \"simplicity is key in creative environments.\"  Why specifically \"creative environments?\"</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 60434,
+  "author": "Taylor Houston",
+  "date": "2010-10-20T01:44:58Z",
+  "html": "<p>Thoughts on Workzone??</p>\n\n"
+ },
+ {
+  "id": 60437,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-10-20T02:52:47Z",
+  "html": "<p>Hi @Talyor,</p>\n\n<p>Thanks for the comment.  Not familiar with Workzone and don't have the bandwidth to research it at the moment.  What do you think of it?</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 60692,
+  "author": "Taylor Houston",
+  "date": "2010-10-22T21:48:33Z",
+  "html": "<p>Hi Mike,</p>\n\n<p>Well, it is everything Basecamp is + gannt charts and other features.  Pricing is higher, but not terribly unreasonable.  For up to 5 users, ~200/month + a training fee.  I could definitely use the gannt functionality, especially to see multiple projects on one gannt. But could I get by with the &lt;50/month for basecamp?  This is the question I am wrestling with.</p>\n\n<p>Thanks for the forum. - Taylor</p>\n\n"
+ },
+ {
+  "id": 66682,
+  "author": "Arturo Hernandez",
+  "date": "2011-01-06T17:36:32Z",
+  "html": "<p>Hi @Mike,</p>\n\n<p>I am sympathetic to you request for Gantt charts. I'm not surprised at the discussion. Ideology plays a big part of software development. I do feel that although they did not provide an API immediately, they were most likely working on it as a response to your request and others. So if someone would develop them it would be Basecamp + X. And they would remain consistent with their original market offering.</p>\n\n<p>I may not be as terminal as the Basecamp guys, but I am tired of product managers who submit themselves entirely to the user's community will. We all know of great products which became bloated by adding user requested features. That does not preclude listening to the user community. But it will include saying no. Basecamp positioned itself as a lean product, and was successful at it. By their original intent they would have to say no to requested features more often. If that was the original vision and it was successful, why would they walk away from it?</p>\n\n<p>How a person or company says no, is a completely different issue.</p>\n\n"
+ },
+ {
+  "id": 66714,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2011-01-06T23:06:47Z",
+  "html": "<p>Hi Arturo - Great comment. I actually agree with you 110%, especially your very last comment, which was the crux of my complaint regarding Basecamp and 37 Signals.</p>\n\n"
+ },
+ {
+  "id": 70483,
+  "author": "Sekou McHenry",
+  "url": "http://www.dirmcorp.com",
+  "date": "2011-02-12T10:18:01Z",
+  "html": "<p>After a few weeks of research our company is scheduled to begin utilizing DeskAway for our project management and collaboration functions.  I want to thank you Mike for this excellent post.</p>\n\n"
+ },
+ {
+  "id": 70511,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2011-02-12T17:37:59Z",
+  "html": "<p>@Sekou McHenry - Thanks for sharing your selection!</p>\n\n"
+ },
+ {
+  "id": 71612,
+  "author": "SCF",
+  "date": "2011-02-21T22:35:23Z",
+  "html": "<p>Great blog run-down.  Was about to purchase basecamp, then decided to take a look at their gantt charts just to make sure they look sexy.  They are a necessity imo.</p>\n\n<p>Anyhow...found this blog, and I see the situation now - can't believe the answers from their CEO.  That sort of arrogance lost him this account.</p>\n\n<p>Thanks again for the great work, read the whole thing.</p>\n\n"
+ },
+ {
+  "id": 71615,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2011-02-21T22:52:55Z",
+  "html": "<p>@SCF: Thanks for commenting!</p>\n\n"
+ },
+ {
+  "id": 77084,
+  "author": "Aaron Solomon",
+  "url": "http://www.aaronsolomon.com",
+  "date": "2011-04-29T20:37:02Z",
+  "html": "<p>Fried does seem arrogant, and it (probably) lost him my business as well (I'm still investigating).</p>\n\n<p>Mr. Fried, if you're reading this--and I say this for your own benefit--the next time you want to engage a prospective customer whose brain is wired towards visual learning, rather than call him \"ideological\" (which doesn't even make sense), provide a link to a rationale for your design decisions.  At best, your interlocutor may be persuaded of the wisdom of your approach, and at the very least, you won't come off as pedantic and unpleasant.</p>\n\n<p>Not trying to call names--I'm just interested to know the basis for your exclusion of Gantt charts, which, for all I know, is a completely superior way of doing things.  Instead, all I've learned is that Basecamp is run by people who are evidently indifferent to their customers and public image, and for whom offering a simple explanation is too low to stoop.  (I'm sure you've explained it elsewhere, but given the poor judgment you've exhibited in this thread, I don't feel particularly compelled to look.)</p>\n\n<p>It's too bad--my wife used Basecamp at her last workplace, and speaks very highly of it.  But I won't give my money, except as an absolute last resort, to a company who responds to legitimate customer feedback with passive-aggressive condescension--it's just not the vibe I'm looking for.</p>\n\n<p>Take it for what it's worth--which, to you, is probably nothing, but there you go.</p>\n\n<p>Great blog, Mike.  Cheers.<br>\nAaron Solomon</p>\n\n"
+ },
+ {
+  "id": 82279,
+  "author": "Marcel Baer",
+  "date": "2011-06-30T03:58:08Z",
+  "html": "<p>I have been screening project management software for several months.<br>\nSome of our cooperation partners use Basecamp but for them not having a Gantt Chart I refused to implement it with us.<br>\nI assume it is just a question of time until an Open Source system will come up where people can add what they need.</p>\n\n"
+ },
+ {
+  "id": 82599,
+  "author": "Nathalie Cane",
+  "date": "2011-07-07T19:54:11Z",
+  "html": "<p>We looked at Basecamp and Deskaway amongst others when we were looking at project management software and all were very nice.  We had been told by a client using Dooster that they were good to deal with and because of that we went with them and they have been really helpful and we love the product.   It's dooster.net.</p>\n\n"
+ },
+ {
+  "id": 82601,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2011-07-07T21:39:08Z",
+  "html": "<p>Hi @Nathalie Cane: Thanks for the comment!</p>\n\n"
+ },
+ {
+  "id": 82944,
+  "author": "Anonymouse",
+  "date": "2011-07-13T07:54:20Z",
+  "html": "<p>Everyone here is missing the point. He is not doing GANTT chart because he and his developers are just not capable of developing it. He is only hiding their incapability behind his so called ideology.</p>\n\n"
+ },
+ {
+  "id": 82970,
+  "author": "frumkinwy",
+  "url": "http://www.vrinteractive.net",
+  "date": "2011-07-13T20:29:56Z",
+  "html": "<p>Well, now you can do milestones that have multi-days, which is kinda like a gantt chart, but you can't assocaite them by deliverables. it's pretty straightforward functionality, and a necessity for any REAL project management.</p>\n\n<p>also the to-do's don't allow you to assign a priority or a status. which is stupid. that's life.</p>\n\n<p>basecamp hasn't been extended in 6 years. step it up.</p>\n\n"
+ },
+ {
+  "id": 83358,
+  "author": "Webplanner: Making The Gantt Chart Social",
+  "url": "http://reorg.co/webplanner-making-the-gantt-chart-social-2011-07/",
+  "date": "2011-07-22T19:30:42Z",
+  "kind": "pingback",
+  "html": "<p>[...] of the main reasons 37Signals, the makers of popular project management tool Basecamp, are anti-Gantt-Chart is because at their core, they believe that &#8220;projects don&#8217;t fail from of a lack of [...]</p>\n\n"
+ },
+ {
+  "id": 83885,
+  "author": "Suresh",
+  "date": "2011-08-02T09:57:54Z",
+  "html": "<p>I have been reading this thread for a while and to be honest, I must agree with Jason. GANTT charts are over-rated, obsolete and onerous. At my work there is a guy who has posted a plotter print out of his entire MS Project plan on a wall. It is one huge GANTT chart which nobody gets the hang of. The tasks he wants to do are on the left in a narrow column, in fine print and it appears to me that more time is spent on formatting the bloody GANTT chart than on essential things like collaboration, file sharing and actual task monitoring. Needless to say, this chap has used that curse on Project Management, MS Project, client version. Perhaps as some of your readers have pointed out, the server based version enables file sharing and so on. Nonetheless, IMHO if people spend less time drawing GANNTs and more concentrating on tasks, and the collaboration around tasks, a lot more projects will be on track. GANTTs are an impediment, an unwanted and avoidable transaction cost on projects. Worse still is the idea that task dependences (e.g. Task B can only start after task A is done) need to be displayed on GANTTs. I have seen in-ordinate amounts of time in constructing, colouring and formatting arrows that indicate this. Reality: In my 15 + years in project management, I have seldom had to face dependencies. Admittedly, my projects have not been the \"sending men to the moon\" type... Everyone of of my projects has been planned initially using nothing more than post its; every project has actually been nothing more elaborate than a simple to do list. In basecamp I get an electronic platform that enables me to do precisely that. So, I do hope that basecamp, will continue to remain what it is: a simple idiot proof  to do list, a file sharing space and a system to collaborate. It is the bloddy frustration of having used the MS Projects, Primaveras, Artemises of this world that drives me back to the basics of project management. I get that in Basecamp. So, dear Mr. Fried, leave basecamp as it is...</p>\n\n<p>V. Suresh<br>\nStrasbourg, France</p>\n\n"
+ },
+ {
+  "id": 84009,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2011-08-04T22:18:26Z",
+  "html": "<p>Hi @Suresh,</p>\n\n<p>Thanks for the comment, and I gotta say I agree with you for the most part (accept for your agreeing with Jason!;-)</p>\n\n<p>People can overuse tools and people can create nightmares with GANTT charts. Much better to make modest use of GANTT charts than what your collegue has done and I agree about the negative value of complex dependencies and I agree that MS Project, Primavera, etc. are just as bad. But because they are bad doesn't mean that Basecamp couldn't be a lot better.</p>\n\n<p>But just as focusing on getting things done and not on the GANTT charts is an example of <em>\"Moderation in All Things\"</em> so too is having simple GANTT charts to enable people to visualize. Taking the ideological stance against GANTT charts is just as bad as spending all day focusing on creating them.</p>\n\n<p>But this post wasn't about GANTT charts, it was about ideology and about how why it is important to listen to one's customers and especially why it's important not to be condescending to them. And those are what I took issues with Mr. Fried about.</p>\n\n<p>P.S. I've recently been forced by a client to use Basecamp after having used Unfuddle which is also an online service.  While Unfuddle is not perfect and I am still looking for a better solution Unfuddle has features that are lacking in Basecamp, features that we use to great value and thus it continues to be very painful to have to use Basecamp when I know there are much better alternatives.</p>\n\n<p>As an aside and ironically, for the projects we are doing with Unfuddle, we don't need GANTT charts either. But what I was using Basecamp for in 2005 when I wrote the post, GANTT charts were critical.</p>\n\n"
+ },
+ {
+  "id": 85452,
+  "author": "George",
+  "url": "http://www.juuce.com",
+  "date": "2011-08-31T05:19:43Z",
+  "html": "<p>Funny all of the Basecamp alternatives here go to a dead link. We use basecamp and from time to time put together a ghantt chart, but  one of the reason  we like basecamp is becuase it is simple - especially for clients. We offer them no training and they get by.</p>\n\n"
+ },
+ {
+  "id": 90623,
+  "author": "Shane Kinsch",
+  "url": "http://www.netracorp.com",
+  "date": "2011-10-27T15:50:31Z",
+  "html": "<p>While we're discussing alternatives.. I looked at BaseCamp in detail, but of course a Gantt chart was necessary as we include it in our proposals to show the client what to expect on what dates, etc. in a graphical form.</p>\n\n<p>After struggling for a bit on a \"cloud\" type based web solution, we're locally hosting Web2Project.  It's working out great and has all the functionality that we need to get the work done.  All information is presented and looks great.</p>\n\n<p>Web2Project doesn't \"look\" web2.0-ish, and that's what makes it valuable as well.  I need the guts of the information and where we are tracking projects vs.  big bubbles and rounded corners.</p>\n\n<p>Shane</p>\n\n"
+ },
+ {
+  "id": 90864,
+  "author": "J Corpany",
+  "url": "http://policytech.com",
+  "date": "2011-10-30T09:23:04Z",
+  "html": "<p>Has anyone used PlannerX (http://plannerx.appsmagnet.com/) as a way to allow clients who want a Ghantt Chart view to have it and allow a vendor to have the advantage of the simplicity of Basecamp?  Does PlannerX function via API?</p>\n\n"
+ },
+ {
+  "id": 101815,
+  "author": "Jamie",
+  "date": "2012-01-20T19:58:50Z",
+  "html": "<p>We use Dooster for collaboration and project management and it has a mind mapping feature which should be of interest to visual learners.   This feature aside it's already very effective software.</p>\n\n"
+ },
+ {
+  "id": 104906,
+  "author": "Ricardo Barcellos Mano",
+  "date": "2012-02-22T23:25:19Z",
+  "html": "<p>How can I believe in a project management tool that has no dependencies between tasks and does not believe in a visual approach? Almost all tasks of the world have a The relationship of dependency. A visual approach is the best way to quickly identify errors and \"forgetting\" and also to have an expanded vision of the future tasks. I almost bought this almost \"optimal\" tool, but unfortunately I can not do this because it is impossible to think about a project manager without a method of dependency and a visual approach. regardless of any ideology. Excuse me.</p>\n\n"
+ },
+ {
+  "id": 107983,
+  "author": "Daniel",
+  "date": "2012-03-22T00:39:11Z",
+  "html": "<p>My company uses Basecamp and we’re leaving because we need a more flexible tool.  I signed up for Basecamp because of the name and was really surprised and disappointed with the poor flexibility and feature set.  I’m sure Basecamp is great for simple projects, but it is sorely deficient in what I would consider even a medium level project management toolset; things as straight forward as task durations (or ghantt charts).  Jason Fried, call it ideology if you want, but it’s myopic and a disservice to your shareholders and the customers (like me) that depend on you to provide them with good service.   Be a visionary; see the need and fill it.  If you don’t take care of your customers, someone else will.</p>\n\n"
+ },
+ {
+  "id": 110729,
+  "author": "Ryan Off",
+  "url": "http://kumutu.com",
+  "date": "2012-04-28T00:20:09Z",
+  "html": "<p>I completely agree with Mike.</p>\n\n<p>I understand that 37signals has a point of view on PM that doesn't believe GANNT charts are needed. But the fact is, that many of their customers want them. If I see a company that continuously does not listen to it's customers, I think there is a problem with them. While 37signals may be confident enough to create a brand new style of product, it's ideals border on arrogance and may put off it's customers. I have been a Basecamp user for over 5 years and am a big fan. I really like the software, but one big problem still stands out for me. Nearly all my clients love to see a nicely planned GANTT chart. If 37signals doesn't like the word GANTT and find some problem with the GANTT itself, great, just name it something else like a project timeline or visual project schedule or anything else. But Basecamp should be listening to it's customers and building a visual representation of the project timings. In my opinion, Basecamp is not a success because of their view on project management. It is a success because of their view and ability to create beautifully simple and functional website. It's the software they are good at, not PM theory.</p>\n\n<p>FYI, I stumbled across Projectite today (http://www.projectite.com/), GANTT charts for Basecamp.</p>\n\n"
+ },
+ {
+  "id": 110732,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2012-04-28T00:55:20Z",
+  "html": "<p>@Ryan Off - Thanks for comments.  Agree with all you've said.  As for me, the could easily leave off GANTT charts and it wouldn't have bothered me. What bothered me was they acted as if they knew better than me. And not just with me, but they condescended with 10s if not 100s of others who posted in their forum on the same and similar issues. That's what made it an issue with me.</p>\n\n"
+ },
+ {
+  "id": 112483,
+  "author": "Jonathan Dill",
+  "url": "http://www.nerds.net",
+  "date": "2012-05-24T20:38:54Z",
+  "html": "<p>Dependencies, conflicts, order of operation and being able to visually see how the whole project lays out are the thing.  I keep getting these questions like, \"Well, Why can't we move on to this other task?\" and then I have to explain, again, that something else needs to happen first and why it has to happen in that sequence.  The only way that I can see to put order of operation into Basecamp is with words, and then people have to read those words, otherwise there's no way to tell which items can be moved around and which items can't.  Leaving and following breadcrumbs like that is a pain, it's like putting sticky notes on documents, putting the documents into folders into filing cabinets, it takes effort to understand the relationships between tasks that way.</p>\n\n"
+ },
+ {
+  "id": 112485,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2012-05-24T20:45:22Z",
+  "html": "<p>Hi @Jonathan Dill:</p>\n\n<p>Thanks for the comment. Great points all.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 116549,
+  "author": "signtheta",
+  "date": "2012-06-19T02:44:08Z",
+  "html": "<p>i totaly agree with mike's point. today yesterday i was looking in to basecamp and i actually thought that i was not looking for gantt chart in the right place in basecamp.</p>\n\n<p>i will get something else other than bc!!</p>\n\n"
+ },
+ {
+  "id": 119595,
+  "author": "Anthony B",
+  "url": "http://hotproject.com",
+  "date": "2012-07-06T00:58:09Z",
+  "html": "<p>Hot Project (http://hotproject.com) has Gantt charts and we've just launched a free version for up to 5 users - I'd love to hear your thoughts on our system.</p>\n\n<p>Thanks<br>\nAnthony</p>\n\n"
+ },
+ {
+  "id": 123085,
+  "author": "Basil",
+  "date": "2012-07-27T07:07:17Z",
+  "html": "<p>Checkout ProofHub, its is a great alternative for project management. It is very simple and user friendly.</p>\n\n"
+ },
+ {
+  "id": 124241,
+  "author": "Sean Kearns",
+  "url": "http://Www.provingground.com",
+  "date": "2012-08-10T04:07:52Z",
+  "html": "<p>I just stumbled upon this thread. Thank you all. I wish I would have read it before I wasted my time trying to get basecamp to replicate gantt chart behaviors.</p>\n\n<p>My company has been using www.teamgantt.com. We love it. I have nothing to do with TeamGantt the company. But I'm happy to pay them each month because their tool makes project planning and execution easy for us.</p>\n\n<p>Sincerely,<br>\nSean Kearns</p>\n\n"
+ },
+ {
+  "id": 125094,
+  "author": "John D.",
+  "url": "http://N/A",
+  "date": "2012-08-29T06:36:36Z",
+  "html": "<p>Basecamp is going the way of the VHS tape or the DVD.</p>\n\n<p>People want a more visual project management solution and the poor customer service combined with the refusal to listen to potential customer's issues with the program will be a downfall for them.</p>\n\n<p>Who knows how much potential business they have lost. Retention is so important since there are so many competitors out there and they are terrible at it.</p>\n\n"
+ },
+ {
+  "id": 145110,
+  "author": "Adriana",
+  "date": "2012-10-15T05:35:30Z",
+  "html": "<p>So as a HUGE fan of basecamp - there are so many programs that sync with basecamp. We use roadmap for the Gantt usability - and it's great - and it's real time sync with basecamp - is awesome for us.</p>\n\n<p>So my wish list:</p>\n\n<p>What I'd love to know is if there a way to export the data from ONE project - on demand; as opposed to having to export all the data for all projects at once.</p>\n\n<p>And even more so - if you can export the data from one component at a time of a given project eg: To Do Lists  / Calendar (I know you do ICAL but it would be great if we could export it as well).</p>\n\n<p>Also if there is a way to set alerts with upcoming action items that have been assigned to us. . .(or if there is a tool that integrates with basecamp that can do this). EG if there is a report due on the 15th of November - that it sends reminders 30 days out / 14 days out / 7 days out  / 3 days out / 24 hours out. Once you've done the task  / to do etc. .  it wont send you further notifications.</p>\n\n<p>I would also love to see a SEARCH functionality in a PROJECT only - as opposed to ALL projects on basecamp. For me who does over 300 events a year. .  when i'm searching for a file a client has added it can make it really tough to find files. (Also it still includes Archived Files) - it would be great ot have the option to include Archived or not in the search</p>\n\n<p>Look forward to hearing from you - and thanks for such a great system. My companies live and breath off the userbility of basecamp.</p>\n\n<p>Thanks :) <br>\nAdriana</p>\n\n"
+ },
+ {
+  "id": 145111,
+  "author": "Adriana",
+  "date": "2012-10-15T05:35:53Z",
+  "html": "<p>So as a HUGE fan of basecamp - there are so many programs that sync with basecamp. We use roadmap for the Gantt usability - and it's great - and it's real time sync with basecamp - is awesome for us.</p>\n\n<p>So my wish list:</p>\n\n<p>What I'd love to know is if there a way to export the data from ONE project - on demand; as opposed to having to export all the data for all projects at once.</p>\n\n<p>And even more so - if you can export the data from one component at a time of a given project eg: To Do Lists  / Calendar (I know you do ICAL but it would be great if we could export it as well).</p>\n\n<p>Also if there is a way to set alerts with upcoming action items that have been assigned to us. . .(or if there is a tool that integrates with basecamp that can do this). EG if there is a report due on the 15th of November - that it sends reminders 30 days out / 14 days out / 7 days out  / 3 days out / 24 hours out. Once you've done the task  / to do etc. .  it wont send you further notifications.</p>\n\n<p>I would also love to see a SEARCH functionality in a PROJECT only - as opposed to ALL projects on basecamp. For me who does over 300 events a year. .  when i'm searching for a file a client has added it can make it really tough to find files. (Also it still includes Archived Files) - it would be great ot have the option to include Archived or not in the search</p>\n\n<p>Look forward to hearing from you - and thanks for such a great system. My companies live and breath off the useability of basecamp.</p>\n\n<p>Thanks :) <br>\nAdriana</p>\n\n"
+ },
+ {
+  "id": 153665,
+  "author": "Luke",
+  "date": "2012-11-13T16:00:52Z",
+  "html": "<p>Notice how swiftly this thread came to a frazzled end as soon as projectite.com was discovered.  Imagine if all the energy wasted on whining and crying had been directed toward the creation of a solution, instead.  Mike could have been running his own web-based service company, fulfilling the niche, and living the dream.  It's the power of the free market system, my friends.</p>\n\n"
+ },
+ {
+  "id": 153667,
+  "author": "Luke",
+  "date": "2012-11-13T16:03:45Z",
+  "html": "<p>Notice how swiftly this thread came to a frazzled end as soon as projectite.com was discovered.  Imagine if all the energy wasted on whining and crying had been directed toward the creation of a solution, instead - running your own company, filling the niche, and living the dream.  It's the power of free market enterprise, my friends.  Build.  Don't bitch.</p>\n\n"
+ },
+ {
+  "id": 171750,
+  "author": "8 free web based project management systems reviewed - Dg3World",
+  "url": "http://dg3world.kodingen.com/dg3world/?p=7541",
+  "date": "2013-02-23T20:40:07Z",
+  "kind": "pingback",
+  "html": "<p>[...] Gantt charts to give project overview – even on the free accounts. This was a request that Basecamp refused to implement even when their userbase requested it. Ironically its probably one of the reasons some of you have landed here looking for an [...]</p>\n\n"
+ },
+ {
+  "id": 182160,
+  "author": "Dagensnyheter",
+  "date": "2013-06-14T05:48:16Z",
+  "html": "<p>To add the 125th opinion:<br>\nI have tried Basecamp and decided it didn't quite fit my requirements. I think 37signals have been entirely fair and open, I didn't feel tricked into trying something that didn't work for me. If you're a PM, it's your job to find the right tool for the project - and that might mean testing a dozen different applications.<br>\nIf Gantt charts are the reason you don't like Basecamp, I pity you. You must work in an awful environment. I use Gantt charts, sometimes, but I do not rely on them. In fact, I usually end up building my own Gantt-chart-like diagrams because the automatically-generated one is much too detailed and busy for the intended purpose. Usually, I use the chart to give an \"outsider\" an overview of the project and its status.<br>\nSenior managers like Gantt charts for the illusion of control they provide. However project managers see through that illusion. <br>\nWhere do you spend more time in MS Project: the left side (with its tasks and dates) or the right side of the window (with its bars and arrows)? Most people I know minimize the Gantt window pane, first thing they do after opening Project.<br>\nThat said I think Gantts are OK, I just think their usefulness is very limited.</p>\n\n"
+ },
+ {
+  "id": 188775,
+  "author": "Dave",
+  "date": "2013-07-10T17:52:42Z",
+  "html": "<p>Jason's unwillingness to survey customers about including a Gantt feature reflects a level of arrogance I have not seen in quite a while. I made the mistake, once, along time ago, and thought I knew more what my customers wanted they they did. After reading these entries, I have decided to go with another company.</p>\n\n"
+ },
+ {
+  "id": 291714,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-02-15T23:17:32Z",
+  "html": "<p>Hi @Dagensnyheter,</p>\n\n<blockquote>\n\n<p>To add the 125th opinion:</p>\n\n</blockquote>\n\n<p>126th actually. But who's counting? :) </p>\n\n<p>Anyway, thanks for the comment. Sorry for the late reply, didn&#8217;t see your post until now <em>(haven&#8217;t had time to pay much attention to my blog for a while.)</em></p>\n\n<blockquote>\n\n<p>I have tried Basecamp and decided it didn’t quite fit my requirements. I think 37signals have been entirely fair and open, I didn’t feel tricked into trying something that didn’t work for me. </p>\n\n</blockquote>\n\n<p>Your comment was in 2013; my blog post in 2005. It&#8217;s entirely possible that they&#8217;ve become more humble over the 8 year between post and comment.</p>\n\n<blockquote>\n\n<p>If you’re a PM, it’s your job to find the right tool for the project - and that might mean testing a dozen different applications.</p>\n\n</blockquote>\n\n<p>Well, yes and no. In 2005 there were really not many <em>(if any?)</em> <a href=\"http://pm-sherpa.com/features/basecamp-alternatives/\" rel=\"nofollow ugc\">alternatives to Basecamp</a>. And you assume that anyone using a project management system is a PM whose sole job is to focus on project management vs. <em>(as was my case)</em> a CEO of a startup that had many other details to concern myself with besides exhaustively evaluating PM systems <em>(which didn&#8217;t really exist at the time.)</em></p>\n\n<blockquote>\n\n<p>If Gantt charts are the reason you don’t like Basecamp, I pity you. </p>\n\n</blockquote>\n\n<p>You really didn&#8217;t read the post, did you? Why I didn&#8217;t like Basecamp was <a href=\"http://www.jnd.org/dn.mss/why_is_37signals_so_1.html\" rel=\"nofollow ugc\">the attitude of the people who run Basecamp</a>.</p>\n\n<blockquote>\n\n<p>You must work in an awful environment. </p>\n\n</blockquote>\n\n<p>Not from my perspective; I was the CEO.</p>\n\n<blockquote>\n\n<p>I use Gantt charts, sometimes, but I do not rely on them. </p>\n\n</blockquote>\n\n<p>Maybe your projects are very different from the type of projects I was trying to run <em>(in fact I&#8217;m 99% certain there are.)</em></p>\n\n<blockquote>\n\n<p>In fact, I usually end up building my own Gantt-chart-like diagrams because the automatically-generated one is much too detailed and busy for the intended purpose.</p>\n\n</blockquote>\n\n<p>That would have been fine, but there were no ways to export the Basecamp data at the time to do that. And <a href=\"https://signalvnoise.com/posts/1050-ask-37signals-how-do-you-say-no\" rel=\"nofollow ugc\">no interest</a> <a href=\"http://technori.com/37signals/\" rel=\"nofollow ugc\">from 37 Signals</a> <a href=\"http://gettingreal.37signals.com/ch05_Forget_Feature_Requests.php\" rel=\"nofollow ugc\">in solving their customers stated problems</a>.</p>\n\n<blockquote>\n\n<p>Usually, I use the chart to give an “outsider” an overview of the project and its status. Senior managers like Gantt charts for the illusion of control they provide. However project managers see through that illusion.</p>\n\n</blockquote>\n\n<p>I wasn&#8217;t a PM, I wasn&#8217;t a <em>&#8220;Senior Manager&#8221;</em>, I was a startup CEO.</p>\n\n<blockquote>\n\n<p>Where do you spend more time in MS Project: the left side (with its tasks and dates) or the right side of the window (with its bars and arrows)? Most people I know minimize the Gantt window pane, first thing they do after opening Project.</p>\n\n</blockquote>\n\n<p>I don&#8217;t use MS-Project so I would have no idea what the answer is.</p>\n\n<blockquote>\n\n<p>That said I think Gantts are OK, I just think their usefulness is very limited.</p>\n\n</blockquote>\n\n<p>Except for the types of projects I was trying to manage. Please don&#8217;t assume that your use-case is indicative of all potential use-cases. A sign of maturity is to admit that one doesn&#8217;t have experience with everything and thus doesn&#8217;t know what is needed in all cases.</p>\n\n"
+ },
+ {
+  "id": 337621,
+  "author": "Mikey",
+  "date": "2014-05-08T20:46:54Z",
+  "html": "<p>Here's the holy grail of web project management:</p>\n\n<p>AtTask.com</p>\n\n"
+ },
+ {
+  "id": 357174,
+  "author": "Scott M. Stolz",
+  "url": "http://wistex.com",
+  "date": "2014-06-07T17:14:43Z",
+  "html": "<p>I have looked at a lot of project management systems, and none of them have everything I want.  I am currently using four different systems to be productive, and unfortunately none of them sync.  I track my time in one system, I manage my calendar in another system, I manage my projects in another system, and I manage my personal development and habits in a fourth.  They all do part of what I need really really well, but none do it all.  This is why I wish more systems synced.</p>\n\n"
+ },
+ {
+  "id": 357178,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-06-07T17:34:12Z",
+  "html": "<p>Hi @Scott,</p>\n\n<p>Thanks for the comment, and man do I feel your pain! :)</p>\n\n<p>I'm curious, can you mention what you are using?</p>\n\n<p>Also, have you look at IFTTT.com and Zapier.com to see if they offer any of the integrations that you need?</p>\n\n"
+ },
+ {
+  "id": 400322,
+  "author": "Arlen Mark",
+  "date": "2014-09-01T12:56:57Z",
+  "html": "<p>I'd recommend you to check out proofhub as well. Highly recommended for managing team as well as projects + has awesome features like time tracking, gantt chart, group chat and more. http://www.proofhub.com</p>\n\n"
+ },
+ {
+  "id": 400517,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-09-01T19:27:45Z",
+  "html": "<p>Hi @Arlen,</p>\n\n<p>Thanks for taking the time to comment.  Are you a Proofhub user, I assume?  Someone from Proofhub contacted me a while ago about posting a review on my blog but since that's not what I use my blog for I declined.</p>\n\n<p>That said, I have collected a team and we will finally be relaunching PM-Sherpa.com on October 1st. I've contacted them about being included in PM-Sherpa after the relaunch.</p>\n\n<p>And, the next time I need a project management solution I will definitely check them out.</p>\n\n"
+ },
+ {
+  "id": 401809,
+  "author": "Jessie Spino",
+  "url": "http://hitask.com/task-management",
+  "date": "2014-09-04T05:53:39Z",
+  "html": "<p>Gantt charts are probably the most helpful tools to have for project management. At our company, we use two platforms for task &amp; project management: 1) casual.pm and 2) HiTask.com (http://HITASK.COM)<br>\nCombining these 2 platforms, we have had the most success in the last 3 years of experimenting with various different tools.</p>\n\n"
+ },
+ {
+  "id": 559748,
+  "author": "Jerome",
+  "url": "http://www.BLANKSPACES.com",
+  "date": "2015-07-03T15:03:08Z",
+  "html": "<p>Hi Mile! I use TeamGantt.com which integrates with BaseCamp. My life is now generally good. :-)</p>\n\n"
+ },
+ {
+  "id": 559762,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2015-07-03T17:00:45Z",
+  "html": "<p>Hi @Jerome,</p>\n\n<p>Thanks for sharing your experience.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 594562,
+  "author": "Ewan",
+  "url": "http://na",
+  "date": "2016-01-22T05:18:36Z",
+  "html": "<p>problem is that users happy to use basecamp. At some stage, management want an overview. Management cant visualise multiple items and projects unless visual. Visual for projects is gantt. The schedule feature is poor, it does not show how a project extends out over a period of time. Predecessors etc are not neccesary for a basic level of layout. basecamp 3 does not even let you export so that an attempt can be made to create gantt in another app. Simple requirement. Pig headed responses. no integrations for basecamp3 for someone else to build it.</p>\n\n"
+ },
+ {
+  "id": 603036,
+  "author": "Rakesh Kumar",
+  "url": "https://www.scopidea.com/",
+  "date": "2016-06-18T10:01:29Z",
+  "html": "<p>Hi<br>\nThanks for pointing on project management tool. but you can’t satisfy your clients, anyone with the web based simple project management solution that I think will contain a GANTT chart.</p>\n\n"
+ }
+]

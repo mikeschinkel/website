@@ -1,0 +1,44 @@
+[
+ {
+  "id": 799,
+  "author": "Dave Mackey",
+  "url": "https://davemackey.net/",
+  "date": "2020-01-15T16:02:44Z",
+  "html": "<p>Thanks for your article. I'm currently working with an existing WordPress plugin project that uses Composer and have been feeling quite moronic over my struggles to get the plugin capable of running unit tests.</p>\n\n<p>I've done it a million different ways, posted questions on SO, overcome one obstacle only to immediately run into another...and it isn't done yet...but now at least, I know I'm not just being obtuse (right? :)).</p>\n\n"
+ },
+ {
+  "id": 926,
+  "author": "Sheron Dienhart",
+  "url": "http://www.supremesearch.net",
+  "date": "2020-02-17T01:32:05Z",
+  "html": "<p>Incredible points. Sound arguments. Keep up the great work.</p>\n\n"
+ },
+ {
+  "id": 981,
+  "parent": 799,
+  "author": "Mike Schinkel",
+  "url": "/",
+  "date": "2020-03-02T00:43:58Z",
+  "html": "<p>@Dave Mackey,</p>\n\n<p>Absolutely. IMO it is Composer that is obtuse, not you!</p>\n\n"
+ },
+ {
+  "id": 982,
+  "parent": 926,
+  "author": "Mike Schinkel",
+  "url": "/",
+  "date": "2020-03-02T00:45:44Z",
+  "html": "<p>@Sheron Dienhart — thanks.</p>\n\n"
+ },
+ {
+  "id": 1731,
+  "author": "Tanya Myoko",
+  "date": "2020-08-27T22:24:41Z",
+  "html": "<p>I hate composer. I hate that so much relies on it. And I hate that it wants to load everything all at once. I only need to load HTML2PDF at very specific times, it doesn't need loading everytime a page opens</p>\n\n"
+ },
+ {
+  "id": 2055,
+  "author": "composer is the worst",
+  "date": "2020-10-22T22:25:41Z",
+  "html": "<p>You are so right. The worst part it's a huge memory hog and will frequently not work due to running out of memory.</p>\n\n"
+ }
+]

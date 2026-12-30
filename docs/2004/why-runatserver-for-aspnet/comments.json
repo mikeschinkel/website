@@ -1,0 +1,29 @@
+[
+ {
+  "id": 53,
+  "author": "Talbott Crowell",
+  "date": "2004-04-26T01:21:09Z",
+  "html": "<p>I understand your point, but the importance of [runat=&quot;server&quot;] is more for consistancy and extensibility.  If the developer has to mark some tags some ways (ie an &quot;asp:&quot; prefix) and in other cases using runat, then it creates more confusion.  Also, this simplifies what is sent directly to the user agent as a Response.Write and what needs to be parsed by the ASP.NET engine.  What if some user agent of the future has a name collision with one of the ASP.NET tags, it would be difficult otherwise to tell ASP.NET to ignore a tag.</p>\n\n"
+ },
+ {
+  "id": 54,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-04-26T02:49:31Z",
+  "html": "<p>See discussion continued here:</p>\n\n<p>http://mikeschinkel.com/blog/whyrunatserverforaspnetpart2/</p>\n\n"
+ },
+ {
+  "id": 718,
+  "author": "Barnaby Claydon",
+  "url": "http://www.volved.com/",
+  "date": "2008-07-18T13:46:08Z",
+  "html": "<p>Mike, I'm so glad you wrote this entry, I completely agree, it makes no sense to me, surely  would make more sense as besides the runtime errors, it's really hard to skim a page and see what server-side tag is typoed when runat=\"server\" makes them NOT LOOK LIKE SERVER-SIDE TAGS.</p>\n\n<p>Ahem. I'm a little frustrated as you can tell.</p>\n\n<p>Coming from PHP and JSP land, this mixed-metaphor concept is utterly ill-conceived (and I thought JSP was quirky!).</p>\n\n<p>Thanks again for sharing.</p>\n\n<p>-Barnaby</p>\n\n"
+ },
+ {
+  "id": 726,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2008-07-19T00:25:39Z",
+  "html": "<p>Barnaby:  You are absolutely welcome.  It's that kind of pedantic purity that was a major reason I eventually gave up on the Microsoft web platform and finally embraced the pragmatic expediency of the LAMPhp platform.  Know what? I'm now only bothered that I didn't embrace it a lot sooner.</p>\n\n<p>Since crossing over the fence, I've come to realize more and more what a huge architectural mistake the ASP.NET platform was.  You don't build web apps with ASP.NET, you build ASP.NET apps that happen to live on the web, and that's not good enough.</p>\n\n<p>At this the point the only thing that the MS web platform has that interests me at all is PowerShell and IronPython, and the DLR.  Shame, because PowerShell rocks, but MS' web platform offerings are too bogged down by legacy bad decisions.</p>\n\n<p>For your sake Barnaby, hope you can make it back to PHP soon.</p>\n\n"
+ }
+]

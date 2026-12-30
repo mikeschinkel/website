@@ -1,0 +1,16 @@
+[
+ {
+  "id": 12,
+  "author": "Phil Weber",
+  "url": "http://www.philweber.com",
+  "date": "2004-03-17T01:11:29Z",
+  "html": "<p>Hi, Mike: I just Googled for &quot;update arithabort&quot; and found this: http://msdn.microsoft.com/library/default.asp?url=/library/en-us/tsqlref/ts_set-set_5tys.asp. Note the following:</p>\n\n<p>&quot;SET ARITHABORT must be ON when creating or manipulating indexes on computed columns or indexed views. If SET ARITHABORT is OFF, CREATE, UPDATE, INSERT, and DELETE statements on tables with indexes on computed columns or indexed views will fail.&quot;</p>\n\n<p>You may user &quot;ALTER DATABASE [databasename] SET ARITHABORT ON&quot; to turn the option on for your database. This should eliminate the error.</p>\n\n"
+ },
+ {
+  "id": 13,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-03-17T02:51:16Z",
+  "html": "<p>Very, very cool Phil, thanks!  Do you know how long that problem has bothered me?  :)<br>\nOf course someone has to have SQL Query Analyzer or similar to resolve this as I don't think it can be done from within Acess, but at least most if not all developers will be able to do it.</p>\n\n"
+ }
+]

@@ -1,0 +1,36 @@
+[
+ {
+  "id": 131,
+  "author": "Palo Mraz",
+  "url": "http://www.lamarvin.com/",
+  "date": "2004-05-21T08:11:38Z",
+  "html": "<p>Mike, I can feel your pain. I've been selling a component (XCalls - http://msdn.microsoft.com/msdnmag/issues/01/07/stuff/default.aspx) through ComponentSource in the past, when a vendor could sign up for free. Nowadays, their basic sign-up fee is $500 plus additional $100 per month. And, their reseller discount is 40% - no negotiations, dinky vendor! And, they seem to constantly push up the prices of the components they sell... For an unknown player like mine, it was a disaster. The component never gained momentum so after 2 years of struggling, I gave up.</p>\n\n<p>Please, don't get me wrong. I don't like free software because I want to be paid for my hard work. But I strongly believe that between the numerous free .NET component libraries, and the high-end, expensive .NET component frameworks, there is a place for moderately priced, single-purpose, low overhead, high quality and well-supported components. If finding and promoting such components is part of your new strategy, I think your future is bright :-)</p>\n\n<p>Thanks for the great reading!</p>\n\n<p>Palo</p>\n\n"
+ },
+ {
+  "id": 134,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-21T16:50:42Z",
+  "html": "<p>Palo thanks for your comment.  For us, we currently have a minimum $125/mon but that is because some parts of managing a vendor's products on our website are manual and require I pay staff enough money to work for me.  It's funny, people have this opinion that they should get paid a competitive wage. :)  Competitive in Atlanta, GA USA for entry level seems to be at least $2500/mon once you factor in all expenses.  That's 20 vendors at $125/mon, and 20 vendors can demand a lot of attention.</p>\n\n<p>OTOH, I agree with you *completely*.  I think there are a lot of problems with components for the developer which is why the percentage of developers that use 3rd party components is low.  Components do have great value, but they also sometimes come with high costs, not the least of those costs are price (learning, bugs, vendors who don't update, plus more.)  However, Xtras' plans will help resolve most of those issues and if we can achieve it, we'll get most if not all .NET developers to use 3rd party components, they will all be happy about it, and that will allow .NET developers to rapidly build applications like they've never built them before.</p>\n\n<p>One of our future directions is to highly automate our processes, and another is to make it possible for vendors with lower priced products to work with us cost effectively for both of us.  But that, still, is just the tip of the iceberg. :)</p>\n\n"
+ },
+ {
+  "id": 136,
+  "author": "jay Kimble",
+  "url": "http://dotnetjunkies.com/WebLog/jkimble/",
+  "date": "2004-05-21T20:32:29Z",
+  "html": "<p>http://dotnetjunkies.com/WebLog/jkimble/archive/2004/05/21/14204.aspx</p>\n\n"
+ },
+ {
+  "id": 138,
+  "author": "Ryan",
+  "date": "2004-06-23T21:45:33Z",
+  "html": "<p>Mike,</p>\n\n<p>First let me say that i am a newbie to programming and i am looking to purchase Netadvantage 2004 within the next couple of weeks hopefully. I was originally going to buy from ComponentSource, bascially because i like they way there website is laid out and colored, but thats just an opinion. Your XDN subscription swayed me big time, why, well i am cheap..:) mostly becuase i am 22 and still in college, so getting good free controls is a MAJOR bonus. I just do small jobs (once in a while), so the cost of components really can eat into any profit i make. Just wanted to say your XDN got you a new customer.</p>\n\n<p>If i can make a couple comments, i would like to see more detailed descriptions of components. Although you can get good descriptions at vendors, its sometime a pain to have to search for teh vendors website ( although i think you give the vendors web adress unlike some other people)</p>\n\n<p>Going the route of providing to the community is def the way to go, frans who makes llblgen pro for instance goes this route, and hell i want to buy his tool even if i didnt need it :)</p>\n\n"
+ },
+ {
+  "id": 140,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-07-06T07:37:15Z",
+  "html": "<p>Ryan:</p>\n\n<p>Many, many thanks.  I too was once in college and cheap (hell, I'm still cheap!)  I know how it feels.  Actually I started in the business 10 years ago because I wanted to be a force to keep tool prices low.  Wow, it's been a long 10 years!  We are even interested in putting together a program for college students, but alas it probably won't be in place until after you graduate! :)</p>\n\n<p>We conceived of XDN for some of the exact reasons why you went with us.  As for more content, that's always been something we've wanted to improve but there has always been one or more roadblocks that has kept us from implementing.  HOWEVER, we are working on a lot of things that will end up smashing those roadblocks within the next 12-18 months, hopefully sooner.  Just keep your eye on us (which as an XDN Pro member for at least the next 12 months, I'm sure you will!)</p>\n\n"
+ }
+]

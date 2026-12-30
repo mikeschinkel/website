@@ -1,0 +1,67 @@
+[
+ {
+  "id": 692,
+  "author": "Ray",
+  "date": "2008-07-17T09:00:01Z",
+  "html": "<p>I've been tearing out what little hair I have left trying to get Wordpress to honour html code, particularly line breaks and paragraphs.<br>\nFCKEditor does the job and is a worthy replacement for the included TinyMCE.<br>\nI'm pleased I found this post, thanks.</p>\n\n"
+ },
+ {
+  "id": 695,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2008-07-17T13:56:39Z",
+  "html": "<p>Heh. Yeah, you know I'm still having occasional trouble, and when I upgrade to 2.6 (very soon now) I fear that this won't work. Ah well, ain't being on bleeding edge grand?</p>\n\n"
+ },
+ {
+  "id": 720,
+  "author": "Joe Banks",
+  "url": "http://joebanks.com/",
+  "date": "2008-07-18T17:33:37Z",
+  "html": "<p>We've gone through a similar switch, from TinyMCE Advanced (which causes us additional issues with caching, esp. when we upgrade, being behind a slow-to-update proxy) to FCKEditor, due to the removal of P and BR tags and stripping/rewriting of code.</p>\n\n<p>Additionally, we now also use the Disable WPAUTOP by _default_.</p>\n\n<p>We love the button on the FCKEditor toolbar to \"ShowBlocks,\" which we now turn \"on\" by default by editing the . Try it! It's the other toolbar button with a magnifying glass over a document (has a \"\" on the document). When selected, it shows you all your blocks: divs, pees, blockquotes.</p>\n\n<p>What we edited in Dean's FCK Editor plugin:</p>\n\n<p>1. fckeditor_for_wordpress/custom_config_js.php</p>\n\n<p>// Added these lines at bottom</p>\n\n<p>FCKConfig.FontFormats\t= 'p;h3;h4;h5;h6;pre;address;div' ; // JHB3. Removes h1 and h2 from Formats. We don't use h1 and h2 in content; reserved for template layout only.</p>\n\n<p>FCKConfig.StartupShowBlocks = true ; // JHB3. This is great for visual editing!</p>\n\n<p>And then we customized our toolbar, removing references to font and sizes (not needed, with predetermined CSS).</p>\n\n<p>2. Then we edited the <br>\nfckeditor_for_wordpress/fckeditor/fckstyles.xml to replace those peskily annoying default styles with ones that make sense in our websites.</p>\n\n<p>The next thing we want to implement is how to easily import appropriate classes as styles in the toolbar. THAT is a useful feature of TinyMCE Advanced.</p>\n\n<p>However, we do see that the new version of TinyMCE Advanced, for WP 2.5 (so we'll use FCKEditor until we upgrade) only, allows you to disable WPAUTOP and keep your paragraphs. So we'll try it out, when we upgrade WP to 2.5.</p>\n\n<p>Please feel free to keep in touch for further questions.</p>\n\n"
+ },
+ {
+  "id": 727,
+  "author": "FCKEditor’s ShowBlocks Feature ROCKS! | MikeSchinkel.com",
+  "url": "/2008/fckeditors-showblocks-feature-rocks/",
+  "date": "2008-07-19T01:15:16Z",
+  "kind": "pingback",
+  "html": "<p>[...] WordPress&#8217; default TinyMCE editor eating my hand-coded HTML tags.&nbsp; Well Joe Banks left a great and detailed comment giving several tips including one about the ShowBlocks button. Unfortunately the default comment [...]</p>\n\n"
+ },
+ {
+  "id": 728,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2008-07-19T01:30:22Z",
+  "html": "<p>Joe: Many thanks for the comment; I definitely learned something as my follow-up post can attest! Agreed on the move to 2.5; if TinyMCE won't cause problems I'll stick with it because I like to work with what's standard as much as possible.</p>\n\n<p>Also, for other readers who were also curious of what the ShowBlocks button looks like, check it out here:</p>\n\n<p>http://mikeschinkel.com/blog/fckeditors-showblocks-feature-rocks/</p>\n\n"
+ },
+ {
+  "id": 3218,
+  "author": "Joe Banks",
+  "url": "http://empathik.com",
+  "date": "2008-09-16T18:08:59Z",
+  "html": "<p>Hi Mike,</p>\n\n<p>Funny thing. I came back here via Google, now that I've set-up some client sites with WP 2.6.x, and installing the preferred text editor plugin TinyMCEAdvanced. And doing a search for how to remove H1 and H2 from the Paragraph dropdown, so client doesn't accidentally use them in their page (Theme already uses them). And here I am, back again to this site! (Still looking for an answer to the \"H1 H2\" question)</p>\n\n<p>True: TinyMCEAdvanced is my favorite again, if a client needs to be able to insert a Cforms form or have access to other similar plugin buttons that automatically get added to the Visual Editor.</p>\n\n<p>But: if the client is behind some big proxy, look out! Changes in TinyMCE Advanced settings may take as much as a day to show up, and sometimes, the visual editor doesn't show up at all for days! I think I found the answer to that via the TinyMCEAdvanced Plugin site comments: \"Can you try to disable caching and compression in tiny_mce_config.php (change them to false)\"</p>\n\n<p>The ShowBlocks feature of FCKEditor still rocks, though!</p>\n\n<p>[Plug: Yes, last time I left out my website URL on purpose. With this comment, I'll put in my \"professional\" site URL, officially due out end of this year... ]</p>\n\n"
+ },
+ {
+  "id": 3220,
+  "author": "Joe Banks",
+  "url": "http://empathik.com",
+  "date": "2008-09-16T18:21:14Z",
+  "html": "<p>“Can try to disable caching and compression in tiny_mce_config.php (change them to false)”</p>\n\n<p>Sorry: This file is NOT in the TinyMCEAdvanced plugins directory, it's here in the WP core includes folder (so change it with every WP upgrade! LOL):</p>\n\n<p>/wp-includes/js/tinymce/tiny_mce_config.php</p>\n\n<p>'disk_cache' =&gt; false,<br>\n\t'compress' =&gt; false,</p>\n\n<p>I've tried this in one site, testing on others. May be back again soon. Will have to wait until I install WP 2.6 on pesky proxy server to fully test this setting</p>\n\n"
+ },
+ {
+  "id": 18850,
+  "author": "When Things Go Really Wrong: Fixing layouts trashed with improper div tags | Website In A Weekend",
+  "url": "http://website-in-a-weekend.net/uncategorized/when-things-go-really-wrong-fixing-layouts-trashed-with-improper-div-tags/",
+  "date": "2009-03-18T16:16:29Z",
+  "kind": "pingback",
+  "html": "<p>[...] Mike Schinkel&#8217;s take on the matter. [...]</p>\n\n"
+ },
+ {
+  "id": 22194,
+  "author": "Estilos personalizados en wordpress fckeditor plugin « El Truco",
+  "url": "http://eltruco.lared.cc/2009/04/estilos-personalizados-en-wordpress-fckeditor-plugin/",
+  "date": "2009-04-19T10:06:15Z",
+  "kind": "pingback",
+  "html": "<p>[...] M&aacute;s info en http://mikeschinkel.com/blog/fixing-wordpress-eating-of-html-div-tags/ [...]</p>\n\n"
+ }
+]

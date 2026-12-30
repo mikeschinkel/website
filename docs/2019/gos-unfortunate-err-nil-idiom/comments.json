@@ -1,0 +1,17 @@
+[
+ {
+  "id": 521,
+  "author": "spankbang",
+  "url": "https://descargarjuegos.mobi",
+  "date": "2019-11-27T17:38:17Z",
+  "html": "<p>Recover is a built-in function that returns the value passing from a panic call. This function must be called in a deferred function. Otherwise, it always returns nil.</p>\n\n"
+ },
+ {
+  "id": 522,
+  "parent": 521,
+  "author": "Mike Schinkel",
+  "url": "/",
+  "date": "2019-11-27T18:16:11Z",
+  "html": "<p>Hi @spankbang,</p>\n\n<p>Thanks for the comment.  However, I did not mention recover or panic as those are not related to the topic of this post.</p>\n\n<p>Or am I missing something else you were trying to get across?</p>\n\n<p>-Mike</p>\n\n"
+ }
+]

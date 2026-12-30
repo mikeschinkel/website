@@ -1,0 +1,16 @@
+[
+ {
+  "id": 50,
+  "author": "Rick Strahl",
+  "url": "http://www.west-wind.com/weblog",
+  "date": "2004-04-12T06:09:55Z",
+  "html": "<p>This is a very good point actually. I find myself in much the same boat. I think my bias lies between elegance and performance which are often two contradictory terms as abstraction that provides better usability and maintenance usually has a price in performance. It's all in the balance of things.<br>\nBut on the other hand I see a lot of misguidance in relation to performance in many places. People counting method calls, referencing of many nested static class properties and so on. Yes there's a time for bit counting and wrenching every bit of perf out of a routine, but in 90% of the cases the performance is a) not needed and b) probably not even noticed... That's what you get when too many C++ programmers get invovled in a language, he he...</p>\n\n"
+ },
+ {
+  "id": 51,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-04-12T06:24:35Z",
+  "html": "<p>Thanks for the comment Rick. Obviously you've got no disagreement from me!  BTW, you have a great blog and I've been planning to post about why.  I will soon.</p>\n\n"
+ }
+]

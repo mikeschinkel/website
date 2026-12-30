@@ -1,0 +1,68 @@
+[
+ {
+  "id": 2,
+  "author": "Sean Malloy",
+  "date": "2004-03-12T00:36:25Z",
+  "html": "<p>Mike,</p>\n\n<p>I agree with the ASP.NET comments. I don't like it either. I use it, but I'm always left with the &quot;There has to be somehting better&quot;. So I've started working on another web framework for .NET...</p>\n\n<p>I really like the ideas about VBScript.NET... We have a few apps running on NT4 boxes, which would not be upgraded to 2k, so we couldn't run asp.net on them.. So we started writing .NET Assembluies and generating type libs for them, and using the COM Interfaces within ASP code, and it was ABSOLUTELY GREAT, all the power of .NET and the framework, and none of the ASP.NET stress of wondering when your events are firing and what not!</p>\n\n"
+ },
+ {
+  "id": 3,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-03-12T05:22:25Z",
+  "html": "<p>Thanks Sean.  I'm seriously thinking about creating an alternate webframework for .NET.  My name: AAlt (Asp.net ALTernative).  Of course, I don't mind that it would index at that top of any list...</p>\n\n<p>But seriously, if I find enough people interested, maybe we can start a project at GotDotNet?</p>\n\n"
+ },
+ {
+  "id": 4,
+  "author": "Joku",
+  "date": "2004-03-14T02:43:40Z",
+  "html": "<p>Sounds good, but the syntax should not be too hardcoded, it should be able to use c# like brackets // etc, there are some minority of people who do not like Python/Delphi/VB for some syntax and visual appeal related reasons. I like script languages with power, say Perl/PHP/some minority languages. If i was calling the shots, i'd take C#, have the best things of VB.NET in it, and make the compiler bit more smarter, like if (!somevar) instead of if (somevar == null) etc small things.</p>\n\n"
+ },
+ {
+  "id": 6,
+  "author": "Kathleen Dollard",
+  "url": "http://www.gendotnet.com",
+  "date": "2004-03-14T16:24:42Z",
+  "html": "<p>Mike,</p>\n\n<p>You missed the most valuable reason to do this. I actually hate the very idea of script, well, except where it can benefit me a lot.</p>\n\n<p>The Immediate (command) window of Visual Studio .NET in both designtime and break mode.</p>\n\n<p>Kathleen</p>\n\n"
+ },
+ {
+  "id": 7,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-03-14T20:38:06Z",
+  "html": "<p>Not sure I understand the point Kathleen.  The most valuable reason to create VBScript.NET is the Immediate window of VS.NET?  Please clarify.</p>\n\n<p>Also, why do you hate the idea of script?  I guess I'm trying to learn your definition of &quot;script&quot; as I need that to understand that to respond.  BTW, my bias is that I'd much prefer to use VBScript.NET than VBScript because the former would be based on VB.NET, and the later is a non-compatible dialect of VB6.  My bias would be to see any expertise in &quot;script&quot; be upwards compatible with a full .NET language (anyone for C#Script?)  See my earlier post on &quot;Transitionality.&quot;</p>\n\n"
+ },
+ {
+  "id": 8,
+  "author": "Miguel",
+  "date": "2004-03-26T01:26:52Z",
+  "html": "<p>I agree that we need some equivalent of VBScript.NET (I would question some of your specific suggestions/examples but that's just detail). It is maybe something that could be implemented outside of Microsoft? - there is an interesting example on the Code Project website(http://www.codeproject.com/useritems/DotNetScript.asp) that, although it doesn't provide much of the fucntionality that a VBScript.NET host should have, is a possible starting point for a simple VBScript.NET compiler/host.</p>\n\n"
+ },
+ {
+  "id": 9,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-05-12T02:45:00Z",
+  "html": "<p>&gt;&gt; It is maybe something that could be implemented outside of Microsoft?</p>\n\n<p>Quite possibly it could. Of course it wouldn't get the traction nor the universal attention if done by someone outside of Microsoft, which is why I think MS needs to do it.  Maybe it could be done as an open source project on GotDotNet.com and get enough traction that MS would start promoting it and/or take it over (assuming MS had the blessing of the creators to take it over.)</p>\n\n"
+ },
+ {
+  "id": 10,
+  "author": "Jay Adams",
+  "url": "http://none",
+  "date": "2005-12-02T02:16:18Z",
+  "html": "<p>I just came across this article while doing my ritual &quot;vbscript.net&quot; Google search. It's nice to see people having the same desire to move forward with .NET, but not sacrifice the simplicity and power of VBScript. Things like Monad sound cool, but would have been better suited for vbscript.net in my opinion. Then again, I'm still mad about the lack of support for vbscript in other browsers.</p>\n\n"
+ },
+ {
+  "id": 11,
+  "author": "Michael Pyles",
+  "date": "2007-01-20T20:28:46Z",
+  "html": "<p>There is a need for a &quot;bridge&quot; between classic ASP and ASP.NET web applications.  In the corporate world, where web applications can number in the hundreds of thousands of lines of code, moving to ASP.NET is a daunting task.  At the same time, customers and management want products running on .NET.  VBScript.NET would provide a &quot;bridge&quot; to allow a rapid port of an existing classic ASP application to ASP.NET.  Thereafter, the strategy would be to dismantle the ported application and gradually convert it into a top to bottom true ASP.NET + ATLAS application.  The advantages would be:<br>\n1. that classic ASP apps could be ported quickly to satisfy the demands of customers and management that that app runs on the .NET framework<br>\n2. staff could get their feet wet in .NET over time, thus mitigating risk of mistakes that could be made when rearchitecting a product from scratch.</p>\n\n"
+ },
+ {
+  "id": 33684,
+  "author": "Li Chen",
+  "url": "http://aspclassiccompiler.codeplex.com/",
+  "date": "2009-10-11T17:03:41Z",
+  "html": "<p>Mike, I encountered this very interesting blog post while I am working on a VBScript.net compiler and ASP Classic Compiler. As this post is over 5 years old, I wonder how many people would still be interested in VBScript.net or VB6+. Please take a look of our project site at http://aspclassiccompiler.codeplex.com/ and provide us your feedback (insight). Thanks.</p>\n\n"
+ }
+]

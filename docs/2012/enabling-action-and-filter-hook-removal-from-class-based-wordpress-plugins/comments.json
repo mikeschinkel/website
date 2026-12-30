@@ -1,0 +1,249 @@
+[
+ {
+  "id": 239,
+  "author": "Drew Jaynes",
+  "url": "http://www.werdswords.com",
+  "date": "2013-01-07T09:33:14Z",
+  "html": "<p>This is a neat solution to a problem I've come across several times. One thing, shouldn't the <code>function this()</code> be <code>static this()</code> in the \"The Complete Example\" and \"Summary\" code blocks?</p>\n\n"
+ },
+ {
+  "id": 242,
+  "parent": 239,
+  "author": "mikeschinkel",
+  "date": "2013-01-07T12:25:01Z",
+  "html": "<p>Hey @Drew,</p>\n\n<p>Thanks for stopping by and dropping a comment. And yes, you caught my typo! Fixed now, thanks.</p>\n\n"
+ },
+ {
+  "id": 475,
+  "author": "Peter Knight",
+  "url": "http://peterrknight.com",
+  "date": "2013-01-21T11:57:36Z",
+  "html": "<p>It's such a pita to remove actions &amp; filters hooks called from classes. Makes me hate the overzealous use of classes especially in cases when there are no major benefits to use a class to start with. At least it's one step forward if authors make it a bit easier to access those hooks for removal, but it's still a nightmare for people who are not coders.</p>\n\n"
+ },
+ {
+  "id": 493,
+  "parent": 475,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-21T23:13:15Z",
+  "html": "<p>Hi @Peter,</p>\n\n<p>I really appreciate your comment, thanks!</p>\n\n<p>I believe that I tend to push the limits of what's possible with WordPress given how often other plugin developers tell me they don't understand why I need the improvements to WordPress core that I ask for, but to push the limits you need a solid code architecture or you'll end up with an unmaintainable mess. But I'm also highly sensitive to the needs of people who are not yet <em>\"hardcore\"</em> or who do not actually want to be but instead just want to get stuff done.</p>\n\n<p>I once switched from Windows/IIS/SQL Server/ASP+VBScript after 12 years to Windows/Apache/MySQL/PHP and then to Mac OSX/Apache/MySQL/PHP so I'm very aware of how frustrating it can be to need to get something done but feel overwhelmed by the understanding required to do it. I also ran a web entrepreneur meetup for 3+ years and organized a lot of trainings for members including at least one <a href=\"http://www.meetup.com/atlantawebmarketers/events/9711037/\" rel=\"nofollow ugc\">training for WordPress</a> so I've seen firsthand the frustration that others feels when they want to use WordPress but it's just a bit more technical than they can grasp on their own.</p>\n\n<p>So I'd really love to explore the issues you have and how we coders who publish plugins could make it better for you.   tried to address the hook removal use-case abive and posted the code showing how to do it: <code>remove_filter( 'the_content', array( Thanks_For_Reading_Plugin::this(), 'the_content' ) );</code> which compares to: <br>\n<code>remove_filter( 'the_content', 'thanks_for_reading_the_content' );</code> Please help me understand your concerns about the former; it is just too complicated to understand for a non-coder, or it it something else? If the plugin's <code>README.TXT</code> file had instructions for hook removal, would that be sufficient? Or would this be better? <code>Thanks_For_Reading_Plugin::remove_filter( 'the_content' );</code> It seems like it's mostly a documentation issue on the part of the plugin developer, but maybe I misunderstand?</p>\n\n<p>Again, I'd really love to understand how we plugin developers could improve our plugins so theme developers and site builders can be more comfortable using and extending our plugins. Thanks in advance.</p>\n\n"
+ },
+ {
+  "id": 494,
+  "parent": 493,
+  "author": "Peter Knight",
+  "url": "http://peterrknight.com",
+  "date": "2013-01-22T01:47:28Z",
+  "html": "<p>Well your solution is a hell of a lot better than hunting through the wp_filters global cowboy style. If this were the standard for all plugin developers that would be a step forward. Obviously, it doesn't get any easier than <code>remove_filter( 'the_content', 'thanks_for_reading_the_content' );</code>. My view is that developers should do a cost-benefit analysis from a user point of view and not just stick commonly used hooks inside classes if it can be done without.</p>\n\n<p>The problem also lies in the discoverability. If it's documented, at least a user could potentially find it. The truth is most plugins aren't going to have a ton of documentation and would a non-savvy user know what to look for? It would require more explanation.</p>\n\n<p>Some plugins just are the kinds of plugins where you are going to spend a lot of time trawling through documentation (S2Member springs to mind), in those situations I like this solution a lot if the plugin is heavily into object oriented code.</p>\n\n<p>If it's about pushing core changes, I would rather see them make remove_action &amp; remove_filter smarter so that you don't have to reference the class instance in the first place. That would retroactively make all relevant plugins easier to customize without requiring plugin authors to implement workarounds (even pretty elegant ones like yours). Are there any critical objections to that that you could think of?</p>\n\n<p>As a self taught dev who's learning was based mostly around WP projects, I am happy that most code I encountered wasn't object oriented in the early days. I've found OO much hard to grasp initially. Now that I've got some years under my belt, I'm comfortable with it (just wrote a class yesterday because it made the most sense) but I still wish to see less of it in plugins because I find it gets in the way a lot of the time. I imagine lots of new users might feel similar. I do think the offical WP docs contribute to that as well (not a ton of examples with classes etc).</p>\n\n<p>I have to say reading your story about switching between windows/iis/apache/mac environments, I realize I'm very much married to my current setup. The thought of having to change makes me feel quite inflexible. I guess it's all about having a really compelling reason to change is key. Reminds me of a recent Ohz post about learning git (when he was quite comfy with svn). I love learning like nothing else, but having to relearn how to do simple things in a different way isn't always fun (especially when you get the same result as the 'old' way).</p>\n\n"
+ },
+ {
+  "id": 496,
+  "parent": 494,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-22T03:30:56Z",
+  "html": "<p>Hi @Peter,</p>\n\n<p>I really appreciate the detailed follow up.</p>\n\n<p>Okay so my takeaway is that part of the problem is 1.) developers who don't expose a method to remove or chain hooks, 2.) <em>(lack of)</em> documentation and 3.) that anything besides <code>remove_filter( 'bar', 'foo_bar' );</code> is non-standard and thus will require discovery and/or more learning.</p>\n\n<p>So if I got it right, I hear you. <em>(Almost?)</em> everyone on our current team is very concerned about making tools the majority of WordPress site builders will find easy to use. Frankly we're a lot more interested in discussing how we can better address needs like yours than to debate the more pedantic points about alternate PHP code architectures.</p>\n\n<p>If our goals are to build significant and reusable open-source libraries &mdash; they are &mdash; and the goal of this blog is to teach people how to use them and then advocate for their use and standardization then we've got to use object-orientation. From our experience not using object-orientation in many cases leads to a level of complexity that we can't easily manage; I know, I've actually tried.</p>\n\n<p>But so far none of our posts on this blog have even gotten close to the level of complexity I'm talking about. Still we have to start with a foundation to build on.</p>\n\n<blockquote>\nIf it's about pushing core changes, I would rather see them make remove_action & remove_filter smarter so that you don't have to reference the class instance in the first place.\n</blockquote>\n\n<p>If you are referring to global scope I don't see how that would be possible unless you mean to reference class name instead of instance. This approach could become standard if WordPress were to adopt <a href=\"https://github.com/newclarity/sidecar\" rel=\"nofollow ugc\">a base class for WordPress plugins</a> which would make this possible: <code>A_Plug_Class::remove_filter( 'hook_name' );</code>  Is that what you are suggesting?</p>\n\n<blockquote>\n...without requiring plugin authors to implement workarounds (even pretty elegant ones like yours).\n</blockquote>\n\n<p>You wouldn't know this from reading the blog as we've not yet been explicit but we plan future posts to build up to recommending the use of a defacto-standard base class for WordPress plugins and then it won't be a workaround as it will be built into the base class.  And if a lot of plugin developers follow our lead <em>(or if the core WordPress team were to adopt what a similar approach)</em> then it would become a <em>(defacto)</em> standard approach, and that's our goal.</p>\n\n<blockquote>\nAs a self taught dev who's learning was based mostly around WP projects, I am happy that most code I encountered wasn't object oriented in the early days. I've found OO much hard to grasp initially. Now that I've got some years under my belt, I'm comfortable with it (just wrote a class yesterday because it made the most sense) but I still wish to see less of it in plugins because I find it gets in the way a lot of the time. I imagine lots of new users might feel similar. I do think the offical WP docs contribute to that as well (not a ton of examples with classes etc).\n</blockquote>\n\n<p>As I've mentioned in several other comments the techniques described above are not object-oriented. Unfortunately numerous WordPress-related bloggers have called the use of classes to encapsulate function names used for hooks as <em>\"object oriented\"</em> but that's a misnomer. All we are doing here is using the class syntax to create defacto <a href=\"http://en.wikipedia.org/wiki/Namespace_(computer_science)\" rel=\"nofollow ugc\">namespaces</a> <em>(since PHP doesn't support namespaces in <a href=\"http://wordpress.org/about/requirements/\" rel=\"nofollow ugc\">PHP 5.2.4</a>)</em> and then we also use a few syntactic techniques to ensure we get the visibility we require such as what we need to enabling filter removal. Yes, the syntax is a little more complex, I'll give you that. But it's not object-oriented.</p>\n\n<p>That said, object-orientation is critical for being able to build plugins with advanced functionality. OTOH, there's no reason real object-orientation needs to be exposed to most site builders if the plugin developers care about meeting the needs of site builders vs. just end users <em>(I know we do.)</em></p>\n\n<p>Honestly what would be great is if the core WordPress team would be open to adding more hooks for things like this.  For example, if <code>remove_filter()</code> had a filter of it's own that would allow a plugin developer to filter the <code>$function_to_remove</code> parameter then our plugin could support the following approach for removing a filter: <code>remove_filter( 'the_content', 'Thanks_For_Reading_Plugin::the_content' )</code>; would this approach be better?</p>\n\n<p>Alas, I've found the core team less than amenable to adding filters and actions; more than once they told me there's not a need which I think makes it really hard for plugin developers to make things easier for site builders in cases like this.</p>\n\n<blockquote>\nI have to say reading your story about switching between windows/iis/apache/mac environments, I realize I'm very much married to my current setup. The thought of having to change makes me feel quite inflexible. \n</blockquote>\n\n<p>Here's what my own journey of self-discovery taught me; I really enjoy learning new things but I really don't enjoy going from highly productive to almost completely unproductive. If I have to learn how to do 5-10 new things before I can get a single new unit of work done that's when I get annoyed. So it's evolutionary learning which I embrace and revolutionary learning I abhor.</p>\n\n<blockquote>\nI guess it's all about having a really compelling reason to change is key. \n</blockquote>\n\n<p>The reason I switched from IIS/Sql Server/ASP+VBScript to Apache/MySQL/PHP was because I became very disenchanted with the Microsoft and their web stack and the fact that most developer components were commercial meant developers could not build on other developers's work without having a commerical licensing arrangement in place. So I left the company I founded where we got all the .NET-related add-ons from vendors for free since we were a reseller and started doing web development where I had to pay for all the software I used. All of that made me switch to PHP and I even <a href=\"/2007/on-the-hunt-for-a-new-programming-language/\" rel=\"nofollow ugc\">blogged about it</a> at the start of the process of switching.</p>\n\n<p>The reason I switched to Mac was I knew lots of the people in Atlanta who were interested in building web startups and almost all of them used Mac. So when I started using Twitter and I would tweet a question asking how to do something on Windows and I would get a shitstorm of replies telling me to get a Mac and if so all my problems would be solved. Rather than fight I finally switched in hopes to be able to get help from the people I knew on Twitter and in person <em>(seriously, that's really why I switched.)</em> In hindsight they were wrong, the Mac is not a panacea. But while I don't love the Mac I do see a lot of benefits to it over Windows now that I'm proficient with it.</p>\n\n<blockquote>\nReminds me of a recent Ohz post about learning git (when he was quite comfy with svn). \n</blockquote>\n\n<p>Oh I struggle with Git too because it's so obtuse. OTOH I have always hated SVN. What I really like and still do is Mercurial; how I wish that GitHub supported Hg <em>(as if there were any chance of that!)</em>  One of my pet planned projects is to implement a wrapper around Git to make it more Mercurial-like and call it <em>\"<a href=\"https://twitter.com/mikeschinkel/status/260181763484172288\" rel=\"nofollow ugc\">Rational Git</a>.\"</em></p>\n\n<blockquote>\nI love learning like nothing else, but having to relearn how to do simple things in a different way isn't always fun (especially when you get the same result as the ‘old' way).\n</blockquote>\n\n<p>Agreed. And I would say not only not fun but also damn frustrating.</p>\n\n<p>Anywho, I really do appreciate your comments and hope you'll feel motivated to leave similar comments on future posts because addressing the issues that people with your perspective have is one of the main reasons we launched this blog. And when we advocate for adding hooks to WordPress it would be helpful if we readers could validate that we do in fact need what we're asking for.</p>\n\n"
+ },
+ {
+  "id": 540,
+  "parent": 496,
+  "author": "Peter Knight",
+  "url": "http://peterrknight.com",
+  "date": "2013-01-24T00:08:03Z",
+  "html": "<p>I agree with all your points,</p>\n\n<blockquote>Honestly what would be great is if the core WordPress team would be open to adding more hooks for things like this. For example, if <code>remove_filter()</code> had a filter of it’s own that would allow a plugin developer to filter the <code>$function_to_remove</code> parameter then our plugin could support the following approach for removing a filter: <code>remove_filter( 'the_content', 'Thanks_For_Reading_Plugin::the_content' );</code> would this approach be better?</blockquote>\n\n<p>I think definitely it would be better yes.</p>\n\n<p>Thanks for your thoughts, have your site in my RSS (thanks to <a href=\"http://geek.ryanhellyer.net\" rel=\"nofollow ugc\">Ryan Hellyer</a>)</p>\n\n"
+ },
+ {
+  "id": 698,
+  "author": "Dependency injection in WordPress | Nothing But Words",
+  "url": "http://www.toppa.com/2013/dependency-injection-in-wordpress/",
+  "date": "2013-01-30T04:41:43Z",
+  "kind": "pingback",
+  "html": "<p>[...] Mike Schinkel uses the Singleton pattern for another purpose &#8211; to avoid having the instance of a class in the global namespace. I&#8217;m not sure how much this solution helps with the overall problem: other developers trying to deal with your plugin still need to know how to find it &#8211; they&#8217;re just looking in a different place now, and have to learn this particular Singleton implementation (however I have not yet had to deal with this problem in my own work, so I may be overlooking some aspect). Based on the comments in the post, it seems like the main frustration developers have is figuring out where the hooks and filters are in someone else&#8217;s heavily object oriented plugin (where the logic can get spread out). This strikes me more as a code organization problem, not a variable scoping problem. In my plugins, I put almost all my hooks and filters in one place. This is the main method for my Shashin plugin: [...]</p>\n\n"
+ },
+ {
+  "id": 9400,
+  "author": "Ovidiu",
+  "url": "http://www.jibo.ro",
+  "date": "2013-04-07T14:02:09Z",
+  "html": "<p>I'm trying to remove an action from a function within a Class like this:</p>\n\n<pre><code>function unhook_appthemes_notices() {\n  $instance = CP_User_Dashboard::get_id();\n  remove_action( 'appthemes_notices', array( $instance, 'show_notice'));\n}\nadd_action ('appthemes_init','unhook_appthemes_notices');</code></pre>\n\n<p>The class is below ...</p>\n\n<pre><code>class CP_User_Dashboard extends APP_View_Page {\n\n<p>function __construct() {<br>\n    parent::__construct( 'tpl-dashboard.php', __( 'Dashboard', APP_TD ) );<br>\n  }</p>\n\n<p>static function get_id() {<br>\n    return parent::_get_id( __CLASS__ );<br>\n  }</p>\n\n<p>function template_redirect() {<br>\n    appthemes_auth_redirect_login(); // if not logged in, redirect to login page<br>\n    nocache_headers();</p>\n\n<p>// process actions if needed<br>\n    self::process_actions();</p>\n\n<p>add_action( 'appthemes_notices', array( $this, 'show_notice' ) );<br>\n  }</p>\n\n<p>function process_actions() {<br>\n    /* <br>\n     * Do things unrelated to the question…<br>\n     */<br>\n  }</p>\n\n<p>function show_notice() {<br>\n    if ( isset( $_GET['paused'] ) ) {<br>\n      appthemes_display_notice( 'success', __( 'Ad has been paused.', APP_TD ) );<br>\n    } elseif ( /* ... */ ) {<br>\n      /* <br>\n       * And more like this…<br>\n       */<br>\n    }<br>\n  }</p>\n\n<p>}</code></pre></p>\n\n<p>For some reason, this doesn't work. This is driving me crazy.</p>\n\n"
+ },
+ {
+  "id": 9440,
+  "parent": 9400,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-04-07T20:00:15Z",
+  "html": "<p>Hi @Ovidiu,</p>\n\n<p>Thanks so much for asking. I love these kind of comments, it's fun to try to deduce coding problems.</p>\n\n<p>I cannot tell for sure because you didn't provide the source code for <code>APP_View_Page::get_id()</code>; I don't know if it is returning the actual instance or another value.  If it is not providing the instance there's one of your problems; you'll need to get the actual instance used.</p>\n\n<p>Assuming you have the correct instance then the problem is almost certainly that the <code>'appthemes_init'</code> hook you are using is fired before WordPress' <code>'template_redirect'</code> hook. Instead of using <code>'appthemes_init'</code> find the priority AppThemes are using to call <code>CP_User_Dashboard::template_redirect()</code> and use the <code>'template_redirect'</code> hook with a priority at least <code>1</code> higher than they are using which will result in your code being called by WordPress to remove the hook shortly after their code that added the hook is called.</p>\n\n<p>If AppThemes are using the default priority of <code>10</code> <em>(and if <code>$instance</code> does indeed have the actual Singleton instance)</em> then using priorty <code>11</code> should probably work:</p>\n\n<pre><code>function unhook_appthemes_notices() { \n  $instance = CP_User_Dashboard::get_id();\n  remove_action( 'appthemes_notices', array( $instance, 'show_notice') ); \n} \nadd_action( 'template_redirect', 'unhook_appthemes_notices', 11 );</code></pre>\n\n<p>Hope this helps; please leave a reply comment to let me know either way. If not I'd be happy to figure it out for you if you can get me a full copy of the code to debug. If yes send me an email via <a href=\"http://about.me/mikeschinkel\" rel=\"nofollow ugc\">my about.me page</a>.</p>\n\n<p>P.S. I edited you comment for formatting and shorten it to show just the relevant code.</p>\n\n"
+ },
+ {
+  "id": 9756,
+  "parent": 9400,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-04-09T02:56:22Z",
+  "html": "<p>Hi @Ovidiu,</p>\n\n<p>Thanks for emailing me your code.  I was able to figure out the problem and the problem is that AppThemes does not provide any method to access the Singleton instance of the class they use for their apps. In other words, they don't follow the best practices I presented in this post! :-(</p>\n\n<p>However, never fear; with WordPress there is almost always a way.  The solution is to use the excellent function <code>remove_anonymous_object_filter()</code> by <a href=\"http://toscho.de\" rel=\"nofollow ugc\">Thomas Scholz</a> found in <a href=\"http://wordpress.stackexchange.com/a/57088/89\" rel=\"nofollow ugc\">his answer</a> to the question  <em>\"<a href=\"http://wordpress.stackexchange.com/a/57088/89\" rel=\"nofollow ugc\"><em>How to remove a filter that is an anonymous object?</em></a>\"</em></p>\n\n<p>Below is the code I believe should work for you; it removes the <code>'show_notice'</code> hook from the <code>CP_Add_New</code> class. If you want to remove that hook for all classes you'll unfortunately need to call the function for each AppThemes class you want it removed from and/or write a custom version of the <code>remove_anonymous_object_filter()</code> function that can remove the hook from a list of classes.</p>\n\n<p>Here's the code:</p>\n\n<pre><code>add_action( 'template_redirect', 'unhook_appthemes_notices' );\n\n<p>function unhook_appthemes_notices() {<br>\n  $class_needing_removal = 'CP_Add_New';<br>\n  remove_anonymous_object_filter( 'appthemes_notices', $class_needing_removal, 'show_notice' );<br>\n}</p>\n\n<p>if ( ! function_exists( 'remove_anonymous_object_filter' ) ) {<br>\n  /**<br>\n   * Remove an anonymous object filter.<br>\n   *<br>\n   * @param  string $tag    Hook name.<br>\n   * @param  string $class  Class name<br>\n   * @param  string $method Method name<br>\n   *<br>\n   * @return void<br>\n   */<br>\n   function remove_anonymous_object_filter( $tag, $class, $method ) {<br>\n     $filters = false;</p>\n\n<p>if ( isset( $GLOBALS['wp_filter'][$tag] ) )<br>\n       $filters = $GLOBALS['wp_filter'][$tag];</p>\n\n<p>if ( $filters )<br>\n       foreach ( $filters as $priority => $filter ) {<br>\n         foreach ( $filter as $identifier => $function ) {<br>\n           if ( ! is_array( $function ) )<br>\n             continue;<br>\n           if ( ! $function['function'][0] instanceof $class )<br>\n             continue;<br>\n           if ( $method == $function['function'][1] ) {<br>\n             remove_filter(<br>\n               $tag,<br>\n               array( $function['function'][0], $method ),<br>\n               $priority<br>\n             );<br>\n           }<br>\n         }<br>\n       }<br>\n   }<br>\n}</code></pre></p>\n\n<p>Please do let me know in the comments if this meets your needs.</p>\n\n<p>P.S. Ironically as I added this I got an email from AppThemes announcing ClassiPress 3.3 beta; maybe they've added a way to access the Singleton instance in this beta?</p>\n\n"
+ },
+ {
+  "id": 9887,
+  "parent": 9756,
+  "author": "Ovidiu",
+  "url": "http://www.jibo.ro",
+  "date": "2013-04-09T09:49:51Z",
+  "html": "<p>@Mike, @Thomas, you are my heroes, this totally works. Funny enough, I found that function while I was searching for a solution but couldn't get it to work as I was hooking into the wrong place.<br>\n As for the new ClassiPress Beta 3.3, that class alone, has not been updated but since its a major release... I have a lot of code to review.<br>\nThanks again for your help.</p>\n\n"
+ },
+ {
+  "id": 10072,
+  "parent": 9887,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-04-09T17:52:59Z",
+  "html": "<p>Hi @Ovidiu,</p>\n\n<p>Glad we could help. Good luck with the code review!</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 11671,
+  "author": "Ken",
+  "date": "2013-08-05T20:59:12Z",
+  "html": "<p>Thanks for the article. I'm still trying to grasp the whole concept. I am struggling with replacing a function that is defined in a class for a installed plug-in.</p>\n\n<p>the function is:</p>\n\n<pre><code>public function picker() {\n  global $woocommerce;\n  ?&gt;\n  &lt;table class=\"variations-table\" cellspacing=\"0\"&gt;\n    &lt;tbody&gt;\n      &lt;?php\n      $loop = 0;\n      foreach ($this-&gt;attributes as $name =&gt; $options) : $loop++;\n        ?&gt;\n        &lt;tr&gt;\n          &lt;td&gt;\n            &lt;label for=\"&lt;?php echo sanitize_title($name); ?&gt;\"&gt;\n              &lt;?php echo $woocommerce-&gt;attribute_label($name); ?&gt;\n            &lt;/label&gt;\n          &lt;/td&gt;\n          &lt;td&gt;\n            &lt;?php\n            if (isset($this-&gt;swatch_type_options[sanitize_title($name)])) {\n              $picker_type = $this-&gt;swatch_type_options[sanitize_title($name)]['type'];\n              if ($picker_type == 'default') {\n                $this-&gt;render_default(sanitize_title($name), $options);\n              } else {\n                $this-&gt;render_picker(sanitize_title($name), $options);\n              }\n            } else {\n              $this-&gt;render_default(sanitize_title($name), $options);\n            }\n            ?&gt;\n          &lt;/td&gt;\n        &lt;/tr&gt;\n      &lt;?php endforeach; ?&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n  &lt;?php\n}\n</code></pre>\n\n<p>and the class that it resides in is</p>\n\n<pre><code>class WC_Swatch_Picker</code></pre>\n\n<p>So can I just remove that function and replace it with my own based on what you show above, or do I need to re-create the entire class? If I need to show more of the class met me know.</p>\n\n"
+ },
+ {
+  "id": 11770,
+  "parent": 11671,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-09-05T04:40:12Z",
+  "html": "<p>Hi @Ken,</p>\n\n<p>Thanks for the comment, and sorry for the late reply.</p>\n\n<p>I'd love to answer your question but it looks like your code got eaten by the comment system and I'm not 100% sure what you are asking.  If you'll post your code into a <a href=\"http://gist.github.com\" rel=\"nofollow ugc\">Gist</a> and reply with a link to it I'll update your original comment and then do my best to answer.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 11787,
+  "parent": 11770,
+  "author": "Ken",
+  "url": "http://www.designerken.com",
+  "date": "2013-09-10T04:33:27Z",
+  "html": "<p>Hey Mike,</p>\n\n<p>Here is the Gist: https://gist.github.com/anonymous/6504983 it is only a portion of the full php file, but I am hoping that its enough.</p>\n\n<p>So again this is a function inside of a class. I want to take the function and replace the  code with divs. but was not clear how to do this in my functions.php file. if at all possible.</p>\n\n<p>Thanks</p>\n\n<p>Ken</p>\n\n"
+ },
+ {
+  "id": 11791,
+  "parent": 11787,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-09-10T16:14:13Z",
+  "html": "<p>Hi @Ken,</p>\n\n<p>Thanks for the Gist; I updated the code in your original comment.</p>\n\n<p>On the other hand, I really want to help but I'm still confused by your description. You say you want to replace the function with divs but the former is a PHP language structure and the latter is a markup element in HTML so I'm still not sure what you mean.  Do you mean that you want to replace the function's output of <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> and <code>&lt;td&gt;</code> elements with <code>&lt;div&gt;</code> elements?  If not, can you explain in a different way?</p>\n\n<p>Also, is this part of the WooCommerce open-source code and available for download so I can look at it, or is it a paid 3rd party extension?  If the above is correct then the answer you want is likely to be to subclass the current class and override the method, but that will only work if you can override the code that instantiates the class and replace it with your extension of said class. So I need to see more of the code to be able to give better guidance.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 11792,
+  "parent": 11791,
+  "author": "Ken",
+  "url": "http://www.designerken.com",
+  "date": "2013-09-11T03:05:07Z",
+  "html": "<p>You are correct, I want to change the output of the <code>&lt;table&gt;</code> elements and use a <code>&lt;div&gt;</code> with some of my own classes.</p>\n\n<p>Unfortunately it is a 3rd party extension sold on woo's website it is for the variable swatches plug-in. That is why I only posted a snippet of that entire class. Maybe there is some other way I can share more of the class or get you the details you need?</p>\n\n"
+ },
+ {
+  "id": 11797,
+  "parent": 11791,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-09-11T18:26:38Z",
+  "html": "<p>Hi Ken,</p>\n\n<p>Okay, thanks for sending me the plugin via email. I think I've got my head wrapped around what you need.</p>\n\n<p>First, the class <code>WC_Swatch_Picker</code> is only called from the file in the plugin directories <code>/templates/single-product/variable.php</code> which appears to be a template that is used if you don't provide your own, correct?</p>\n\n<p>Assuming that you provide your own template in place of <code>variable.php</code> then the way to achieve your goal is to subclass <code>WC_Swatch_Picker</code> and call it instead in your own template that overrides <code>variable.php</code>. Here's what that subclass code would look like, and you can put in your <code>functions.php</code> file if you like:</p>\n\n<pre><code>\nclass Kens_Swatch_Picker extends WC_Swatch_Picker {\n  public function picker() {\n    // Copy WC_Swatch_Picker picker()'s code and modify for your needs.\n  }\n}\n</code></pre>\n\n<p>While there are many ways to override and extend code in WordPress, sometimes there only a few ways that are viable, and in this case that is one of the few viable ways to achieve your end goal because <a href=\"http://lucasstark.com/solutions/woocommerce-color-and-image-swatches/\" rel=\"nofollow ugc\">Lucas Stark</a> did not implement a official way via hooks or some other approach to achieve what you need.</p>\n\n<p>Hope this helps?</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 290768,
+  "author": "Anton P",
+  "date": "2015-05-13T19:22:53Z",
+  "html": "<p>I am converting a plugin that does not follow modern WP plugin architecture. It's a plugin that uses the ImageMagick image library for creating images instead of WP's default.</p>\n\n<p>The original plugin is just a bunch of functions and at the bottom of the code the <code>add_filter('image_make_intermediate_size','imagick_sharpen_resized_files',900);</code> filter and it works fine, both when uploading new images or with the use of the \"Regenerate Thumbnails\" plugin</p>\n\n<p>Now I am trying to convert the plugin, wrapping in a class with the <code>add_filter()</code> added in the <code>__construct()</code> but I get:</p>\n\n<pre><code>Warning: call_user_func_array() expects parameter 1 to be a valid callback,\n                  function \\'magic_sharpen_watermark\\' not found or invalid function\n                  name in /Applications/MAMP/htdocs/claireobscuur/wp-includes/plugin.php\n                  on line 213</code></pre>\n\n<p>I tried placing the filter in various positions in the class, even outside but still get the error.<br>\nI also tried your singleton method from this page but still get the error.<br>\nI am a NON coder and just want to get things done, why do they make it so diffucult for us a create a simple plugin following best practices?</p>\n\n<p>Here is my code:</p>\n\n<p><code></p>\n\n<pre><?php\n\n<p>class MySettingsPage {</p>\n\n<p>private static $_this;<br>\n\tprivate $options;</p>\n\n<p>public function __construct() {<br>\n\t\tself::$_this = $this;<br>\n\t\tadd_filter( 'image_make_intermediate_size', array( $this, 'magic_sharpen_watermark'), 900 );</p>\n\n<p>add_action( 'admin_menu', array( $this, 'add_plugin_page' ) );<br>\n\t\tadd_action( 'admin_init', array( $this, 'page_init' ) );<br>\n\t}</p>\n\n<p>static function this() {<br>\n\t\treturn self::$_this;<br>\n\t}</p>\n\n<p>public function add_plugin_page() {<br>\n\t\tadd_options_page( 'Settings Admin', 'Magic Sharpen Watermark', 'manage_options', 'msw_setting_admin', array( $this, 'create_admin_page' ) );<br>\n\t}</p>\n\n<p>public function page_init() {        <br>\n\t\tregister_setting( 'msw_option_group', 'co_msw_options', array( $this, 'sanitize' ) );<br>\n\t\t/* ... add_settings_section(), add_settings_field() etc. ... */<br>\n\t}</p>\n\n<p>public function create_admin_page() {<br>\n\t\t$this->options = get_option( 'co_msw_options' );<br>\n\t\t/* ...</p>\n\n ... */\n\t}\n\n<p>public function magic_sharpen_watermark($resized_file) {<br>\n\t\t$image = new Imagick($resized_file); <br>\n\t\t/* ... */<br>\n\t\t$image->writeImage($resized_file); <br>\n\t\treturn $resized_file;<br>\n\t}</p>\n\n<p>}</p>\n\n<p>if ( is_admin() ) {<br>\n\t$my_settings_page = new MySettingsPage();<br>\n\t// add_filter( 'image_make_intermediate_size', array( 'MySettingsPage', 'magic_sharpen_watermark'), 900 ); // did not work<br>\n}</pre></p>\n\n<p></code></p>\n\n"
+ },
+ {
+  "id": 290770,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2015-05-13T19:49:26Z",
+  "html": "<p>Hi @Anton,</p>\n\n<p>Thanks for the comment.  Sorry it's hard for a non-coder; coding is unfortunately something that can take a long while to learn.</p>\n\n<p>I reviewed your code, and even tested it, and it works fine, ignoring the parts INSIDE <code>magic_sharpen_watermark()</code>. I could not get it to trigger the same error.</p>\n\n<p>Maybe you do not have <code>Imagick</code> on your system?  Or maybe you have a really old version of PHP on your server (although I'm just guessing at that?)</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 290771,
+  "author": "Sunil",
+  "date": "2015-05-15T16:36:58Z",
+  "html": "<p>Hi Mike, I need help in removing an action of wordpress within a public function of class. I want to remove OLD function and want to define a new function against it. I tried but failed to do.</p>\n\n<p>Code looks like below:</p>\n\n<pre><code>function hook_link($c){ return  apply_filters( 'hook_link', $c);  }\n\n<p>class blue_themes {<br>\n   public function blue_themes(){<br>\n      add_action( 'hook_link', array($this, 'OLD') );<br>\n   }<br>\n   function OLD($val){ //want to remove this action<br>\n      return $val;<br>\n   }       <br>\n}<br>\n</code></pre></p>\n\n"
+ },
+ {
+  "id": 290773,
+  "parent": 290771,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2015-05-15T17:19:22Z",
+  "html": "<p>Hi @Sunil,</p>\n\n<p>Thanks for the comment.</p>\n\n<p>To remove that action you will need to get the same instance of the class that <code>blue_themes</code> is using when it added the action.  Does the class file end with an instantiation of the <code>blue_themes</code> class, with code that looks something like this?</p>\n\n<pre><code>$blue_them = new blue_theme();</code></pre>\n\n"
+ },
+ {
+  "id": 290774,
+  "parent": 290773,
+  "author": "Sunil",
+  "date": "2015-05-15T17:41:59Z",
+  "html": "<p>No, the class does not file end with an instantiation of the <code>blue_themes</code> class.</p>\n\n"
+ },
+ {
+  "id": 290775,
+  "parent": 290774,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2015-05-15T19:33:57Z",
+  "html": "<p>@Sunil - Sounds like a good topic of a follow up post for me to write...</p>\n\n"
+ },
+ {
+  "id": 290776,
+  "parent": 290775,
+  "author": "Sunil",
+  "date": "2015-05-15T19:39:51Z",
+  "html": "<p>@mikechinkel I am Waiting for that post because I tried some method but they are not working. May be I tried wrong syntex. Googled so many pages but still failed.</p>\n\n"
+ },
+ {
+  "id": 290777,
+  "parent": 290775,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2015-05-16T09:44:45Z",
+  "html": "<p>@Sunil - Which plugin is it you are trying to do this with?  Can i download it from somewhere to see the full source code?</p>\n\n"
+ },
+ {
+  "id": 290778,
+  "parent": 290775,
+  "author": "Sunil",
+  "date": "2015-05-17T18:04:50Z",
+  "html": "<p>Its a premium theme. I can provide full theme source code. Please contact me via email to provide source code.</p>\n\n"
+ },
+ {
+  "id": 290779,
+  "parent": 290771,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2015-05-17T22:44:29Z",
+  "html": "<p>Hi @Sunil -</p>\n\n<p>I know you are anxious for the answer and I doubt I will have time to write a new post in the near term so here's the answer below.</p>\n\n<p>You told me via email that the theme was the <a href=\"http://www.premiumpress.com/auctiontheme/\" rel=\"nofollow ugc\">Premium Press Auction</a> theme and that you wanted to remove the hook that calls the <code>PRICE()</code> method that was added with this code:</p>\n\n<p><code></p>\n\n<pre>add_action( 'hook_price', array($this, 'PRICE') );\n</pre>\n\n<p></code></p>\n\n<p>Further you told me that the theme's <code>_config.php</code> file contained the following line:</p>\n\n<p><code></p>\n\n<pre>$CORE = new white_label_themes;  \n</pre>\n\n<p></code></p>\n\n<p>With that information I was able to provide you with a solution. Since <code>$CORE</code> is a global variable then the following line should remove the hook for you:</p>\n\n<p><code></p>\n\n<pre>remove_action( 'hook_price', array( $GLOBALS['CORE'], 'PRICE') );\n</pre>\n\n<p></code></p>\n\n<p>Here's a full plugin that should do the job:</p>\n\n<p><code></p>\n\n<pre>&lt;?php\n/**\n * Plugin name: Remove Premium Press Auction Theme Price Hook\n */\nclass Remove_Premium_Press_Auction_Theme_Price_Hook {\n\tstatic function on_load() {\n\t\tadd_action( 'after_setup_theme', \n\t\t\t array( __CLASS__, '_after_setup_theme' ) );\n\t}\n\tstatic function _after_setup_theme() {\n\t\tremove_action( 'hook_price', array( $GLOBALS['CORE'], 'PRICE') );\n\t}\n}\nRemove_Premium_Press_Auction_Theme_Price_Hook::on_load();\n</pre>\n\n<p></code></p>\n\n<p>Let me know if this solves your issue.</p>\n\n<p>-Mike</p>\n\n<p>P.S. BTW, in some ways the theme appears to be well-coded but in other ways, such as naming a global variable <code>$CORE</code> the theme is awful!  A theme vendor should never create a generically named global variable, and ideally the theme vendor should create no global variables at all and instead create classes with a rather unique name, such as <code>Premium_Press_Auction</code>, for example.</p>\n\n<p>And the entire theme is filled with generically named functions, which means there's a great chance of conflict with a plugin that is also architected in a similarly poor manner.  Caveat Emptor!</p>\n\n"
+ },
+ {
+  "id": 290780,
+  "parent": 290779,
+  "author": "Sunil",
+  "date": "2015-05-18T16:16:13Z",
+  "html": "<p>Thanks Mike. This really works. You provided me the best solution with good explanation.</p>\n\n"
+ },
+ {
+  "id": 290781,
+  "parent": 290780,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2015-05-18T22:21:06Z",
+  "html": "<p>Hi @Sunil -</p>\n\n<p>Of course it really works!  ;-)</p>\n\n<p>Seriously though, glad I could help.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 290783,
+  "author": "Anastasia",
+  "url": "http://rat-felt.ru",
+  "date": "2015-09-06T16:48:11Z",
+  "html": "<p>Hello! Thanks for the article.<br>\nSorry for my English, i'm from Russia</p>\n\n<p>I want remove filter in Yoast SEO plugin (because Yandex microdata validator gives error):</p>\n\n<pre>\nadd_filter( 'language_attributes', array( $this, 'add_opengraph_namespace' ) );\n</pre>\n\n<p>the function is: https://github.com/Yoast/wordpress-seo/blob/trunk/frontend/class-opengraph.php<br>\nin line 26</p>\n\n<p>Could you help me?</p>\n\n"
+ },
+ {
+  "id": 290784,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2015-09-06T20:48:06Z",
+  "html": "<p>Hi @Anastasia,</p>\n\n<p>Thanks for your comment.</p>\n\n<p>I downloaded WordPress SEO and think this is what you need; you can add to your theme&#39;s <code>functions.php</code> file:</p>\n\n<pre><code>add_action( &#39;template_redirect&#39;, &#39;Anastasia_Remove_WP_SEO_OpenGraph_Hook&#39;, 1000 );\nfunction Anastasia_Remove_WP_SEO_OpenGraph_Hook() {\n    if ( ! isset( $GLOBALS[&#39;wpseo_og&#39;] ) {\n        return;\n    }\n    if ( ! is_a( $GLOBALS[&#39;wpseo_og&#39;], &#39;WPSEO_OpenGraph&#39; ) ) {\n        return;\n    }\n    remove_filter( &#39;language_attributes&#39;, array( \n        $GLOBALS[&#39;wpseo_og&#39;], \n        &#39;add_opengraph_namespace&#39; \n    ));\n\n<p>}<br>\n</code></pre></p>\n\n<p>First we used a priority of <code>1000</code> which is <code>+1</code> the value of <code>999</code> that WordPress SEO used to <a href=\"https://github.com/Yoast/wordpress-seo/blob/trunk/wp-seo-main.php#L267\" rel=\"nofollow ugc\">set the hook here</a>.</p>\n\n<p>Next you&#39;ll notice we access the <code>global</code> object <code>$GLOBALS[&#39;wpseo_og&#39;]</code>. That object was assigned on <a href=\"https://github.com/Yoast/wordpress-seo/blob/trunk/wp-seo-main.php#L280\" rel=\"nofollow ugc\">this line</a> in <code>wpseo_frontend_head_init()</code>.</p>\n\n<p>The <code>$GLOBALS[&#39;wpseo_og&#39;]</code> object is an instance of the <code>WPSEO_OpenGraph</code> class that contains a <code>__construct()</code> that <a href=\"https://github.com/Yoast/wordpress-seo/blob/trunk/frontend/class-opengraph.php#L26\" rel=\"nofollow ugc\">sets the hook</a> you want to remove.</p>\n\n<p>Finally we call <code>removed_filter()</code> to remove the filter. This all gets called at priority <code>1000</code> on the <code>template_redirect</code> hook right after the <code>wpseo_frontend_head_init()</code> function is called at priority <code>999</code>.</p>\n\n<p>How this helps?</p>\n\n<p>-Mike</p>\n\n"
+ }
+]

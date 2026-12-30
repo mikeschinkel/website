@@ -1,0 +1,260 @@
+[
+ {
+  "id": 5498,
+  "author": "mattyH",
+  "url": "http://ruinmechanic.com",
+  "date": "2008-10-03T10:51:38Z",
+  "html": "<p>Hey Mike, have you seen the add_feed() function in the wp-includes/rewrite.php file?  It seems like a way to add a feed like the default rss or rss2.</p>\n\n"
+ },
+ {
+  "id": 17455,
+  "author": "Erik Rapprich",
+  "url": "http://www.rapprich.com",
+  "date": "2009-02-26T17:06:07Z",
+  "html": "<p>Mike,</p>\n\n<p>Thanks for this post.  I've written a whole slew of WP plugins but never anything that plays with http.  Anyway,  I'm working on a dashboard widget plugin that displays updates via CURL on the dashboard and I had everything working individually but when I tried to load the request through the plugin I kept getting a \"headers already sent\" error.  I think, I got now, thanks to your post.</p>\n\n<p>Good work!</p>\n\n"
+ },
+ {
+  "id": 19722,
+  "author": "Jamie Gaines",
+  "url": "http://www.thinkzig.com",
+  "date": "2009-03-27T16:21:20Z",
+  "html": "<p>Hi, Mike.</p>\n\n<p>I found your post while trying to figure out how to write my own plug-in that would allow me to expose new RESTful services in WP.  I did a bit more searching and came across this gem written a few months after your post by Joseph Scott.</p>\n\n<p>http://josephscott.org/archives/2008/11/adding-xml-rpc-methods-to-wordpress/</p>\n\n<p>I haven't tried this myself yet but it seems like it was the hook you were looking for.</p>\n\n"
+ },
+ {
+  "id": 20260,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-04-01T01:18:34Z",
+  "html": "<p>Hi Jamie:</p>\n\n<p>Thanks for the comment.  The Joseph Scott article is a good one. OTOH, I want to point out that \"RPC\" is anathema to those of us who appreciate RESTful architectures.  Just google \"<a href=\"http://www.google.com/search?q=REST+vs.+RPC\" rel=\"nofollow ugc\">REST vs. RPC</a>\" to read more about it. Better yet, pick up a copy of \"<a href=\"http://oreilly.com/catalog/9780596529260/\" rel=\"nofollow ugc\">RESTful Web Services</a>\" as it covers the differences in depth.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 21191,
+  "author": "Joseph Scott",
+  "url": "http://josephscott.org/",
+  "date": "2009-04-08T22:28:34Z",
+  "html": "<p>I'll skip the stab at XML-RPC for now and simply ask why you didn't use the existing AtomPub API?  Most REST fans usually hold that up as the model.</p>\n\n"
+ },
+ {
+  "id": 21193,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-04-08T23:02:11Z",
+  "html": "<p>@Joseph Scott:</p>\n\n<p>Thanks for the comment.  Why don't I use AtomPub API? Because I view using it for most webservices as using a sledgehammer to swat a gnat; it's hard to do, you get tired very quickly, and the gnat almost always gets away.</p>\n\n<p>Much like we all entered the era of SOAP with high hopes, most of us have come to realize that it was way overarchitected and got it the way far more often then it helped. Similarly I've felt that the AtomPub initiative has been founded on \"a great idea at the time\" but in practice its overkill most of the time. I'm also seeing some of the \"powers that be\" in the REST community backing away from it as a panacea, at least the ones whose reputations are not too attached to the success of AtomPub.</p>\n\n<p>For example Tim Bray writes [1] \"but many REST converts see complicated magic where I see a few simple easy-to-understand virtues\" and [2] \"I’m increasingly inclined to believe that there is a large class of simple administrative-CRUD apps where you can send those name-value pairs upstream, and the advantages may make it worthwhile living with both fighting the i18n fires and a certain loss of RESTafarian purity.\" Then there is Joe Gregorio [3] who writes \"I'm not 100% in agreement with Tim, but I'm a lot closer than I was a few years ago....On a simpler alternative to an Atom body.\"</p>\n\n<p>Frankly, after much pondering and a reasonable amount of implementation I've come to the conclusion that one of the best content types for GET is \"application/json\" and one of the best content types for POST and PUT is \"application/x-www-form-urlencoded.\"</p>\n\n<p>I think we should follow one overridding principle whenever possible: \"Simpler is almost always better.\"</p>\n\n<p>-Mike<br>\nP.S. I will say though that compared to SOAP, REST+AtomPub is light years better.</p>\n\n<p>[1] http://www.tbray.org/ongoing/When/200x/2007/04/30/REST-is-easy<br>\n[2] http://www.tbray.org/ongoing/When/200x/2009/01/29/Name-Value-Pairs<br>\n[3] http://bitworking.org/news/405/webhooks</p>\n\n"
+ },
+ {
+  "id": 21204,
+  "author": "Joseph Scott",
+  "url": "http://josephscott.org/",
+  "date": "2009-04-09T00:18:40Z",
+  "html": "<p>Simplicity is one of the reasons that I like XML-RPC (aside from the fact that it's already there and works).  Using XML for the markup (instead of say JSON, which would be much nicer) makes it more verbose than needed, but I like that it only needs a few simple concepts to make it work.  There's an XML-RPC library for just about everything under the sun, making it easy to let the library deal with the encoding and focus just on the app and logic.</p>\n\n<p>I've looked at the JSON-RPC options, which looks appealing, but isn't likely to get much traction this late in the game I'm afraid.</p>\n\n"
+ },
+ {
+  "id": 21207,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-04-09T00:33:35Z",
+  "html": "<p>There are so many reasons I prefer REST over (any)-RPC but it'd have to write a book to do the subject justice.  OTOH, since someone already has written a book on it (O'Reilly's RESTful Web Services) I'll defer to it. Hopefully you'll consider adding it to you backlog and come back to discuss after you've read their arguments for REST and against RPC?</p>\n\n"
+ },
+ {
+  "id": 23456,
+  "author": "juust",
+  "url": "http://www.juust.org/",
+  "date": "2009-05-03T23:55:59Z",
+  "html": "<p>Pardon my ignorance, Mike, do you have that search engine friendly .htaccess rule that reroutes all requests to index.php ? If that were so, that would explain a lot ;)</p>\n\n"
+ },
+ {
+  "id": 23457,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-05-04T00:03:03Z",
+  "html": "<p>@juust - Actually, yes. That's by and large how WordPress works; it routes most PHP requests through index.php.</p>\n\n"
+ },
+ {
+  "id": 23491,
+  "author": "juust",
+  "url": "http://www.juust.org/",
+  "date": "2009-05-04T08:54:05Z",
+  "html": "<p>If you want to write it as plugin, without modifying .htaccess or hacking into the codebase, the only option I can think of is adding the service endpoint file to your template folder as page template :<br>\nhttp://www.wordpressmax.com/customize-wordpress/custom-page</p>\n\n<p>And then adding the services as pages, based on the service broker template. That way wordpress handles them through 'is_single', and has the template handle the request. As long as you dont call get_header(); in the template you can dish out any filetype or data : <br>\nas poc : http://www.juust.org/index.php/services/?data=test</p>\n\n"
+ },
+ {
+  "id": 25472,
+  "author": "PB",
+  "url": "http://www.pricebonus.com/",
+  "date": "2009-05-27T06:38:27Z",
+  "html": "<p>Hey Mike, have you seen the add_feed() function in the wp-includes/rewrite.php file?  It seems like a way to add a feed like the default rss or rss2.</p>\n\n"
+ },
+ {
+  "id": 33164,
+  "author": "Futile » links for 2009-10-03",
+  "url": "http://www.futile.com/2009/10/links-for-2009-10-03/",
+  "date": "2009-10-03T17:30:49Z",
+  "kind": "pingback",
+  "html": "<p>[...] RESTful Web Services in a WordPress Plugin? | MikeSchinkel.com (tags: development web wordpress WebService rest) [...]</p>\n\n"
+ },
+ {
+  "id": 50520,
+  "author": "R'phael Spindel",
+  "url": "http://www.webspin.biz",
+  "date": "2010-04-21T05:12:30Z",
+  "html": "<p>This was a great start in the right direction.  I just got this all figured out.  This is the appropriate way to implement a web service api in Wordpress:</p>\n\n<p>function add_my_rewrite_rules() {<br>\nglobal $wp_rewrite;<br>\n$my_non_wp_rule = array<br>\n\t\t(<br>\n\t\t'services/(.*)\\.(.*)/(.*)$' =&gt;  sprintf( '%s?action=my_service_handler&amp;service=$1&amp;format=$2&amp;params=$3', 'wp-admin/admin-ajax.php' ) <br>\n\t\t);<br>\n\t$wp_rewrite-&gt;non_wp_rules = array_merge( $my_non_wp_rule, $wp_rewrite-&gt;non_wp_rules );<br>\n\t}<br>\nadd_action( 'generate_rewrite_rules', 'add_my_rewrite_rules' );</p>\n\n<p>function my_service_handler() {<br>\n   $service = $_REQUEST['service'];<br>\n   $format = $_REQUEST['format'];<br>\n   $params = parse_str( $_REQUEST[params'] );</p>\n\n<p>// any service logic here</p>\n\n<p>// set the output content type by sending the proper html header for content type requested<br>\n\theader( 'Content-Type: text/xml' );   // for xml</p>\n\n<p>// send my service api response based on format choosen<br>\n   echo $my_service_response_xml-&gt;asXML();  // example for xml</p>\n\n<p>exit();   // seems to leave a trailing status code if not exited but not the home page!<br>\n   }</p>\n\n<p>This should solve all of your concerns mentioned in the method you proposed.</p>\n\n"
+ },
+ {
+  "id": 50521,
+  "author": "R'phael Spindel",
+  "url": "http://www.webspin.biz",
+  "date": "2010-04-21T05:16:11Z",
+  "html": "<p>If you have any other questions about my solution, I would be happy to discuss in more detail.</p>\n\n"
+ },
+ {
+  "id": 50638,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-04-23T23:33:35Z",
+  "html": "<p>@R'pael: Thanks for the comment.</p>\n\n<p>Yeah, I think my way shown is not the way WordPress normally implements it. I was coming from a RESTful perspective new to WordPress but since writing this I've been using WordPress a lot and would do it differently. BTW, FWIW, I don't like exactly how WordPress does it but I'd rather be compatible with the defacto-standard approach even if it has warts.</p>\n\n<p>So thanks again for your comment.</p>\n\n"
+ },
+ {
+  "id": 51700,
+  "author": "Luca",
+  "url": "http://www.blog-sardinia.co.uk",
+  "date": "2010-05-19T10:55:50Z",
+  "html": "<p>Hi did this evolve in a downloadable plugin for WP? Unfortunately I have not a clue on how to implement this but I really need to make a call to a Web Service to and display the returning xml file.</p>\n\n"
+ },
+ {
+  "id": 51742,
+  "author": "panorama",
+  "url": "http://www.egypt-panorama.com/",
+  "date": "2010-05-21T05:00:43Z",
+  "html": "<p>There’s an XML-RPC library for just about everything under the sun, making it easy to let the library deal with the encoding and focus just on the app and logic.</p>\n\n<p>thanks MikeSchinkel</p>\n\n"
+ },
+ {
+  "id": 54671,
+  "author": "Rennell",
+  "url": "http://rennellgarrett.com/services",
+  "date": "2010-06-25T03:31:39Z",
+  "html": "<p>Mike,</p>\n\n<p>I was reading your post about the macbook.  Are you insane?  You're the first person to speak negatively about apple.  I didn't get a chance to finish the rest of the post because my eyes started hurting.  \"Dissing\" the mac is like speaking disrespectfully towards Tupac or Elvis.</p>\n\n"
+ },
+ {
+  "id": 54675,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-06-25T04:17:42Z",
+  "html": "<p>@Rennell - Good gosh, I love your sarcasm!</p>\n\n<p>But why not comment on that post instead of this?</p>\n\n"
+ },
+ {
+  "id": 55614,
+  "author": "José P. Airosa",
+  "url": "http://www.joseairosa.com",
+  "date": "2010-07-14T21:11:48Z",
+  "html": "<p>Hello Mike,</p>\n\n<p>Nice work you have there.</p>\n\n<p>I've also been involved in developing a plugin for wordpress to enable REST API functionality.</p>\n\n<p>Would love to have some feedback on your behalf.</p>\n\n<p>http://wordpress.org/extend/plugins/wp-restful/</p>\n\n<p>Thanks and keep up the great work.</p>\n\n"
+ },
+ {
+  "id": 55670,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-07-16T09:11:56Z",
+  "html": "<p>Jose: Looks like a really awesome plugin, thanks for sharing. Hope I have time to play with it in the near future.</p>\n\n"
+ },
+ {
+  "id": 95078,
+  "author": "Link su WordPress 4 December 2011 » » WordPress ItalyWordPress Italy Blog",
+  "url": "http://www.wordpress-it.it/2011/12/04/link-su-wordpress-4-december-2011/",
+  "date": "2011-12-04T04:03:36Z",
+  "kind": "pingback",
+  "html": "<p>[...] RESTful Web Services in a WordPress Plugin? | MikeSchinkel.com [...]</p>\n\n"
+ },
+ {
+  "id": 170180,
+  "author": "Rich",
+  "date": "2013-02-04T16:26:36Z",
+  "html": "<p>I'm having a similar problem now!  How would you suggest I handle it.  Im using the template_redirect to recognize the pattern and send to my plugin, but its still reading as a wordpress 404.</p>\n\n"
+ },
+ {
+  "id": 170181,
+  "author": "Rich",
+  "date": "2013-02-04T16:26:53Z",
+  "html": "<p>Im having a similar problem now!  How would you suggest I handle it.  Im using the template_redirect to recognize the pattern and send to my plugin, but its still reading as a wordpress 404.</p>\n\n"
+ },
+ {
+  "id": 170518,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2013-02-06T01:41:56Z",
+  "html": "<p>Hi @Rich,</p>\n\n<p>I wrote this article back in 2008; almost 5 years ago!  So much I've learned since then so reading this post is painful! As of end of 2012 I am now blogging much better techniques here: http://hardcorewp.com.</p>\n\n<p>Without looking at your code I'm wondering if you remembered to include an <code>exit;</code> immediately after you've output your representation?</p>\n\n"
+ },
+ {
+  "id": 225645,
+  "author": "NoobMe",
+  "date": "2013-10-23T01:12:23Z",
+  "html": "<p>I have this codes for wordpress</p>\n\n<p>add_action('generate_rewrite_rules', 'cs_rewrite_rules');   <br>\nadd_filter('init', 'eduFlush');<br>\nfunction cs_rewrite_rules() { <br>\n  global $wp_rewrite; <br>\n  $new_non_wp_rules = array( <br>\n    '^generator/?$'   =&gt; 'educontent/wp-content/plugins/wordwork/admin/templates/tcpdf/samp/flashcards.php', <br>\n  ); <br>\n  $wp_rewrite-&gt;non_wp_rules += $new_non_wp_rules; <br>\n}</p>\n\n<p>function eduFlush(){<br>\nglobal $wp_rewrite;<br>\n  $wp_rewrite-&gt;flush_rules();<br>\n}</p>\n\n<p>i need to rewrite the url in wordpress but its not working.,. Here are my questions<br>\n1. Where I should put this codes? I tried to put it on the top of my php codes but its not working.<br>\n2. Is my codes correct?</p>\n\n<p>Thx sir .. :)</p>\n\n"
+ },
+ {
+  "id": 225693,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-10-23T03:19:22Z",
+  "html": "<p>Hi @NoobMe,</p>\n\n<p>Thanks for your comment and your code. However, you don't really explain what you are trying to accomplish.  I can guess by looking at your code but since your code is not working then I will probably guess wrong. Please explain in English what you want to achieve.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 225704,
+  "author": "NoobMe",
+  "date": "2013-10-23T03:37:02Z",
+  "html": "<p>I need to change this url</p>\n\n<p>educontent/wp-content/plugins/wordwork/admin/templates/tcpdf/samp/flashcards.php</p>\n\n<p>to</p>\n\n<p>educontent/generator</p>\n\n<p>I successfully made it work by using .htaccess, but I want to do this without using htaccess, so I used wp_rewrite in wordpress. But I cant make it work.</p>\n\n"
+ },
+ {
+  "id": 225726,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-10-23T04:27:41Z",
+  "html": "<p>Hi @NoobMe,</p>\n\n<p>If you use WordPress' URL routing it will do a lot of work that you don't need before it loads /flashcards.php.  Actually no matter what you do WordPress will do more work than you need so modifying .htaccess is the best way from a server perspective, but not the best way if you are trying to distribute a plugin.</p>\n\n<p>For what you want to do I much prefer to use the 'do_parse_request' filter hook which allows you to see the URL before WordPress inspects it, and if it's the URL you want then you can simple load the file you want.</p>\n\n<p>I've created a Gist that has the working code I tested.  The code needs to be put in the root directory of the plugin, i.e. in the same directory as the /admin/ subdirectory:</p>\n\n<p>https://gist.github.com/mikeschinkel/7112588</p>\n\n<p>Hope this helps.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 225781,
+  "author": "NoobMe",
+  "date": "2013-10-23T06:34:27Z",
+  "html": "<p>Hi sir, I added a educontent-generator-url.php on the root folder of my plugin, but it still redirect to this url</p>\n\n<p>educontent/wp-content/plugins/wordwork/admin/templates/tcpdf/samp/flashcards.php</p>\n\n<p>I have form that redirect to the url above that submit data and generate a PDF.</p>\n\n<p>$site_title = get_bloginfo( 'wpurl' );<br>\n$pdfmaker_path =  $site_title.'/wp-content/plugins/wordwork/admin/templates/tcpdf/samp/flashcards.php';</p>\n\n<p>';</p>\n\n<p>I just shortened the codes. \t\t \t<br>\n1st is for the dynamic path of the page<br>\n2nd is for the form that will submit the data to another page.<br>\nIm sorry for my english sir.</p>\n\n"
+ },
+ {
+  "id": 225785,
+  "author": "NoobMe",
+  "date": "2013-10-23T06:41:23Z",
+  "html": "<p>Im not sure if I will create a new php page or just add the codes you made to my existing php page. I did tried both but still displaying the same url</p>\n\n<p>educontent/wp-content/plugins/wordwork/admin/templates/tcpdf/samp/flashcards.php</p>\n\n"
+ },
+ {
+  "id": 225918,
+  "author": "Mike Schinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-10-23T13:14:21Z",
+  "html": "<p>Hi @NoobMe,</p>\n\n<p>I don't understand what you are describing.  If you have a form and it is <em>\"redirecting\" (?)</em> to the URL, you should be using the new URL in your code: <code>educontent/generate</code></p>\n\n<p>If that is not it, maybe it would be better if you either create a <a href=\"http://gist.github.com\" rel=\"nofollow ugc\">Gist</a> for me with the code for your plugin <em>(if it is in a single file)</em> or zip it up and send to me so I can see it.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 226109,
+  "author": "NoobMe",
+  "date": "2013-10-24T00:26:29Z",
+  "html": "<p>I'll just create a sample code and get back to you thx.</p>\n\n"
+ },
+ {
+  "id": 226115,
+  "author": "NoobMe",
+  "date": "2013-10-24T00:47:01Z",
+  "html": "<p>Hi this is the gist https://gist.github.com/anonymous/7129407<br>\nin this example, it just passed the value of the textbox to another page,</p>\n\n<p>origpage.php to targetpage_is_very_long.php</p>\n\n<p>What we need to do is to rewrite the long url.. to just lets say <br>\ntargetpage.php<br>\nIm sorry for my bad english, I hope you get what I'm saying.</p>\n\n"
+ },
+ {
+  "id": 226144,
+  "author": "NoobMe",
+  "date": "2013-10-24T02:39:32Z",
+  "html": "<p>Hi Mike I'll explain what I did.<br>\n1. I added a file called educontent-generator-url.php and place your codes there.<br>\n2. I saved the the educontent-generator-url.php to the root folder of the plugin.<br>\n3. On the form where in the <br>\n\"educontent/wp-content/plugins/wordwork/admin/templates/tcpdf/samp/flashcards.php\"<br>\nis called I changed it to educontent-generator-url.php<br>\nso it looks like this</p>\n\n<p>form action=\"educontent-generator-url.php\" method=\"POST\" enctype=\"multipart/form-data\" target =\"blank\" id=\"flashcontent\" onsubmit=\"return check_submit(this);\"&gt;';</p>\n\n<p>4. After submitting, i only get this error</p>\n\n<p>Fatal error: Call to undefined function add_filter() in C:\\xampp\\htdocs\\educontent\\educontent-generator-url.php on line 7</p>\n\n<p>I hope I explain it well XD Thx again for your help</p>\n\n"
+ },
+ {
+  "id": 226161,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-10-24T04:04:31Z",
+  "html": "<p>@NoobMe - Your Gist did not provide the complete plugin. If you want help you need to provide me the complete plugin otherwise I have to guess at what you are trying to do, and it's taking a lot of my time to do that.</p>\n\n<p>However, the error you get about undefined function <code>add_filter()</code> tells you that WordPress is not loaded when you run my code. Why is your form action <code>educontent-generator-url.php</code>?  If you do that of course it won't work, and it's not what you are trying to accomplish anyway.  Your form's  <code>action</code> should be <code>/educontent/generator</code>.</p>\n\n<p>If that does not help then email me a ZIP file of your complete plugin so I can see exactly what you are doing wrong.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 226162,
+  "author": "NoobMe",
+  "date": "2013-10-24T04:12:09Z",
+  "html": "<p>ok i'll send you a zip file in your email.</p>\n\n"
+ }
+]

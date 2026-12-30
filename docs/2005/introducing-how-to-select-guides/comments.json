@@ -1,0 +1,15 @@
+[
+ {
+  "id": 360,
+  "author": "Billy",
+  "date": "2005-12-02T23:21:53Z",
+  "html": "<p>This looks like it will come in very handy when looking for new tools, great idea. Is there anyway to subscribe to updates via RSS or do I have to register for that?</p>\n\n"
+ },
+ {
+  "id": 361,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2005-12-03T03:06:53Z",
+  "html": "<p>Good question. I'm planning to add an RSS feed as soon as we get the infrastructure in place to manage it, but then again what is going to fund me being able to get more of these Guides published is getting advertisers to believe that we have a large enough audience to pay for advertising.  Registered users are a tangible count of interested parties that we can show to prospective advertisers; number of people polling the RSS feed is a little less tangible; i.e. is it the same person polling often, or multiple people polling less often. IP addresses can help but are not perfect, especially in organizations with lots of people and a common gateway.</p>\n\n<p>This is a passion for me; my goal is to publish Guides on as many different topics as possible, as rapidly as possible. Ultimately I would like to sell the operation to fund my retirement, but in the mean time I want to make a reasonable living off of it and put all other revenue back into producing more Guides.</p>\n\n"
+ }
+]

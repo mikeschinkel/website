@@ -1,0 +1,229 @@
+[
+ {
+  "id": 202,
+  "author": "Matt Early",
+  "url": "http://www.mattearly.com",
+  "date": "2013-01-04T11:23:25Z",
+  "html": "<p>Thanks for the simple tutorial, I have been looking for a mailing list style plugin for a very long time, and this has enabled me to write my own :)</p>\n\n<p>Thanks again</p>\n\n<p>Matt</p>\n\n"
+ },
+ {
+  "id": 208,
+  "author": "Zachary Russell",
+  "url": "http://protechig.com",
+  "date": "2013-01-04T14:14:15Z",
+  "html": "<p>This is a great tutorial to show the beginnigns of WordPress plugin development, and a good intro to hooks and filters. Thanks, looking forward to more great tutorials like this one.</p>\n\n"
+ },
+ {
+  "id": 210,
+  "author": "mikeschinkel",
+  "date": "2013-01-04T14:41:11Z",
+  "html": "<p>Hey Matt & Zachary,</p>\n\n<p>Thanks for the positive comments. Glad I could help!  Please do check out the other posts because this post was just the starting point for how to code a plugin.  Plan to post a lot more all about plugin development over the coming year as well.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 532,
+  "author": "Plugin Development 101 - An Intro to Filters | Pippins Plugins",
+  "url": "http://pippinsplugins.com/plugin-development-101-an-intro-to-filters/",
+  "date": "2013-01-23T17:33:08Z",
+  "kind": "pingback",
+  "html": "<p>[...] How to Write a Basic WordPress Plugin [...]</p>\n\n"
+ },
+ {
+  "id": 564,
+  "author": "Odai",
+  "url": "http://odai.me",
+  "date": "2013-01-24T16:00:07Z",
+  "html": "<p>Quick question - looking at the code for The Complete Plugin, do you need to have a closing <code>?&gt;</code> for the opening <code>&lt;?php</code>? Or is it okay to just end with a <code>}</code>?</p>\n\n<p>Thanks for the tutorial! Plugin development is something I&#039;ve been trying to learn, but this is the first tutorial I read that didn&#039;t assume I know things like the distinction between &quot;actions&quot; and &quot;filters&quot;. It helped.</p>\n\n"
+ },
+ {
+  "id": 576,
+  "parent": 564,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-01-25T01:10:10Z",
+  "html": "<p>Hey @Odai,</p>\n\n<p>Great question. Such a great question that I wrote up this post in reply: <em>\"<a href=\"/2013/always-omit-closing-php-tags-in-wordpress-plugins/\" rel=\"nofollow ugc\"><em>Always Omit Closing PHP Tags in WordPress Plugins</em></a>.\"</em>  Enjoy!</p>\n\n"
+ },
+ {
+  "id": 1072,
+  "author": "WordPress Community links: Pretty Pictures & Plugin Development Business",
+  "url": "http://www.wpkube.com/wordpress-community-links/",
+  "date": "2013-02-10T06:18:23Z",
+  "kind": "pingback",
+  "html": "<p>[...] Schinkel published a tutorial showing How to write a basic WordPress [...]</p>\n\n"
+ },
+ {
+  "id": 3812,
+  "author": "Anna Harris",
+  "url": "http://www.hiddenbrains.com/",
+  "date": "2013-03-07T11:12:28Z",
+  "html": "<p>Nice to read your blog. As a beginner, I will try to write \"plugin code\" after reading your blog.</p>\n\n"
+ },
+ {
+  "id": 3856,
+  "parent": 3812,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-03-07T17:24:59Z",
+  "html": "<p>Hi @Anna,</p>\n\n<p>Thanks for stopping by.  Good luck, and be sure to read the follow up posts here as your skills improve because this post is just the tip of the iceberg.</p>\n\n"
+ },
+ {
+  "id": 4278,
+  "author": "Corey Will",
+  "url": "http://www.korwil.com",
+  "date": "2013-03-11T14:34:48Z",
+  "html": "<p>Thanks for the great tutorial!  Very simple and easy to follow so I can finally code my first Wordpress plugin.  I always thought it would be more complicated than this, thanks for putting the time into this easy-to-follow article.</p>\n\n"
+ },
+ {
+  "id": 4288,
+  "parent": 4278,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-03-11T15:27:34Z",
+  "html": "<p>Hi @Corey,</p>\n\n<p>Thanks for the comment.  Yes, it really can be that easy.  But after you get comfortable with that be sure to read the follow up posts in <a href=\"/archive/topics/programming/\" rel=\"nofollow ugc\">coding techniques</a> that can evolve your plugins from simple to robust, and each post we write is designed to cover just one technique so they come in bite-size pieces.</p>\n\n"
+ },
+ {
+  "id": 4508,
+  "author": "Ranjeet",
+  "date": "2013-03-13T05:07:50Z",
+  "html": "<p>Thanks I Created same plugins with the help of this tutorial<br>\nGreat work!!!</p>\n\n"
+ },
+ {
+  "id": 4750,
+  "author": "Dilip",
+  "date": "2013-03-14T17:36:28Z",
+  "html": "<p>Thank you for the post; great article, very useful.  I need something more for plugin development...</p>\n\n"
+ },
+ {
+  "id": 5063,
+  "parent": 4508,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-03-16T18:09:52Z",
+  "html": "<p>Hi @Ranjeet,</p>\n\n<p>Glad it helped and thanks for the comment!</p>\n\n"
+ },
+ {
+  "id": 5243,
+  "author": "Easy Taxonomy Admin Columns with WordPress 3.5",
+  "url": "http://wpthemetutorial.com/2013/01/17/wordpress-3-5-easy-taxonomy-admin-columns/",
+  "date": "2013-03-18T15:35:27Z",
+  "kind": "pingback",
+  "html": "<p>[...] How to Write a Basic WordPress Plugin [...]</p>\n\n"
+ },
+ {
+  "id": 5336,
+  "parent": 4750,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-03-19T06:20:23Z",
+  "html": "<p>Hey @Dilip,</p>\n\n<p>Thanks for the comment and kudos. Glad it helped.</p>\n\n"
+ },
+ {
+  "id": 7826,
+  "author": "Web Dev",
+  "url": "http://jusarg.com",
+  "date": "2013-03-31T22:39:50Z",
+  "html": "<p>Thanks for taking the time to write a great 'dive in' style WP Plugin development tutorial.  Most 'intro style' WP Plugin tutorials are so darn wordy and lack the important part (the code). <br>\nSo thanks for a short and sweet intro into WP Plugin creation &lt;3</p>\n\n"
+ },
+ {
+  "id": 7828,
+  "parent": 7826,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-03-31T22:45:51Z",
+  "html": "<p>Hi @Web Dev,</p>\n\n<p>Thanks for the kind comment, and for noticing the style we have chosen for this site.  Paraphrasing the old saying we think <em>\"A block of code with worth a 1000 words.\"</em> :)</p>\n\n"
+ },
+ {
+  "id": 11547,
+  "author": "sankar",
+  "date": "2013-05-10T09:15:01Z",
+  "html": "<p>Simple and Really Good. Thanks...</p>\n\n"
+ },
+ {
+  "id": 11549,
+  "parent": 11547,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-05-14T23:49:44Z",
+  "html": "<p>Hi @sankar - Thanks for stopping by.</p>\n\n"
+ },
+ {
+  "id": 11602,
+  "author": "Pratik Chourdia",
+  "url": "http://www.offertalk.in",
+  "date": "2013-06-18T05:28:41Z",
+  "html": "<p>Hello Sir,<br>\nNice and simple tutor, even very useful for professional php developers too.. but can you guide something more that how can we get or put values from database ?</p>\n\n"
+ },
+ {
+  "id": 11603,
+  "parent": 11602,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-06-18T11:20:28Z",
+  "html": "<p>Hi @Pratik,</p>\n\n<p>Thanks for the comment and the compliment.</p>\n\n<p>You bring up an broad yet interesting question: how to get values from or put value to the database. Actually it's a very broad question but gives me a good idea for a series of posts: one about the WordPress database structure in WordPress and several about how to access and update different parts of the WordPress database.  However, I might not be able to write that for a while so I'll ask instead; can you be most specific about your needs and maybe I can get you some advice sooner than that?</p>\n\n"
+ },
+ {
+  "id": 11610,
+  "author": "KC",
+  "date": "2013-06-19T21:58:25Z",
+  "html": "<p>When I do this tutorial, I get extra characters on the screen output (end of the PHP code rendered on-screen).  Like this:</p>\n\n<p>Thanks for Reading!</p>\n\n<p>'; }</p>\n\n<p>Any idea why that happens?</p>\n\n"
+ },
+ {
+  "id": 11611,
+  "parent": 11610,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-06-20T01:11:24Z",
+  "html": "<p>Hi @KC,</p>\n\n<p>Thanks for commenting.</p>\n\n<p>Best I can tell is you've somehow copied wrong?  Get the raw code <a href=\"https://gist.github.com/mikeschinkel/5819521/raw/8693a90f7f25b5a3a8955fc5505a858a849a4bf0/simple-wp-plugin.php\" rel=\"nofollow ugc\">here</a> and make sure that your file is exactly identical.</p>\n\n"
+ },
+ {
+  "id": 11630,
+  "author": "Harjinder Singh",
+  "date": "2013-07-08T10:23:04Z",
+  "html": "<p>Thanks for this i was really confused before read this .</p>\n\n<p>actually i was don't know .... thanks lottt</p>\n\n"
+ },
+ {
+  "id": 11631,
+  "parent": 11630,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-07-08T13:44:08Z",
+  "html": "<p>Hi @Hajinder,</p>\n\n<p>Glad it helped. Thanks for the comment.</p>\n\n"
+ },
+ {
+  "id": 11655,
+  "author": "Making a Functional Plugin Classy - WP Theme Tutorial",
+  "url": "http://wpthemetutorial.com/2013/01/24/making-a-functional-plugin-classy/",
+  "date": "2013-07-24T02:45:23Z",
+  "kind": "pingback",
+  "html": "<p>[...] How to Write a Basic Plugin [...]</p>\n\n"
+ },
+ {
+  "id": 11664,
+  "author": "Rahul",
+  "date": "2013-07-31T05:47:52Z",
+  "html": "<p>very nice tutorial ....Thanks sir</p>\n\n"
+ },
+ {
+  "id": 11665,
+  "parent": 11664,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2013-07-31T14:08:58Z",
+  "html": "<p>Hi @Rahul - Thanks for the comment and glad it helped!</p>\n\n"
+ },
+ {
+  "id": 11667,
+  "author": "10 Best Wordpress Plugin Tutorials | Technology Bell",
+  "url": "http://www.technologybell.com/wordpress-plugins-tutorials/",
+  "date": "2013-08-03T13:59:51Z",
+  "kind": "pingback",
+  "html": "<p>[...] View Tutorial [...]</p>\n\n"
+ },
+ {
+  "id": 159354,
+  "author": "November 10 & 12 Chat :: Morgan Design",
+  "url": "http://www.morgandesign.us/november-10-12-chat/",
+  "date": "2013-11-13T01:26:56Z",
+  "kind": "pingback",
+  "html": "<p>[...] article shows a step by step way to make a plugin that says a phrase on your site.  I like it because it [...]</p>\n\n"
+ }
+]

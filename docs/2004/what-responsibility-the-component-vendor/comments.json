@@ -1,0 +1,30 @@
+[
+ {
+  "id": 32,
+  "author": "Robert McLaws",
+  "url": "http://www.interscapeusa.com",
+  "date": "2004-04-04T07:30:26Z",
+  "html": "<p>So, I talked about that experience as a consumer, but now I speak as a vendor. I believe that is the vendors responsibility to take care of their customers, whatever that means. If a function in the API does not work, then a customer should be able to get the update for free, as long as it is the vendor's fault, not the customer's. Microsoft doesn't charge me for bux fixes in Windows, and ComponentOne should not charge me for a bug fix either. Since the component was free, ComponentOne should have been supremely interested in earning my business, not by strong-arming me into buying it, but by doing whatever it takes to make whatever was wrong, right. THAT's customer service.</p>\n\n<p>But that's just my opinion.</p>\n\n"
+ },
+ {
+  "id": 33,
+  "author": "Shannon J Hager",
+  "url": "http://hdconsultants.us",
+  "date": "2004-04-04T12:30:52Z",
+  "html": "<p>I tried a ComponentOne component once.  It didn't work.  Their free trial did exactly the opposite of what it should have: it made me decide to *not* use their product.  I wasn't able to get far enough into it to bother trying to get a fix like Robert did.  If I had, I would be furious and would probably not have been as nice as Robert was in his post.</p>\n\n<p>The &quot;free&quot; price of the component has absolutely nothing to do with this situation.  The product was supposed to do something and it did not.  The company realized it did not work, but realized it too late (sign number 1 of a bad company/developer: releasing a product that apparently hasn't been tested).  Warrantees on cars, etc, are totally different than on software because software doesn't degrade in use.  The component mentioned above simply didn't work.  It didn't work on day one, it didn't work on day 88.  The manufacturer should make their promises true, period.  They said &quot;Product2k3 does X, X, X, and X&quot;, but it doesn't.  Instead of correcting that, they say &quot;well, sorry about that, here, buy this: Product2k4 does X, X, X, and X.&quot;  That is unacceptable.  [And I don't mean &quot;anacceptable&quot; as in &quot;I'm going to complain about it but will accept it anyway&quot;.  I mean &quot;I refuse to accept such crap and will not do business with them in any way or encourage others to&quot;.  I find that people throw &quot;unacceptable&quot; around a little too much.]</p>\n\n<p>I understand that you are a reseller and don't want to upset ComponentOne, but I find it hard to believe that you are even entertaining the idea that they aren't at fault.</p>\n\n"
+ },
+ {
+  "id": 34,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-04-04T23:00:05Z",
+  "html": "<p>&gt;&gt;  I find it hard to believe that you are even entertaining the idea that they aren't at fault.</p>\n\n<p>Shannon, you assertion implies it is a black-and-white issues (i.e. either ComponentOne is AT FAULT or NOT AT FAULT.)  I think it is far more complex than that, and will blog about it rather than comment here.</p>\n\n"
+ },
+ {
+  "id": 38,
+  "author": "Denny Figuerres",
+  "url": "http://www.figuerres.com",
+  "date": "2004-04-16T17:21:19Z",
+  "html": "<p>Mike, it seems that C1 has made at least a few of us devs unhappy....</p>\n\n<p>I figured when I saw the &quot;Free&quot; stuff that it was a way for them to try and make some sales of later versions.... and that is ok *IF* the free version works ok and the developer gets a &quot;Warm Fuzzy&quot; from the time spent.</p>\n\n<p>and I would tell C1 and others who want to sell bits...</p>\n\n<p>The download / CD may be free, but I have to spend time testing / trying / learning the bits ... that has a real cost to me as it takes away time from billable clients.</p>\n\n<p>if the cost is ballanced by happy clients and a new tool that will speed me up more as I use it then it's worth buying....</p>\n\n<p>if it takes my time and leaves me with issues that they (the dev's who built the part) do not resolve then I am out real money and there is no way I'll toss more cash out the window....</p>\n\n<p>small shops seem to understand that... I have had great experinces with them.<br>\nwhen they get big they tend to lose that and they lose business if they don't figure it out.</p>\n\n<p>a case in point:<br>\nCrystal Reports:<br>\nupto V8.5 it was decent... <br>\nbut the whole CR.NET deal was a bad trip....<br>\nand I have not seen / read any thing that has made me want to try the new version.<br>\nso no renewal of my dev sub. .... they lost me.<br>\nthey had many bugs with .net that I spent time on the phone with second tier techs.... here was the killer:<br>\nI was told that &quot;If you buy an enterprise license we will give the bugs prioroty and fix them, but untill then we are just going to add them to the list&quot;<br>\nthe bugs were nasty, and there was *NO WAY* I could tell the CEO to spend over 10k with them unless I had a working &quot;Proof of concept&quot; demo to show him.<br>\nno bugs fixed, no demo, no sale for them....<br>\nso they wanted us to pay them to fix what was clearly thier bug!<br>\nthats what gets us upset.....</p>\n\n<p>I'd say many cases it's totaly 100% clear.</p>\n\n"
+ }
+]

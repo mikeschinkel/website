@@ -1,0 +1,98 @@
+[
+ {
+  "id": 557,
+  "author": "Steve",
+  "date": "2008-06-20T17:13:04Z",
+  "html": "<p>Thanks - I located this post when googling and hence greatly reduced the amount of hair loss I experienced :)</p>\n\n"
+ },
+ {
+  "id": 558,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2008-06-20T17:58:23Z",
+  "html": "<p>Steve: And that's exactly why I posted, to help others get past this same stupid problem.  Glad it helped!</p>\n\n"
+ },
+ {
+  "id": 18372,
+  "author": "rene.rugerio",
+  "url": "http://www.renerugerio.info",
+  "date": "2009-03-11T22:03:52Z",
+  "html": "<p>Thanks for the post, much appreciated, helped me out a lot on figuring out the error and most important, leading to find the solution.</p>\n\n"
+ },
+ {
+  "id": 25526,
+  "author": "Michael Nielsen",
+  "url": "http://www.photofolio.dk/",
+  "date": "2009-05-28T08:31:08Z",
+  "html": "<p>Thank you - You pointed me in the right direction...</p>\n\n<p>I added xmlns:msxml=\"urn:schemas-microsoft-com:xslt\" to my stylesheet declaration, and wrapped my variable with  to convert my variable into a node-set.</p>\n\n"
+ },
+ {
+  "id": 29479,
+  "author": "Jerod Venema",
+  "date": "2009-07-30T20:07:40Z",
+  "html": "<p>Thanks for the post Mike, this was the first site I hit from google when I ran across this error. Great description of the problem, for my scenario I was just missing a * in my xpath query to return the nodes rather than the attributes.</p>\n\n"
+ },
+ {
+  "id": 33021,
+  "author": "Espy",
+  "date": "2009-10-01T11:05:25Z",
+  "html": "<p>Thanks Mike for compiling this. Very useful and informative.</p>\n\n"
+ },
+ {
+  "id": 45263,
+  "author": "Nina",
+  "date": "2010-02-28T15:33:05Z",
+  "html": "<p>Thanks a lot. I have already spent hours figuring out why it didn't work. And now I must confess it isn't even complicated when you got the difference.</p>\n\n"
+ },
+ {
+  "id": 47267,
+  "author": "Hage",
+  "date": "2010-03-11T13:56:01Z",
+  "html": "<p>Thanks a lot! This solved my problem as well :)</p>\n\n"
+ },
+ {
+  "id": 61106,
+  "author": "Alan Thompson",
+  "date": "2010-10-26T22:54:43Z",
+  "html": "<p>Just wanted to say thanks! I'm new at XSL, but I learned more from reading this article than I have in weeks! You the man!</p>\n\n"
+ },
+ {
+  "id": 61120,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-10-27T00:46:50Z",
+  "html": "<p>@Alan Thompson - thanks for the comment.</p>\n\n<p>That is too funny!  I've not touched XSL and XSLT since 2006 when at the time I ran running and screaming from it, never to (hopefully) look back on it ever again!</p>\n\n<p>If you are learning it because it's a requirement of your job I lament on your behalf. If, however you are learning of you own volition I'd recommend you heed the sage advice of Monty Python on this video (specifically starting just after time 1:55):</p>\n\n\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 65923,
+  "author": "Serg Pogodin",
+  "date": "2010-12-28T15:01:30Z",
+  "html": "<p>...and another thanks from me! This trouble still very popular :)</p>\n\n<p>But about your side note:<br>\n&gt;Why didn’t the XSLT standards committee include such a vital piece of functionality in the standard?!?</p>\n\n<p>And why didn’t the MSXML treat such expressions as node-set by default without any piece of additional functionality? Isn't it obvious that in '$some-variable/some-name' first part is not a string?</p>\n\n<p>Thank you again for this post!</p>\n\n"
+ },
+ {
+  "id": 65924,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2010-12-28T15:08:30Z",
+  "html": "<p>@Serg Pogodin - Thanks for the comment. You are preaching to the choir! But then again I gave up on XSLT as pretty much a brain-dead technology about 5 years ago and haven't looked back since. If others will do the same it will finally die it's appropriate death and something that actually makes sense might take it's place.</p>\n\n"
+ },
+ {
+  "id": 484235,
+  "author": "Prajeesh",
+  "date": "2014-12-21T16:21:52Z",
+  "html": "<p>Hi Mike, I am facing a similar issue but not able to come up with a solution. My domain is not XSLT :( . My code is as below, the problem is with . how can i reformat it. Please help me. Thanks</p>\n\n<p><!-- identity transform --></p>\n\n"
+ },
+ {
+  "id": 484280,
+  "author": "mikeschinkel",
+  "url": "http://about.me/mikeschinkel",
+  "date": "2014-12-21T18:03:58Z",
+  "html": "<p>Hi @Prajeesh,</p>\n\n<p>Thanks for the comment, but your code did not make it through.</p>\n\n<p>That said, I haven't used XSLT since back in 2004, and even then I didn't understand it well. So the chances I could help is slim to none.</p>\n\n<p>Good luck finding your answer though.</p>\n\n<p>-Mike</p>\n\n"
+ },
+ {
+  "id": 484738,
+  "author": "Prajeesh",
+  "date": "2014-12-22T13:32:08Z",
+  "html": "<p><!-- identity transform --></p>\n\n<p>I am having an issue. Please help me</p>\n\n"
+ }
+]

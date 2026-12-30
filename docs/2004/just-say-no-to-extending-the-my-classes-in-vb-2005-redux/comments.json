@@ -1,0 +1,30 @@
+[
+ {
+  "id": 219,
+  "author": "jkimble-AT-gmail.com (Jay Kimble)",
+  "url": "http://www.dotnetjunkies.com/weblog/jkimble",
+  "date": "2004-09-17T13:08:00Z",
+  "html": "<p>Mike,</p>\n\n<p>(I know this is the wrong place to mention this).  It would be nice if &quot;My&quot; namespace extensions all ended up in a standard place; for instance &quot;My.Extensions&quot; (dot whatever).  If each vendor (or Microsoft forced each vendor's extensions to) use an alternate location that specified an extension.  Then Microsoft could sometime down the road add Zip to the My namespace without blowing up any third party extensions that have already been written.</p>\n\n<p>Just my 2 cents....</p>\n\n<p>Jay</p>\n\n"
+ },
+ {
+  "id": 221,
+  "author": "Kathleen Dollard",
+  "url": "http://www.gendotnet.com",
+  "date": "2004-09-17T16:03:14Z",
+  "html": "<p>Mike,</p>\n\n<p>Joe said...</p>\n\n<p>&gt; My is actually a namespace nested under the root namespace of the project</p>\n\n<p>So, why is this any different than any other collision because someone added to a namespace in the future?</p>\n\n<p>I've been meaning to blog about the more general case of namespace collisions, and you inspired me to get it written (http://gendotnet.com/blog/archive/2004/09/17/261.aspx).</p>\n\n<p>Perhaps I'm missing something in why the My namespace presents more serious problems than the general case of future namespace collisions.</p>\n\n<p>Kathleen</p>\n\n"
+ },
+ {
+  "id": 223,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-09-19T04:48:34Z",
+  "html": "<p>Jay:</p>\n\n<p>&gt;&gt; in a standard place; for instance &quot;My.Extensions&quot; (dot whatever).</p>\n\n<p>AGREED!</p>\n\n"
+ },
+ {
+  "id": 224,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-09-19T04:56:11Z",
+  "html": "<p>Kathleen:</p>\n\n<p>&gt;&gt; So, why is this any different than any other collision because someone added to a namespace in the future?</p>\n\n<p>GREAT question.  Let me answer by analogy.  Let's say you were born outside the USA and are given immigrant status by the US goverment.  Where you gonna enter?  Ellis Island.  Where are you likely to settle?  New York City.  You *could* settle in any of the 50 states, 3000+ miles away, but chances are you are going to settle within 25 miles of Ellis Island in NYC because that's where you are when you enter (well at least that's often the way it has happened in the past.)</p>\n\n<p>So... all other namespace collisions occur at somewhat random locations.  Microsoft is inadvertently leading developers (like lemmings) to one single namespace where all those namespace collisions will occur.  Talk about a traffic jam! (as I mix my metaphors. :)</p>\n\n"
+ }
+]

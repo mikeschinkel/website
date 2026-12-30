@@ -1,0 +1,22 @@
+[
+ {
+  "id": 357,
+  "author": "Amit Sharma",
+  "url": "http://www.zuberon.com",
+  "date": "2005-11-15T19:35:18Z",
+  "html": "<p>When in doubt use brute force. That's what Microsoft and IT solution providers have done so far with pretty amazing results. Name a problem, they have a solution, albeit complex and if you think about it complexity is not bad, specially if you build complex solutions to manage it ... there we go ad-infinitum.</p>\n\n<p>There is another way, much harder, cleaner, more zen if you will, to restrict yourselves to innovate within the bounds of simplicity. Mike has many such examples, but most have taken more time to establish themselves than it takes a Microsoft product to go through a few generations. Think PHP vs ASP, DHTML, ASP.NET .., excuse me if I didnt get the right analogy my knowledge of the Microsft worls os fairly limited.</p>\n\n<p>My two cents, the cutting edge problems will be solved with complex solutions, the complex solutions will be simplified. Both have their place, don't bet against Microsoft just yet.</p>\n\n"
+ },
+ {
+  "id": 358,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2005-11-16T07:53:22Z",
+  "html": "<p>Thanks for the comment Amit.</p>\n\n<p>To clarify, my writing was a call for Microsoft to simplify, as I very much want to see them succeed.</p>\n\n<p>I just read this response to Peter Coffee's &quot;What is Windows had never happened&quot; (http://www.eweek.com/talkback_details/0,1932,s=25984&amp;a=164733,00.asp?m=13136) and for my money 74s181 hits the nail on the head. Microsoft offers far more good than bad, and I want to see them continue doing so. :)</p>\n\n"
+ },
+ {
+  "id": 359,
+  "author": "Tom",
+  "date": "2006-03-22T22:08:51Z",
+  "html": "<p>Speaking of RSS have you checked out http://GoFeedRacer.com . Delivers RSS to your email account instantaneously. I believe it's kind of similar to RssFwd.</p>\n\n"
+ }
+]

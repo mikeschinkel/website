@@ -1,0 +1,36 @@
+[
+ {
+  "id": 28963,
+  "author": "Chris",
+  "date": "2009-07-16T03:59:59Z",
+  "html": "<p>I disagree. The open source model may work for those that don't have a consistent deadline, but in the business world, the open source model is worse off. Planning release dates for releasing and patching software and setting EOL timelines makes the entire process much more organized. Open source has a tendency to release randomly and there is no clear EOL. That's why companies like Red Hat, Novell, and Canonical offer a model similar to what Microsoft does.</p>\n\n"
+ },
+ {
+  "id": 28964,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-07-16T04:21:35Z",
+  "html": "<p>@Chris, thanks for the comment.</p>\n\n<p>When I wrote this post I cared deeply about the Microsoft tools and technologies having used them since before 1993. Since then I've moved on to use open-source developer tools for real solutions in the *business* world, and frankly I couldn't be happier. So I don't really care any more if the process is obsolete or not as it no longer negatively affects me like it did for so many years.</p>\n\n<p>Still I do want to cede your point when it comes to operating systems and other systems software (your examples are all o/s & systems.) However in the case of solutions and tools for developers I feel strongly that my point stands. For example, while PHP may be ugly, Apache cryptic and MySQL unrefined I've yet to find something that I can't do with them unlike when I was working with Microsoft stack.</p>\n\n<p>Where the Microsoft stack has excelled is in providing larger corporations a throat to choke. That doesn't make their process better, just more in line with the CYA culture prevalent in big companies.</p>\n\n"
+ },
+ {
+  "id": 31727,
+  "author": "Hanoy",
+  "url": "http://donthaveone",
+  "date": "2009-09-11T14:10:55Z",
+  "html": "<p>Right on mike ,what m$ users want  is a place or someone phisical that they can scream at when something bad happens. unfortunaly we at this point cant do that with linux, and that, is all m$ is holding onto to claim that their programs are better than ours. All they have a centralize point of operation and the reliability of m$ users can pick up a phone and get their : questions, complaints, screams, insults and support answered and listened over the phone.(that is the only thing good they have, a good phone)</p>\n\n<p>thanks hanoy</p>\n\n"
+ },
+ {
+  "id": 37488,
+  "author": "Joseph",
+  "url": "http://grom.com",
+  "date": "2009-12-09T16:50:49Z",
+  "html": "<p>It sounds like a new adopter of open source: \"all new, all good\".</p>\n\n<p>I do use MS \"stack\" and open source \"stack\" for 15 years and I must admit, open source is a nice thing, but not close to replace corporate solutions.</p>\n\n"
+ },
+ {
+  "id": 37498,
+  "author": "MikeSchinkel",
+  "url": "/",
+  "date": "2009-12-09T21:06:51Z",
+  "html": "<p>@Joseph  To say that Microsoft's past processes can't be improved by learning from open source is a bit naive, no? They already have, at least somewhat. They adopted jQuery.</p>\n\n<p>FWIW, I moved off .NET and onto open source 2+ years ago. I've been much less frustrated by it and have yet to regret the move.</p>\n\n"
+ }
+]

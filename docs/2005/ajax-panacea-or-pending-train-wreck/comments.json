@@ -1,0 +1,16 @@
+[
+ {
+  "id": 236,
+  "author": "Richard Rodger",
+  "url": "http://www.ricebridge.com",
+  "date": "2005-07-14T09:03:53Z",
+  "html": "<p>I don't know - this doesn't seem like such a big problem for a lot of sites. Most content-based sites cannot really be AJAXified unless the author is a bit nuts. And it's still easier to build a simple page-based site.</p>\n\n<p>Still, as a site author, if you go AJAX, you'd better have a fallback strategy - imagine a mailing list archive that was fully AJAX - it wouldn't get indexed by google and co. The author would have to make sure that there were &quot;virtual&quot; static pages that served as entry points for all the unique &quot;items&quot; in the site.</p>\n\n"
+ },
+ {
+  "id": 237,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2005-07-19T03:38:57Z",
+  "html": "<p>Basically what I meant was, even though AJAX can allow developers to craft wonderfully interactive user interfaces, AJAX has a dark underbelly for which developers and managers should be cognizant and careful.</p>\n\n"
+ }
+]

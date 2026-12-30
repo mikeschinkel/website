@@ -1,0 +1,15 @@
+[
+ {
+  "id": 39,
+  "author": "Mischa Kroon",
+  "date": "2004-04-16T13:47:57Z",
+  "html": "<p>When you buy a car which doesn't work you would expect it to be replaced with a working example.</p>\n\n<p>If the model you have bought isn't available anymore, and there is a new model available which does work.</p>\n\n<p>Then what would you expect would happen ?</p>\n\n"
+ },
+ {
+  "id": 40,
+  "author": "Mike Schinkel",
+  "url": "/blog/",
+  "date": "2004-04-22T06:52:45Z",
+  "html": "<p>Mischa:</p>\n\n<p>Interesting point!  However, I think you compare apples and oranges.</p>\n\n<p>Let me extend your analogy.   The car you buy comes with a one year warranty and the dealer offers you a manufacturer's five year extended warranty, which you decline to purchase.  You drive the car for 18 months and the timing belt breaks. You ask the dealer to repair it, but they say they can't since you didn't buy the extended warranty.  Is it unfair for them to decline the fix?  I don't think it fair to the dealer or the manufacturer to have to pay for your broken timing belt after warranty expires because you didn't contribute to the insurance premium they use to cover the expense of repairs.</p>\n\n<p>Now, let's extend the analogy further.  The car manufacture tries a new business model where you upgrade cars every year for an annual fee. They run a promo where they GIVE you last year's model for FREE because they hope you'll like it and pay to get on the yearly upgrade program. Six months goes by and the timing belt breaks.  You say &quot;You need to GIVE me the new model because last year's model stopped working.&quot; They say &quot;We'll be happy to if you pay for the annual upgrade fee&quot; to which you say &quot;The hell with you, you screwed me by giving me last year's car that broke!  I'll NEVER buy a car from you.&quot;  Of course maybe you shouldn't buy a car from them for reliability reasons (even though this year's model fixed the timing belts breakage flaw) but I think it would be rather much to blame them for not giving you this year's model for free.</p>\n\n<p>I don't know. Maybe I've got a strange view of things but I think the analogy I just described fits and shows why expectations should be different for software sold on subscription. Please note I'm not for or against the subscription model, just trying to document how I think subscriptions differ.</p>\n\n"
+ }
+]

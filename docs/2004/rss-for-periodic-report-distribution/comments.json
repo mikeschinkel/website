@@ -1,0 +1,16 @@
+[
+ {
+  "id": 48,
+  "author": "Dennis",
+  "url": "http://dalejrstwin.blogspot.com",
+  "date": "2004-04-11T09:05:14Z",
+  "html": "<p>I've been trying to write an RSS feed from Excel. So I can use Newsgator to read the http file links all of last week, and I sent microsoft suggestions for templates a week ago, so I could use Outlook and newsgator to read feeds, that I'm puting out as reports stored that I overwrite weekly.  I've been using Excel's ability to open outlook and build a dynamic email that reads the RSS feed to generate auto-email posting that is also send to them to be able to access that stuff.  So I have two ways of doing that.. and you'll notice if you look on MSDN, microsoft covers an article that is all about blogs and RSS.  I found Outlook is not very good about building an HTML email.  And Newsgator drop in for outlook, will not read atom.xml feeds.  But what happens is that newsgator will read an RSS feed that is on the local file system.  I have some excel macros that generate the Rss feed, but saving that from Excel, even in xlMSDOSText format, will not build the feed file correctly under office 2000.  Office 2003, which has .XML framework may have this ability, but I don't have the luxury of using it at work.  So I'm stuck trying to figure out other ways to dynamically build RSS feed, into one file, for links that change.. much the way rss feed gets created, but trying to use vb and Excel to do, because I don't wanna do it by hand each week, because my auto email doesn't work.  I'm assuming you'd like to use other apps that either excel or outlook, newsgator will allow you to comment on your feeds, and that is stored just like emails in a folder for your feed.</p>\n\n<p>Dennis</p>\n\n"
+ },
+ {
+  "id": 49,
+  "author": "Dennis @ dalejrstwin",
+  "url": "http://dalejrstwin.blogspot.com",
+  "date": "2004-04-11T09:18:37Z",
+  "html": "<p>I forgot to mention, Check out my blog for some links on the subject.</p>\n\n"
+ }
+]
